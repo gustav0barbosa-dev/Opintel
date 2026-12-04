@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: opintel-postgres
+    environment:
+      POSTGRES_DB: opintel
+      POSTGRES_USER: opintel
+      POSTGRES_PASSWORD: opintel
+    ports:
+      - "5432:5432"
+    volumes:
+      - opintel_pgdata:/var/lib/postgresql/data
+      - ../database/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U opintel -d opintel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ../..
+      dockerfile: infrastructure/docker/Dockerfile.backend
+    container_name: opintel-backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/opintel
+      DB_USER: opintel
+      DB_PASSWORD: opintel
+      SERVER_PORT: 8080
+      FLYWAY_ENABLED: "false"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  opintel_pgdata:

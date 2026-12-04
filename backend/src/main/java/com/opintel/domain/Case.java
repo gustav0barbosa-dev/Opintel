@@ -1,0 +1,198 @@
+package com.opintel.domain;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+import java.time.Instant;
+
+/**
+ * Caso (termo de domínio canônico). "Ticket" é o nome usado na interface.
+ *
+ * <p>A versão do workflow é fixada na abertura e permanece imutável durante
+ * a execução.</p>
+ */
+@Entity
+@Table(name = "cases")
+public class Case extends BaseEntity {
+
+    @Column(name = "workflow_definition_id", nullable = false, length = 64)
+    private String workflowDefinitionId;
+
+    @Column(name = "workflow_version_id", nullable = false, length = 64)
+    private String workflowVersionId;
+
+    @Column(name = "workflow_stage_id", length = 64)
+    private String workflowStageId;
+
+    @Column(name = "solicitante", nullable = false)
+    private String solicitante;
+
+    @Column(name = "equipamento", length = 120)
+    private String equipamento;
+
+    @Column(name = "responsavel", length = 120)
+    private String responsavel;
+
+    /** Alta, Média, Baixa. */
+    @Column(name = "prioridade", nullable = false, length = 32)
+    private String prioridade = "Média";
+
+    /** Aberto, Em_tríade, Classificado, Atribuido, Em_execução, Aguardando_acao, Concluido, Cancelado. */
+    @Column(name = "status", nullable = false, length = 32)
+    private String status = "Aberto";
+
+    @Column(name = "categoria", length = 120)
+    private String categoria;
+
+    /** Baixa, Média, Alta. */
+    @Column(name = "criticidade", length = 32)
+    private String criticidade;
+
+    @Column(name = "prazo")
+    private Instant prazo;
+
+    @Column(name = "data_criacao", nullable = false)
+    private Instant dataCriacao;
+
+    @Column(name = "data_solucao")
+    private Instant dataSolucao;
+
+    @Column(name = "data_fechamento")
+    private Instant dataFechamento;
+
+    /** Manual, Automatico, Validacao, Retrabalho. */
+    @Column(name = "tipo_fechamento", length = 32)
+    private String tipoFechamento;
+
+    @Column(name = "rework_count", nullable = false)
+    private int reworkCount = 0;
+
+    public String getWorkflowDefinitionId() {
+        return workflowDefinitionId;
+    }
+
+    public void setWorkflowDefinitionId(String workflowDefinitionId) {
+        this.workflowDefinitionId = workflowDefinitionId;
+    }
+
+    public String getWorkflowVersionId() {
+        return workflowVersionId;
+    }
+
+    public void setWorkflowVersionId(String workflowVersionId) {
+        this.workflowVersionId = workflowVersionId;
+    }
+
+    public String getWorkflowStageId() {
+        return workflowStageId;
+    }
+
+    public void setWorkflowStageId(String workflowStageId) {
+        this.workflowStageId = workflowStageId;
+    }
+
+    public String getSolicitante() {
+        return solicitante;
+    }
+
+    public void setSolicitante(String solicitante) {
+        this.solicitante = solicitante;
+    }
+
+    public String getEquipamento() {
+        return equipamento;
+    }
+
+    public void setEquipamento(String equipamento) {
+        this.equipamento = equipamento;
+    }
+
+    public String getResponsavel() {
+        return responsavel;
+    }
+
+    public void setResponsavel(String responsavel) {
+        this.responsavel = responsavel;
+    }
+
+    public String getPrioridade() {
+        return prioridade;
+    }
+
+    public void setPrioridade(String prioridade) {
+        this.prioridade = prioridade;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
+    }
+
+    public String getCriticidade() {
+        return criticidade;
+    }
+
+    public void setCriticidade(String criticidade) {
+        this.criticidade = criticidade;
+    }
+
+    public Instant getPrazo() {
+        return prazo;
+    }
+
+    public void setPrazo(Instant prazo) {
+        this.prazo = prazo;
+    }
+
+    public Instant getDataCriacao() {
+        return dataCriacao;
+    }
+
+    public void setDataCriacao(Instant dataCriacao) {
+        this.dataCriacao = dataCriacao;
+    }
+
+    public Instant getDataSolucao() {
+        return dataSolucao;
+    }
+
+    public void setDataSolucao(Instant dataSolucao) {
+        this.dataSolucao = dataSolucao;
+    }
+
+    public Instant getDataFechamento() {
+        return dataFechamento;
+    }
+
+    public void setDataFechamento(Instant dataFechamento) {
+        this.dataFechamento = dataFechamento;
+    }
+
+    public String getTipoFechamento() {
+        return tipoFechamento;
+    }
+
+    public void setTipoFechamento(String tipoFechamento) {
+        this.tipoFechamento = tipoFechamento;
+    }
+
+    public int getReworkCount() {
+        return reworkCount;
+    }
+
+    public void setReworkCount(int reworkCount) {
+        this.reworkCount = reworkCount;
+    }
+}

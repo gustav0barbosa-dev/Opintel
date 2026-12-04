@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>OpIntel | Gestão e Inteligência Operacional</title>
+<style>
+:root{--bg:#F4F6F8;--surface:#fff;--primary:#0052CC;--primary-dark:#0747A6;--text:#172B4D;--muted:#6B778C;--border:#DFE1E6;--success:#36B37E;--warning:#FFAB00;--danger:#DE350B;--sidebar:248px;--shadow:0 2px 8px rgba(9,30,66,.08);--radius:10px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:var(--sidebar);background:#fff;border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:20}.brand{height:76px;display:flex;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--border)}.brand-mark{width:34px;height:34px;background:var(--primary);border-radius:9px;color:#fff;display:grid;place-items:center;font-size:19px;font-weight:800}.brand-name{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.5px}.nav-label{padding:25px 22px 8px;color:#97A0AF;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.nav{padding:0 12px}.nav button{width:100%;border:0;background:transparent;color:#42526E;text-align:left;padding:11px 12px;border-radius:7px;display:flex;gap:12px;align-items:center;margin:3px 0;font-weight:600}.nav button:hover{background:#F4F5F7}.nav button.active{background:#DEEBFF;color:var(--primary)}.nav .ico{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;padding:16px;border-top:1px solid var(--border)}.help{background:#F4F5F7;border-radius:9px;padding:13px;font-size:12px;color:var(--muted)}.main{margin-left:var(--sidebar);width:calc(100% - var(--sidebar));min-height:100vh}.topbar{height:68px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:10}.crumb{color:var(--muted);font-size:13px}.crumb b{color:var(--text)}.top-actions{display:flex;align-items:center;gap:18px}.icon-btn{border:0;background:transparent;color:#42526E;font-size:18px;position:relative}.dot{width:7px;height:7px;background:var(--danger);border-radius:50%;position:absolute;right:0;top:1px}.user{display:flex;align-items:center;gap:10px;font-weight:600}.avatar{width:34px;height:34px;border-radius:50%;background:#DEEBFF;color:var(--primary);display:grid;place-items:center;font-weight:800}.content{max-width:1440px;margin:auto;padding:30px 34px 56px}.screen{display:none;animation:fade .18s ease}.screen.active{display:block}@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}h1{font-size:25px;letter-spacing:-.5px;margin:0 0 5px}h2{font-size:17px;margin:0 0 15px}h3{font-size:14px;margin:0 0 12px}.subtitle{color:var(--muted);margin:0 0 25px}.muted{color:var(--muted)}.small{font-size:12px}.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:18px}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.card-head h2{margin:0}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0 26px}.kpi{background:#fff;border:1px solid var(--border);border-radius:10px;padding:18px;box-shadow:var(--shadow)}.kpi-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600}.kpi-icon{width:32px;height:32px;border-radius:8px;background:#DEEBFF;color:var(--primary);display:grid;place-items:center;font-size:16px}.kpi strong{display:block;font-size:27px;margin:8px 0 2px}.kpi small{color:var(--muted)}.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:15px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:15px;min-width:0}.field label{font-size:12px;font-weight:700;color:#42526E}.control{width:100%;border:1px solid #C1C7D0;border-radius:7px;background:#fff;padding:10px 12px;color:var(--text);outline:none}.control:focus{border-color:var(--primary);box-shadow:0 0 0 2px #DEEBFF}.control:disabled{background:#F4F5F7;color:#97A0AF}textarea.control{min-height:92px;resize:vertical}.row{display:flex;gap:14px}.row>*{flex:1}.btn{border:1px solid transparent;border-radius:7px;padding:9px 15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.15s}.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark)}.btn-secondary{background:#fff;color:#42526E;border-color:#C1C7D0}.btn-secondary:hover{background:#F4F5F7}.btn-success{background:var(--success);color:#fff}.btn-danger{background:#FFEBE6;color:var(--danger);border-color:#FFBDAD}.btn-ghost{background:transparent;color:var(--primary);padding:7px 9px}.btn-sm{padding:6px 10px;font-size:12px}.btn:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:20px;padding-top:17px;border-top:1px solid var(--border)}.right{margin-left:auto}.badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap}.b-blue{background:#DEEBFF;color:#0747A6}.b-green{background:#E3FCEF;color:#006644}.b-yellow{background:#FFFAE6;color:#974F0C}.b-red{background:#FFEBE6;color:#BF2600}.b-gray{background:#F4F5F7;color:#505F79}.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:9px;background:#fff}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--border);font-size:12px}th{background:#FAFBFC;color:#6B778C;text-transform:uppercase;letter-spacing:.45px;font-size:10px}tbody tr:hover{background:#F8F9FA}tbody tr:last-child td{border-bottom:0}.link{color:var(--primary);font-weight:700;text-decoration:none;cursor:pointer}.meta-grid{grid-template-columns:repeat(4,1fr)}.meta{padding:12px;background:#F8F9FA;border-radius:7px}.meta label{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}.meta strong{font-size:13px}.notice{padding:13px 15px;border-radius:8px;background:#FFFAE6;border:1px solid #FFE380;color:#7A5B00;margin:14px 0}.notice.info{background:#DEEBFF;border-color:#B3D4FF;color:#0747A6}.notice.success{background:#E3FCEF;border-color:#ABF5D1;color:#006644}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.info-list{list-style:none;padding:0;margin:0}.info-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}.info-list li:last-child{border:0}.info-list span:first-child{color:var(--muted)}.check-row{display:flex;align-items:flex-start;gap:11px;padding:13px;border:1px solid var(--border);border-radius:8px;margin:8px 0;background:#fff}.check-row input{width:17px;height:17px;accent-color:var(--primary);margin-top:2px}.check-row span{font-weight:600;font-size:13px}.check-row small{display:block;color:var(--muted);font-weight:400;margin-top:3px}.progress{height:8px;background:#EBECF0;border-radius:20px;overflow:hidden}.progress>span{height:100%;display:block;background:var(--primary);border-radius:20px;transition:width .2s}.workflow{display:grid;grid-template-columns:280px 1fr;gap:18px}.step{display:flex;gap:11px;padding:0 0 22px;position:relative}.step:not(:last-child):after{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--border)}.step-num{width:25px;height:25px;border:2px solid var(--border);border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;background:#fff;z-index:1;color:var(--muted);flex-shrink:0}.step.done .step-num{background:var(--success);border-color:var(--success);color:white}.step.current .step-num{border-color:var(--primary);color:var(--primary);box-shadow:0 0 0 3px #DEEBFF}.step b{display:block;font-size:12px;padding-top:3px}.step.current b{color:var(--primary)}.timer{display:flex;justify-content:space-between;align-items:center;background:#F4F5F7;border:1px solid var(--border);padding:14px 16px;border-radius:8px;margin-bottom:20px}.timer strong{font:700 23px ui-monospace,monospace;color:var(--primary)}.scanner{min-height:350px;border-radius:12px;background:#102A43;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center}.scan-frame{width:220px;height:180px;border:2px dashed #8FB8E8;border-radius:15px;display:grid;place-items:center;margin:15px auto;color:#B3D4FF;font-size:13px}.timeline{border-left:2px solid #DFE1E6;margin:12px 0 0 7px;padding-left:20px}.event{position:relative;padding:0 0 20px}.event:before{content:"";position:absolute;width:10px;height:10px;background:var(--primary);border:3px solid #DEEBFF;border-radius:50%;left:-27px;top:3px}.event b{font-size:13px}.event p{margin:3px 0;color:var(--muted);font-size:12px}.success-page{text-align:center;padding:35px 10px}.success-mark{width:76px;height:76px;border-radius:50%;background:#E3FCEF;color:var(--success);font-size:38px;font-weight:800;display:grid;place-items:center;margin:0 auto 18px}.summary{max-width:650px;text-align:left;background:#F8F9FA;border:1px solid var(--border);border-radius:9px;padding:18px;margin:22px auto}.summary p{display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding:7px 0;margin:0;font-size:12px}.summary p:last-child{border:0}.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(9,30,66,.48);z-index:50;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:12px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:23px;box-shadow:0 12px 40px rgba(9,30,66,.25)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{margin:0}.close{border:0;background:transparent;font-size:23px;color:var(--muted)}.empty{padding:35px;text-align:center;color:var(--muted)}.mobile-menu{display:none}
+.login-screen{display:none;position:fixed;inset:0;background:linear-gradient(135deg,#EAF2FF,#F4F6F8);z-index:100;align-items:center;justify-content:center;padding:20px}.login-screen.show{display:flex}.login-card{width:min(420px,100%);background:white;border:1px solid var(--border);border-radius:15px;padding:34px;box-shadow:0 15px 45px rgba(9,30,66,.12)}.login-brand{text-align:center;margin-bottom:28px}.login-brand .brand-mark{margin:0 auto 10px;width:48px;height:48px;font-size:25px}.login-brand h1{font-size:25px}.login-brand p{font-size:12px;color:var(--muted);margin:4px 0}.hidden{display:none!important}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.meta-grid{grid-template-columns:repeat(2,1fr)}.workflow{grid-template-columns:230px 1fr}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:none;box-shadow:0 0 0 100vmax rgba(9,30,66,.35)}.main{margin-left:0;width:100%}.mobile-menu{display:inline-flex}.topbar{padding:0 16px}.content{padding:22px 15px 40px}.workflow,.two,.three{grid-template-columns:1fr}.row{flex-direction:column;gap:0}.kpis{gap:9px}.kpi{padding:13px}.kpi strong{font-size:23px}.meta-grid{grid-template-columns:1fr 1fr}.user span{display:none}}
+.hbar{display:grid;grid-template-columns:150px 1fr 58px;gap:10px;align-items:center;margin:11px 0;font-size:12px}.hbar b{text-align:right}
+.seg{display:flex;background:#F4F5F7;border-radius:8px;padding:3px;margin:14px 12px 0}.seg button{flex:1;border:0;background:none;padding:6px;border-radius:6px;font-weight:700;color:#42526E}.seg button.on{background:#fff;color:var(--primary);box-shadow:var(--shadow)}
+.tcard{cursor:pointer;margin:0}.tcard.sel{border-color:var(--primary);box-shadow:0 0 0 2px #DEEBFF}
+.stack{display:flex;height:16px;border-radius:9px;overflow:hidden}.lg{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.al{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:12px}.al:last-child{border:0}
+.soon{margin-left:auto;font-size:9px;color:#97A0AF;font-weight:800;text-transform:uppercase}.nav button.off{color:#97A0AF}
+.teamgrid{grid-template-columns:repeat(4,1fr)}@media(max-width:1200px){.teamgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:760px){.teamgrid{grid-template-columns:1fr}.hbar{grid-template-columns:100px 1fr 50px}}
+/* V3 — construtor de workflows, filtros dinâmicos e tabela avançada */
+.wf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wf-card{margin:0}
+.mini-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}
+.chip{background:#F4F5F7;border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:11px;font-weight:600}
+.mini-flow .arrow{color:#97A0AF;font-size:11px}
+.wf-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.wf-stats div{background:#F8F9FA;border-radius:7px;padding:9px}
+.wf-stats label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.wf-stats b{font-size:15px}
+.builder{display:grid;grid-template-columns:300px minmax(0,1fr) 310px;gap:16px;align-items:start}
+.builder .card{margin:0}
+.builder-side{display:grid;gap:16px}
+.stage-list{display:flex;flex-direction:column;gap:8px}
+.stage-item{border:1px solid var(--border);border-radius:9px;padding:11px;background:#fff;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.stage-item:hover{background:#F8F9FA}
+.stage-item.sel{border-color:var(--primary);box-shadow:0 0 0 2px #DEEBFF}
+.stage-num{width:24px;height:24px;border-radius:50%;background:#DEEBFF;color:var(--primary);display:grid;place-items:center;font-size:11px;font-weight:800;flex-shrink:0}
+.stage-item.sel .stage-num{background:var(--primary);color:#fff}
+.stage-item b{font-size:12px}
+.stage-item small{display:block;color:var(--muted);font-size:10px}
+.stage-tools{display:flex;gap:2px;margin-left:auto}
+.stage-tools button{border:0;background:transparent;color:var(--muted);padding:2px 4px;font-size:12px}
+.stage-tools button:hover{color:var(--primary)}
+.cl-item{display:flex;gap:8px;align-items:center;margin:7px 0}
+.cl-item input{flex:1}
+.cl-item button{border:0;background:transparent;color:var(--danger);font-size:18px}
+.ver{border-left:2px solid var(--border);padding:0 0 14px 12px;position:relative;font-size:12px}
+.ver:before{content:"";position:absolute;left:-6px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--primary)}
+.ver:last-child{border-color:transparent}
+.ver p{margin:2px 0;color:var(--muted)}
+.vlist{margin:0;padding:0;list-style:none;font-size:12px}
+.vlist li{display:flex;gap:8px;padding:6px 0;border-bottom:1px solid #F4F5F7}
+.vlist li:last-child{border:0}
+.vlist .ok{color:var(--success);font-weight:800}
+.vlist .bad{color:var(--danger);font-weight:800}
+.vlist .warn{color:var(--warning);font-weight:800}
+.builder-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:16px}
+.builder-head h1{margin:0}
+.dirty{color:#974F0C;background:#FFFAE6;border:1px solid #FFE380;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:800}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:12px}
+.pager .controls{display:flex;gap:6px;align-items:center}
+.pager button{border:1px solid var(--border);background:#fff;border-radius:6px;padding:5px 9px;font-weight:700}
+.pager button:disabled{opacity:.4}
+.bulkbar{display:none;align-items:center;gap:10px;background:#DEEBFF;border:1px solid #B3D4FF;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:12px}
+.bulkbar.show{display:flex;flex-wrap:wrap}
+tr.sel-row{background:#F0F6FF!important}
+.evt-type{font-size:9px;font-weight:800;letter-spacing:.4px;background:#F4F5F7;color:#42526E;border-radius:4px;padding:2px 6px;text-transform:uppercase}
+.evt-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.switchline{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#42526E;margin:8px 0}
+.switchline input{width:16px;height:16px;accent-color:var(--primary)}
+.formula{background:#F8F9FA;border:1px dashed var(--border);border-radius:7px;padding:8px 10px;font-size:11px;color:var(--muted);margin-top:6px}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+@media(max-width:1280px){.builder{grid-template-columns:280px 1fr}.builder-side{grid-column:1/-1;grid-template-columns:1fr 1fr;display:grid}}
+@media(max-width:900px){.builder,.builder-side{grid-template-columns:1fr}.wf-grid{grid-template-columns:1fr}}
+.tr-item{display:flex;gap:6px;align-items:center;margin:7px 0}
+.tr-item input{flex:1;min-width:0}
+.tr-item select{max-width:190px;flex:0 0 190px}
+.tr-item button{border:0;background:transparent;color:var(--danger);font-size:18px;cursor:pointer}
+.req-card{border:1px solid var(--border);border-radius:9px;padding:12px;margin-bottom:10px;background:#fff}
+.req-card.pending{border-left:3px solid var(--warning)}
+.req-card.approved{border-left:3px solid var(--success)}
+.req-card.rejected{border-left:3px solid var(--danger)}
+.req-card.resolved{border-left:3px solid var(--muted)}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">O</div><div><div class="brand-name">OpIntel</div><div class="brand-sub">GESTÃO OPERACIONAL</div></div></div>
+ <div class="seg"><button id="segT" class="on" onclick="setRole('t')">Técnico</button><button id="segG" onclick="setRole('g')">Gestor</button></div>
+ <div id="navTech"><div class="nav-label">Workspace</div><nav class="nav">
+  <button class="active" data-go="dashboard"><span class="ico">▦</span>Visão geral</button>
+  <button data-go="dashboard"><span class="ico">☷</span>Minhas tarefas</button>
+  <button data-go="wf-published"><span class="ico">⑂</span>Meu workflow</button>
+  <button data-go="historico"><span class="ico">◷</span>Histórico de eventos</button>
+  <button data-go="notificacoes"><span class="ico">♧</span>Notificações <span class="badge b-red" style="margin-left:auto" id="reqBadge">0</span></button>
+ </nav>
+ <div class="nav-label">Conta</div><nav class="nav"><button data-go="perfil"><span class="ico">◉</span>Meu perfil</button></nav></div>
+ <div id="navMgr" style="display:none"><div class="nav-label">Gestão operacional</div><nav class="nav">
+  <button class="active" data-go="g-dash"><span class="ico">▦</span>Visão geral</button>
+  <button data-go="g-casos"><span class="ico">☷</span>Tarefas e atendimentos</button>
+  <button data-go="g-equipe"><span class="ico">◉</span>Equipe e desempenho</button>
+  <button data-go="g-fluxos"><span class="ico">⑂</span>Fluxos de trabalho <span class="badge b-blue" style="margin-left:auto">novo</span></button>
+  <button data-go="g-solicitacoes"><span class="ico">♧</span>Solicitações <span class="badge b-blue" style="margin-left:auto">0</span></button>
+  <button class="off" onclick="toast('Disponível em etapa futura: métricas e relatórios.')"><span class="ico">▤</span>Indicadores e relatórios<span class="soon">em breve</span></button>
+  <button class="off" onclick="toast('Disponível em etapa futura: inteligência operacional.')"><span class="ico">✦</span>Inteligência operacional<span class="soon">em breve</span></button>
+  <button class="off" onclick="toast('Disponível em etapa futura: configurações da organização.')"><span class="ico">⚙</span>Configurações<span class="soon">em breve</span></button>
+ </nav></div>
+ <div class="sidebar-bottom"><div class="help"><b>Central de ajuda</b><br>Consulte orientações sobre seus atendimentos e workflows.</div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:13px"><button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button><div class="crumb">Workspace / <b id="breadcrumb">Visão geral</b></div></div><div class="top-actions"><button class="icon-btn" onclick="go('notificacoes')" title="Notificações">♧<i class="dot"></i></button><div class="user"><div class="avatar">TS</div><span>Tech Silva</span></div></div></header>
+<div class="content">
+<section class="screen active" id="screen-dashboard">
+ <h1>Bom dia, Tech Silva 👋</h1><p class="subtitle">Acompanhe suas atividades e priorize os atendimentos do dia.</p>
+ <div class="grid kpis">
+  <div class="kpi"><div class="kpi-top">Tarefas pendentes <span class="kpi-icon">☷</span></div><strong>12</strong><small>Atendimentos aguardando início</small></div>
+  <div class="kpi"><div class="kpi-top">Em andamento <span class="kpi-icon">◷</span></div><strong style="color:var(--primary)">2</strong><small>Execuções sob sua responsabilidade</small></div>
+  <div class="kpi"><div class="kpi-top">Concluídas hoje <span class="kpi-icon">✓</span></div><strong style="color:var(--success)" id="completedKpi">5</strong><small>Atendimentos finalizados</small></div>
+  <div class="kpi"><div class="kpi-top">Atrasadas <span class="kpi-icon">!</span></div><strong style="color:var(--danger)">1</strong><small>Precisam de atenção</small></div>
+ </div>
+ <div class="card">
+  <div class="card-head"><div><h2>Minhas tarefas</h2><span class="muted small">Atendimentos atribuídos a você</span></div><button class="btn btn-primary" onclick="go('scanner')">▦ Escanear QR Code</button></div>
+  <div class="filters"><input class="control" style="max-width:260px" id="taskSearch" placeholder="Buscar por ID ou equipamento..." oninput="filterTasks()"><select class="control" style="max-width:180px" id="statusFilter" onchange="filterTasks()"><option value="">Todos os status</option><option>Aguardando execução</option><option>Em andamento</option><option>Encaminhado</option></select><select class="control" style="max-width:160px" id="priorityFilter" onchange="filterTasks()"><option value="">Todas prioridades</option><option>Alta</option><option>Média</option><option>Baixa</option></select></div>
+  <div class="table-wrap"><table id="tasksTable"><thead><tr><th>ID da tarefa</th><th>Tipo</th><th>Equipamento</th><th>Prioridade</th><th>Solicitante</th><th>Prazo</th><th>Status</th><th>Ação</th></tr></thead><tbody>
+   <tr data-search="TASK-1045 PC-1045 manutenção computador" data-status="Aguardando execução" data-priority="Alta"><td><b>TASK-1045</b><br><span class="muted">CASE-1045</span></td><td>Manutenção de computador</td><td>PC-1045</td><td><span class="badge b-red">Alta</span></td><td>Mariana Silva</td><td>02/12/2026</td><td><span class="badge b-yellow">Aguardando execução</span></td><td><button class="btn btn-secondary btn-sm" onclick="go('detalhes')">Abrir</button></td></tr>
+   <tr data-search="TASK-1046 MON-8821 troca periferico" data-status="Em andamento" data-priority="Média"><td><b>TASK-1046</b><br><span class="muted">CASE-1046</span></td><td>Troca de periférico</td><td>MON-8821</td><td><span class="badge b-yellow">Média</span></td><td>Rafael Costa</td><td>03/12/2026</td><td><span class="badge b-blue">Em andamento</span></td><td><button class="btn btn-secondary btn-sm" onclick="go('detalhes')">Abrir</button></td></tr>
+   <tr data-search="TASK-1047 NB-3320 instalacao software" data-status="Aguardando execução" data-priority="Baixa"><td><b>TASK-1047</b><br><span class="muted">CASE-1047</span></td><td>Instalação de software</td><td>NB-3320</td><td><span class="badge b-green">Baixa</span></td><td>Camila Souza</td><td>04/12/2026</td><td><span class="badge b-yellow">Aguardando execução</span></td><td><button class="btn btn-secondary btn-sm" onclick="go('detalhes')">Abrir</button></td></tr>
+  </tbody></table></div>
+ </div>
+ <div class="grid two"><div class="card"><div class="card-head"><h2>Atividade recente</h2><button class="btn btn-ghost btn-sm" onclick="go('historico')">Ver histórico →</button></div><div class="timeline"><div class="event"><b>Atendimento CASE-1044 concluído</b><p>Hoje, 10:42 · Testes aprovados</p></div><div class="event"><b>Atendimento CASE-1046 iniciado</b><p>Hoje, 09:18 · Monitor MON-8821</p></div><div class="event"><b>Tarefa TASK-1045 atribuída</b><p>Ontem, 16:30 · Prioridade alta</p></div></div></div><div class="card"><h2>Resumo da operação</h2><p class="muted small">Progresso das tarefas atribuídas no período.</p><div class="flex" style="display:flex;justify-content:space-between;margin:20px 0 8px"><b>Concluídas</b><b>5 de 20</b></div><div class="progress"><span style="width:25%"></span></div><p class="muted small" style="margin-top:10px">25% das tarefas concluídas</p></div></div>
+</section>
+
+<section class="screen" id="screen-detalhes">
+ <div class="card-head"><div><h1>Manutenção de computador</h1><p class="subtitle" style="margin:5px 0 0">CASE-1045 · Criado em 01/12/2026</p></div><span class="badge b-red">Prioridade alta</span></div>
+ <div class="card"><h2>Informações do atendimento</h2><div class="grid meta-grid"><div class="meta"><label>Solicitante</label><strong>Mariana Silva</strong></div><div class="meta"><label>Departamento</label><strong>Recursos Humanos</strong></div><div class="meta"><label>Equipamento vinculado</label><strong>PC-1045</strong></div><div class="meta"><label>Prazo</label><strong>02/12/2026</strong></div></div>
+ <div class="notice"><b>Descrição do problema</b><br>Computador lento, erros frequentes e solicitação de formatação.</div><h3>Anexos do solicitante</h3><div class="row"><div class="meta">▧ Screenshot_erro.png <span class="muted">· Imagem</span></div><div class="meta">▤ Relato_Usuario.pdf <span class="muted">· Documento</span></div></div>
+ <div class="actions"><button class="btn btn-secondary" onclick="go('dashboard')">← Voltar às tarefas</button><button class="btn btn-primary right" onclick="go('scanner')">Identificar equipamento →</button></div></div>
+</section>
+
+<section class="screen" id="screen-scanner">
+ <h1>Identificação do equipamento</h1><p class="subtitle">Leia o QR Code do ativo ou informe o código patrimonial manualmente.</p>
+ <div class="card"><div class="scanner"><div style="font-size:34px">▦</div><div class="scan-frame">Área de leitura do QR Code</div><b>Posicione o código dentro da área indicada</b><span class="small" style="color:#B3C7DD;margin-top:6px">A leitura por câmera é simulada neste protótipo.</span><div class="actions" style="border:0;justify-content:center"><button class="btn btn-primary" onclick="simulateScan()">▦ Simular leitura QR</button><button class="btn btn-secondary" onclick="showManual()">Inserir código manualmente</button></div></div><div id="manualBox" class="hidden" style="max-width:460px;margin:20px auto 0"><div class="field"><label>Código do equipamento</label><input class="control" id="manualCode" placeholder="Ex.: PC-1045"></div><button class="btn btn-primary" onclick="validateManual()">Validar equipamento</button></div><div id="scanMessage"></div><div class="actions"><button class="btn btn-secondary" onclick="go('detalhes')">Cancelar</button></div></div>
+</section>
+
+<section class="screen" id="screen-equipamento">
+ <div class="card-head"><div><h1>Equipamento PC-1045</h1><p class="subtitle" style="margin:4px 0 0">Identificado via QR Code · Ativo encontrado</p></div><span class="badge b-green">● Ativo localizado</span></div>
+ <div class="grid two"><div class="card"><h2>Informações patrimoniais</h2><ul class="info-list"><li><span>Patrimônio</span><b>PAT-998877</b></li><li><span>Número de série</span><b>SN-XYZ-12345</b></li><li><span>Fabricante</span><b>Dell Inc.</b></li><li><span>Modelo</span><b>OptiPlex 7080</b></li></ul></div><div class="card"><h2>Informações técnicas</h2><ul class="info-list"><li><span>Processador</span><b>Intel Core i7-10700</b></li><li><span>Memória RAM</span><b>16 GB DDR4</b></li><li><span>Disco</span><b>SSD 512 GB</b></li><li><span>Sistema operacional</span><b>Windows 11 Pro</b></li></ul></div></div>
+ <div class="card"><h2>Contexto operacional</h2><ul class="info-list"><li><span>Usuário atual</span><b>Mariana Silva · RH</b></li><li><span>Localização</span><b>Prédio administrativo · 2º andar</b></li><li><span>Última manutenção</span><b>10/10/2026 · Troca de SSD</b></li><li><span>Atendimento vinculado</span><b>CASE-1045</b></li></ul><div class="actions"><button class="btn btn-secondary" onclick="go('historico-equipamento')">◷ Histórico do equipamento</button><button class="btn btn-secondary" onclick="openModal('divergencia')">Reportar divergência</button></div></div>
+ <div class="notice info">Confirme se o equipamento físico corresponde ao ativo informado no atendimento antes de iniciar a intervenção.</div><div class="actions"><button class="btn btn-secondary" onclick="go('scanner')">Voltar</button><button class="btn btn-primary right" onclick="confirmEquipment()">Confirmar equipamento e continuar →</button></div>
+</section>
+
+<section class="screen" id="screen-historico-equipamento">
+ <h1>Histórico do equipamento</h1><p class="subtitle">Linha do tempo de manutenções e intervenções registradas para PC-1045.</p><div class="card"><div class="card-head"><h2>PC-1045 · Dell OptiPlex 7080</h2><span class="badge b-blue">3 registros</span></div><div class="timeline"><div class="event"><b>10/10/2026 · Troca de SSD</b><p>Responsável: André Lima · SSD substituído e sistema validado.</p></div><div class="event"><b>03/09/2026 · Instalação de software</b><p>Responsável: Tech Silva · Pacote corporativo atualizado.</p></div><div class="event"><b>12/07/2026 · Problema de conectividade</b><p>Responsável: Equipe de Infraestrutura · Configuração de rede revisada.</p></div></div><div class="actions"><button class="btn btn-secondary" onclick="go('equipamento')">← Voltar ao equipamento</button></div></div>
+</section>
+
+<section class="screen" id="screen-checklist">
+ <h1>Checklist inicial</h1><p class="subtitle">Registre as condições iniciais antes de iniciar o workflow.</p><div class="card"><div class="grid meta-grid" style="margin-bottom:18px"><div class="meta"><label>Equipamento</label><strong>PC-1045</strong></div><div class="meta"><label>Atendimento</label><strong>CASE-1045</strong></div><div class="meta"><label>Workflow</label><strong>Formatação de computador</strong></div><div class="meta"><label>Obrigatórios</label><strong id="checkCount">0 de 6</strong></div></div>
+ <div id="checklistItems">
+ <label class="check-row"><input type="checkbox"><span>Confirmar identificação do equipamento<small>Validar patrimônio e etiqueta física.</small></span></label>
+ <label class="check-row"><input type="checkbox"><span>Confirmar autorização para intervenção<small>Validar autorização do solicitante ou responsável.</small></span></label>
+ <label class="check-row"><input type="checkbox"><span>Verificar condição física<small>Registrar avarias ou condições preexistentes.</small></span></label>
+ <label class="check-row"><input type="checkbox"><span>Verificar acessórios<small>Conferir cabos, mouse, teclado e periféricos.</small></span></label>
+ <label class="check-row"><input type="checkbox"><span>Registrar condição inicial<small>Descrever o estado observado antes da manutenção.</small></span></label>
+ <label class="check-row"><input type="checkbox"><span>Confirmar backup, quando aplicável<small>Validar a existência de cópia de segurança antes da formatação.</small></span></label>
+ </div>
+ <div class="field" style="margin-top:18px"><label>Observações iniciais</label><textarea class="control" id="checkNotes" placeholder="Descreva a condição inicial do equipamento..."></textarea></div><div class="field"><label>Evidências</label><input class="control" type="file" multiple accept="image/*,.pdf"></div>
+ <div class="notice" id="checkNotice">Conclua todos os itens obrigatórios para liberar o início da execução.</div><div class="actions"><button class="btn btn-secondary" onclick="go('equipamento')">Voltar</button><button class="btn btn-primary right" id="startWorkflow" disabled onclick="startWorkflow()">Salvar checklist e iniciar execução →</button></div></div>
+</section>
+
+<section class="screen" id="screen-execucao">
+ <h1>Execução da manutenção</h1><p class="subtitle">Workflow: Formatação de computador · CASE-1045 · PC-1045</p>
+ <div class="workflow"><div class="card"><div class="card-head"><h2>Etapas do workflow</h2><span class="badge b-blue" id="stepProgress">2/6</span></div><div class="progress" style="margin-bottom:20px"><span id="stepBar" style="width:33%"></span></div><div id="stepsList"></div></div>
+ <div class="card"><div class="timer"><div><span class="muted small">Status da execução</span><br><b id="runStatus">EM EXECUÇÃO</b></div><div style="text-align:right"><span class="muted small">Tempo ativo (simulado)</span><br><strong id="timerDisplay">00:35:12</strong></div></div><h2 id="currentStepTitle">Etapa atual: Formatação</h2><p class="muted" id="currentStepDesc">Realize a formatação conforme o procedimento padrão definido para este workflow.</p><div class="field"><label>Notas da etapa</label><textarea class="control" id="stepNotes" placeholder="Adicione detalhes sobre a execução desta etapa..."></textarea></div><div class="notice info" id="executionNotice">Registre as atividades e evidências relevantes durante a execução.</div>
+ <div class="actions"><button class="btn btn-secondary" onclick="openModal('atividade')">＋ Registrar atividade</button><button class="btn btn-secondary" onclick="openModal('pausa')">Ⅱ Pausar execução</button><button class="btn btn-secondary" onclick="go('encaminhamento')">↗ Encaminhar</button><button class="btn btn-primary btn-success right" onclick="completeStep()">Concluir etapa →</button></div>
+ <div style="margin-top:14px"><button class="btn btn-ghost" onclick="go('historico')">Ver eventos registrados</button></div></div></div>
+</section>
+
+<section class="screen" id="screen-encaminhamento">
+ <h1>Encaminhar atendimento</h1><p class="subtitle">Encaminhe o caso para outra equipe preservando o histórico e as evidências.</p><div class="card"><div class="grid two"><div class="field"><label>Motivo do encaminhamento *</label><select class="control" id="forwardReason"><option value="">Selecione</option><option>Aguardando peça de reposição</option><option>Necessita suporte especializado</option><option>Problema técnico fora do escopo</option><option>Aguardando autorização</option><option>Outro</option></select></div><div class="field"><label>Equipe de destino *</label><select class="control" id="forwardTeam"><option value="">Selecione</option><option>Assistência Especializada de Hardware</option><option>Equipe de Infraestrutura</option><option>Suporte Nível 3</option></select></div></div><div class="field"><label>Diagnóstico realizado *</label><textarea class="control" id="forwardDiagnosis" placeholder="Descreva o diagnóstico e os pontos identificados..."></textarea></div><div class="field"><label>Procedimentos já realizados</label><textarea class="control" id="forwardProcedures" placeholder="Liste as etapas executadas até o momento..."></textarea></div><div class="field"><label>Observações adicionais</label><textarea class="control" id="forwardNotes" placeholder="Informações úteis para a equipe de destino..."></textarea></div><div class="field"><label>Evidências</label><input type="file" class="control" multiple></div><div class="notice info">O encaminhamento registra responsável, data, motivo e diagnóstico. As atividades anteriores permanecem no histórico.</div><div class="actions"><button class="btn btn-secondary" onclick="go('execucao')">Cancelar</button><button class="btn btn-primary right" onclick="forwardCase()">Confirmar encaminhamento</button></div></div>
+</section>
+
+<section class="screen" id="screen-testes">
+ <h1>Testes finais</h1><p class="subtitle" id="testSubtitle">Verifique o funcionamento do equipamento após a manutenção.</p><div class="card"><div class="grid meta-grid" style="margin-bottom:18px"><div class="meta"><label>Equipamento</label><strong id="testEq">PC-1045</strong></div><div class="meta"><label>Atendimento</label><strong id="testCase">CASE-1045</strong></div><div class="meta"><label>Etapas executadas</label><strong id="finishedSteps">6 de 6</strong></div><div class="meta"><label>Status</label><strong id="testStatus">Em validação</strong></div></div><h2>Checklist de testes</h2><div id="testItems"><label class="check-row"><input type="checkbox"><span>Sistema operacional inicializa<small>Verificar inicialização sem erros.</small></span></label><label class="check-row"><input type="checkbox"><span>Drivers estão funcionando<small>Validar dispositivos e periféricos.</small></span></label><label class="check-row"><input type="checkbox"><span>Conectividade verificada<small>Testar rede e acesso aos recursos necessários.</small></span></label><label class="check-row"><input type="checkbox"><span>Aplicações essenciais instaladas<small>Validar os aplicativos necessários ao usuário.</small></span></label><label class="check-row"><input type="checkbox"><span>Funcionamento geral verificado<small>Confirmar estabilidade e operação básica.</small></span></label></div><div class="field"><label>Observações dos testes</label><textarea class="control" id="testNotes" placeholder="Descreva os resultados e eventuais ressalvas..."></textarea></div><div class="field"><label>Resultado geral</label><select class="control" id="testResult"><option value="">Selecione o resultado</option><option value="approved">Aprovado</option><option value="rejected">Reprovado</option></select></div><div class="field"><label>Evidências</label><input type="file" class="control" multiple></div><div class="actions"><button class="btn btn-secondary" onclick="go('execucao')">Voltar à execução</button><button class="btn btn-primary right" onclick="saveTests()">Registrar testes</button></div></div>
+</section>
+
+<section class="screen" id="screen-solucao">
+ <h1>Registro da solução</h1><p class="subtitle" id="solSubtitle">Documente a solução aplicada e consolide os dados do atendimento.</p><div class="card"><div class="notice success">Testes finais aprovados. Preencha o registro técnico para continuar.</div><div class="grid two"><div class="meta"><label>Atendimento</label><strong id="solCase">CASE-1045</strong></div><div class="meta"><label>Equipamento</label><strong id="solEq">PC-1045</strong></div></div><div class="field" style="margin-top:18px"><label>Problema original</label><textarea class="control" id="solProblem" disabled>Computador lento, erros frequentes e solicitação de formatação.</textarea></div><div class="field"><label>Solução aplicada *</label><textarea class="control" id="solutionText" placeholder="Descreva a solução aplicada ao problema..."></textarea></div><div class="field"><label>Procedimentos realizados *</label><textarea class="control" id="procedureText" placeholder="Liste os procedimentos executados..."></textarea></div><div class="field"><label>Resultado dos testes</label><textarea class="control" id="solutionTests" disabled>Testes finais aprovados.</textarea></div><div class="field"><label>Evidências</label><input class="control" type="file" multiple></div><div class="grid three"><div class="meta"><label>Tempo ativo</label><strong id="solActive">00:35:12</strong></div><div class="meta"><label>Tempo pausado</label><strong id="pausedTime">00:00:00</strong></div><div class="meta"><label>Etapas</label><strong id="solStages">6/6 concluídas</strong></div></div><div class="actions"><button class="btn btn-secondary" onclick="go('testes')">Voltar</button><button class="btn btn-primary right" onclick="saveSolution()">Salvar solução e continuar →</button></div></div>
+</section>
+
+<section class="screen" id="screen-confirmacao">
+ <h1>Confirmar conclusão</h1><p class="subtitle">Revise as informações antes de encerrar o atendimento.</p><div class="card"><div class="notice info">Ao confirmar, o atendimento será marcado como concluído e os eventos serão registrados no histórico.</div><h2>Resumo do atendimento</h2><div class="summary"><p><span>Atendimento</span><b id="confCase">CASE-1045</b></p><p><span>Equipamento</span><b id="confEq">PC-1045</b></p><p><span>Técnico responsável</span><b id="confTech">Tech Silva</b></p><p><span>Workflow</span><b id="confWf">Formatação de computador</b></p><p><span>Etapas</span><b id="confStages">6 concluídas</b></p><p><span>Testes finais</span><b id="confTests" style="color:var(--success)">Aprovados</b></p><p><span>Solução registrada</span><b id="confirmSolution">Preenchida</b></p></div><h3>Procedimentos executados</h3><ul class="muted" id="confProcedures" style="line-height:2"><li>Diagnóstico inicial</li><li>Backup de dados</li><li>Formatação e instalação</li><li>Configuração e testes finais</li></ul><div class="actions"><button class="btn btn-secondary" onclick="go('solucao')">← Voltar e editar</button><button class="btn btn-primary btn-success right" onclick="finishCase()">✓ Confirmar conclusão</button></div></div>
+</section>
+
+<section class="screen" id="screen-concluido">
+ <div class="card success-page"><div class="success-mark">✓</div><h1>Atendimento concluído!</h1><p class="subtitle" id="doneSubtitle">O atendimento CASE-1045 foi finalizado e registrado com sucesso.</p><span class="badge b-green">CONCLUÍDO</span><div class="summary"><p><span>Atendimento</span><b id="doneCase">CASE-1045</b></p><p><span>Equipamento</span><b id="doneEq">PC-1045</b></p><p><span>Responsável</span><b id="doneResp">Tech Silva</b></p><p><span>Data de conclusão</span><b id="finishDate">01/12/2026</b></p><p><span>Tempo ativo</span><b id="doneActive">00:35:12</b></p><p><span>Tempo pausado</span><b id="finalPaused">00:00:00</b></p><p><span>Resultado</span><b style="color:var(--success)">Solução aplicada</b></p></div><div class="actions" style="justify-content:center;border:0"><button class="btn btn-secondary" onclick="go('historico')">◷ Visualizar histórico</button><button class="btn btn-primary" onclick="go('dashboard')">Voltar às tarefas</button></div></div>
+</section>
+
+<section class="screen" id="screen-historico">
+ <h1>Histórico de eventos</h1><p class="subtitle">Registro cronológico e auditável das ações realizadas no atendimento.</p><div class="card"><div class="card-head"><h2 id="histCase">CASE-1045 · PC-1045</h2><div style="display:flex;gap:8px;align-items:center"><span class="badge b-blue" id="eventCount">0 eventos</span><button class="btn btn-secondary btn-sm" onclick="exportEventsJSON()">Exportar JSON</button></div></div><div class="timeline" id="eventTimeline"><div class="empty">Os eventos deste atendimento aparecerão aqui.</div></div></div>
+</section>
+<section class="screen" id="screen-notificacoes"><h1>Notificações</h1><p class="subtitle">Atualizações relacionadas aos seus atendimentos.</p><div class="card"><div class="event"><b>Nova tarefa atribuída · TASK-1045</b><p>Manutenção de computador · Prioridade alta · Ontem, 16:30</p></div><div class="event"><b>Prazo próximo · TASK-1046</b><p>O prazo deste atendimento está próximo · Hoje, 08:00</p></div></div></section>
+<section class="screen" id="screen-perfil"><h1>Meu perfil</h1><p class="subtitle">Informações da sua conta de técnico.</p><div class="card" style="max-width:650px"><div class="row" style="align-items:center;margin-bottom:22px"><div class="avatar" style="width:58px;height:58px;font-size:20px">TS</div><div><h2 style="margin:0">Tech Silva</h2><span class="muted">Técnico de suporte · Equipe de TI</span></div></div><div class="grid two"><div class="field"><label>Nome</label><input class="control" value="Tech Silva"></div><div class="field"><label>E-mail</label><input class="control" value="tech.silva@empresa.com"></div><div class="field"><label>Equipe</label><input class="control" value="Suporte Nível 1" disabled></div><div class="field"><label>Perfil de acesso</label><input class="control" value="Técnico" disabled></div></div><button class="btn btn-primary" onclick="toast('Dados demonstrativos do perfil.')">Salvar alterações</button></div></section>
+<section class="screen" id="screen-g-dash"></section>
+<section class="screen" id="screen-g-casos">
+ <h1>Tarefas e atendimentos</h1><p class="subtitle">Todos os casos da operação, com tempos de trabalho, espera e ciclo.</p>
+ <div class="card"><div class="filters"><input class="control" style="max-width:220px" id="mq" placeholder="Buscar caso, equipamento ou pessoa..." oninput="MT.page=1;MT.quick='';renderCasos()"><select class="control" style="max-width:180px" id="mst" onchange="MT.page=1;MT.quick='';renderCasos()"></select><select class="control" style="max-width:140px" id="mp" onchange="MT.page=1;MT.quick='';renderCasos()"><option value="">Prioridades</option><option>Alta</option><option>Média</option><option>Baixa</option></select><select class="control" style="max-width:210px" id="mw" onchange="MT.page=1;MT.quick='';renderCasos()"></select><label class="small" style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" id="mex" onchange="MT.page=1;MT.quick='';renderCasos()">Somente exceções</label><select class="control" style="max-width:210px" id="savedFilter" onchange="applySavedFilter(this.value)"><option value="">Filtros salvos…</option></select><button class="btn btn-secondary btn-sm" onclick="saveCurrentFilter()">＋ Salvar filtro</button><span class="muted small right" id="mgCount"></span></div>
+ <div class="bulkbar" id="bulkBar"></div>
+ <div class="table-wrap"><table style="min-width:1020px"><thead><tr><th style="width:34px"><input type="checkbox" id="selAll" onchange="togglePageSel(this.checked)"></th><th style="cursor:pointer" onclick="mtSort('id')">Caso ↕</th><th style="cursor:pointer" onclick="mtSort('wf')">Workflow ↕</th><th style="cursor:pointer" onclick="mtSort('resp')">Responsável ↕</th><th style="cursor:pointer" onclick="mtSort('etapa')">Etapa atual ↕</th><th style="cursor:pointer" onclick="mtSort('prio')">Prioridade ↕</th><th style="cursor:pointer" onclick="mtSort('st')">Status ↕</th><th style="cursor:pointer" onclick="mtSort('a')">Trabalho ↕</th><th style="cursor:pointer" onclick="mtSort('w')">Espera ↕</th><th style="cursor:pointer" onclick="mtSort('cy')">Ciclo ↕</th><th style="cursor:pointer" onclick="mtSort('agir')">Depende de ↕</th></tr></thead><tbody id="mgBody"></tbody></table></div><div id="mgPager"></div>
+ <p class="muted small" style="margin:12px 0 0">Exceções: aguardando autorização, usuário, peça ou deploy, encaminhamento pendente e retrabalho. Clique em um caso para ver os detalhes. O caso ativo no perfil técnico reflete as ações em tempo real.</p></div>
+</section>
+<section class="screen" id="screen-g-caso"></section>
+<section class="screen" id="screen-g-equipe">
+ <h1>Equipe e desempenho</h1><p class="subtitle">Distribuição de trabalho e capacidade. Não é um ranking de produtividade: os cards seguem ordem fixa.</p>
+ <div class="grid teamgrid" id="tmGrid" style="margin-bottom:18px"></div><div class="card" id="tmDetail"></div>
+</section>
+<section class="screen" id="screen-g-solicitacoes">
+ <h1>Solicitações gerenciais</h1><p class="subtitle">Autorizações, esclarecimentos e escalonamentos pendentes.</p>
+ <div class="card">
+  <div class="card-head"><div><h2>Solicitações pendentes</h2><span class="muted small right" id="reqCount">0 pendente(s)</span></div></div>
+  <div class="card-body" style="max-height:400px;overflow-y:auto"><div id="reqList">Carregando...</div></div>
+  <div class="card-foot">
+   <select class="control" id="reqFilter"><option value="pending">Pendentes</option><option value="all">Todas</option></select>
+   <span class="muted small" id="reqSummary">0 solicitação(ões) no filtro</span>
+  </div>
+ </div>
+</section>
+<section class="screen" id="screen-g-fluxos">
+ <div class="card-head"><div><h1>Fluxos de trabalho</h1><p class="subtitle" style="margin:5px 0 0">Biblioteca de workflows configuráveis, com rascunho, validação e versões publicadas.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-secondary" onclick="resetWorkflows()">↺ Restaurar demo</button><button class="btn btn-primary" onclick="newWorkflow()">＋ Novo workflow</button></div></div>
+ <div class="notice info">O técnico executa exatamente a <b>versão publicada</b>. Casos já iniciados permanecem vinculados à versão com que foram abertos, mesmo após uma nova publicação.</div>
+ <div class="wf-grid" id="wfLibrary"></div>
+</section>
+<section class="screen" id="screen-g-builder"><div id="builderBody"></div></section>
+<section class="screen" id="screen-wf-published"><div id="publishedWf"></div></section>
+</div></main></div>
+
+<div class="login-screen" id="loginScreen"><div class="login-card"><div class="login-brand"><div class="brand-mark">O</div><h1>OpIntel</h1><p>Plataforma de Gestão e Inteligência Operacional</p></div><div class="field"><label>Usuário ou e-mail</label><input class="control" id="loginUser" value="tech.silva@empresa.com"></div><div class="field"><label>Perfil de acesso</label><select class="control" id="loginRole" onchange="loginRoleChange()"><option value="t">Técnico</option><option value="g">Gestor</option></select></div><div class="field"><label>Senha</label><input class="control" id="loginPass" type="password" value="123456"></div><div id="loginError" class="small" style="color:var(--danger);margin-bottom:10px"></div><button class="btn btn-primary" style="width:100%" onclick="login()">Entrar na plataforma</button><div style="text-align:center;margin-top:15px"><button class="btn btn-ghost btn-sm" onclick="toast('Entre em contato com o administrador para redefinir sua senha.')">Esqueci minha senha</button></div><p class="muted small" style="text-align:center;margin:14px 0 0">Protótipo navegável · Credenciais demonstrativas</p></div></div>
+
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Registrar atividade</h2><button class="close" onclick="closeModal()">×</button></div><div id="modalBody"></div><div class="actions"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary right" id="modalSave">Salvar registro</button></div></div></div>
+<div id="toast" style="position:fixed;bottom:22px;right:22px;background:#172B4D;color:white;padding:12px 18px;border-radius:8px;box-shadow:var(--shadow);display:none;z-index:200"></div>
+
+<script>
+const screens=['dashboard','detalhes','scanner','equipamento','historico-equipamento','checklist','execucao','encaminhamento','testes','solucao','confirmacao','concluido','historico','notificacoes','perfil','g-solicitacoes'];
+const labels={dashboard:'Visão geral',detalhes:'Detalhes do atendimento',scanner:'Identificação do equipamento',equipamento:'Detalhes do equipamento','historico-equipamento':'Histórico do equipamento',checklist:'Checklist inicial',execucao:'Execução do workflow',encaminhamento:'Encaminhamento',testes:'Testes finais',solucao:'Registro da solução',confirmacao:'Confirmar conclusão',concluido:'Atendimento concluído',historico:'Histórico de eventos',notificacoes:'Notificações',perfil:'Meu perfil'};
+let events=[{title:'Tarefa TASK-1045 atribuída',desc:'Atendimento atribuído ao técnico Tech Silva.',time:'01/12/2026 · 08:30',at:'2026-12-01T08:30:00',type:'TASK_ASSIGNED',actor:'Sistema',before:'',after:'Tech Silva',justification:''}];
+let currentStep=2, paused=false, pauseSeconds=0, activityCount=0, solutionSaved=false, testsApproved=false;
+const steps=['Diagnóstico inicial','Backup de dados','Formatação','Instalação de sistemas','Configuração','Testes finais'];
+const descriptions=['Verifique o cenário informado pelo solicitante e identifique a causa provável.','Confirme a cópia de segurança dos dados necessários.','Execute o procedimento de formatação previsto no atendimento.','Instale o sistema operacional e os componentes necessários.','Aplique as configurações e valide os recursos do equipamento.','Execute a bateria final de testes e registre os resultados.'];
+function go(name){screens.forEach(s=>document.getElementById('screen-'+s)?.classList.toggle('active',s===name));document.getElementById('breadcrumb').textContent=labels[name]||name;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===name||(name==='dashboard'&&b.textContent.includes('Minhas'))));document.getElementById('sidebar').classList.remove('open');if(name==='historico')renderEvents();if(name==='execucao')renderSteps();window.scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2800)}
+function login(){if(!document.getElementById('loginUser').value.trim()||!document.getElementById('loginPass').value){document.getElementById('loginError').textContent='Informe usuário e senha para continuar.';return}document.getElementById('loginScreen').classList.remove('show');addEvent('Login realizado','Acesso à plataforma iniciado.');go('dashboard')}
+function showLogin(){document.getElementById('loginScreen').classList.add('show')}
+function filterTasks(){let q=document.getElementById('taskSearch').value.toLowerCase(),s=document.getElementById('statusFilter').value,p=document.getElementById('priorityFilter').value;document.querySelectorAll('#tasksTable tbody tr').forEach(r=>r.style.display=(r.dataset.search.includes(q)&&(!s||r.dataset.status===s)&&(!p||r.dataset.priority===p))?'':'none')}
+function simulateScan(){document.getElementById('scanMessage').innerHTML='<div class="notice success">QR Code reconhecido: PC-1045. Equipamento localizado.</div>';addEvent('QR Code lido','Equipamento PC-1045 identificado.');setTimeout(()=>go('equipamento'),650)}
+function showManual(){document.getElementById('manualBox').classList.remove('hidden')}
+function validateManual(){let v=document.getElementById('manualCode').value.trim().toUpperCase();if(v==='PC-1045'){simulateScan()}else{document.getElementById('scanMessage').innerHTML='<div class="notice" style="background:#FFEBE6;color:#BF2600;border-color:#FFBDAD">Equipamento não encontrado. Verifique o código informado e tente novamente.</div>';addEvent('Falha na identificação','Código informado: '+(v||'vazio'))}}
+function confirmEquipment(){addEvent('Equipamento confirmado','PC-1045 vinculado ao CASE-1045.');go('checklist')}
+function openModal(type){let title='',body='',save=()=>{};if(type==='atividade'){title='Registrar atividade';body=`<div class="field"><label>Etapa</label><input class="control" value="${steps[currentStep]}" disabled></div><div class="field"><label>Descrição *</label><textarea class="control" id="activityDesc" placeholder="Descreva a atividade realizada..."></textarea></div><div class="field"><label>Resultado *</label><select class="control" id="activityResult"><option value="">Selecione</option><option>Concluído</option><option>Parcial</option><option>Falha</option></select></div><div class="field"><label>Evidências</label><input type="file" class="control" multiple></div>`;save=()=>{let d=document.getElementById('activityDesc').value,r=document.getElementById('activityResult').value;if(!d.trim()||!r){toast('Preencha descrição e resultado.');return}activityCount++;techAudit(activeCase(),'Atividade registrada',steps[currentStep]+': '+d+' · '+r,{type:'ACTIVITY_LOGGED'});closeModal();toast('Atividade registrada no histórico.')}}else if(type==='pausa'){title=paused?'Retomar execução':'Pausar execução';body=paused?`<p>A execução está pausada. Deseja registrar a retomada?</p>`:`<div class="field"><label>Motivo da pausa *</label><select class="control" id="pauseReason"><option value="">Selecione</option><option>Aguardando peça</option><option>Aguardando autorização</option><option>Aguardando suporte especializado</option><option>Aguardando usuário</option><option>Problema técnico inesperado</option><option>Outro</option></select></div><div class="field"><label>Observações</label><textarea class="control" id="pauseNotes"></textarea></div>`;save=()=>{if(!paused){let reason=document.getElementById('pauseReason').value;if(!reason){toast('Informe o motivo da pausa.');return}paused=true;techAudit(activeCase(),'Execução pausada',reason+(document.getElementById('pauseNotes').value?' · '+document.getElementById('pauseNotes').value:''),{type:'TASK_PAUSED'});document.getElementById('runStatus').textContent='PAUSADO';document.getElementById('executionNotice').textContent='Execução pausada: '+reason+'. Retome quando estiver pronto.'}else{paused=false;techAudit(activeCase(),'Execução retomada','O técnico retomou o workflow.',{type:'TASK_RESUMED'});document.getElementById('runStatus').textContent='EM EXECUÇÃO';document.getElementById('executionNotice').textContent='Execução retomada. Continue registrando as atividades.'}closeModal();go('execucao')}}else if(type==='divergencia'){title='Reportar divergência';body=`<div class="field"><label>Tipo de divergência *</label><select class="control" id="divType"><option>Equipamento diferente do ticket</option><option>Patrimônio divergente</option><option>Equipamento já está em manutenção</option><option>Dados patrimoniais incorretos</option></select></div><div class="field"><label>Descrição *</label><textarea class="control" id="divDesc" placeholder="Descreva a divergência identificada..."></textarea></div>`;save=()=>{let d=document.getElementById('divDesc').value;if(!d.trim()){toast('Descreva a divergência.');return}techAudit(activeCase(),'Divergência reportada',document.getElementById('divType').value+' · '+d,{type:'DIVERGENCE_REPORTED'});closeModal();toast('Divergência registrada. A execução não foi iniciada.')}}document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modalSave').onclick=save;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function addEvent(title,desc){let now=new Date();events.unshift({title,desc,time:now.toLocaleDateString('pt-BR')+' · '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})});renderEvents()}
+function renderEvents(){let box=document.getElementById('eventTimeline');document.getElementById('eventCount').textContent=events.length+' eventos';box.innerHTML=events.map(e=>`<div class="event"><b>${escapeHtml(e.title)}</b><p>${escapeHtml(e.desc)}</p><p>${e.time}</p></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateChecklist(){let all=[...document.querySelectorAll('#checklistItems input')],n=all.filter(x=>x.checked).length;document.getElementById('checkCount').textContent=n+' de '+all.length;document.getElementById('startWorkflow').disabled=n!==all.length;document.getElementById('checkNotice').textContent=n===all.length?'Checklist completo. A execução pode ser iniciada.':`Faltam ${all.length-n} itens obrigatórios para liberar a execução.`;document.getElementById('checkNotice').className=n===all.length?'notice success':'notice'}
+document.querySelectorAll('#checklistItems input').forEach(x=>x.addEventListener('change',updateChecklist));
+function startWorkflow(){if(document.querySelectorAll('#checklistItems input:not(:checked)').length){toast('Conclua todos os itens obrigatórios.');return}addEvent('Checklist inicial concluído',document.getElementById('checkNotes').value||'Todos os itens obrigatórios foram confirmados.');addEvent('Workflow iniciado','Formatação de computador.');currentStep=2;go('execucao')}
+function renderSteps(){document.getElementById('stepsList').innerHTML=steps.map((s,i)=>`<div class="step ${i<currentStep?'done':i===currentStep?'current':''}"><div class="step-num">${i<currentStep?'✓':i+1}</div><div><b>${s}</b><span class="muted small">${i<currentStep?'Concluída':i===currentStep?'Em andamento':'Pendente'}</span></div></div>`).join('');document.getElementById('stepProgress').textContent=Math.min(currentStep+1,6)+'/6';document.getElementById('stepBar').style.width=(currentStep/6*100)+'%';document.getElementById('currentStepTitle').textContent='Etapa atual: '+(steps[currentStep]||'Etapas concluídas');document.getElementById('currentStepDesc').textContent=descriptions[currentStep]||'Todas as etapas foram concluídas.';document.getElementById('finishedSteps').textContent=currentStep+' de 6'}
+function completeStep(){if(paused){toast('Retome a execução antes de concluir a etapa.');return}let note=document.getElementById('stepNotes').value;addEvent('Etapa concluída',steps[currentStep]+(note?' · '+note:''));if(currentStep<5){currentStep++;document.getElementById('stepNotes').value='';renderSteps();toast('Etapa concluída. Próxima etapa liberada.')}else{renderSteps();go('testes');toast('Workflow concluído. Realize os testes finais.')}}
+function forwardCase(){let r=document.getElementById('forwardReason').value,t=document.getElementById('forwardTeam').value,d=document.getElementById('forwardDiagnosis').value;if(!r||!t||!d.trim()){toast('Preencha motivo, equipe e diagnóstico.');return}techAudit(activeCase(),'Atendimento encaminhado',`${r} · Destino: ${t} · ${d}`,{type:'TASK_FORWARDED'});toast('Encaminhamento registrado. Histórico preservado.');go('dashboard')}
+function saveTests(){let checks=[...document.querySelectorAll('#testItems input')],result=document.getElementById('testResult').value;if(checks.some(x=>!x.checked)){toast('Conclua todos os testes antes de registrar.');return}if(!result){toast('Selecione o resultado geral.');return}testsApproved=result==='approved';addEvent('Testes finais registrados',result==='approved'?'Todos os testes foram aprovados.':'Testes reprovados. Retorno à execução necessário.');if(testsApproved){go('solucao')}else{toast('Testes reprovados. Retorne à execução para corrigir.');go('execucao')}}
+function saveSolution(){let s=document.getElementById('solutionText').value,p=document.getElementById('procedureText').value;if(!s.trim()||!p.trim()){toast('Preencha solução aplicada e procedimentos realizados.');return}solutionSaved=true;addEvent('Solução registrada',s);document.getElementById('confirmSolution').textContent='Preenchida';go('confirmacao')}
+function finishCase(){if(!solutionSaved||!testsApproved){toast('Conclua os testes e registre a solução antes de finalizar.');return}addEvent('Atendimento concluído','CASE-1045 finalizado por Tech Silva.');document.getElementById('finishDate').textContent=new Date().toLocaleDateString('pt-BR');document.getElementById('finalPaused').textContent=document.getElementById('pausedTime').textContent;document.getElementById('completedKpi').textContent='6';go('concluido')}
+function updatePauseDisplay(){let h=String(Math.floor(pauseSeconds/3600)).padStart(2,'0'),m=String(Math.floor(pauseSeconds%3600/60)).padStart(2,'0'),s=String(pauseSeconds%60).padStart(2,'0');document.getElementById('pausedTime').textContent=`${h}:${m}:${s}`}
+setInterval(()=>{if(paused){pauseSeconds++;updatePauseDisplay()}else{const c=activeCase(),r=runFor(c);if(r.startedAt)G('timerDisplay').textContent=clockOf(activeMinutes(c))}},1000);
+
+/* ===== Perfil do gestor ===== */
+const G=i=>document.getElementById(i);
+const WFS=['Manutenção de computador','Troca de periférico','Instalação de software'];
+const EXC=['Aguardando autorização','Aguardando usuário','Aguardando peça','Aguardando deploy','Encaminhamento pendente'];
+const CASES=[
+['CASE-1045',0,'PC-1045','Tech Silva','Formatação','Alta','Em execução',95,190,1500,'Mariana Silva',33,''],
+['CASE-1046',1,'MON-8821','Tech Silva','Substituição','Média','Em execução',40,25,380,'Rafael Costa',60,''],
+['CASE-1047',2,'NB-3320','Tech Silva','Triagem','Baixa','Aguardando execução',0,310,310,'Camila Souza',0,''],
+['CASE-1041',0,'PC-0987','Carlos Lima','Manutenção local','Alta','Aguardando peça',150,2880,3100,'Paulo Reis',50,'Almoxarifado'],
+['CASE-1039',0,'PC-1102','Rafaela Dias','Encaminhamento','Alta','Encaminhamento pendente',120,1500,1700,'Julia Prado',66,'Suporte N2'],
+['CASE-1038',2,'NB-2210','Bruno Alves','Autorização','Média','Aguardando autorização',30,540,600,'Diego Santos',33,'Gestor da área'],
+['CASE-1036',0,'PC-0764','Carlos Lima','Validação','Média','Aguardando usuário',210,300,540,'Luana Melo',83,'Solicitante'],
+['CASE-1033',2,'NB-1980','Rafaela Dias','Publicação','Média','Aguardando deploy',180,1080,1300,'Marcos Lima',83,'Equipe de deploy'],
+['CASE-1029',0,'PC-0455','Bruno Alves','Diagnóstico (retrabalho)','Alta','Retrabalho',260,400,2600,'Elisa Nunes',33,'Técnico'],
+['CASE-1044',0,'PC-0901','Tech Silva','Concluído','Média','Concluído',240,60,420,'Ana Lima',100,'']
+].map(r=>({id:r[0],wf:WFS[r[1]],eq:r[2],resp:r[3],etapa:r[4],prio:r[5],st:r[6],a:r[7],w:r[8],cy:r[9],sol:r[10],prog:r[11],agir:r[12],log:[]}));
+const TEAM=[
+['Tech Silva','Suporte N1',6,2,22,125,45,4,2.8,70,'Manutenção de computador, Troca de periférico'],
+['Carlos Lima','Suporte N1',7,3,18,160,110,6,3.4,82,'Manutenção de computador'],
+['Rafaela Dias','Suporte N2',9,4,15,210,130,9,4.1,94,'Manutenção de computador, Instalação de software'],
+['Bruno Alves','Suporte N2',4,1,12,235,200,12,3.9,55,'Instalação de software']];
+const MG={sel:'CASE-1045',team:'Rafaela Dias'};
+const fm=m=>m>=1440?Math.floor(m/1440)+'d '+Math.round(m%1440/60)+'h':m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m';
+const bcls=s=>s==='Concluído'?'b-green':s==='Em execução'?'b-blue':s==='Retrabalho'?'b-red':s==='Aguardando execução'?'b-gray':'b-yellow';
+const pcls=p=>p==='Alta'?'b-red':p==='Média'?'b-yellow':'b-green';
+const isExc=c=>EXC.includes(c.st)||c.st==='Retrabalho';
+/* CASE-1045 reflete em tempo real o que o técnico faz no perfil técnico */
+function cv(c){if(c.id!=='CASE-1045')return c;const fin=G('completedKpi').textContent==='6';
+ return {...c,st:fin?'Concluído':paused?'Pausado':'Em execução',etapa:fin?'Concluído':steps[Math.min(currentStep,5)],prog:fin?100:Math.round(currentStep/6*100),w:c.w+Math.floor(pauseSeconds/60)}}
+function kpi(t,i,v,s,col){return `<div class="kpi"><div class="kpi-top">${t}<span class="kpi-icon">${i}</span></div><strong${col?` style="color:var(--${col})"`:''}>${v}</strong><small>${s}</small></div>`}
+function hbars(a){return a.map(x=>`<div class="hbar"><span>${x[0]}</span><div class="progress"><span style="width:${x[1]}%;background:${x[2]||'var(--primary)'}"></span></div><b>${x[3]}</b></div>`).join('')}
+function renderDash(){
+ const al=CASES.map(cv).filter(isExc).sort((a,b)=>b.w-a.w);
+ const ent=[34,41,38,46,52,48],con=[30,36,40,41,44,39];
+ const bars=ent.map((e,i)=>`<rect x="${14+i*58}" y="${130-e*2}" width="22" height="${e*2}" rx="3" fill="var(--primary)"/><rect x="${38+i*58}" y="${130-con[i]*2}" width="22" height="${con[i]*2}" rx="3" fill="var(--success)"/><text x="${38+i*58}" y="146" font-size="10" text-anchor="middle" fill="#6B778C">Sem ${i+1}</text>`).join('');
+ const seg=[['Concluídos',42,'var(--success)'],['Em execução',28,'var(--primary)'],['Aguardando ação',20,'var(--warning)'],['Atrasados',10,'var(--danger)']];
+ const wr=[['22','1d 6h','84%','9%'],['15','5h 40m','93%','3%'],['11','1d 2h','76%','8%']];
+ G('screen-g-dash').innerHTML=`<div class="card-head"><div><h1>Gestão operacional</h1><p class="subtitle" style="margin:5px 0 0">Visão consolidada da operação de TI · dados demonstrativos</p></div></div>
+ <div class="filters"><select class="control" style="max-width:170px" onchange="toast('Filtros aplicados (demonstrativo).')"><option>Últimos 30 dias</option><option>Últimos 7 dias</option><option>Hoje</option></select><select class="control" style="max-width:170px" onchange="toast('Filtros aplicados (demonstrativo).')"><option>Todas as equipes</option><option>Suporte N1</option><option>Suporte N2</option></select><select class="control" style="max-width:230px" onchange="toast('Filtros aplicados (demonstrativo).')"><option>Todos os workflows</option>${WFS.map(w=>`<option>${w}</option>`).join('')}</select></div>
+ <div class="grid kpis" style="margin-bottom:16px">${kpi('Casos abertos','☷','48','Geraram 131 tarefas (1 caso ≠ 1 tarefa)')}${kpi('Tarefas em execução','◷','17','Em andamento agora','primary')}${kpi('Aguardando ação','⏸',11,'Dependem de outra pessoa ou equipe','warning')}${kpi('Atrasados','!','6','Prazo vencido','danger')}</div>
+ <div class="grid kpis" style="margin:0 0 22px">${kpi('Taxa de conclusão','✓','82%','No período','success')}${kpi('Tempo médio de ciclo','◔','1d 4h','Início ao fim do caso')}${kpi('Retrabalho','↺','7%','Casos reabertos')}${kpi('Ocupação da equipe','◉','78%','Carga ponderada por complexidade')}</div>
+ <div class="grid two"><div class="card"><h2>Entradas e conclusões por semana</h2><svg viewBox="0 0 360 150" width="100%"><line x1="0" y1="130" x2="360" y2="130" stroke="#DFE1E6"/>${bars}</svg><div class="lg"><span><i style="background:var(--primary)"></i>Entradas</span><span><i style="background:var(--success)"></i>Conclusões</span></div></div>
+ <div class="card"><h2>Distribuição dos casos por status</h2><div class="stack">${seg.map(s=>`<span style="width:${s[1]}%;background:${s[2]}"></span>`).join('')}</div><div class="lg">${seg.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} ${s[1]}%</span>`).join('')}</div><p class="muted small" style="margin-top:18px">Cada caso pode gerar várias tarefas; os indicadores de tarefas são calculados separadamente.</p></div></div>
+ <div class="grid two"><div class="card"><h2>Comparação entre workflows</h2><div class="table-wrap"><table style="min-width:0"><thead><tr><th>Workflow</th><th>Casos</th><th>Ciclo</th><th>SLA</th><th>Retrab.</th></tr></thead><tbody>${WFS.map((w,i)=>`<tr><td><b>${w}</b></td><td>${wr[i][0]}</td><td>${wr[i][1]}</td><td>${wr[i][2]}</td><td>${wr[i][3]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h2>Gargalos por etapa</h2><p class="muted small" style="margin-top:-8px">Tempo mediano acumulado de espera</p>${hbars([['Aguardando peça',100,'var(--danger)','2d 4h'],['Aguardando deploy',62,'var(--warning)','18h'],['Autorização',45,'var(--warning)','9h'],['Formatação',32,'','6h 30m'],['Diagnóstico',14,'','2h 20m']])}</div></div>
+ <div class="card"><div class="card-head"><h2>Alertas operacionais</h2><button class="btn btn-secondary btn-sm" onclick="go('g-casos');G('mex').checked=true;renderCasos()">Ver exceções →</button></div>${al.slice(0,5).map(c=>`<div class="al"><div><b>${c.id}</b> · ${c.wf}<br><span class="muted">${c.st} · depende de ${c.agir||'—'} · parado há ${fm(c.w)}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="badge ${pcls(c.prio)}">${c.prio}</span><button class="btn btn-secondary btn-sm" onclick="openCase('${c.id}')">Abrir</button></div></div>`).join('')}</div>`}
+function renderCasos(){
+ const q=G('mq').value.toLowerCase(),s=G('mst').value,p=G('mp').value,w=G('mw').value,x=G('mex').checked;
+ const r=CASES.map(cv).filter(c=>(c.id+c.eq+c.resp+c.sol).toLowerCase().includes(q)&&(!s||c.st===s)&&(!p||c.prio===p)&&(!w||c.wf===w)&&(!x||isExc(c)));
+ G('mgBody').innerHTML=r.map(c=>`<tr style="cursor:pointer" onclick="openCase('${c.id}')"><td><b>${c.id}</b><br><span class="muted">${c.eq}</span></td><td>${c.wf}</td><td>${c.resp}</td><td>${c.etapa}</td><td><span class="badge ${pcls(c.prio)}">${c.prio}</span></td><td><span class="badge ${bcls(c.st)}">${c.st}</span></td><td>${fm(c.a)}</td><td${c.w>1440?' style="color:var(--danger);font-weight:700"':''}>${fm(c.w)}</td><td>${fm(c.cy)}</td><td>${c.agir||'—'}</td></tr>`).join('')||'<tr><td colspan="10" class="muted">Nenhum caso encontrado.</td></tr>';
+ G('mgCount').textContent=r.length+' de '+CASES.length+' casos'}
+function openCase(id){MG.sel=id;go('g-caso')}
+function renderCaso(){
+ const c=cv(CASES.find(x=>x.id===MG.sel));
+ const seed=[['Caso aberto','Solicitação registrada por '+c.sol+'.','30/11 · 09:00'],['Triagem','Classificado como '+c.wf+' · prioridade '+c.prio+'.','30/11 · 09:25'],['Atribuição','Direcionado a '+c.resp+'.','30/11 · 10:02'],['Execução iniciada','Etapa em andamento: '+c.etapa+'.','30/11 · 10:40']];
+ if(EXC.includes(c.st))seed.push(['Parado: '+c.st,'Depende de '+c.agir+'. Espera acumulada: '+fm(c.w)+'.','01/12 · 08:10']);
+ const tl=c.id==='CASE-1045'?events:c.log.concat(seed.reverse().map(e=>({title:e[0],desc:e[1],time:e[2]})));
+ const act=[['reatribuir','Reatribuir'],['prioridade','Alterar prioridade'],['autorizar','Autorizar etapa'],['esclarecer','Solicitar esclarecimento'],['escalar','Escalar caso']];
+ G('screen-g-caso').innerHTML=`<div class="card-head"><div><h1>${c.wf}</h1><p class="subtitle" style="margin:5px 0 0">${c.id} · ${c.eq} · Solicitante: ${c.sol}</p></div><div style="display:flex;gap:8px"><span class="badge ${pcls(c.prio)}">Prioridade ${c.prio}</span><span class="badge ${bcls(c.st)}">${c.st}</span></div></div>
+ <div class="card"><h2>Resumo do caso</h2><div class="grid meta-grid"><div class="meta"><label>Workflow</label><strong>${c.wf} · v3</strong></div><div class="meta"><label>Responsável atual</label><strong>${c.resp}</strong></div><div class="meta"><label>Etapa atual</label><strong>${c.etapa}</strong></div><div class="meta"><label>Depende de</label><strong>${c.agir||'Ninguém'}</strong></div></div></div>
+ <div class="grid" style="grid-template-columns:1.6fr 1fr;align-items:start"><div>
+ <div class="card"><h2>Execução atual</h2><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${c.etapa}</b><b>${c.prog}%</b></div><div class="progress"><span style="width:${c.prog}%"></span></div><div class="grid three" style="margin-top:16px"><div class="meta"><label>Tempo de trabalho</label><strong>${fm(c.a)}</strong></div><div class="meta"><label>Tempo de espera</label><strong>${fm(c.w)}</strong></div><div class="meta"><label>Tempo de ciclo</label><strong>${fm(c.cy)}</strong></div></div><p class="muted small" style="margin:12px 0 0">A espera por outra pessoa, equipe ou recurso não é atribuída ao técnico.</p></div>
+ <div class="card"><h2>Histórico do caso</h2><div class="timeline">${tl.map(e=>`<div class="event"><b>${escapeHtml(e.title)}</b><p>${escapeHtml(e.desc)}</p><p>${e.time}</p></div>`).join('')}</div></div></div>
+ <div class="card"><h2>Ações gerenciais</h2><div style="display:grid;gap:8px">${act.map(a=>`<button class="btn btn-secondary" onclick="mgrAct('${a[0]}','${c.id}')">${a[1]}</button>`).join('')}</div><div class="notice info small" style="margin-bottom:0">Ações críticas exigem justificativa e geram um evento auditável no histórico.</div></div></div>
+ <div class="actions" style="border:0">
+  <button class="btn btn-secondary" onclick="openCaseExecution('${c.id}')">Abrir execução →</button>
+  <button class="btn btn-secondary" onclick="go('g-casos')">← Voltar aos atendimentos</button>
+ </div>`}
+function mgrAct(t,id){
+ const c=CASES.find(x=>x.id===id),T={reatribuir:'Reatribuir caso',prioridade:'Alterar prioridade',autorizar:'Autorizar etapa',esclarecer:'Solicitar esclarecimento',escalar:'Escalar caso'}[t];
+ let f='';if(t==='reatribuir')f=`<div class="field"><label>Novo responsável *</label><select class="control" id="mgV">${TEAM.map(m=>`<option${m[0]===c.resp?' disabled':''}>${m[0]}</option>`).join('')}</select></div>`;
+ if(t==='prioridade')f=`<div class="field"><label>Nova prioridade *</label><select class="control" id="mgV"><option>Alta</option><option>Média</option><option>Baixa</option></select></div>`;
+ G('modalTitle').textContent=T;
+ G('modalBody').innerHTML=`<p class="muted small">${c.id} · ${c.eq} · ${c.wf}</p>${f}<div class="field"><label>Justificativa *</label><textarea class="control" id="mgJ" placeholder="Explique o motivo desta ação..."></textarea></div><div class="notice info small">Evento auditável registrado em nome de Ana Moreira.</div>`;
+ G('modalSave').onclick=()=>{const j=G('mgJ').value.trim(),v=G('mgV')?G('mgV').value:'';if(!j){toast('Informe a justificativa.');return}
+  if(t==='autorizar'){if(c.st!=='Aguardando autorização'){toast('Este caso não está aguardando autorização.');return}c.st='Em execução';c.agir=''}
+  if(t==='reatribuir')c.resp=v;if(t==='prioridade')c.prio=v;if(t==='escalar')c.prio='Alta';
+  const d=(v?v+' · ':'')+'Justificativa: '+j+' · por Ana Moreira',h='[Gestão] '+T;
+  if(id==='CASE-1045')addEvent(h,d);else{const n=new Date();c.log.unshift({title:h,desc:d,time:n.toLocaleDateString('pt-BR')+' · '+n.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})})}
+  closeModal();toast('Ação registrada e auditada.');go(MG.cur==='g-caso'?'g-caso':MG.cur)};
+ G('modal').classList.add('show')}
+function renderEquipe(){
+ G('tmGrid').innerHTML=TEAM.map(t=>`<div class="card tcard${t[0]===MG.team?' sel':''}" onclick="MG.team='${t[0]}';renderEquipe()"><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="avatar">${t[0].split(' ').map(x=>x[0]).join('')}</div><div><b>${t[0]}</b><br><span class="muted small">${t[1]}</span></div></div><div style="display:flex;justify-content:space-between" class="small"><span>Ocupação</span><b>${t[9]}%</b></div><div class="progress"><span style="width:${t[9]}%;background:${t[9]>90?'var(--danger)':t[9]>75?'var(--warning)':'var(--success)'}"></span></div><ul class="info-list" style="margin-top:8px"><li><span>Atribuídas / em andamento</span><b>${t[2]} / ${t[3]}</b></li><li><span>Concluídas no período</span><b>${t[4]}</b></li><li><span>Tempo de execução</span><b>${fm(t[5])}</b></li><li><span>Tempo de espera</span><b>${fm(t[6])}</b></li><li><span>Retrabalho</span><b>${t[7]}%</b></li><li><span>Complexidade média</span><b>${t[8]}/5</b></li></ul></div>`).join('');
+ const t=TEAM.find(x=>x[0]===MG.team),cs=CASES.filter(c=>c.resp===t[0]).map(cv),n=[];
+ if(t[9]>90)n.push('Ocupação acima de 90% com casos de maior complexidade. Avalie redistribuir parte da carga.');
+ if(t[6]>t[5]*.8)n.push('O tempo de espera é próximo ao de execução. Investigue dependências externas antes de avaliar o desempenho individual.');
+ if(!n.length)n.push('Carga e tempos dentro do esperado para a complexidade dos casos atribuídos.');
+ G('tmDetail').innerHTML=`<div class="card-head"><div><h2>${t[0]} · casos sob responsabilidade</h2><span class="muted small">Workflows mais executados: ${t[10]}</span></div></div>${n.map(x=>`<div class="notice small" style="margin-top:0">${x}</div>`).join('')}<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Caso</th><th>Etapa</th><th>Status</th><th>Espera</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td><b>${c.id}</b><br><span class="muted">${c.wf}</span></td><td>${c.etapa}</td><td><span class="badge ${bcls(c.st)}">${c.st}</span></td><td>${fm(c.w)}</td><td style="white-space:nowrap"><button class="btn btn-secondary btn-sm" onclick="openCase('${c.id}')">Abrir</button> <button class="btn btn-secondary btn-sm" onclick="MG.sel='${c.id}';mgrAct('reatribuir','${c.id}')">Reatribuir</button></td></tr>`).join('')||'<tr><td colspan="5" class="muted">Nenhum caso atribuído.</td></tr>'}</tbody></table></div>`}
+Object.assign(labels,{'g-dash':'Visão geral (gestão)','g-casos':'Tarefas e atendimentos','g-caso':'Detalhes do caso (gestão)','g-equipe':'Equipe e desempenho'});
+screens.push('g-dash','g-casos','g-caso','g-equipe','g-solicitacoes');
+const _go=go;go=function(n){_go(n);MG.cur=n;if(n==='g-dash')renderDash();if(n==='g-casos')renderCasos();if(n==='g-caso'){renderCaso();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go==='g-casos'))}if(n==='g-equipe')renderEquipe();
+if(n==='g-solicitacoes')renderRequests()};
+function setRole(r){PREVIEW_WF=null;G('navTech').style.display=r==='t'?'':'none';G('navMgr').style.display=r==='g'?'':'none';G('segT').classList.toggle('on',r==='t');G('segG').classList.toggle('on',r==='g');document.querySelector('.user .avatar').textContent=r==='g'?'AM':'TS';document.querySelector('.user span').textContent=r==='g'?'Ana Moreira':'Tech Silva';document.querySelector('.brand-sub').textContent=r==='g'?'GESTÃO OPERACIONAL':'ÁREA DO TÉCNICO';go(r==='g'?'g-dash':'dashboard')}
+login=function(){if(!G('loginUser').value.trim()||!G('loginPass').value){G('loginError').textContent='Informe usuário e senha para continuar.';return}G('loginScreen').classList.remove('show');setRole(G('loginRole').value)};
+function loginRoleChange(){G('loginUser').value=G('loginRole').value==='g'?'ana.moreira@empresa.com':'tech.silva@empresa.com'}
+G('mst').innerHTML='<option value="">Todos os status</option>'+['Em execução','Pausado','Aguardando execução',...EXC,'Retrabalho','Concluído'].map(s=>`<option>${s}</option>`).join('');
+G('mw').innerHTML='<option value="">Todos os workflows</option>'+WFS.map(w=>`<option>${w}</option>`).join('');
+/* ================= V3: base de workflows, eventos e métricas ================= */
+const clone=o=>JSON.parse(JSON.stringify(o));
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0;
+const pct=(n,d)=>d?Math.round(n/d*100)+'%':'0%';
+const dateBR=iso=>iso?new Date(iso).toLocaleDateString('pt-BR'):'—';
+const dateTimeBR=iso=>iso?new Date(iso).toLocaleDateString('pt-BR')+' · '+new Date(iso).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'—';
+const sameDay=(a,b)=>a&&b&&new Date(a).toDateString()===new Date(b).toDateString();
+const isLate=c=>c.st!=='Concluído'&&new Date(c.deadline)<new Date();
+const wfById=id=>WF_DEFS.find(w=>w.id===id);
+const wfFor=c=>wfById(c.wfId)||WF_DEFS[0];
+const publishedOf=w=>w.published&&w.published.length?w.published:w.stages;
+const hasPublished=w=>!!(w&&((w.published&&w.published.length)||(w.status==='Publicado'&&w.version>0&&w.stages&&w.stages.length)));
+const pctOf=(n,d)=>d?Math.round(n/d*100):0;
+const uid=p=>p+'-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
+
+const SEED_WF=[
+ {id:'wf-manutencao',name:'Manutenção de computador',category:'Manutenção de hardware',desc:'Diagnóstico, backup, formatação, configuração e testes finais de computadores.',owner:'Suporte N1',sla:48,status:'Publicado',version:3,dirty:false,
+  stages:[
+   {id:'s-diag',name:'Diagnóstico inicial',desc:'Verifique o cenário informado pelo solicitante e identifique a causa provável.',team:'Suporte N1',sla:2,approval:false,evidence:false,checklist:['Confirmar identificação do equipamento','Registrar sintomas relatados','Executar testes de diagnóstico','Classificar a causa provável'],transitions:[{id:'tr-diag-backup',when:'Backup e formatação',target:'s-backup'},{id:'tr-diag-install',when:'Instalação sem formatação',target:'s-install'},{id:'tr-diag-config',when:'Ajuste de configuração',target:'s-config'}]},
+   {id:'s-backup',name:'Backup de dados',desc:'Confirme a cópia de segurança dos dados necessários antes da intervenção.',team:'Suporte N1',sla:2,approval:false,evidence:true,checklist:['Confirmar autorização para formatação','Validar espaço e destino do backup','Registrar resultado da cópia de segurança']},
+   {id:'s-format',name:'Formatação',desc:'Execute o procedimento de formatação previsto no atendimento.',team:'Suporte N1',sla:4,approval:false,evidence:false,checklist:['Registrar condição inicial','Executar formatação','Instalar sistema operacional base']},
+   {id:'s-install',name:'Instalação de sistemas',desc:'Instale o sistema operacional, drivers e componentes necessários.',team:'Suporte N1',sla:4,approval:true,evidence:false,checklist:['Instalar drivers do fabricante','Instalar aplicações corporativas','Validar ativação e licenças']},
+   {id:'s-config',name:'Configuração',desc:'Aplique as configurações e valide os recursos do equipamento.',team:'Suporte N1',sla:3,approval:false,evidence:false,checklist:['Aplicar políticas de segurança','Configurar rede e impressão','Validar acesso do usuário']},
+   {id:'s-testes',name:'Testes finais',desc:'Execute a bateria final de testes e registre os resultados.',team:'Suporte N2',sla:2,approval:false,evidence:true,checklist:['Sistema operacional inicializa','Drivers estão funcionando','Conectividade verificada','Aplicações essenciais instaladas','Funcionamento geral verificado']}
+  ],
+  history:[{version:3,at:'2026-11-28T16:10:00',by:'Ana Moreira',note:'Ajuste de SLA e checklist da etapa de testes.'},{version:2,at:'2026-11-10T10:20:00',by:'Ana Moreira',note:'Inclusão da etapa de configuração.'},{version:1,at:'2026-10-15T09:00:00',by:'Ana Moreira',note:'Publicação inicial do fluxo.'}]},
+ {id:'wf-periferico',name:'Troca de periférico',category:'Manutenção de hardware',desc:'Triagem, substituição, validação e testes de periféricos.',owner:'Suporte N1',sla:24,status:'Publicado',version:2,dirty:false,
+  stages:[
+   {id:'p-tri',name:'Triagem',desc:'Confirme o defeito e o periférico envolvido.',team:'Suporte N1',sla:1,approval:false,evidence:false,checklist:['Confirmar defeito relatado','Identificar periférico e patrimônio']},
+   {id:'p-sub',name:'Substituição',desc:'Substitua o periférico com peça equivalente e registre a evidência.',team:'Suporte N1',sla:1,approval:false,evidence:true,checklist:['Separar peça de reposição','Registrar número de série da peça']},
+   {id:'p-val',name:'Validação',desc:'Valide o funcionamento básico do novo periférico.',team:'Suporte N1',sla:1,approval:false,evidence:false,checklist:['Testar conexão','Validar reconhecimento pelo sistema']},
+   {id:'p-test',name:'Testes finais',desc:'Execute os testes finais com o usuário.',team:'Suporte N2',sla:1,approval:false,evidence:true,checklist:['Testar uso real','Registrar aceite do solicitante']}
+  ],
+  history:[{version:2,at:'2026-11-20T14:00:00',by:'Ana Moreira',note:'Inclusão de evidência obrigatória na substituição.'},{version:1,at:'2026-10-01T08:40:00',by:'Ana Moreira',note:'Publicação inicial.'}]},
+ {id:'wf-software',name:'Instalação de software',category:'Software e produtividade',desc:'Triagem, preparação, instalação, configuração e publicação de aplicações.',owner:'Suporte N2',sla:24,status:'Publicado',version:1,dirty:false,
+  stages:[
+   {id:'sw-tri',name:'Triagem',desc:'Valide a solicitação, licença e compatibilidade.',team:'Suporte N2',sla:2,approval:false,evidence:false,checklist:['Validar solicitação','Conferir licença e compatibilidade']},
+   {id:'sw-prep',name:'Preparação',desc:'Prepare o pacote e o ambiente de instalação.',team:'Suporte N2',sla:2,approval:false,evidence:false,checklist:['Baixar pacote homologado','Registrar versão a instalar']},
+   {id:'sw-inst',name:'Instalação',desc:'Instale o software e registre a evidência.',team:'Suporte N2',sla:3,approval:false,evidence:true,checklist:['Executar instalação','Validar ativação']},
+   {id:'sw-conf',name:'Configuração',desc:'Aplique as configurações necessárias ao usuário.',team:'Suporte N2',sla:2,approval:false,evidence:false,checklist:['Configurar preferências','Validar acesso do usuário']},
+   {id:'sw-pub',name:'Publicação e testes',desc:'Publique a entrega e execute os testes finais.',team:'Suporte N2',sla:2,approval:true,evidence:true,checklist:['Registrar aceite','Executar testes finais']}
+  ],
+  history:[{version:1,at:'2026-11-05T11:30:00',by:'Ana Moreira',note:'Publicação inicial.'}]},
+ {id:'wf-predial',name:'Manutenção predial',category:'Infraestrutura',desc:'Rascunho para demonstrar um fluxo em construção, ainda não publicado.',owner:'Infraestrutura',sla:72,status:'Rascunho',version:0,dirty:true,
+  stages:[
+   {id:'pr-ab',name:'Abertura da ocorrência',desc:'Registre a ocorrência e o local.',team:'Infraestrutura',sla:4,approval:false,evidence:false,checklist:['Registrar local','Classificar gravidade']},
+   {id:'pr-vist',name:'Vistoria técnica',desc:'Avalie a necessidade de intervenção.',team:'Infraestrutura',sla:8,approval:false,evidence:true,checklist:['Registrar vistoria']},
+   {id:'pr-exec',name:'Execução do reparo',desc:'Execute o reparo e registre a evidência.',team:'Infraestrutura',sla:24,approval:true,evidence:true,checklist:['Executar reparo','Registrar materiais']}
+  ],
+  history:[]}
+];
+SEED_WF.forEach(w=>w.published=w.published&&w.published.length?w.published:(w.status==='Publicado'&&w.version>0?clone(w.stages):null));
+const WF_KEY='opintel.workflows.v3';
+function loadWorkflows(){try{const raw=localStorage.getItem(WF_KEY);if(!raw)return null;const arr=JSON.parse(raw);if(!Array.isArray(arr)||!arr.length)return null;arr.forEach(w=>{w.stages=w.stages||[];if(w.status==='Publicado'&&w.version>0&&(!w.published||!w.published.length))w.published=clone(w.stages);if(!w.published||!w.published.length)w.published=null;w.history=w.history||[]});return arr}catch(e){return null}}
+function persistWorkflows(){try{localStorage.setItem(WF_KEY,JSON.stringify(WF_DEFS))}catch(e){}}
+let WF_DEFS=loadWorkflows()||clone(SEED_WF);
+
+const CASE_META={
+ 'CASE-1045':{wfId:'wf-manutencao',created:'2026-12-01T08:30:00',deadline:'2026-12-02T18:00:00',complexity:3,desc:'Computador lento, erros frequentes e solicitação de formatação.',rework:false},
+ 'CASE-1046':{wfId:'wf-periferico',created:'2026-12-01T14:10:00',deadline:'2026-12-03T18:00:00',complexity:2,desc:'Monitor com falha intermitente de vídeo.',rework:false},
+ 'CASE-1047':{wfId:'wf-software',created:'2026-12-01T16:40:00',deadline:'2026-12-04T18:00:00',complexity:1,desc:'Instalação de pacote de escritório solicitada pelo usuário.',rework:false},
+ 'CASE-1041':{wfId:'wf-manutencao',created:'2026-11-27T09:00:00',deadline:'2026-11-30T18:00:00',complexity:4,desc:'Falha de hardware aguardando peça de reposição.',rework:false},
+ 'CASE-1039':{wfId:'wf-manutencao',created:'2026-11-28T10:15:00',deadline:'2026-12-01T18:00:00',complexity:4,desc:'Caso encaminhado ao suporte N2 para diagnóstico especializado.',rework:false},
+ 'CASE-1038':{wfId:'wf-software',created:'2026-11-29T08:20:00',deadline:'2026-12-03T18:00:00',complexity:2,desc:'Instalação dependente de autorização do gestor da área.',rework:false},
+ 'CASE-1036':{wfId:'wf-manutencao',created:'2026-11-30T11:00:00',deadline:'2026-12-03T18:00:00',complexity:3,desc:'Equipamento em validação aguardando confirmação do usuário.',rework:false},
+ 'CASE-1033':{wfId:'wf-software',created:'2026-11-29T15:30:00',deadline:'2026-12-03T18:00:00',complexity:2,desc:'Publicação aguardando janela de deploy da equipe responsável.',rework:false},
+ 'CASE-1029':{wfId:'wf-manutencao',created:'2026-12-01T07:40:00',deadline:'2026-12-02T17:00:00',complexity:4,desc:'Diagnóstico reaberto por retrabalho após validação.',rework:true},
+ 'CASE-1044':{wfId:'wf-manutencao',created:'2026-11-30T08:00:00',deadline:'2026-12-02T18:00:00',closedAt:'2026-12-01T15:00:00',complexity:2,desc:'Manutenção concluída com substituição de componentes.',rework:false}
+};
+CASES.forEach(c=>Object.assign(c,CASE_META[c.id]||{}));
+CASES.push(
+ {id:'CASE-1043',wfId:'wf-software',eq:'NB-1902',resp:'Tech Silva',etapa:'Concluído',prio:'Baixa',st:'Concluído',a:60,w:20,cy:150,sol:'Ana Lima',prog:100,agir:'',log:[],created:'2026-12-01T07:50:00',deadline:'2026-12-03T18:00:00',closedAt:'2026-12-02T09:15:00',complexity:1,desc:'Instalação de aplicativo concluída.',rework:false},
+ {id:'CASE-1028',wfId:'wf-software',eq:'NB-1877',resp:'Carlos Lima',etapa:'Concluído',prio:'Média',st:'Concluído',a:180,w:120,cy:600,sol:'Diego Santos',prog:100,agir:'',log:[],created:'2026-11-24T09:00:00',deadline:'2026-11-27T18:00:00',closedAt:'2026-11-26T16:20:00',complexity:2,desc:'Configuração de software corporativo.',rework:false},
+ {id:'CASE-1031',wfId:'wf-periferico',eq:'MON-7710',resp:'Rafaela Dias',etapa:'Concluído',prio:'Baixa',st:'Concluído',a:90,w:30,cy:240,sol:'Paulo Reis',prog:100,agir:'',log:[],created:'2026-11-26T10:00:00',deadline:'2026-11-28T18:00:00',closedAt:'2026-11-27T14:10:00',complexity:1,desc:'Troca de monitor concluída.',rework:false}
+);
+
+const TYPE_OF=t=>/pausad/i.test(t)?'TASK_PAUSED':/retomad/i.test(t)?'TASK_RESUMED':/checklist/i.test(t)?'CHECKLIST_COMPLETED':/QR Code/i.test(t)?'ASSET_SCANNED':/encaminh/i.test(t)?'TASK_FORWARDED':/autoriz/i.test(t)?'APPROVAL_DECIDED':/soluç/i.test(t)?'SOLUTION_RECORDED':/testes/i.test(t)?'TESTS_RECORDED':/concluíd|finaliz/i.test(t)?'CASE_CLOSED':/atribuíd/i.test(t)?'TASK_ASSIGNED':/etapa/i.test(t)?'STAGE_COMPLETED':/atividade/i.test(t)?'ACTIVITY_LOGGED':'CASE_UPDATED';
+const _origAddEvent=addEvent;
+addEvent=function(title,desc,meta={}){
+ const now=new Date();
+ events.unshift({title,desc,time:now.toLocaleDateString('pt-BR')+' · '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),at:now.toISOString(),type:meta.type||TYPE_OF(title),actor:meta.actor||'Tech Silva',before:meta.before||'',after:meta.after||'',justification:meta.justification||''});
+ if(G('eventTimeline'))renderEvents();
+};
+function logCase(c,title,desc,meta={}){
+ const now=new Date();
+ c.log=c.log||[];
+ c.log.unshift({title,desc,time:now.toLocaleDateString('pt-BR')+' · '+now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}),at:now.toISOString(),type:meta.type||TYPE_OF(title),actor:meta.actor||'Ana Moreira',before:meta.before||'',after:meta.after||'',justification:meta.justification||''});
+}
+function seedStructuredEvents(){
+ if(events.length>1)return;
+ const add=(title,desc,at,meta={})=>events.push({title,desc,time:dateTimeBR(at),at,type:meta.type||TYPE_OF(title),actor:meta.actor||'Tech Silva',before:meta.before||'',after:meta.after||'',justification:meta.justification||''});
+ add('Caso aberto','Solicitação registrada por Mariana Silva.','2026-12-01T08:30:00',{type:'CASE_CREATED',actor:'Mariana Silva',after:'Aguardando triagem'});
+ add('Triagem concluída','Classificado como Manutenção de computador · prioridade Alta.','2026-12-01T08:55:00',{type:'TRIAGE_COMPLETED',actor:'Triagem',before:'Aguardando triagem',after:'Aguardando execução'});
+ add('QR Code lido','Equipamento PC-1045 identificado.','2026-12-01T09:20:00',{type:'ASSET_SCANNED',after:'PC-1045'});
+ add('Checklist inicial concluído','6 de 6 itens obrigatórios confirmados.','2026-12-01T09:40:00',{type:'CHECKLIST_COMPLETED'});
+ add('Etapa concluída','Diagnóstico inicial · causa provável classificada.','2026-12-01T10:15:00',{type:'STAGE_COMPLETED',before:'Diagnóstico inicial',after:'Backup de dados'});
+ add('Etapa concluída','Backup de dados · cópia validada.','2026-12-01T10:55:00',{type:'STAGE_COMPLETED',before:'Backup de dados',after:'Formatação'});
+}
+CASES.forEach(c=>{
+ if(c.id==='CASE-1045')return;
+ const base=new Date(c.created||'2026-11-29T09:00:00');
+ const t=m=>new Date(Math.min(base.getTime()+m*60000,Date.now()-60000)).toISOString();
+ c.log=[
+  {title:'Caso aberto',desc:`Solicitação registrada por ${c.sol}.`,time:dateTimeBR(t(0)),at:t(0),type:'CASE_CREATED',actor:c.sol,before:'',after:'Aguardando triagem'},
+  {title:'Triagem concluída',desc:`Classificado como ${c.wf} · prioridade ${c.prio}.`,time:dateTimeBR(t(25)),at:t(25),type:'TRIAGE_COMPLETED',actor:'Triagem',before:'Aguardando triagem',after:'Aguardando execução'},
+  {title:'Tarefa atribuída',desc:`Direcionado a ${c.resp}.`,time:dateTimeBR(t(60)),at:t(60),type:'TASK_ASSIGNED',actor:'Triagem',before:'',after:c.resp}
+ ];
+ if(c.a>0)c.log.unshift({title:'Execução iniciada',desc:`Etapa em andamento: ${c.etapa}.`,time:dateTimeBR(t(90)),at:t(90),type:'TASK_STARTED',actor:c.resp,before:'',after:c.etapa});
+ if(isExc(c))c.log.unshift({title:'Dependência registrada',desc:`${c.st} · depende de ${c.agir||'—'}.`,time:dateTimeBR(t(120)),at:t(120),type:'DEPENDENCY_CREATED',actor:c.resp,before:'',after:c.st});
+ if(c.st==='Concluído'&&c.closedAt){c.log.unshift({title:'Caso concluído',desc:'Atendimento encerrado e solução registrada.',time:dateTimeBR(c.closedAt),at:c.closedAt,type:'CASE_CLOSED',actor:c.resp,before:'Em validação',after:'Concluído'})}
+});
+seedStructuredEvents();
+
+/* ================= V3: biblioteca e construtor de workflows ================= */
+const BUILD={wfId:null,stageId:null};
+let PREVIEW_WF=null;
+function showModal(title,body,onSave,saveLabel){
+ G('modalTitle').textContent=title;
+ G('modalBody').innerHTML=body;
+ G('modalSave').textContent=saveLabel||'Salvar';
+ G('modalSave').onclick=()=>{const r=onSave();if(r!==false)closeModal()};
+ G('modal').classList.add('show');
+}
+function wfStats(w){
+ const cs=CASES.filter(c=>c.wfId===w.id), closed=cs.filter(c=>c.st==='Concluído');
+ const rework=cs.filter(c=>c.rework||c.st==='Retrabalho').length;
+ return {cases:cs.length,closed:closed.length,avgCycle:avg(closed.map(c=>c.cy)),rework:pctOf(rework,cs.length)};
+}
+function renderWfLibrary(){
+ const box=G('wfLibrary'); if(!box)return;
+ box.innerHTML=WF_DEFS.map(w=>{
+  const s=wfStats(w), pub=publishedOf(w);
+  const st=w.status==='Publicado'?`<span class="badge b-green">Publicado · v${w.version}</span>`:`<span class="badge b-gray">Rascunho</span>`;
+  const dirty=w.dirty?`<span class="dirty">alterações não publicadas</span>`:'';
+  return `<div class="card wf-card"><div class="card-head" style="margin-bottom:8px"><div><h2 style="margin-bottom:4px">${escapeHtml(w.name)}</h2><span class="muted small">${escapeHtml(w.category)} · ${escapeHtml(w.owner)}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${st}${dirty}</div></div>
+  <p class="muted small" style="margin:0">${escapeHtml(w.desc||'')}</p>
+  <div class="mini-flow">${pub.map((x,i)=>`<span class="chip">${i+1}. ${escapeHtml(x.name)}</span>`).join('<span class="arrow">→</span>')}</div>
+  <div class="wf-stats"><div><label>Casos</label><b>${s.cases}</b></div><div><label>Etapas</label><b>${pub.length}</b></div><div><label>Ciclo médio</label><b>${s.avgCycle?fm(s.avgCycle):'—'}</b></div><div><label>Retrabalho</label><b>${s.rework}%</b></div></div>
+  <div class="actions" style="border:0;padding-top:10px;margin-top:4px"><button class="btn btn-primary btn-sm" onclick="openBuilder('${w.id}')">${w.status==='Publicado'?'Abrir construtor':'Continuar rascunho'}</button><button class="btn btn-secondary btn-sm" onclick="previewWf('${w.id}')">Visualizar versão</button><button class="btn btn-secondary btn-sm" onclick="duplicateWf('${w.id}')">Duplicar</button></div></div>`;
+ }).join('')||'<div class="empty">Nenhum workflow cadastrado.</div>';
+ renderWfFilter();
+}
+function openBuilder(id){BUILD.wfId=id;const w=wfById(id);BUILD.stageId=w&&w.stages[0]?w.stages[0].id:null;PREVIEW_WF=null;go('g-builder')}
+function resetWorkflows(){
+ showModal('Restaurar workflows','<p>Os rascunhos e versões publicadas locais serão substituídos pela demonstração original.</p><div class="notice">Casos e eventos da sessão não serão alterados.</div>',()=>{localStorage.removeItem(WF_KEY);WF_DEFS=clone(SEED_WF);BUILD.wfId=null;renderWfLibrary();toast('Workflows de demonstração restaurados.');},'Restaurar');
+}
+function newWorkflow(){
+ showModal('Novo workflow',`<div class="field"><label>Nome *</label><input class="control" id="nwName" placeholder="Ex.: Manutenção de impressoras"></div><div class="row"><div class="field"><label>Categoria</label><input class="control" id="nwCat" value="Operações"></div><div class="field"><label>Equipe responsável</label><select class="control" id="nwOwner"><option>Suporte N1</option><option>Suporte N2</option><option>Infraestrutura</option></select></div></div><div class="field"><label>Descrição</label><textarea class="control" id="nwDesc" placeholder="Objetivo do processo..."></textarea></div><div class="field"><label>SLA total (horas)</label><input class="control" type="number" id="nwSla" value="24" min="1"></div>`,()=>{
+  const name=G('nwName').value.trim(); if(!name){toast('Informe o nome do workflow.');return false}
+  const w={id:uid('wf'),name,category:G('nwCat').value.trim()||'Operações',desc:G('nwDesc').value.trim(),owner:G('nwOwner').value,sla:Number(G('nwSla').value)||24,status:'Rascunho',version:0,dirty:true,stages:[{id:uid('st'),name:'Nova etapa',desc:'Descreva o objetivo desta etapa.',team:G('nwOwner').value,sla:2,approval:false,evidence:false,checklist:['Novo item de checklist']}],published:null,history:[]};
+  WF_DEFS.unshift(w);persistWorkflows();renderWfLibrary();openBuilder(w.id);toast('Workflow criado como rascunho.');
+ },'Criar rascunho');
+}
+function duplicateWf(id){
+ const src=wfById(id); if(!src)return;
+ const w=clone(src); w.id=uid('wf'); w.name=src.name+' (cópia)'; w.status='Rascunho'; w.version=0; w.published=null; w.dirty=true; w.history=[]; w.stages=w.stages.map(s=>({...s,id:uid('st')}));
+ WF_DEFS.unshift(w);persistWorkflows();renderWfLibrary();toast('Workflow duplicado como rascunho.');
+}
+function previewWf(id){const w=wfById(id);if(!hasPublished(w)){toast('Este workflow ainda não possui versão publicada.');return}PREVIEW_WF=id;go('wf-published')}
+function validateWf(w){
+ const errors=[],warnings=[],names=new Set();
+ if(!w.name||!w.name.trim())errors.push('Informe o nome do workflow.');
+ if(!w.owner)errors.push('Selecione a equipe responsável.');
+ if(!w.stages.length)errors.push('O workflow precisa ter pelo menos uma etapa.');
+ if(w.stages.length<2)errors.push('O workflow precisa ter pelo menos duas etapas.');
+ w.stages.forEach((s,i)=>{
+  const n=(s.name||'').trim();
+  if(!n)errors.push(`Etapa ${i+1}: informe o nome.`);
+  else if(names.has(n.toLowerCase()))errors.push(`Etapa ${i+1}: nome duplicado.`);
+  names.add(n.toLowerCase());
+  if(!s.team)errors.push(`Etapa ${i+1}: selecione a equipe responsável.`);
+  if(!(Number(s.sla)>0))errors.push(`Etapa ${i+1}: o SLA deve ser maior que zero.`);
+ });
+ if(!w.stages.some(s=>s.checklist&&s.checklist.length))warnings.push('Nenhuma etapa possui checklist configurado.');
+ if(!w.stages.some(s=>s.approval))warnings.push('Nenhuma etapa exige aprovação gerencial.');
+ if(!w.stages.some(s=>s.evidence))warnings.push('Nenhuma etapa exige evidência.');
+ if(w.stages.length&&!w.stages[w.stages.length-1].evidence)warnings.push('A última etapa não exige evidência de teste.');
+ return {errors,warnings};
+}
+function stageBadges(s){return `${s.approval?'<span class="badge b-yellow" title="Exige autorização">aprovação</span>':''}${s.evidence?'<span class="badge b-blue" title="Exige evidência">evidência</span>':''}`}
+function teamOptions(sel){return ['Suporte N1','Suporte N2','Infraestrutura'].map(t=>`<option${t===sel?' selected':''}>${t}</option>`).join('')}
+function renderBuilder(){
+ const box=G('builderBody'); if(!box)return;
+ const w=wfById(BUILD.wfId);
+ if(!w){box.innerHTML='<div class="empty">Selecione um workflow na biblioteca.</div>';return}
+ if(!w.stages.find(s=>s.id===BUILD.stageId))BUILD.stageId=w.stages[0]?w.stages[0].id:null;
+ const s=w.stages.find(x=>x.id===BUILD.stageId);
+ const v=validateWf(w), pub=publishedOf(w);
+ const vHtml=[...v.errors.map(x=>`<li><span class="bad">✕</span>${escapeHtml(x)}</li>`),...v.warnings.map(x=>`<li><span class="warn">!</span>${escapeHtml(x)}</li>`)].join('')||'<li><span class="ok">✓</span>Nenhum problema encontrado.</li>';
+ const cl=s? (s.checklist||[]).map((it,i)=>`<div class="cl-item"><input class="control" value="${escapeHtml(it)}" oninput="setChecklistItem(${i},this.value)"><button title="Remover item" onclick="removeChecklistItem(${i})">×</button></div>`).join('') : '';
+ box.innerHTML=`<div class="builder-head"><div><button class="btn btn-ghost btn-sm" onclick="go('g-fluxos')">← Biblioteca de workflows</button><h1 id="builderWfName">${escapeHtml(w.name)}</h1><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px"><span class="badge ${w.status==='Publicado'?'b-green':'b-gray'}">${w.status==='Publicado'?'Publicado · v'+w.version:'Rascunho'}</span><span id="wfDirty" class="${w.dirty?'dirty':'muted small'}">${w.dirty?'alterações não publicadas':'sem alterações pendentes'}</span><span class="muted small">${pub.length} etapas na versão publicada</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-secondary" onclick="validateAndShow()">Validar</button><button class="btn btn-secondary" onclick="saveDraft()">Salvar rascunho</button><button class="btn btn-secondary" onclick="previewWf('${w.id}')">Ver versão publicada</button><button class="btn btn-secondary" title="Cria um caso de teste com a última versão publicada" onclick="createTestRun('${w.id}')">▶ Testar versão</button><button class="btn btn-primary" onclick="publishWf()">Publicar v${w.version+1}</button></div></div>
+ <div class="builder">
+  <div class="card"><div class="card-head"><h2>Etapas</h2><button class="btn btn-secondary btn-sm" onclick="addStage()">＋ Etapa</button></div><div class="stage-list">${w.stages.map((x,i)=>`<div class="stage-item${x.id===BUILD.stageId?' sel':''}" onclick="selectStage('${x.id}')"><div class="stage-num">${i+1}</div><div style="min-width:0"><b id="stage-name-${x.id}">${escapeHtml(x.name||'Sem nome')}</b><small>${escapeHtml(x.team||'Sem equipe')} · SLA ${x.sla||0}h</small><div style="margin-top:5px;display:flex;gap:4px;flex-wrap:wrap">${stageBadges(x)}</div></div><div class="stage-tools" onclick="event.stopPropagation()"><button title="Subir" onclick="moveStage('${x.id}',-1)">↑</button><button title="Descer" onclick="moveStage('${x.id}',1)">↓</button><button title="Excluir" onclick="deleteStage('${x.id}')">✕</button></div></div>`).join('')}</div><p class="hint">A ordem das etapas define o caminho executado pelo técnico.</p></div>
+  <div class="card">${s?`<div class="card-head"><h2>Configuração da etapa ${w.stages.indexOf(s)+1}</h2><span class="badge b-blue">${escapeHtml(s.team||'—')}</span></div>
+   <div class="field"><label>Nome da etapa *</label><input class="control" value="${escapeHtml(s.name)}" oninput="setStageField('name',this.value)"></div>
+   <div class="field"><label>Instrução para o técnico</label><textarea class="control" oninput="setStageField('desc',this.value)">${escapeHtml(s.desc||'')}</textarea></div>
+   <div class="row"><div class="field"><label>Equipe responsável *</label><select class="control" onchange="setStageField('team',this.value);renderBuilder()">${teamOptions(s.team)}</select></div><div class="field"><label>SLA da etapa (horas) *</label><input class="control" type="number" min="1" value="${Number(s.sla)||1}" oninput="setStageField('sla',this.value)"></div></div>
+   <div class="row"><label class="switchline"><input type="checkbox" ${s.approval?'checked':''} onchange="setStageField('approval',this.checked);renderBuilder()">Exige autorização gerencial para avançar</label><label class="switchline"><input type="checkbox" ${s.evidence?'checked':''} onchange="setStageField('evidence',this.checked);renderBuilder()">Exige evidência (foto/arquivo)</label></div>
+   <div class="field" style="margin-top:14px"><label>Checklist obrigatório da etapa</label>${cl||'<p class="muted small">Nenhum item configurado.</p>'}<button class="btn btn-secondary btn-sm" style="margin-top:6px" onclick="addChecklistItem()">＋ Adicionar item</button></div>
+   <div class="formula">Esta configuração é salva no rascunho. O técnico só passa a executá-la após a publicação de uma nova versão.</div>`:`<div class="empty">Selecione uma etapa para configurar.</div>`}</div>
+  <div class="builder-side"><div class="card"><h2>Configuração do workflow</h2><div class="field"><label>Nome *</label><input class="control" value="${escapeHtml(w.name)}" oninput="setWfField('name',this.value)"></div><div class="field"><label>Categoria</label><input class="control" value="${escapeHtml(w.category||'')}" oninput="setWfField('category',this.value)"></div><div class="field"><label>Equipe responsável *</label><select class="control" onchange="setWfField('owner',this.value)">${teamOptions(w.owner)}</select></div><div class="field"><label>Descrição</label><textarea class="control" oninput="setWfField('desc',this.value)">${escapeHtml(w.desc||'')}</textarea></div><div class="field"><label>SLA total (horas)</label><input class="control" type="number" min="1" value="${w.sla||24}" oninput="setWfField('sla',this.value)"></div></div>
+  <div class="card"><div class="card-head"><h2>Validação</h2><button class="btn btn-ghost btn-sm" onclick="validateAndShow()">Revalidar</button></div><ul class="vlist">${vHtml}</ul></div>
+  <div class="card"><h2>Histórico de versões</h2>${w.history.length?w.history.map(h=>`<div class="ver"><b>v${h.version}</b> <span class="muted">${dateTimeBR(h.at)}</span><p>${escapeHtml(h.note||'Publicação')} · ${escapeHtml(h.by||'—')}</p></div>`).join(''):'<p class="muted small">Nenhuma versão publicada.</p>'}</div></div>
+ </div>`;
+}
+function validateAndShow(){const w=wfById(BUILD.wfId);if(!w)return;const v=validateWf(w);renderBuilder();toast(v.errors.length?`${v.errors.length} erro(s) impedem a publicação.`:'Validação concluída sem erros bloqueantes.')}
+function selectStage(id){BUILD.stageId=id;renderBuilder()}
+function markWfDirty(){const w=wfById(BUILD.wfId);if(!w)return;w.dirty=true;const d=G('wfDirty');if(d){d.className='dirty';d.textContent='alterações não publicadas'}}
+function setWfField(f,v){const w=wfById(BUILD.wfId);if(!w)return;w[f]=f==='sla'?Number(v)||0:v;markWfDirty();if(f==='name'){const t=G('builderWfName');if(t)t.textContent=v}}
+function setStageField(f,v){const w=wfById(BUILD.wfId);if(!w)return;const s=w.stages.find(x=>x.id===BUILD.stageId);if(!s)return;s[f]=f==='sla'?Number(v)||0:v;markWfDirty();if(f==='name'){const t=G('stage-name-'+s.id);if(t)t.textContent=v||'Sem nome'}}
+function addChecklistItem(){const w=wfById(BUILD.wfId);if(!w)return;const s=w.stages.find(x=>x.id===BUILD.stageId);if(!s)return;s.checklist=s.checklist||[];s.checklist.push('');markWfDirty();renderBuilder()}
+function setChecklistItem(i,v){const w=wfById(BUILD.wfId);if(!w)return;const s=w.stages.find(x=>x.id===BUILD.stageId);if(!s)return;s.checklist[i]=v;markWfDirty()}
+function removeChecklistItem(i){const w=wfById(BUILD.wfId);if(!w)return;const s=w.stages.find(x=>x.id===BUILD.stageId);if(!s)return;s.checklist.splice(i,1);markWfDirty();renderBuilder()}
+function addStage(){const w=wfById(BUILD.wfId);if(!w)return;const s={id:uid('st'),name:'Etapa '+(w.stages.length+1),desc:'Descreva o objetivo desta etapa.',team:w.owner||'Suporte N1',sla:2,approval:false,evidence:false,checklist:['Novo item de checklist']};w.stages.push(s);BUILD.stageId=s.id;markWfDirty();renderBuilder()}
+function moveStage(id,dir){const w=wfById(BUILD.wfId);if(!w)return;const i=w.stages.findIndex(s=>s.id===id),j=i+dir;if(i<0||j<0||j>=w.stages.length)return;[w.stages[i],w.stages[j]]=[w.stages[j],w.stages[i]];markWfDirty();renderBuilder()}
+function deleteStage(id){const w=wfById(BUILD.wfId);if(!w)return;const s=w.stages.find(x=>x.id===id);if(!s)return;showModal('Excluir etapa',`<p>Excluir <b>${escapeHtml(s.name)}</b> do rascunho?</p><div class="notice">A versão publicada não é alterada até uma nova publicação.</div>`,()=>{w.stages=w.stages.filter(x=>x.id!==id);if(BUILD.stageId===id)BUILD.stageId=w.stages[0]?w.stages[0].id:null;markWfDirty();renderBuilder();toast('Etapa removida do rascunho.');},'Excluir')}
+function saveDraft(){const w=wfById(BUILD.wfId);if(!w)return;w.dirty=true;persistWorkflows();toast('Rascunho salvo neste navegador.')}
+function publishWf(){
+ const w=wfById(BUILD.wfId);if(!w)return;
+ const v=validateWf(w); if(v.errors.length){renderBuilder();toast('Corrija os erros de validação antes de publicar.');return}
+ const runs=Object.keys(RUNS).filter(id=>RUNS[id].wfId===w.id&&RUNS[id].started).length;
+ showModal(`Publicar ${w.name}`, `<p>Publicar a versão <b>v${w.version+1}</b> com <b>${w.stages.length} etapas</b>?</p><ul class="muted small" style="line-height:1.8">${w.stages.map((s,i)=>`<li>${i+1}. ${escapeHtml(s.name)} · ${escapeHtml(s.team)} · ${s.sla}h</li>`).join('')}</ul><div class="notice info">A versão publicada torna-se imutável. ${runs?`${runs} caso(s) em execução continuam na versão atual.`:'Novos casos passarão a usar esta versão.'}</div>`,()=>{
+  w.version+=1;w.published=clone(w.stages);w.status='Publicado';w.dirty=false;w.history.unshift({version:w.version,at:new Date().toISOString(),by:'Ana Moreira',note:'Publicação realizada pelo construtor visual.'});persistWorkflows();renderBuilder();renderWfLibrary();toast(`Versão ${w.version} publicada. O técnico executará exatamente esta definição.`);
+ },'Publicar versão');
+}
+
+/* ================= V3: execução guiada pela versão publicada ================= */
+const RUNS={};
+const REQUESTS=[];
+const TIME_SCALE=60;
+let ACTIVE_CASE_ID='CASE-1045';
+const activeCase=()=>CASES.find(c=>c.id===ACTIVE_CASE_ID)||CASES.find(c=>c.id==='CASE-1045');
+function techAudit(c,title,desc,meta={}){
+ meta.actor=meta.actor||'Tech Silva';
+ if(c.id==='CASE-1045')addEvent(title,desc,meta);else logCase(c,title,desc,meta);
+}
+function activeMinutes(c){
+ const r=RUNS[c.id];
+ if(!r||!r.startedAt)return c.a||0;
+ const end=r.completedAt?new Date(r.completedAt).getTime():Date.now();
+ let ms=end-new Date(r.startedAt).getTime()-(r.pausedMs||0);
+ if(r.pausedAt&&!r.completedAt)ms-=Date.now()-new Date(r.pausedAt).getTime();
+ return Math.max(1,Math.round(ms/60000*TIME_SCALE));
+}
+function pausedMinutes(c){
+ const r=RUNS[c.id];
+ if(!r||!r.startedAt)return 0;
+ let ms=r.pausedMs||0;
+ if(r.pausedAt&&!r.completedAt)ms+=Date.now()-new Date(r.pausedAt).getTime();
+ return Math.round(ms/60000*TIME_SCALE);
+}
+function syncCaseTimes(c){
+ const r=RUNS[c.id];if(!r)return c;
+ if(r.startedAt)c.a=activeMinutes(c);
+ if(c.st==='Concluído'&&r.completedAt)c.cy=c.a+c.w;
+ return c;
+}
+function runFor(c){
+ if(!RUNS[c.id]){
+  const w=wfFor(c), stages=clone(publishedOf(w));
+  const completed=c.st==='Concluído';
+  const inProgress=completed||c.a>0||(c.prog||0)>0||!['Aguardando execução','Aguardando triagem'].includes(c.st);
+  let idx=0;
+  if(completed)idx=stages.length;
+  else if(inProgress){const found=stages.findIndex(s=>s.name===c.etapa);if(found>=0)idx=found}
+  const visited=completed?stages.map(s=>s.id):(inProgress?stages.slice(0,idx).map(s=>s.id):[]);
+  RUNS[c.id]={wfId:w.id,version:w.version,stages,stageIndex:idx,started:inProgress,resumed:inProgress&&idx>0,startedAt:null,pausedMs:0,pausedAt:null,completedAt:c.closedAt||null,checks:{},evidence:{},approved:[],visited,requestId:null,lastTransition:null};
+ }
+ return RUNS[c.id];
+}
+function syncRunSteps(){
+ const c=activeCase(),r=runFor(c);
+ steps.length=0;descriptions.length=0;
+ r.stages.forEach(s=>{steps.push(s.name);descriptions.push(s.desc||'')});
+ currentStep=Math.min(r.stageIndex,r.stages.length-1);
+}
+REQUESTS.push({id:'req-seed-1038',caseId:'CASE-1038',type:'authorization',stageId:null,stageName:'Autorização',status:'pending',requestedBy:'Bruno Alves',requestedAt:'2026-12-02T08:10:00',justification:'Instalação dependente de autorização do gestor da área.'});
+function toggleStageCheck(i,v){const r=runFor(activeCase()),s=r.stages[currentStep];if(!s)return;r.checks[s.id]=r.checks[s.id]||(s.checklist||[]).map(()=>false);r.checks[s.id][i]=v;renderSteps()}
+function markEvidence(input){
+ const c=activeCase(),r=runFor(c),s=r.stages[currentStep];if(!s)return;
+ const f=input&&input.files&&input.files[0];
+ r.evidence[s.id]={name:f?f.name:'evidencia-simulada.png',size:f?f.size:0,type:f?f.type:'image/png',at:new Date().toISOString()};
+ const n=G('evNote');if(n)n.textContent='Evidência anexada: '+r.evidence[s.id].name;
+ techAudit(c,'Evidência anexada',`${s.name} · ${r.evidence[s.id].name}`,{type:'EVIDENCE_ATTACHED'});
+ toast('Evidência registrada para a etapa.');
+}
+function requestApproval(){
+ const c=activeCase(),r=runFor(c),s=r.stages[currentStep];if(!s)return;
+ const existing=REQUESTS.find(x=>x.caseId===c.id&&x.status==='pending'&&x.type==='authorization'&&x.stageId===s.id);
+ if(existing){toast('Já existe uma solicitação pendente para esta etapa.');return}
+ const req={id:uid('req'),caseId:c.id,type:'authorization',stageId:s.id,stageName:s.name,status:'pending',requestedBy:'Tech Silva',requestedAt:new Date().toISOString(),justification:'Etapa exige aprovação gerencial.'};
+ REQUESTS.unshift(req);r.requestId=req.id;
+ c.st='Aguardando autorização';c.agir='Gestor da área';
+ techAudit(c,'Autorização solicitada',`Etapa ${s.name} exige aprovação gerencial.`,{type:'APPROVAL_REQUESTED',after:'Aguardando autorização'});
+ updateRequestBadge();renderSteps();toast('Solicitação enviada ao gestor. A etapa fica bloqueada até a autorização.');
+}
+function pendingRequests(){return REQUESTS.filter(r=>r.status==='pending')}
+function updateRequestBadge(){const b=G('reqBadge');if(!b)return;const n=pendingRequests().length;b.textContent=n;b.style.display=n?'':'none'}
+function findPendingRequest(c,type){return REQUESTS.find(r=>r.caseId===c.id&&r.status==='pending'&&(!type||r.type===type))}
+function applyRequestResolution(req,decision,justification,actor){
+ if(!req||req.status!=='pending')return false;
+ const c=CASES.find(x=>x.id===req.caseId);
+ req.status=decision==='approve'?'approved':'rejected';
+ req.resolvedBy=actor||'Ana Moreira';req.resolvedAt=new Date().toISOString();req.resolution=justification||'';
+ if(c){
+  const r=runFor(c);
+  if(req.type==='authorization'){
+   if(decision==='approve'){
+    if(req.stageId&&!r.approved.includes(req.stageId))r.approved.push(req.stageId);
+    c.st='Em execução';c.agir='';
+    audit(c,'Autorização concedida',`Etapa ${req.stageName} liberada.`,{type:'APPROVAL_DECIDED',before:'Aguardando autorização',after:'Em execução',justification:justification||'Aprovação gerencial.'});
+   }else{
+    c.st='Retrabalho';c.rework=true;c.agir='Técnico';
+    audit(c,'Autorização rejeitada',`Etapa ${req.stageName} não autorizada.`,{type:'APPROVAL_REJECTED',before:'Aguardando autorização',after:'Retrabalho',justification:justification||'Rejeição gerencial.'});
+   }
+  }
+  if(req.type==='clarification'){
+   c.st='Em execução';c.agir='';
+   audit(c,'Esclarecimento respondido',justification||'Resposta registrada.',{type:'INFORMATION_PROVIDED',before:'Aguardando usuário',after:'Em execução',justification:justification||''});
+  }
+  if(req.type==='escalation'){
+   if(decision==='approve'){
+    c.st='Encaminhamento pendente';c.agir=req.targetTeam||c.agir||'Suporte N2';
+    audit(c,'Escalonamento aprovado',`Encaminhamento para ${c.agir} autorizado.`,{type:'CASE_ESCALATED',before:'Aguardando gestor',after:'Encaminhamento pendente',justification:justification||''});
+   }else{
+    c.st='Em execução';c.agir='';
+    audit(c,'Escalonamento devolvido','Caso retorna ao técnico para continuidade.',{type:'CASE_ESCALATED',before:'Aguardando gestor',after:'Em execução',justification:justification||''});
+   }
+  }
+ }
+ return true;
+}
+function resolveRequest(id,decision,justification){
+ const req=REQUESTS.find(r=>r.id===id);if(!req)return;
+ applyRequestResolution(req,decision,justification);
+ updateRequestBadge();
+ if(G('screen-g-solicitacoes')&&G('screen-g-solicitacoes').classList.contains('active'))renderRequests();
+ if(MG.cur==='g-caso')renderCaso();
+ toast(decision==='approve'?'Solicitação aprovada e registrada.':'Solicitação rejeitada e registrada.');
+}
+function renderRequests(){
+ const box=G('reqList');if(!box)return;
+ const filter=G('reqFilter')?G('reqFilter').value:'pending';
+ let list=[...REQUESTS];
+ if(filter!=='all')list=list.filter(r=>r.status===filter);
+ list.sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||new Date(b.requestedAt||0)-new Date(a.requestedAt||0));
+ const pending=pendingRequests().length;
+ if(G('reqCount'))G('reqCount').textContent=pending+' pendente(s)';
+ if(G('reqSummary'))G('reqSummary').textContent=list.length+' solicitação(ões) no filtro';
+ box.innerHTML=list.map(req=>{
+  const c=CASES.find(x=>x.id===req.caseId)||{};
+  const typeLabel={authorization:'Autorização',clarification:'Esclarecimento',escalation:'Escalonamento'}[req.type]||req.type;
+  const statusLabel={pending:'Pendente',approved:'Aprovada',rejected:'Rejeitada'}[req.status]||req.status;
+  const waiting=req.type==='clarification'?'Aguardando técnico/solicitante':req.status==='pending'?'Aguardando gestor':'Resolvida';
+  const actions=req.status==='pending'
+   ?(req.type==='authorization'?`<button class="btn btn-primary btn-sm" onclick="openRequestDecision('${req.id}','approve')">Aprovar</button><button class="btn btn-secondary btn-sm" onclick="openRequestDecision('${req.id}','reject')">Rejeitar</button>`
+    :req.type==='clarification'?`<button class="btn btn-secondary btn-sm" onclick="openRequestDecision('${req.id}','approve')">Marcar como respondida</button>`
+    :req.type==='escalation'?`<button class="btn btn-primary btn-sm" onclick="openRequestDecision('${req.id}','approve')">Aprovar encaminhamento</button><button class="btn btn-secondary btn-sm" onclick="openRequestDecision('${req.id}','reject')">Devolver ao técnico</button>`:'')
+   :'';
+  return `<div class="req-card ${req.status}"><div class="card-head" style="margin-bottom:8px"><div><h3 style="margin:0">${typeLabel} · ${escapeHtml(c.id||req.caseId)}</h3><span class="muted small">${escapeHtml(c.wf||'—')} · Etapa: ${escapeHtml(req.stageName||'—')}</span></div><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge ${req.status==='pending'?'b-yellow':req.status==='approved'?'b-green':'b-red'}">${statusLabel}</span><span class="badge b-blue">${escapeHtml(waiting)}</span></div></div>
+   <p class="small" style="margin:6px 0"><b>Solicitante:</b> ${escapeHtml(req.requestedBy||'—')} · ${escapeHtml(dateTimeBR(req.requestedAt))}</p>
+   <p class="small" style="margin:6px 0">${escapeHtml(req.justification||'Sem justificativa registrada.')}</p>
+   ${req.resolution?`<p class="small" style="margin:6px 0"><b>Resolução:</b> ${escapeHtml(req.resolution)} · ${escapeHtml(req.resolvedBy||'')}${req.resolvedAt?' · '+escapeHtml(dateTimeBR(req.resolvedAt)):''}</p>`:''}
+   <div class="actions" style="border:0;padding-top:8px">${actions}${c.id?`<button class="btn btn-ghost btn-sm" onclick="openCase('${c.id}')">Abrir caso</button>`:''}</div></div>`;
+ }).join('')||'<div class="empty">Nenhuma solicitação neste filtro.</div>';
+}
+function openRequestDecision(id,decision){
+ const req=REQUESTS.find(r=>r.id===id);if(!req)return;
+ const title=decision==='approve'?'Aprovar solicitação':'Rejeitar solicitação';
+ showModal(title,`<p class="muted small">${escapeHtml(req.caseId)} · ${escapeHtml(req.stageName||'')} · ${escapeHtml(req.type)}</p><div class="field"><label>Justificativa *</label><textarea class="control" id="reqJust" placeholder="Registre a decisão gerencial..."></textarea></div>`,()=>{
+  const j=G('reqJust').value.trim();if(!j){toast('Informe a justificativa.');return false}
+  resolveRequest(id,decision,j);
+ },'Confirmar');
+}
+renderSteps=function(){
+ const c=activeCase(),r=runFor(c),w=wfFor(c);
+ syncCaseTimes(c);
+ const sub=document.querySelector('#screen-execucao .subtitle');if(sub)sub.textContent='Workflow: '+w.name+' · v'+r.version+' · '+c.id+' · '+c.eq;
+ if(!r.stages.length)return;
+ currentStep=Math.min(currentStep,r.stages.length-1);r.stageIndex=currentStep;
+ const s=r.stages[currentStep];
+ const n=r.stages.length;
+ const visited=r.visited||[];
+ const doneCount=visited.length;
+ G('stepsList').innerHTML=r.stages.map((x,i)=>{
+  const done=visited.includes(x.id);
+  const current=!done&&i===currentStep;
+  return `<div class="step ${done?'done':current?'current':''}"><div class="step-num">${done?'✓':i+1}</div><div><b>${escapeHtml(x.name)}</b><span class="muted small">${done?'Concluída':current?'Em andamento':'Pendente'}</span></div></div>`;
+ }).join('');
+ G('stepProgress').textContent=Math.min(doneCount+1,n)+'/'+n;
+ G('stepBar').style.width=(doneCount/n*100)+'%';
+ G('currentStepTitle').textContent='Etapa atual: '+s.name;
+ G('currentStepDesc').textContent=s.desc||'Execute o procedimento previsto para esta etapa.';
+ G('finishedSteps').textContent=doneCount+' de '+n;
+ G('runStatus').textContent=paused?'PAUSADO':(c.st==='Aguardando autorização'?'AGUARDANDO AUTORIZAÇÃO':'EM EXECUÇÃO');
+ const timer=G('timerDisplay');if(timer)timer.textContent=clockOf(c.a);
+ const notice=G('executionNotice');
+ if(notice&&!paused)notice.textContent=r.resumed?`Caso retomado na etapa "${s.name}". Etapas anteriores foram marcadas como concluídas pela migração.`:'Registre as atividades e evidências relevantes durante a execução.';
+ let box=G('stageChecklist');
+ if(!box){box=document.createElement('div');box.id='stageChecklist';G('currentStepDesc').insertAdjacentElement('afterend',box)}
+ const checks=r.checks[s.id]||(r.checks[s.id]=(s.checklist||[]).map(()=>false));
+ const done=checks.filter(Boolean).length;
+ const blocked=s.approval&&!r.approved.includes(s.id);
+ const pending=REQUESTS.find(x=>x.caseId===c.id&&x.status==='pending'&&x.type==='authorization'&&x.stageId===s.id);
+ box.innerHTML=`<div class="field" style="margin-top:16px"><label>Checklist da etapa <span class="muted">(${done}/${checks.length})</span></label>${checks.length?checks.map((v,i)=>`<label class="check-row"><input type="checkbox" ${v?'checked':''} onchange="toggleStageCheck(${i},this.checked)"><span>${escapeHtml(s.checklist[i])}</span></label>`).join(''):'<p class="muted small">Esta etapa não possui checklist.</p>'}</div>${s.evidence?`<div class="field"><label>Evidência obrigatória</label><input class="control" type="file" onchange="markEvidence(this)"><p class="hint" id="evNote">${r.evidence[s.id]?'Evidência anexada: '+escapeHtml((r.evidence[s.id].name||'arquivo simulado')):'Anexe uma foto ou arquivo para liberar a conclusão.'}</p></div>`:''}${blocked?`<div class="notice" style="margin:14px 0"><b>Autorização necessária.</b> Esta etapa exige aprovação do gestor.${pending?' <b>Solicitação enviada.</b>':''}<div class="actions" style="border:0;padding-top:10px"><button class="btn btn-secondary btn-sm" ${pending?'disabled':''} onclick="requestApproval()">${pending?'Aguardando o gestor':'Solicitar autorização ao gestor'}</button></div></div>`:''}${(s.transitions||[]).length?`<div class="notice info" style="margin-top:10px"><b>Decisão de fluxo:</b> ao concluir esta etapa, o técnico escolhe um dos caminhos configurados.</div>`:''}`;
+ const btn=document.querySelector('#screen-execucao .btn-success');if(btn)btn.disabled=blocked;
+}
+startWorkflow=function(){
+ if(document.querySelectorAll('#checklistItems input:not(:checked)').length){toast('Conclua todos os itens obrigatórios.');return}
+ const c=activeCase(),r=runFor(c),w=wfFor(c);
+ /* Nova execução sempre começa na primeira etapa da versão fixada. */
+ r.started=true;r.stageIndex=0;r.visited=[];r.checks={};r.evidence={};r.approved=[];
+ r.requestId=null;r.lastTransition=null;r.resumed=false;
+ r.startedAt=new Date().toISOString();r.pausedMs=0;r.pausedAt=null;r.completedAt=null;
+ currentStep=0;c.st='Em execução';c.etapa=r.stages[0].name;c.agir='';c.a=0;c.prog=0;c.cy=0;
+ paused=false;pauseSeconds=0;
+ techAudit(c,'Checklist inicial concluído',G('checkNotes').value||'Todos os itens obrigatórios foram confirmados.',{type:'CHECKLIST_COMPLETED'});
+ techAudit(c,'Workflow iniciado',`${w.name} · versão ${r.version} fixada para este caso.`,{type:'WORKFLOW_STARTED',after:'v'+r.version});
+ renderSteps();go('execucao');
+}
+completeStep=function(){
+ if(paused){toast('Retome a execução antes de concluir a etapa.');return}
+ const c=activeCase(),r=runFor(c),s=r.stages[currentStep];if(!s)return;
+ const checks=r.checks[s.id]||[];
+ if((s.checklist||[]).length&&checks.filter(Boolean).length<(s.checklist||[]).length){toast('Conclua todos os itens do checklist da etapa.');return}
+ if(s.evidence&&!r.evidence[s.id]){toast('Anexe a evidência obrigatória desta etapa.');return}
+ if(s.approval&&!r.approved.includes(s.id)){toast('Esta etapa exige autorização do gestor.');return}
+ const transitions=(s.transitions||[]).filter(t=>t.target&&r.stages.some(x=>x.id===t.target));
+ if(transitions.length){
+  const body=`<p>Escolha o caminho a seguir após <b>${escapeHtml(s.name)}</b>.</p><div style="display:grid;gap:8px">${transitions.map(t=>`<button class="btn btn-secondary" style="text-align:left" onclick="applyStageCompletion('${t.id}')">${escapeHtml(t.when||'Continuar')} → <b>${escapeHtml((r.stages.find(x=>x.id===t.target)||{}).name||'')}</b></button>`).join('')}</div><div class="notice info small" style="margin-top:12px">O caminho escolhido será registrado no histórico e não altera a versão publicada.</div>`;
+  showModal('Decisão de fluxo',body,()=>false,'Fechar');
+  return;
+ }
+ applyStageCompletion(null);
+}
+function applyStageCompletion(transitionId){
+ const c=activeCase(),r=runFor(c),s=r.stages[currentStep];if(!s)return;
+ if(paused){toast('Retome a execução antes de concluir a etapa.');return}
+ const checks=r.checks[s.id]||[];
+ if((s.checklist||[]).length&&checks.filter(Boolean).length<(s.checklist||[]).length){toast('Conclua todos os itens do checklist da etapa.');return}
+ if(s.evidence&&!r.evidence[s.id]){toast('Anexe a evidência obrigatória desta etapa.');return}
+ if(s.approval&&!r.approved.includes(s.id)){toast('Esta etapa exige autorização do gestor.');return}
+ const note=G('stepNotes').value.trim();
+ let nextIndex=currentStep+1,transition=null;
+ if(transitionId){
+  transition=(s.transitions||[]).find(t=>t.id===transitionId);
+  if(transition){const ti=r.stages.findIndex(x=>x.id===transition.target);if(ti>=0)nextIndex=ti}
+ }
+ if(!r.visited.includes(s.id))r.visited.push(s.id);
+ r.lastTransition=transition?{from:s.id,to:transition.target,when:transition.when,at:new Date().toISOString()}:null;
+ const next=r.stages[nextIndex];
+ techAudit(c,'Etapa concluída',`${s.name}${note?' · '+note:''}${transition?' · Caminho: '+transition.when:''}`,{type:'STAGE_COMPLETED',before:s.name,after:next?next.name:'Em validação'});
+ if(transition)techAudit(c,'Transição de fluxo registrada',`${s.name} → ${next?next.name:transition.target} · ${transition.when}`,{type:'TRANSITION_TAKEN',before:s.name,after:next?next.name:transition.target});
+ r.stageIndex=nextIndex;currentStep=nextIndex;
+ closeModal();
+ if(nextIndex>=r.stages.length){
+  c.prog=100;c.st='Em validação';c.etapa='Concluído';G('stepNotes').value='';
+  syncCaseTimes(c);go('testes');toast('Workflow concluído. Realize os testes finais.');return;
+ }
+ c.prog=Math.round(r.visited.length/r.stages.length*100);c.etapa=r.stages[nextIndex].name;
+ G('stepNotes').value='';renderSteps();
+ toast(transition?`Caminho "${transition.when}" aplicado. Etapa ${c.etapa} liberada.`:'Etapa concluída. Próxima etapa liberada.');
+}
+function renderTestsDynamic(){
+ const c=activeCase(),r=runFor(c),w=wfFor(c),last=r.stages[r.stages.length-1];if(!last)return;
+ const set=(id,v)=>{const el=G(id);if(el)el.textContent=v};
+ set('testSubtitle',`Verifique o funcionamento do equipamento · ${w.name} v${r.version} · ${c.id}`);
+ set('testEq',c.eq);set('testCase',c.id);set('testStatus',c.st);
+ G('finishedSteps').textContent=r.stages.length+' de '+r.stages.length;
+ const box=G('testItems');if(!box)return;
+ box.innerHTML=(last.checklist||[]).map((t,i)=>`<label class="check-row"><input type="checkbox" onchange="void 0"><span>${escapeHtml(t)}</span></label>`).join('')||'<p class="muted small">Nenhum teste configurado na última etapa.</p>';
+}
+saveTests=function(){
+ const checks=[...document.querySelectorAll('#testItems input')],result=G('testResult').value;
+ if(checks.some(x=>!x.checked)){toast('Conclua todos os testes antes de registrar.');return}
+ if(!result){toast('Selecione o resultado geral.');return}
+ const c=activeCase();
+ testsApproved=result==='approved';
+ if(testsApproved){c.st='Em validação';techAudit(c,'Testes finais registrados','Todos os testes foram aprovados.',{type:'TESTS_RECORDED',after:'Aprovado'});go('solucao')}
+ else{c.st='Retrabalho';c.rework=true;techAudit(c,'Testes reprovados','Retorno à execução necessário.',{type:'REWORK_IDENTIFIED',after:'Retrabalho'});toast('Testes reprovados. Retorne à execução para corrigir.');go('execucao')}
+}
+saveSolution=function(){
+ const s=G('solutionText').value.trim(),p=G('procedureText').value.trim();
+ if(!s||!p){toast('Preencha solução aplicada e procedimentos realizados.');return}
+ const c=activeCase();
+ solutionSaved=true;
+ techAudit(c,'Solução registrada',s,{type:'SOLUTION_RECORDED'});
+ const cs=G('confirmSolution');if(cs)cs.textContent='Preenchida';
+ go('confirmacao');
+}
+finishCase=function(){
+ const c=activeCase();
+ if(!solutionSaved||!testsApproved){toast('Conclua os testes e registre a solução antes de finalizar.');return}
+ c.st='Concluído';c.closedAt=new Date().toISOString();c.cy=c.a+c.w;c.prog=100;c.etapa='Concluído';c.agir='';
+ techAudit(c,'Atendimento concluído',`${c.id} finalizado por Tech Silva.`,{type:'CASE_CLOSED',before:'Em validação',after:'Concluído'});
+ G('finishDate').textContent=new Date().toLocaleDateString('pt-BR');
+ G('finalPaused').textContent=G('pausedTime').textContent;
+ G('completedKpi').textContent=String(Number(G('completedKpi').textContent)+1);
+ renderDone();go('concluido');
+}
+cv=function(c){return c};
+function clockOf(minutes){const m=Math.max(0,Math.round(minutes||0));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+':00'}
+function createTestRun(wfId){
+ const w=wfById(wfId);if(!w)return;
+ if(!hasPublished(w)){toast('Publique uma versão antes de testar a execução.');return}
+ const stages=clone(publishedOf(w));
+ const seq=CASES.filter(c=>/^CASE-11/.test(c.id)).length+1;
+ const id='CASE-'+(1100+seq);
+ const c={id,wfId:w.id,wf:w.name,eq:'PC-'+String(1100+seq),resp:'Tech Silva',etapa:stages[0].name,prio:'Média',st:'Em execução',a:0,w:0,cy:0,sol:'Teste interno',prog:0,agir:'',log:[],created:new Date().toISOString(),deadline:new Date(Date.now()+(w.sla||24)*3600e3).toISOString(),complexity:2,desc:'Execução de teste da versão publicada do workflow.',rework:false};
+ CASES.unshift(c);
+ RUNS[id]={wfId:w.id,version:w.version,stages,stageIndex:0,started:true,resumed:false,startedAt:new Date().toISOString(),pausedMs:0,pausedAt:null,completedAt:null,checks:{},evidence:{},approved:[],visited:[],requestId:null,lastTransition:null};
+ ACTIVE_CASE_ID=id;PREVIEW_WF=null;
+ logCase(c,'Caso de teste aberto',`${w.name} v${w.version} · ${stages.length} etapas.`,{type:'CASE_CREATED',actor:'Ana Moreira',after:'Em execução'});
+ logCase(c,'Workflow iniciado',`Versão ${w.version} fixada para este caso de teste.`,{type:'WORKFLOW_STARTED',actor:'Tech Silva',after:'v'+w.version});
+ setRole('t');
+ currentStep=0;
+ go('execucao');
+ toast('Caso de teste '+id+' criado com a versão v'+w.version+'.');
+}
+function renderSolutionDynamic(){
+ const c=activeCase(),r=runFor(c),w=wfFor(c);
+ const set=(id,v)=>{const el=G(id);if(el)el.textContent=v};
+ set('solSubtitle',`Workflow: ${w.name} · v${r.version} · ${c.id}`);
+ set('solCase',c.id);set('solEq',c.eq);
+ const p=G('solProblem');if(p)p.value=c.desc||'';
+ set('solTests',testsApproved?'Testes finais aprovados.':'Testes finais pendentes.');
+ set('solActive',clockOf(c.a));set('solStages',r.stages.length+'/'+r.stages.length+' concluídas');
+}
+function renderConfirmation(){
+ const c=activeCase(),r=runFor(c),w=wfFor(c);
+ const set=(id,v)=>{const el=G(id);if(el)el.textContent=v};
+ set('confCase',c.id);set('confEq',c.eq);set('confTech',c.resp);set('confWf',`${w.name} · v${r.version}`);
+ set('confStages',r.stages.length+' concluídas');set('confTests',testsApproved?'Aprovados':'Pendentes');
+ const ul=G('confProcedures');if(ul)ul.innerHTML=r.stages.map(s=>`<li>${escapeHtml(s.name)}</li>`).join('');
+}
+function renderDone(){
+ const c=activeCase(),r=runFor(c),w=wfFor(c);
+ const set=(id,v)=>{const el=G(id);if(el)el.textContent=v};
+ set('doneSubtitle',`O atendimento ${c.id} foi finalizado e registrado com sucesso.`);
+ set('doneCase',c.id);set('doneEq',c.eq);set('doneResp',c.resp);set('doneActive',clockOf(c.a));
+}
+function renderPublishedWf(){
+ const box=G('publishedWf');if(!box)return;
+ const c=activeCase(),wf=PREVIEW_WF?wfById(PREVIEW_WF):wfFor(c);
+ if(!wf){box.innerHTML='<div class="empty">Workflow não encontrado.</div>';return}
+ const stages=publishedOf(wf),r=runFor(c);
+ box.innerHTML=`<div class="card-head"><div><h1>${escapeHtml(wf.name)}</h1><p class="subtitle" style="margin:5px 0 0">${PREVIEW_WF?'Pré-visualização da versão publicada':'Versão em execução no '+c.id} · v${PREVIEW_WF?wf.version:r.version} · ${escapeHtml(wf.owner)}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge b-green">Publicado</span><span class="badge b-blue">${stages.length} etapas</span></div></div>
+ ${PREVIEW_WF?`<div class="notice info">Pré-visualização somente leitura. O técnico executa exatamente esta definição após a publicação.<div class="actions" style="border:0;padding-top:10px"><button class="btn btn-secondary btn-sm" onclick="openBuilder('${wf.id}')">← Voltar ao construtor</button></div></div>`:`<div class="notice info">A versão foi fixada na abertura do caso. Alterações publicadas depois disso não mudam esta execução.<div class="actions" style="border:0;padding-top:10px"><button class="btn btn-primary btn-sm" onclick="go('execucao')">Continuar execução →</button></div></div>`}
+ <div class="grid two">${stages.map((s,i)=>`<div class="card"><div class="card-head" style="margin-bottom:8px"><h2 style="font-size:15px">${i+1}. ${escapeHtml(s.name)}</h2><div style="display:flex;gap:5px;flex-wrap:wrap">${stageBadges(s)}</div></div><p class="muted small">${escapeHtml(s.desc||'')}</p><ul class="info-list"><li><span>Equipe</span><b>${escapeHtml(s.team)}</b></li><li><span>SLA</span><b>${s.sla}h</b></li><li><span>Checklist</span><b>${(s.checklist||[]).length} itens</b></li></ul>${(s.checklist||[]).length?`<ul class="muted small" style="margin:8px 0 0;padding-left:18px;line-height:1.8">${s.checklist.map(x=>`<li>${escapeHtml(x)}</li>`).join('')}</ul>`:''}</div>`).join('')}</div>`;
+}
+const _goV3=go;
+go=function(n){
+ _goV3(n);
+ if(n==='execucao'){syncRunSteps();renderSteps()}
+ if(n==='testes')renderTestsDynamic();
+ if(n==='solucao')renderSolutionDynamic();
+ if(n==='confirmacao')renderConfirmation();
+ if(n==='concluido')renderDone();
+ if(n==='historico')renderEvents();
+ if(n==='wf-published')renderPublishedWf();
+ if(n==='g-fluxos')renderWfLibrary();
+ if(n==='g-builder')renderBuilder();
+ if(n==='g-dash')renderDash();
+ if(n==='g-casos')renderCasos();
+}
+
+/* ================= V3: dashboard gerencial calculado ================= */
+function dashCutoff(p){const d=new Date();d.setHours(0,0,0,0);if(p==='7')d.setDate(d.getDate()-7);else if(p==='30')d.setDate(d.getDate()-30);else if(p==='90')d.setDate(d.getDate()-90);return d}
+function teamOf(name){const t=TEAM.find(x=>x[0]===name);return t?t[1]:'—'}
+function dashFiltered(){
+ const p=G('dashPeriod')?G('dashPeriod').value:'30',team=G('dashTeam')?G('dashTeam').value:'',wf=G('dashWf')?G('dashWf').value:'';
+ const cut=dashCutoff(p);
+ return CASES.filter(c=>{
+  if(wf&&c.wfId!==wf)return false;
+  if(team&&teamOf(c.resp)!==team)return false;
+  if(p==='all')return true;
+  return new Date(c.created)>=cut||(c.closedAt&&new Date(c.closedAt)>=cut);
+ });
+}
+function weeklyChart(cs){
+ const weeks=[],end=new Date();end.setHours(0,0,0,0);end.setDate(end.getDate()+1);
+ for(let i=5;i>=0;i--){
+  const start=new Date(end.getTime()-(i+1)*7*864e5),stop=new Date(end.getTime()-i*7*864e5);
+  weeks.push({start,entries:cs.filter(c=>{const d=new Date(c.created);return d>=start&&d<stop}).length,done:cs.filter(c=>c.closedAt&&new Date(c.closedAt)>=start&&new Date(c.closedAt)<stop).length});
+ }
+ const max=Math.max(1,...weeks.flatMap(w=>[w.entries,w.done]));
+ const bars=weeks.map((w,i)=>{
+  const x=18+i*56,h1=Math.round(w.entries/max*95),h2=Math.round(w.done/max*95);
+  return `<rect x="${x}" y="${130-h1}" width="20" height="${h1}" rx="3" fill="var(--primary)"/><rect x="${x+24}" y="${130-h2}" width="20" height="${h2}" rx="3" fill="var(--success)"/><text x="${x+22}" y="146" font-size="9" text-anchor="middle" fill="#6B778C">${w.start.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</text>`;
+ }).join('');
+ return `<svg viewBox="0 0 360 155" width="100%"><line x1="0" y1="130" x2="360" y2="130" stroke="#DFE1E6"/>${bars}</svg><div class="lg"><span><i style="background:var(--primary)"></i>Entradas</span><span><i style="background:var(--success)"></i>Conclusões</span></div>`;
+}
+renderDash=function(){
+ const p=G('dashPeriod')?G('dashPeriod').value:'30',team=G('dashTeam')?G('dashTeam').value:'',wf=G('dashWf')?G('dashWf').value:'';
+ const cs=dashFiltered();
+ const open=cs.filter(c=>c.st!=='Concluído'),exec=cs.filter(c=>['Em execução','Pausado','Em validação'].includes(c.st)),awaiting=cs.filter(isExc),late=cs.filter(isLate),done=cs.filter(c=>c.st==='Concluído');
+ const rework=cs.filter(c=>c.rework||c.st==='Retrabalho');
+ const members=TEAM.filter(t=>!team||t[1]===team);
+ const load=open.reduce((s,c)=>s+(c.complexity||1),0),cap=members.length*8;
+ const occ=cap?Math.min(100,Math.round(load/cap*100)):0;
+ const groups=[
+  {label:'Concluídos',color:'var(--success)',test:c=>c.st==='Concluído'},
+  {label:'Em execução',color:'var(--primary)',test:c=>['Em execução','Pausado','Em validação'].includes(c.st)},
+  {label:'Atrasados',color:'var(--danger)',test:c=>c.st!=='Concluído'&&isLate(c)},
+  {label:'Aguardando ação',color:'var(--warning)',test:c=>isExc(c)||c.st==='Aguardando execução'}
+ ];
+ const used=new Set(),dist=groups.map(g=>{const arr=cs.filter(c=>!used.has(c.id)&&g.test(c));arr.forEach(c=>used.add(c.id));return {...g,n:arr.length,pct:cs.length?Math.round(arr.length/cs.length*100):0}});
+ const by={};open.forEach(c=>{(by[c.st]=by[c.st]||[]).push(c.w)});
+ const bottlenecks=Object.entries(by).map(([k,v])=>({k,n:v.length,avg:Math.round(v.reduce((a,b)=>a+b,0)/v.length)})).sort((a,b)=>b.avg-a.avg).slice(0,5);
+ const maxB=Math.max(1,...bottlenecks.map(b=>b.avg));
+ const alerts=[...awaiting].sort((a,b)=>b.w-a.w).slice(0,5);
+ const run=runFor(activeCase()),activeWf=wfFor(activeCase());
+ const wr=WF_DEFS.map(w=>{const arr=cs.filter(c=>c.wfId===w.id),cl=arr.filter(c=>c.st==='Concluído'),ok=cl.filter(c=>new Date(c.closedAt)<=new Date(c.deadline)).length;return {w,n:arr.length,cycle:cl.length?fm(avg(cl.map(c=>c.cy))):'—',sla:cl.length?pct(ok,cl.length):'—',rework:arr.length?pct(arr.filter(c=>c.rework||c.st==='Retrabalho').length,arr.length):'—'}});
+ G('screen-g-dash').innerHTML=`<div class="card-head"><div><h1>Gestão operacional</h1><p class="subtitle" style="margin:5px 0 0">Indicadores calculados a partir dos casos e eventos da operação.</p></div><span class="badge b-blue">atualizado agora</span></div>
+ <div class="filters"><select class="control" style="max-width:170px" id="dashPeriod" onchange="renderDash()"><option value="7"${p==='7'?' selected':''}>Últimos 7 dias</option><option value="30"${p==='30'?' selected':''}>Últimos 30 dias</option><option value="90"${p==='90'?' selected':''}>Últimos 90 dias</option><option value="all"${p==='all'?' selected':''}>Todo o período</option></select><select class="control" style="max-width:170px" id="dashTeam" onchange="renderDash()"><option value="">Todas as equipes</option>${['Suporte N1','Suporte N2','Infraestrutura'].map(t=>`<option${team===t?' selected':''}>${t}</option>`).join('')}</select><select class="control" style="max-width:250px" id="dashWf" onchange="renderDash()"><option value="">Todos os workflows</option>${WF_DEFS.map(w=>`<option value="${w.id}"${wf===w.id?' selected':''}>${escapeHtml(w.name)}</option>`).join('')}</select><span class="muted small right" id="dashCount">${cs.length} de ${CASES.length} casos no recorte</span></div>
+ <div class="notice info"><b>Integração técnico–gestor:</b> ${activeCase().id} está em <b>${escapeHtml(activeCase().etapa)}</b> · ${activeCase().prog}% · workflow ${escapeHtml(activeWf.name)} v${run.version}. O que o técnico executa atualiza este painel.</div>
+ <div class="grid kpis">${kpi('Casos abertos','☷',open.length,'Casos no recorte selecionado')}${kpi('Tarefas em execução','◷',exec.length,'Em andamento agora','primary')}${kpi('Aguardando ação','⏸',awaiting.length,'Dependem de outra pessoa ou equipe','warning')}${kpi('Atrasados','!',late.length,'Prazo vencido','danger')}</div>
+ <div class="grid kpis" style="margin:0 0 22px">${kpi('Taxa de conclusão','✓',pct(done.length,cs.length),`${done.length} concluídos no recorte`,'success')}${kpi('Tempo médio de ciclo','◔',done.length?fm(avg(done.map(c=>c.cy))):'—','Início ao fim do caso')}${kpi('Retrabalho','↺',pct(rework.length,cs.length),`${rework.length} casos com retrabalho`)}${kpi('Ocupação da equipe','◉',occ+'%','Carga ponderada por complexidade')}</div>
+ <div class="grid two"><div class="card"><h2>Entradas e conclusões por semana</h2>${weeklyChart(cs)}</div><div class="card"><h2>Distribuição dos casos por status</h2><div class="stack">${dist.map(g=>`<span style="width:${g.pct}%;background:${g.color}"></span>`).join('')}</div><div class="lg">${dist.map(g=>`<span><i style="background:${g.color}"></i>${g.label} ${g.pct}% (${g.n})</span>`).join('')}</div><p class="muted small" style="margin-top:18px">Cada caso pode gerar várias tarefas; o estado do caso não substitui o estado individual de cada tarefa.</p></div></div>
+ <div class="grid two"><div class="card"><h2>Comparação entre workflows</h2><div class="table-wrap"><table style="min-width:0"><thead><tr><th>Workflow</th><th>Casos</th><th>Ciclo</th><th>SLA</th><th>Retrab.</th></tr></thead><tbody>${wr.map(x=>`<tr><td><b>${escapeHtml(x.w.name)}</b><br><span class="muted">v${x.w.version}</span></td><td>${x.n}</td><td>${x.cycle}</td><td>${x.sla}</td><td>${x.rework}</td></tr>`).join('')}</tbody></table></div></div><div class="card"><h2>Gargalos por status</h2><p class="muted small" style="margin-top:-8px">Tempo médio de espera acumulado</p>${bottlenecks.length?bottlenecks.map(b=>`<div class="hbar"><span>${escapeHtml(b.k)}</span><div class="progress"><span style="width:${Math.round(b.avg/maxB*100)}%;background:${b.avg>1440?'var(--danger)':b.avg>480?'var(--warning)':'var(--primary)'}"></span></div><b>${fm(b.avg)}</b></div>`).join(''):'<div class="empty">Nenhuma espera registrada no recorte.</div>'}</div></div>
+ <div class="card"><div class="card-head"><h2>Alertas operacionais</h2><button class="btn btn-secondary btn-sm" onclick="go('g-casos');G('mex').checked=true;renderCasos()">Ver exceções →</button></div>${alerts.length?alerts.map(c=>`<div class="al"><div><b>${c.id}</b> · ${escapeHtml(c.wf)}<br><span class="muted">${c.st} · depende de ${escapeHtml(c.agir||'—')} · parado há ${fm(c.w)}</span></div><div style="display:flex;gap:8px;align-items:center"><span class="badge ${pcls(c.prio)}">${c.prio}</span><button class="btn btn-secondary btn-sm" onclick="openCase('${c.id}')">Abrir</button></div></div>`).join(''):'<div class="empty">Nenhum alerta no recorte selecionado.</div>'}</div>
+ <p class="muted small">Indicadores derivados de ${cs.length} casos e ${EVENTS_TOTAL()} eventos. Filtros de período, equipe e workflow recalculam todos os blocos.</p>`;
+}
+function EVENTS_TOTAL(){return events.length+CASES.reduce((s,c)=>s+(c.log?c.log.length:0),0)}
+
+/* ================= V3: tabela avançada, filtros salvos e auditoria ================= */
+const MT={sortKey:'w',sortDir:-1,page:1,size:5,sel:new Set(),quick:'',pageIds:[]};
+const FILTER_KEY='opintel.filters.v1';
+const BUILTIN_FILTERS=[
+ {id:'critical',name:'Casos críticos',prio:'Alta',quick:'critical'},
+ {id:'stalled',name:'Parados há mais de 24h',quick:'stalled'},
+ {id:'auth',name:'Aguardando autorização',status:'Aguardando autorização'},
+ {id:'sla',name:'Risco de SLA',quick:'sla'}
+];
+let SAVED_FILTERS=(()=>{try{const r=JSON.parse(localStorage.getItem(FILTER_KEY)||'[]');return Array.isArray(r)?r:[]}catch(e){return[]}})();
+function persistFilters(){try{localStorage.setItem(FILTER_KEY,JSON.stringify(SAVED_FILTERS))}catch(e){}}
+function renderFilterOptions(){
+ const s=G('savedFilter');if(!s)return;
+ s.innerHTML='<option value="">Filtros salvos…</option>'+BUILTIN_FILTERS.map(f=>`<option value="${f.id}">${f.name}</option>`).join('')+SAVED_FILTERS.map(f=>`<option value="${f.id}">${escapeHtml(f.name)}</option>`).join('');
+}
+function renderWfFilter(){
+ const s=G('mw');if(!s)return;
+ const cur=s.value;
+ s.innerHTML='<option value="">Todos os workflows</option>'+WF_DEFS.map(w=>`<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('');
+ if(cur)s.value=cur;
+}
+function applySavedFilter(id){
+ if(!id)return;
+ const f=[...BUILTIN_FILTERS,...SAVED_FILTERS].find(x=>x.id===id);if(!f)return;
+ let wf=f.wf||'';
+ if(wf&&!WF_DEFS.some(w=>w.id===wf)){const byName=WF_DEFS.find(w=>w.name===wf);if(byName)wf=byName.id}
+ G('mq').value=f.q||'';G('mst').value=f.status||'';G('mp').value=f.prio||'';G('mw').value=wf;G('mex').checked=!!f.exc;
+ MT.quick=f.quick||'';MT.page=1;renderCasos();
+}
+function saveCurrentFilter(){
+ showModal('Salvar filtro',`<div class="field"><label>Nome do filtro *</label><input class="control" id="sfName" placeholder="Ex.: Casos críticos da minha equipe"></div><p class="muted small">Serão salvos busca, status, prioridade, workflow, exceções e o filtro rápido ativo.</p>`,()=>{
+  const name=G('sfName').value.trim();if(!name){toast('Informe um nome.');return false}
+  SAVED_FILTERS.push({id:uid('f'),name,q:G('mq').value,status:G('mst').value,prio:G('mp').value,wf:G('mw').value,exc:G('mex').checked,quick:MT.quick});
+  persistFilters();renderFilterOptions();toast('Filtro salvo neste navegador.');
+ },'Salvar filtro');
+}
+function mtSort(k){if(MT.sortKey===k)MT.sortDir*=-1;else{MT.sortKey=k;MT.sortDir=1}MT.page=1;renderCasos()}
+function thSort(label,k){const on=MT.sortKey===k;return `<th style="cursor:pointer;white-space:nowrap" onclick="mtSort('${k}')">${label} <span class="muted">${on?(MT.sortDir>0?'↑':'↓'):'↕'}</span></th>`}
+function toggleSel(id,v){if(v)MT.sel.add(id);else MT.sel.delete(id);updateBulkBar();document.querySelectorAll('#mgBody tr').forEach(r=>{if(r.dataset.id===id)r.classList.toggle('sel-row',v)})}
+function togglePageSel(v){MT.pageIds.forEach(id=>{if(v)MT.sel.add(id);else MT.sel.delete(id)});renderCasos()}
+function updateBulkBar(){
+ const b=G('bulkBar');if(!b)return;
+ const n=MT.sel.size;b.classList.toggle('show',n>0);
+ b.innerHTML=n?`<b>${n} caso(s) selecionado(s)</b><button class="btn btn-secondary btn-sm" onclick="bulkAction('reatribuir')">Reatribuir</button><button class="btn btn-secondary btn-sm" onclick="bulkAction('escalar')">Escalar</button><button class="btn btn-secondary btn-sm" onclick="bulkAction('autorizar')">Autorizar etapa</button><button class="btn btn-ghost btn-sm right" onclick="MT.sel.clear();renderCasos()">Limpar seleção</button>`:'';
+}
+function renderCasos(){
+ if(!G('mgBody'))return;
+ const q=(G('mq')?G('mq').value:'').toLowerCase(),st=G('mst')?G('mst').value:'',pr=G('mp')?G('mp').value:'',wf=G('mw')?G('mw').value:'',exc=G('mex')&&G('mex').checked;
+ let rows=CASES.filter(c=>{
+  if((c.id+c.eq+c.resp+c.sol).toLowerCase().indexOf(q)<0)return false;
+  if(st&&c.st!==st)return false;
+  if(pr&&c.prio!==pr)return false;
+  if(wf&&c.wfId!==wf)return false;
+  if(exc&&!isExc(c))return false;
+  if(MT.quick==='critical'&&(c.st==='Concluído'||c.prio!=='Alta'))return false;
+  if(MT.quick==='stalled'&&(c.st==='Concluído'||c.w<=1440))return false;
+  if(MT.quick==='sla'&&(c.st==='Concluído'||(new Date(c.deadline)-new Date())>864e5))return false;
+  return true;
+ });
+ const order={Alta:3,'Média':2,Baixa:1},key=MT.sortKey,dir=MT.sortDir;
+ rows.sort((a,b)=>{
+  let x=key==='prio'?order[a.prio]:a[key],y=key==='prio'?order[b.prio]:b[key];
+  if(typeof x==='string')x=x.toLowerCase();if(typeof y==='string')y=y.toLowerCase();
+  return x<y?-1*dir:x>y?1*dir:0;
+ });
+ const pages=Math.max(1,Math.ceil(rows.length/MT.size));if(MT.page>pages)MT.page=pages;
+ const start=(MT.page-1)*MT.size,pageRows=rows.slice(start,start+MT.size);MT.pageIds=pageRows.map(c=>c.id);
+ G('mgBody').innerHTML=pageRows.map(c=>`<tr class="${MT.sel.has(c.id)?'sel-row':''}" data-id="${c.id}"><td><input type="checkbox" ${MT.sel.has(c.id)?'checked':''} onclick="event.stopPropagation()" onchange="toggleSel('${c.id}',this.checked)"></td><td style="cursor:pointer;white-space:nowrap" onclick="openCase('${c.id}')"><b>${c.id}</b><br><span class="muted">${c.eq}</span></td><td>${escapeHtml(c.wf)}</td><td>${escapeHtml(c.resp)}</td><td>${escapeHtml(c.etapa)}</td><td><span class="badge ${pcls(c.prio)}">${c.prio}</span></td><td><span class="badge ${bcls(c.st)}">${c.st}</span></td><td>${fm(c.a)}</td><td${c.w>1440?' style="color:var(--danger);font-weight:700"':''}>${fm(c.w)}</td><td>${fm(c.cy)}</td><td>${escapeHtml(c.agir||'—')}</td></tr>`).join('')||'<tr><td colspan="11" class="muted">Nenhum caso encontrado.</td></tr>';
+ G('mgCount').textContent=rows.length+' de '+CASES.length+' casos';
+ G('mgPager').innerHTML=`<div class="pager"><span>${rows.length} caso(s) · página ${MT.page} de ${pages} · ordenado por ${MT.sortKey} ${MT.sortDir>0?'↑':'↓'}</span><div class="controls"><select class="control" style="width:auto;padding:5px 8px" onchange="MT.size=+this.value;MT.page=1;renderCasos()"><option value="5"${MT.size===5?' selected':''}>5 por página</option><option value="10"${MT.size===10?' selected':''}>10 por página</option><option value="20"${MT.size===20?' selected':''}>20 por página</option></select><button ${MT.page<=1?'disabled':''} onclick="MT.page--;renderCasos()">‹ Anterior</button><button ${MT.page>=pages?'disabled':''} onclick="MT.page++;renderCasos()">Próxima ›</button></div></div>`;
+ const all=G('selAll');if(all)all.checked=pageRows.length>0&&pageRows.every(c=>MT.sel.has(c.id));
+ updateBulkBar();
+}
+function bulkAction(type){
+ if(!MT.sel.size){toast('Selecione ao menos um caso.');return}
+ const ids=[...MT.sel];
+ let body='';
+ if(type==='reatribuir')body=`<div class="field"><label>Novo responsável *</label><select class="control" id="mgV">${TEAM.map(t=>`<option>${t[0]}</option>`).join('')}</select></div>`;
+ body+=`<div class="field"><label>Justificativa *</label><textarea class="control" id="mgJ" placeholder="Explique o motivo desta ação em lote..."></textarea></div><div class="notice info small">${ids.length} caso(s) serão alterados. Cada um receberá um evento auditável individual.</div>`;
+ const titles={reatribuir:'Reatribuir em lote',escalar:'Escalar em lote',autorizar:'Autorizar etapas em lote'};
+ showModal(titles[type],body,()=>{
+  const j=G('mgJ').value.trim(),v=G('mgV')?G('mgV').value:'';if(!j){toast('Informe a justificativa.');return false}
+  let changed=0;
+  ids.forEach(id=>{
+   const c=CASES.find(x=>x.id===id);if(!c)return;
+   if(type==='reatribuir'){const before=c.resp;c.resp=v;audit(c,'Reatribuição (lote)',`${before} → ${v}`,{type:'TASK_ASSIGNED',before,after:v,justification:j});changed++}
+   if(type==='escalar'){const before=c.prio;c.prio='Alta';c.agir='Gestão operacional';audit(c,'Caso escalado (lote)','Prioridade elevada e caso sob acompanhamento da gestão.',{type:'CASE_ESCALATED',before,after:'Alta',justification:j});changed++}
+   if(type==='autorizar'){if(c.st!=='Aguardando autorização')return;const r=runFor(c),s=r.stages[r.stageIndex];if(s&&s.approval&&!r.approved.includes(s.id))r.approved.push(s.id);c.st='Em execução';c.agir='';audit(c,'Autorização concedida (lote)',`Etapa ${s?s.name:'atual'} liberada.`,{type:'APPROVAL_DECIDED',before:'Aguardando autorização',after:'Em execução',justification:j});changed++}
+  });
+  MT.sel.clear();renderCasos();toast(changed+' caso(s) atualizado(s) e auditado(s).');
+ },'Aplicar');
+}
+function audit(c,title,desc,meta={}){
+ meta.actor=meta.actor||'Ana Moreira';
+ if(c.id==='CASE-1045')addEvent(title,desc,meta);else logCase(c,title,desc,meta);
+}
+function eventsOf(c){
+ const arr=c.id==='CASE-1045'?events:(c.log||[]);
+ return [...arr].sort((a,b)=>new Date(b.at||0)-new Date(a.at||0));
+}
+renderCaso=function(){
+ const c=CASES.find(x=>x.id===MG.sel);if(!c){go('g-casos');return}
+ const wf=wfFor(c),r=runFor(c),evs=eventsOf(c);
+ const ver=r&&r.wfId===c.wfId?r.version:c.wfVersion||wf.version;
+ const tl=evs.map(e=>`<div class="event"><div class="evt-meta"><span class="evt-type">${escapeHtml(e.type||'EVENT')}</span><b>${escapeHtml(e.title)}</b></div><p>${escapeHtml(e.desc||'')}</p>${(e.before||e.after)?`<p class="small"><span class="muted">Estado:</span> ${escapeHtml(e.before||'—')} → ${escapeHtml(e.after||'—')}</p>`:''}${e.justification?`<p class="small"><span class="muted">Justificativa:</span> ${escapeHtml(e.justification)}</p>`:''}<p class="small">${escapeHtml(e.actor||'Sistema')} · ${escapeHtml(e.time||dateTimeBR(e.at))}</p></div>`).join('')||'<div class="empty">Nenhum evento registrado.</div>';
+ G('screen-g-caso').innerHTML=`<div class="card-head"><div><h1>${escapeHtml(c.wf)}</h1><p class="subtitle" style="margin:5px 0 0">${c.id} · ${c.eq} · Solicitante: ${escapeHtml(c.sol)}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge ${pcls(c.prio)}">Prioridade ${c.prio}</span><span class="badge ${bcls(c.st)}">${c.st}</span>${isLate(c)?'<span class="badge b-red">SLA vencido</span>':''}</div></div>
+ <div class="card"><h2>Resumo do caso</h2><div class="grid meta-grid"><div class="meta"><label>Workflow</label><strong>${escapeHtml(wf.name)} · v${ver}</strong></div><div class="meta"><label>Responsável atual</label><strong>${escapeHtml(c.resp)}</strong></div><div class="meta"><label>Etapa atual</label><strong>${escapeHtml(c.etapa)}</strong></div><div class="meta"><label>Depende de</label><strong>${escapeHtml(c.agir||'Ninguém')}</strong></div></div><div class="actions" style="border:0;padding-top:10px;margin-top:6px"><button class="btn btn-secondary btn-sm" onclick="openBuilder('${wf.id}')">⑂ Ver workflow e versão</button><span class="muted small">Versão fixada na abertura do caso; novas publicações não reescrevem esta execução.</span></div></div>
+ <div class="grid" style="grid-template-columns:1.6fr 1fr;align-items:start"><div><div class="card"><h2>Execução atual</h2><div style="display:flex;justify-content:space-between;margin-bottom:6px"><b>${escapeHtml(c.etapa)}</b><b>${c.prog}%</b></div><div class="progress"><span style="width:${c.prog}%"></span></div><div class="grid three" style="margin-top:16px"><div class="meta"><label>Tempo de trabalho</label><strong>${fm(c.a)}</strong></div><div class="meta"><label>Tempo de espera</label><strong>${fm(c.w)}</strong></div><div class="meta"><label>Tempo de ciclo</label><strong>${fm(c.cy)}</strong></div></div><p class="muted small" style="margin:12px 0 0">A espera por outra pessoa, equipe ou recurso não é atribuída ao técnico.</p></div>
+ <div class="card"><div class="card-head"><h2>Histórico do caso</h2><span class="badge b-blue">${evs.length} eventos</span></div><div class="timeline">${tl}</div></div></div>
+ <div class="card"><h2>Ações gerenciais</h2><div style="display:grid;gap:8px"><button class="btn btn-secondary" onclick="mgrAct('reatribuir','${c.id}')">Reatribuir</button><button class="btn btn-secondary" onclick="mgrAct('prioridade','${c.id}')">Alterar prioridade</button><button class="btn btn-secondary" onclick="mgrAct('autorizar','${c.id}')">Autorizar etapa</button><button class="btn btn-secondary" onclick="mgrAct('esclarecer','${c.id}')">Solicitar esclarecimento</button><button class="btn btn-secondary" onclick="mgrAct('escalar','${c.id}')">Escalar caso</button></div><div class="notice info small" style="margin-bottom:0">Toda ação exige justificativa e gera um evento com ator, estado anterior, estado posterior e data/hora.</div></div></div>
+ <div class="actions" style="border:0">
+  <button class="btn btn-secondary" onclick="openCaseExecution('${c.id}')">Abrir execução →</button>
+  <button class="btn btn-secondary" onclick="go('g-casos')">← Voltar aos atendimentos</button>
+ </div>`;
+}
+mgrAct=function(t,id){
+ const c=CASES.find(x=>x.id===id);if(!c)return;
+ const T={reatribuir:'Reatribuir caso',prioridade:'Alterar prioridade',autorizar:'Autorizar etapa',esclarecer:'Solicitar esclarecimento',escalar:'Escalar caso'}[t];
+ if(t==='autorizar'&&c.st!=='Aguardando autorização'){toast('Este caso não está aguardando autorização no momento.');return}
+ let f='';
+ if(t==='reatribuir')f=`<div class="field"><label>Novo responsável *</label><select class="control" id="mgV">${TEAM.map(m=>`<option${m[0]===c.resp?' disabled':''}>${m[0]}</option>`).join('')}</select></div>`;
+ if(t==='prioridade')f=`<div class="field"><label>Nova prioridade *</label><select class="control" id="mgV"><option${c.prio==='Alta'?' selected':''}>Alta</option><option${c.prio==='Média'?' selected':''}>Média</option><option${c.prio==='Baixa'?' selected':''}>Baixa</option></select></div>`;
+ if(t==='escalar')f=`<div class="notice small">O caso será marcado como prioridade alta e ficará sob acompanhamento da gestão.</div>`;
+ if(t==='autorizar'){const r=runFor(c),s=r.stages[r.stageIndex];f=`<div class="notice info small">Etapa atual: <b>${s?escapeHtml(s.name):'—'}</b>. A liberação permite que o técnico avance no workflow.</div>`}
+ showModal(T,`<p class="muted small">${c.id} · ${c.eq} · ${escapeHtml(c.wf)}</p>${f}<div class="field"><label>Justificativa *</label><textarea class="control" id="mgJ" placeholder="Explique o motivo desta ação..."></textarea></div><div class="notice info small">Evento auditável registrado em nome de Ana Moreira (gestora).</div>`,()=>{
+  const j=G('mgJ').value.trim(),v=G('mgV')?G('mgV').value:'';if(!j){toast('Informe a justificativa.');return false}
+  if(t==='autorizar'){const r=runFor(c),s=r.stages[r.stageIndex];if(s&&s.approval&&!r.approved.includes(s.id))r.approved.push(s.id);c.st='Em execução';c.agir='';audit(c,'Autorização concedida',`Etapa ${s?s.name:'atual'} liberada para execução.`,{type:'APPROVAL_DECIDED',before:'Aguardando autorização',after:'Em execução',justification:j})}
+  if(t==='reatribuir'){const before=c.resp;c.resp=v;audit(c,'Caso reatribuído',`${before} → ${v}`,{type:'TASK_ASSIGNED',before,after:v,justification:j})}
+  if(t==='prioridade'){const before=c.prio;c.prio=v;audit(c,'Prioridade alterada',`${before} → ${v}`,{type:'PRIORITY_CHANGED',before,after:v,justification:j})}
+  if(t==='esclarecer'){const before=c.st;c.st='Aguardando usuário';c.agir='Solicitante';audit(c,'Esclarecimento solicitado','Caso aguardando resposta do solicitante.',{type:'INFORMATION_REQUESTED',before,after:'Aguardando usuário',justification:j})}
+  if(t==='escalar'){const before=c.prio;c.prio='Alta';c.agir='Gestão operacional';audit(c,'Caso escalado','Caso sob acompanhamento da gestão operacional.',{type:'CASE_ESCALATED',before,after:'Alta',justification:j})}
+  renderCaso();toast('Ação registrada e auditada.');
+ },'Confirmar ação');
+}
+
+/* ================= V3: equipe com indicadores derivados e inicialização ================= */
+renderEquipe=function(){
+ if(!G('tmGrid'))return;
+ G('tmGrid').innerHTML=TEAM.map(t=>{
+  const cs=CASES.filter(c=>c.resp===t[0]),open=cs.filter(c=>c.st!=='Concluído'),active=cs.filter(c=>['Em execução','Pausado'].includes(c.st)),done=cs.filter(c=>c.st==='Concluído');
+  const load=open.reduce((s,c)=>s+(c.complexity||1),0),occ=Math.min(100,Math.round(load/8*100));
+  const rework=cs.filter(c=>c.rework||c.st==='Retrabalho').length;
+  const aw=avg(cs.filter(c=>c.a>0).map(c=>c.a)),ww=avg(cs.filter(c=>c.w>0).map(c=>c.w)),cx=avg(cs.map(c=>c.complexity||1));
+  return `<div class="card tcard${t[0]===MG.team?' sel':''}" onclick="MG.team='${t[0]}';renderEquipe()"><div style="display:flex;gap:10px;align-items:center;margin-bottom:12px"><div class="avatar">${t[0].split(' ').map(x=>x[0]).join('')}</div><div><b>${t[0]}</b><br><span class="muted small">${t[1]}</span></div></div><div style="display:flex;justify-content:space-between" class="small"><span>Ocupação estimada</span><b>${occ}%</b></div><div class="progress"><span style="width:${occ}%;background:${occ>90?'var(--danger)':occ>75?'var(--warning)':'var(--success)'}"></span></div><ul class="info-list" style="margin-top:8px"><li><span>Atribuídas / em andamento</span><b>${open.length} / ${active.length}</b></li><li><span>Concluídas</span><b>${done.length}</b></li><li><span>Tempo médio de execução</span><b>${aw?fm(aw):'—'}</b></li><li><span>Tempo médio de espera</span><b>${ww?fm(ww):'—'}</b></li><li><span>Retrabalho</span><b>${pct(rework,cs.length)}</b></li><li><span>Complexidade média</span><b>${cx.toFixed(1)}/5</b></li></ul></div>`;
+ }).join('');
+ const t=TEAM.find(x=>x[0]===MG.team)||TEAM[0],cs=CASES.filter(c=>c.resp===t[0]),open=cs.filter(c=>c.st!=='Concluído');
+ const load=open.reduce((s,c)=>s+(c.complexity||1),0),occ=Math.min(100,Math.round(load/8*100));
+ const aw=avg(cs.filter(c=>c.a>0).map(c=>c.a)),ww=avg(cs.filter(c=>c.w>0).map(c=>c.w)),rework=cs.filter(c=>c.rework||c.st==='Retrabalho').length;
+ const notes=[];
+ if(occ>85)notes.push('Ocupação acima de 85% da capacidade estimada. Avalie redistribuir parte da carga considerando competência e complexidade.');
+ if(ww>aw*.8)notes.push('O tempo de espera é próximo ao de execução. Investigue dependências externas antes de avaliar o desempenho individual.');
+ if(rework/Math.max(1,cs.length)>.1)notes.push('Retrabalho acima de 10% no período. Verifique qualidade da execução e clareza dos checklists.');
+ if(!notes.length)notes.push('Carga e tempos dentro do esperado para a complexidade dos casos atribuídos.');
+ G('tmDetail').innerHTML=`<div class="card-head"><div><h2>${t[0]} · casos sob responsabilidade</h2><span class="muted small">Workflows mais executados: ${t[10]}</span></div><span class="badge ${occ>85?'b-red':'b-green'}">${occ}% de ocupação estimada</span></div>${notes.map(x=>`<div class="notice small" style="margin-top:0">${x}</div>`).join('')}<div class="table-wrap"><table style="min-width:0"><thead><tr><th>Caso</th><th>Etapa</th><th>Status</th><th>Espera</th><th>Complexidade</th><th></th></tr></thead><tbody>${cs.map(c=>`<tr><td><b>${c.id}</b><br><span class="muted">${escapeHtml(c.wf)}</span></td><td>${escapeHtml(c.etapa)}</td><td><span class="badge ${bcls(c.st)}">${c.st}</span></td><td>${fm(c.w)}</td><td>${c.complexity||1}/5</td><td style="white-space:nowrap"><button class="btn btn-secondary btn-sm" onclick="openCase('${c.id}')">Abrir</button> <button class="btn btn-secondary btn-sm" onclick="MG.sel='${c.id}';mgrAct('reatribuir','${c.id}')">Reatribuir</button></td></tr>`).join('')||'<tr><td colspan="6" class="muted">Nenhum caso atribuído.</td></tr>'}</tbody></table></div><p class="muted small" style="margin-top:12px">A ocupação é uma estimativa demonstrativa: soma da complexidade dos casos abertos ÷ capacidade de referência (8 pontos por colaborador). Não é um ranking de produtividade.</p>`;
+}
+renderEvents=function(){
+ const box=G('eventTimeline');if(!box)return;
+ const c=activeCase(),evs=eventsOf(c);
+ const h=G('histCase');if(h)h.textContent=c.id+' · '+c.eq;
+ G('eventCount').textContent=evs.length+' eventos';
+ box.innerHTML=evs.map(e=>`<div class="event"><div class="evt-meta"><span class="evt-type">${escapeHtml(e.type||'EVENT')}</span><b>${escapeHtml(e.title)}</b></div><p>${escapeHtml(e.desc||'')}</p>${(e.before||e.after)?`<p class="small"><span class="muted">Estado:</span> ${escapeHtml(e.before||'—')} → ${escapeHtml(e.after||'—')}</p>`:''}${e.justification?`<p class="small"><span class="muted">Justificativa:</span> ${escapeHtml(e.justification)}</p>`:''}<p class="small">${escapeHtml(e.actor||'Sistema')} · ${escapeHtml(e.time||dateTimeBR(e.at))}</p></div>`).join('')||'<div class="empty">Os eventos deste atendimento aparecerão aqui.</div>';
+}
+function exportEventsJSON(){
+ const c=activeCase();
+ const blob=new Blob([JSON.stringify(eventsOf(c),null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='eventos-'+c.id+'.json';a.click();
+ URL.revokeObjectURL(a.href);toast('Eventos exportados em JSON.');
+}
+function refreshTechHome(){
+ const my=CASES.filter(c=>c.resp==='Tech Silva');
+ const pending=my.filter(c=>c.st==='Aguardando execução').length,active=my.filter(c=>['Em execução','Pausado'].includes(c.st)).length;
+ const doneToday=my.filter(c=>c.st==='Concluído'&&sameDay(c.closedAt,new Date())).length,late=my.filter(isLate).length;
+ const strongs=document.querySelectorAll('#screen-dashboard .kpi strong');
+ if(strongs.length>=4){strongs[0].textContent=pending;strongs[1].textContent=active;strongs[2].textContent=doneToday;strongs[3].textContent=late}
+ const bar=document.querySelector('#screen-dashboard .card .progress span');
+ const total=my.length,done=my.filter(c=>c.st==='Concluído').length;
+ if(bar)bar.style.width=(total?Math.round(done/total*100):0)+'%';
+ const label=document.querySelector('#screen-dashboard .card .progress + p');
+ if(label)label.textContent=(total?Math.round(done/total*100):0)+'% das suas tarefas concluídas';
+}
+screens.push('g-fluxos','g-builder','wf-published');
+Object.assign(labels,{'g-fluxos':'Fluxos de trabalho','g-builder':'Construtor de workflow','wf-published':'Meu workflow'});
+const _goV3b=go;
+go=function(n){_goV3b(n);if(n==='g-builder'){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.go==='g-fluxos'))}if(n==='dashboard')refreshTechHome()}
+runFor(activeCase());
+CASES.forEach(c=>runFor(c));
+renderFilterOptions();
+renderWfFilter();
+renderWfLibrary();
+
+setRole('t');
+
+
+function openCaseExecution(id){
+ const c=CASES.find(x=>x.id===id);if(!c){toast('Caso não encontrado.');return}
+ const wf=wfFor(c),r=runFor(c);
+ ACTIVE_CASE_ID=id;currentStep=r.stageIndex||0;
+ c.st='Em execução';c.etapa=r.stages[r.stageIndex].name;c.agir='';
+ G('screen-detalhes').classList.remove('active');
+ G('screen-execucao').classList.add('active');
+ go('execucao');
+ toast('Execução aberta para o caso '+c.id+'. Versão '+r.version+' fixada.');
+}
+updateChecklist();renderEvents();
+</script>
+</body></html>

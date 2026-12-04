@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: opintel
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/opintel}
+    username: ${DB_USER:opintel}
+    password: ${DB_PASSWORD:opintel}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    open-in-view: false
+    show-sql: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  # Migrações versionadas ficam em classpath:db/migration.
+  # No perfil local usamos ddl-auto=update; habilite o Flyway com FLYWAY_ENABLED=true.
+  flyway:
+    enabled: ${FLYWAY_ENABLED:false}
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  messages:
+    basename: messages
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# 1 segundo real = 1 minuto simulado (TIME_SCALE=60)
+timeline:
+  scale: 60

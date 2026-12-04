@@ -1,0 +1,36 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Ambiente
+.env
+.env.local
+*.local
+
+# Backend (Maven / Java)
+backend/target/
+backend/.m2/
+*.class
+*.log
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/*.tsbuildinfo
+
+# Build geral
+target/
+dist/
+build/
+
+# Cobertura e relatórios
+coverage/
+*.hprof
+
+# Maven Wrapper (jar baixado automaticamente)
+.mvn/wrapper/wrapper.jar
+backend/.mvn/wrapper/wrapper.jar
