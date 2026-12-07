@@ -2,6 +2,9 @@ package com.opintel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
@@ -62,8 +65,15 @@ public class Case extends BaseEntity {
     private Instant dataFechamento;
 
     /** Manual, Automatico, Validacao, Retrabalho. */
+    @Column(name = "descricao", length = 500)
+    private String descricao;
+
     @Column(name = "tipo_fechamento", length = 32)
     private String tipoFechamento;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "area_id", nullable = true)
+    private Area area;
 
     @Column(name = "rework_count", nullable = false)
     private int reworkCount = 0;
@@ -186,6 +196,22 @@ public class Case extends BaseEntity {
 
     public void setTipoFechamento(String tipoFechamento) {
         this.tipoFechamento = tipoFechamento;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public void setDescricao(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public Area getArea() {
+        return area;
+    }
+
+    public void setArea(Area area) {
+        this.area = area;
     }
 
     public int getReworkCount() {
