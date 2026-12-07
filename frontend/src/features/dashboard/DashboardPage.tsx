@@ -1,3 +1,4 @@
+import { useAuth } from '@/features/authentication/AuthContext';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Button,
@@ -68,7 +69,6 @@ export function DashboardPage() {
   }, [checkHealth]);
 
   const session = useAuth();
-  const isAuthenticated = Boolean(session.session?.user);
 
   return (
     <div className="page">

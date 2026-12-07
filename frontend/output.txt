@@ -1,0 +1,47 @@
+src/features/catalog/CatalogPage.tsx(6,3): error TS6133: 'StatusBadge' is declared but its value is never read.
+src/features/catalog/CatalogPage.tsx(11,10): error TS6133: 'useAsyncAction' is declared but its value is never read.
+src/features/catalog/CatalogPage.tsx(14,1): error TS6192: All imports in import declaration are unused.
+src/features/catalog/CatalogPage.tsx(63,8): error TS2322: Type '{ eyebrow: string; title: string; description: string; children: Element | null; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/features/catalog/CatalogPage.tsx(70,14): error TS2741: Property 'to' is missing in type '{ onClick: () => Promise<void>; variant: "secondary"; children: string; }' but required in type 'LinkButtonProps'.
+src/features/catalog/CatalogPage.tsx(78,10): error TS2322: Type '{ title: string; description: string; action: Element; children: Element; }' is not assignable to type 'IntrinsicAttributes & EmptyStateProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & EmptyStateProps'.
+src/features/catalog/CatalogPage.tsx(81,20): error TS2741: Property 'to' is missing in type '{ onClick: () => Promise<void>; variant: "secondary"; children: string; }' but required in type 'LinkButtonProps'.
+src/features/catalog/CatalogPage.tsx(88,14): error TS2322: Type '{ title: string; description: string; action: Element; children: Element; }' is not assignable to type 'IntrinsicAttributes & EmptyStateProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & EmptyStateProps'.
+src/features/catalog/CatalogPage.tsx(91,24): error TS2741: Property 'to' is missing in type '{ variant: "primary"; onClick: () => Promise<void>; children: string; }' but required in type 'LinkButtonProps'.
+src/features/catalog/CatalogPage.tsx(98,65): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/features/catalog/CatalogPage.tsx(99,69): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/features/catalog/CatalogPage.tsx(110,14): error TS2322: Type '{ title: string; description: string; action: Element; children: Element; }' is not assignable to type 'IntrinsicAttributes & EmptyStateProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & EmptyStateProps'.
+src/features/catalog/CatalogPage.tsx(113,24): error TS2741: Property 'to' is missing in type '{ variant: "primary"; onClick: () => Promise<void>; children: string; }' but required in type 'LinkButtonProps'.
+src/features/catalog/CatalogPage.tsx(120,65): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/features/catalog/CatalogPage.tsx(121,67): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/features/catalog/CatalogPage.tsx(122,69): error TS7006: Parameter 'row' implicitly has an 'any' type.
+src/features/dashboard/DashboardPage.tsx(71,9): error TS6133: 'session' is declared but its value is never read.
+src/features/roles-management/RolesPage.tsx(6,3): error TS6133: 'StatusBadge' is declared but its value is never read.
+src/features/roles-management/RolesPage.tsx(11,10): error TS6133: 'useAsyncAction' is declared but its value is never read.
+src/features/roles-management/RolesPage.tsx(49,8): error TS2322: Type '{ eyebrow: string; title: string; description: string; children: Element | null; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/features/roles-management/RolesPage.tsx(56,14): error TS2741: Property 'to' is missing in type '{ onClick: () => Promise<void>; variant: "secondary"; children: string; }' but required in type 'LinkButtonProps'.
+src/features/roles-management/RolesPage.tsx(64,10): error TS2322: Type '{ title: string; description: string; action: Element; children: Element; }' is not assignable to type 'IntrinsicAttributes & EmptyStateProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & EmptyStateProps'.
+src/features/roles-management/RolesPage.tsx(67,20): error TS2741: Property 'to' is missing in type '{ onClick: () => Promise<void>; variant: "secondary"; children: string; }' but required in type 'LinkButtonProps'.
+src/features/team-management/TeamsPage.tsx(6,3): error TS6133: 'StatusBadge' is declared but its value is never read.
+src/features/team-management/TeamsPage.tsx(11,10): error TS6133: 'useAsyncAction' is declared but its value is never read.
+src/features/team-management/TeamsPage.tsx(49,8): error TS2322: Type '{ eyebrow: string; title: string; description: string; children: Element | null; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/features/team-management/TeamsPage.tsx(56,14): error TS2741: Property 'to' is missing in type '{ onClick: () => Promise<void>; variant: "secondary"; children: string; }' but required in type 'LinkButtonProps'.
+src/features/team-management/TeamsPage.tsx(64,10): error TS2322: Type '{ title: string; description: string; action: Element; children: Element; }' is not assignable to type 'IntrinsicAttributes & EmptyStateProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & EmptyStateProps'.
+src/features/team-management/TeamsPage.tsx(67,20): error TS2741: Property 'to' is missing in type '{ onClick: () => Promise<void>; variant: "secondary"; children: string; }' but required in type 'LinkButtonProps'.
+src/features/users-management/UsersPage.tsx(6,3): error TS6133: 'StatusBadge' is declared but its value is never read.
+src/features/users-management/UsersPage.tsx(11,10): error TS6133: 'useAsyncAction' is declared but its value is never read.
+src/features/users-management/UsersPage.tsx(56,8): error TS2322: Type '{ eyebrow: string; title: string; description: string; children: Element | null; }' is not assignable to type 'IntrinsicAttributes & PageHeaderProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & PageHeaderProps'.
+src/features/users-management/UsersPage.tsx(63,14): error TS2741: Property 'to' is missing in type '{ onClick: () => Promise<void>; variant: "secondary"; children: string; }' but required in type 'LinkButtonProps'.
+src/features/users-management/UsersPage.tsx(69,15): error TS2322: Type '{ to: string; variant: "primary"; disabled: boolean; children: string; }' is not assignable to type 'IntrinsicAttributes & LinkButtonProps'.
+  Property 'disabled' does not exist on type 'IntrinsicAttributes & LinkButtonProps'.
+src/features/users-management/UsersPage.tsx(78,10): error TS2322: Type '{ title: string; description: string; action: Element; children: Element; }' is not assignable to type 'IntrinsicAttributes & EmptyStateProps'.
+  Property 'children' does not exist on type 'IntrinsicAttributes & EmptyStateProps'.
+src/shared/components/index.ts(16,10): error TS2305: Module '"./DataTable"' has no exported member 'TableRow'.

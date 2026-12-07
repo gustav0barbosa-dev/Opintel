@@ -8,7 +8,6 @@ import { WorkflowsPage } from '@/features/workflow-management/WorkflowsPage';
 import { UsersPage } from '@/features/users-management/UsersPage';
 import { RolesPage } from '@/features/roles-management/RolesPage';
 import { TeamsPage } from '@/features/team-management/TeamsPage';
-import { CatalogPage } from '@/features/catalog/CatalogPage';
 
 // Nova rota de execução de casos virá na Fase 2
 
