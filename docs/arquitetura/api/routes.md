@@ -1,5 +1,11 @@
 # API Routes - OpIntel Plataforma
 
+> **Status:** contrato planejado. A única rota implementada hoje é
+> `GET /api/v1/health`, pública. As demais rotas abaixo pertencem às Fases 1–3
+> e ainda não existem; até lá, qualquer acesso não público responde `401` com o
+> contrato `ApiError`. Consulte [roadmap](../desenvolvimento/roadmap.md) e
+> [backlog](../desenvolvimento/backlog.md) para a ordem de entrega.
+
 ## 1. Administração de Fluxos (Workflows)
 
 ```http

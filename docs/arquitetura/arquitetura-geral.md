@@ -578,12 +578,11 @@ OpIntel/
 │   └── src/
 │       ├── main/java/com/opintel/
 │       │   ├── OpintelApplication.java
-│       │   ├── domain/         # entidades JPA
-│       │   ├── repository/     # repositórios Spring Data
-│       │   └── shared/api/     # endpoints compartilhados
-│       ├── main/resources/
-│       │   ├── application.yml
-│       │   └── db/migration/
+│       │   ├── api/              # controllers, DTOs e erros
+│       │   ├── application/      # serviços e casos de uso
+│       │   ├── domain/           # entidades e exceções
+│       │   └── infrastructure/   # persistência e configuração
+│       ├── main/resources/       # application*.yml e db/migration
 │       └── test/java/com/opintel/
 ├── frontend/                   # React + TypeScript + Vite
 │   ├── index.html
@@ -594,9 +593,6 @@ OpIntel/
 │       ├── app/                # App, rotas, providers, layouts
 │       ├── features/           # módulos de negócio
 │       ├── shared/             # componentes, hooks, serviços, tipos, utils
-│       ├── assets/
-│       ├── styles/
-│       └── types/
 ├── docs/
 │   ├── arquitetura/
 │   │   ├── arquitetura-geral.md
@@ -625,93 +621,14 @@ OpIntel/
 
 ---
 
-## 7. Roadmap de Desenvolvimento (Atualizado)
+## 7. Status e roadmap
 
-### Fase 1 - Base (Sprints 1-2) ✅
-```text
-[√] Estrutura de pastas e configurações principais
-[√] Modelos de dados consolidados (Organization, WorkflowDefinition, WorkflowVersion, Case, Request, Task)
-[√] API REST básica (CRUD de organizações, fluxos, tickets, tasks com escopo)
-[√] Autenticação simulada (login/demo) com escopo organizacional
-[√] Protótipo HTML V4 funcional (compatível com novas APIs)
-[√] Integração com caso de uso SPPREV (documentado, mapeamento de stage types)
-```
+A Fase 0 (fundação) está concluída: backend com perfis, Flyway, validação,
+contrato de erros, segurança base, auditoria e frontend com shell e componentes.
+Não há CRUD de negócio nem autenticação real neste momento.
 
-### Fase 2 - Core (Sprints 3-4) 🔄
-```text
-[ ] Motor de workflow versionado
-  - Criar service que gerencia WorkflowInstance por caseId e workflowVersionId
-  - Versionamento: workflowVersionId fixado na criação do case, vinculado a WorkflowVersion imutável
-  - Instância não carrega tasks/approvals/dependencies/events integralmente
-[ ] API completa de tarefas com escopo organizacional
-  - assign, start, complete, return com validação de permissões por etapa
-[ ] Sistema de aprovações gerenciais
-  - Vincular aprovações ao case e stage, com histórico de who/when/justification
-[ ] Dependências externas
-  - API integrada, status tracking, resolução
-[ ] Timer e indicadores de SLA
-  - TIME_SCALE=60 implementado com pausa/retomada
-  - SLA calculado apenas em tempo ativo (excluir pausas)
-[ ] Histórico de eventos e auditoria
-  - Eventos de domínio tipados (CaseCreated, StageTransition, etc.)
-  - Eventos de auditoria para compliance
-```
-### Fase 3 - Gerencial (Sprints 5-6) 📋
-```text
-[ ] Dashboards de indicadores
-  - SLA por etapa (cumprimento/atrraso considerando pausas)
-  - Carga de trabalho por analista (apenas tarefas ativas)
-  - Tempo médio por etapa (apenas tempo ativo)
-  - Retrabalho e exceções (contagem E1-E11)
-[ ] Filtros avançados
-  - Filtro por período (data criação, data fechamento, data eventos)
-  - Filtro por organização (tenant-aware)
-  - Filtro por equipe/responsavel
-  - Filtro por workflow/versão
-  - Filtro por status e prioridade
-[ ] Ações em lote
-  - Reatribuir múltiplas tarefas (validation de permissões por lote)
-  - Alterar prioridade em lote (respectar RN-04: registar justificativa)
-  - Fechar/cancelar lote de tickets (validation de regras)
-[ ] Permissões granulares por etapa
-  - API para definir permissões customizadas por stage e papel
-  - Validação no backend (não apenas UI)
-  - RN-03: criticidade/prioridade só por equipe de triagem/coordenação
-[ ] Relatórios exportáveis
-  - JSON/CSV de histórico de cases
-  - Relatório de SLA por workflow e versão
-  - Relatório de carga de trabalho por organização
-[ ] Integração Help360
-  - Webhooks para sincronização de tickets existentes
-  - Mapeamento de campos legacy para novo modelo
-```
-
-### Fase 4 - Evolução (Sprints 7-8) 🚀
-```text
-[ ] Editor visual de workflows (node-based lite)
-  - Interface arrastar-soltar para WorkflowDefinition
-  - Configuração de estágios e transições visuais
-  - Preview e validação antes de publicar (gera WorkflowVersion)
-[ ] Machine learning para predição de gargalos
-  - Modelo preditor de tempos de etapa (considerando tempo ativo vs pausado)
-  - Alertas de risco de atraso (SLA prestes a expirar em tempo ativo)
-  - Sugestões de alocação de recursos baseada em carga
-[ ] Integração com IA para sugestão de próximos passos
-  - Recomendação de próxima etapa baseada em histórico (anonymized)
-  - Sugestão de responsável baseado em carga e competência
-[ ] Aplicativo mobile para técnicos
-  - PWA ou app nativo
-  - Visualização de tarefas atribuídas (filtro por meu-tasks)
-  - Registro de atividades e evidências mobile (câmera, assinatura)
-[ ] Notificações push
-  - Notificação de nova tarefa atribuída (push notification)
-  - Lembrete de SLA prestes a expirar em tempo ativo
-  - Aprovação/rejeição remota (via mobile)
-[ ] Multi-tenant (múltiplas organizações)
-  - Isolamento de dados por organização (organizationId em cada entidade)
-  - API tenant-aware (todos os endpoints recebem org context)
-  - Configuração de domínio próprio por organização
-```
+As fases seguintes estão detalhadas em [roadmap](../desenvolvimento/roadmap.md) e
+[backlog](../desenvolvimento/backlog.md).
 
 ---
 

@@ -2,7 +2,6 @@ package com.opintel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
@@ -27,8 +26,7 @@ public class EventoDominio extends BaseEntity {
     @Column(name = "occurred_at", nullable = false)
     private Instant occurredAt;
 
-    @Lob
-    @Column(name = "payload_json", columnDefinition = "text")
+    @Column(name = "payload_json", length = 1000000)
     private String payloadJson;
 
     @Column(name = "previous_state", length = 64)

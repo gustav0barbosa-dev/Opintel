@@ -1,212 +1,124 @@
-# OpIntel - Configurações Principais
+# Configuração
 
-## 1. Time Scale (Escala de Tempo)
+Referência do que está configurado no backend e no frontend. Valores de exemplo
+ficam em [`.env.example`](../../.env.example); nunca versione o `.env` real.
 
-```typescript
-// Escala temporal: 1 segundo real = 1 minuto simulado
-export const TIME_SCALE = 60;
+## 1. Perfis do backend
 
-// Fatores de conversão
-export const MILLISECONDS_PER_SIMULATED_MINUTE = 60000; // 60s * 1000
-export const MILLISECONDS_PER_SIMULATED_HOUR = 3600000; // 60 min * 60000
-export const MILLISECONDS_PER_SIMULATED_DAY = 86400000; // 24h * 3600000
+O perfil padrão é `dev` (`spring.profiles.default`). Em produção, defina
+`SPRING_PROFILES_ACTIVE=prod`.
+
+| Perfil | Arquivo | Uso | Observações |
+|--------|---------|-----|-------------|
+| `dev` | `application-dev.yml` | desenvolvimento local | `baseline-on-migrate=true`, Swagger habilitado, logs DEBUG |
+| `test` | `application-test.yml` | testes automatizados | H2 em modo PostgreSQL, Swagger desabilitado, logs reduzidos |
+| `prod` | `application-prod.yml` | produção | sem defaults de credenciais, Flyway sem baseline, Swagger desligado por padrão |
+
+## 2. Variáveis do backend
+
+| Variável | Padrão | Descrição |
+|----------|--------|-----------|
+| `SPRING_PROFILES_ACTIVE` | `dev` | perfil ativo |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/opintel` | conexão JDBC |
+| `DB_USER` | `opintel` | usuário do banco |
+| `DB_PASSWORD` | `opintel` | senha do banco |
+| `DB_POOL_MAX_SIZE` | `10` (dev) / `20` (prod) | tamanho máximo do pool |
+| `DB_POOL_MIN_IDLE` | `2` (dev) / `5` (prod) | conexões ociosas mínimas |
+| `SERVER_PORT` | `8080` | porta HTTP |
+| `FLYWAY_BASELINE_ON_MIGRATE` | `false` | baseline em banco local legado |
+| `TIMELINE_SCALE` | `60` | 1 segundo real = 1 minuto simulado |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | origens permitidas, separadas por vírgula |
+| `LOG_LEVEL_APP` | `INFO` (`DEBUG` em dev) | nível de log de `com.opintel` |
+| `OPENAPI_ENABLED` | `false` | habilita Swagger no perfil `prod` |
+
+> **`FLYWAY_ENABLED` foi removido.** O Flyway está sempre habilitado; a evolução
+> do esquema é responsabilidade exclusiva das migrações.
+
+## 3. Variáveis do frontend (Vite)
+
+| Variável | Padrão | Descrição |
+|----------|--------|-----------|
+| `VITE_API_BASE_URL` | `/api/v1` | base da API; o proxy do Vite encaminha `/api` para `localhost:8080` |
+| `VITE_API_DOCS_URL` | `http://localhost:8080/swagger-ui.html` | link para a documentação |
+| `VITE_APP_NAME` | `OpIntel` | nome exibido |
+
+Variáveis Vite são embutidas no build. Não coloque segredos nelas.
+
+## 4. Banco e migrações
+
+- PostgreSQL 15+ é o alvo; os testes usam H2 em `MODE=PostgreSQL`.
+- Flyway aplica `backend/src/main/resources/db/migration` na inicialização.
+- Hibernate usa `ddl-auto=validate` em todos os perfis.
+- Migrações aplicadas são imutáveis; mudanças estruturais entram em nova versão.
+- O perfil `dev` permite `baseline-on-migrate=true` para adotar bancos locais
+  criados antes do Flyway. Em `prod` e `test`, o baseline é `false`.
+- `clean` é proibido em produção (`clean-disabled: true`).
+
+## 5. Escala temporal
+
+```text
+TIMELINE_SCALE = 60
+1 segundo real = 1 minuto simulado
 ```
 
----
+O backend expõe `timeline.scale` e o frontend exibirá os tempos convertidos
+quando a execução de casos existir. A conversão não altera os instantes
+persistidos: o banco continua usando timestamps reais.
 
-## 2. Estados do Ticket (Workflow States)
+## 6. Estados de referência do domínio
 
-```typescript
-// Estados possíveis para o ciclo de vida do ticket
-export enum TicketStatus {
-  Aberto = 'Aberto',
-  Em_tríade = 'Em_tríade',
-  Classificado = 'Classificado',
-  Atribuido = 'Atribuido',
-  Em_execução = 'Em_execução',
-  Aguardando_acao = 'Aguardando_acao',
-  Concluido = 'Concluido',
-  Cancelado = 'Cancelado',
-}
+Os códigos abaixo são os usados hoje no esquema, no seed ou nos valores padrão
+das entidades. A validação formal de cada transição será implementada nas fases
+seguintes.
 
-// Transições permitidas por estado
-export const ALLOWED_TRANSITIONS: Record<TicketStatus, TicketStatus[]> = {
-  [TicketStatus.Aberto]: [TicketStatus.Em_tríade, TicketStatus.Cancelado],
-  [TicketStatus.Em_tríade]: [TicketStatus.Classificado, TicketStatus.Aberto],
-  [TicketStatus.Classificado]: [TicketStatus.Atribuido, TicketStatus.Em_tríade],
-  [TicketStatus.Atribuido]: [TicketStatus.Em_execução, TicketStatus.Classificado],
-  [TicketStatus.Em_execução]: [TicketStatus.Aguardando_acao, TicketStatus.Retrabalho, TicketStatus.Cancelado],
-  [TicketStatus.Aguardando_acao]: [TicketStatus.Em_execução, TicketStatus.Concluido, TicketStatus.Cancelado],
-  [TicketStatus.Concluido]: [], // Estado terminal
-  [TicketStatus.Cancelado]: [], // Estado terminal
-};
-```
+### Organização
 
----
+- `status`: `Ativo`, `Inativo`, `Suspenso` (constraint no banco).
+- `plan`: `Gratis`, `Pro`, `Enterprise` (constraint no banco).
 
-## 3. Estados da Tarefa
+### Workflow
 
-```typescript
-// Estados possíveis para a lifecycle da tarefa
-export enum TaskStatus {
-  Pending = 'Pending',
-  In_progress = 'In_progress',
-  Completed = 'Completed',
-  Returned = 'Returned',
-  Reassigned = 'Reassigned',
-}
+- `WorkflowDefinition.status`: `Rascunho`, `Publicado`.
+- `WorkflowVersion.status`: `Rascunho`, `Publicado`, `Arquivado`.
 
-// Transições permitidas por estado de tarefa
-export const TASK_TRANSITIONS: Record<TaskStatus, TaskStatus[]> = {
-  [TaskStatus.Pending]: [TaskStatus.In_progress, TaskStatus.Reassigned],
-  [TaskStatus.In_progress]: [TaskStatus.Completed, TaskStatus.Returned, TaskStatus.Reassigned],
-  [TaskStatus.Completed]: [], // Estado terminal
-  [TaskStatus.Returned]: [TaskStatus.In_progress, TaskStatus.Reassigned],
-  [TaskStatus.Reassigned]: [TaskStatus.In_progress, TaskStatus.Pending],
-};
-```
+### Caso
 
----
+- `Case.prioridade`: padrão `Média`.
+- `Case.status`: padrão `Aberto`.
+- `Case.tipoFechamento`: livre, definido pela política de encerramento.
 
-## 4. Tipos de Etapa (Stage Type)
+### Tarefa
 
-```typescript
-export enum StageType {
-  Abertura = 'Abertura',
-  Triagem = 'Triagem',
-  Classificação = 'Classificação',
-  Atribuição = 'Atribuição',
-  Execução = 'Execução',
-  Aprovação = 'Aprovação',
-  Aguardando_informacao = 'Aguardando informação',
-  Dependencia_externa = 'Dependência externa',
-  Validação = 'Validação',
-  Retrabalho = 'Retrabalho',
-  Encerramento = 'Encerramento',
-}
-```
+- `Task.status`: padrão `Pending`.
 
----
+### Aprovação
 
-## 5. Exceções Operacionais (E1-E11)
+- `Approval.status`: padrão `pending`.
 
-```typescript
-// Exceções operacionais que podem ocorrer durante o fluxo de trabalho
-export enum OperationalException {
-  E1 = 'E1', // Criticidade ajustada pela matriz de SLA
-  E2 = 'E2', // Categoria corrigida pela coordenação
-  E3 = 'E3', // Pedido de prioridade
-  E4 = 'E4', // Retorno de tarefa sem autorização
-  E5 = 'E5', // Aguardando confirmação do usuário
-  E6 = 'E6', // Aguardando deploy/RDM
-  E7 = 'E7', // Delegação por ausência
-  E8 = 'E8', // Devolvido ao suporte há mais de 8 dias
-  E9 = 'E9', // Fechamento automático às 19h
-  E10 = 'E10', // Retrabalho com duas ou mais soluções
-  E11 = 'E11', // Retorno após mais de 14 dias
-}
-```
+### Dependência externa
 
----
+- `ExternalDependency.status`: padrão `Aberta`.
 
-## 6. Regras de Negócio (RN-01 a RN-10)
+### Condição de transição
 
-```typescript
-// Regras de negócio que governam o comportamento do sistema
-export enum BusinessRule {
-  RN01 = 'RN-01', // Ticket deve transitar por todas as etapas obrigatórias em ordem sequencial
-  RN02 = 'RN-02', // Validação da solicitante é obrigatória antes do fechamento (exeto fechamento automático)
-  RN03 = 'RN-03', // Criticidade e prioridade só podem ser alteradas pela equipe de triagem/coordenação
-  RN04 = 'RN-04', // Pedidos de alteração de prioridade/criticidade devem ser registrados com justificativa
-  RN05 = 'RN-05', // Tempo de espera em etapas de dependência/aprovação não compõe tempo técnico ativo do SLA
-  RN06 = 'RN-06', // Retrabalho deve ser registrado com número da tentativa, solução anterior e motivo
-  RN07 = 'RN-07', // Retornos dentro de 14 dias reabrem o caso original; após 14 dias, novo ticket vinculado
-  RN08 = 'RN-08', // Fechamento automático às 19h só se solução registrada e sem reclamação do solicitante
-  RN09 = 'RN-09', // Eventos de auditoria devem registrar: tipo, ator, data/hora, descrição, estado anterior/posterior, justificativa
-  RN10 = 'RN-10', // Vinculação de tickets deve preservar histórico do ticket anterior e estabelecer relação "filho" ao "pai"
-}
-```
+- `conditionType`: `FIELD_EQUALS`, `FIELD_NOT_EQUALS`, `FIELD_GREATER_THAN`,
+  `FIELD_LESS_THAN`, `CUSTOM`.
 
----
+## 7. Segurança
 
-## 7. Permissões por Etapa e Ação
+- Rotas públicas: health, actuator health, OpenAPI e Swagger UI.
+- Demais rotas: exigem autenticação (401) e podem retornar 403 quando a
+  autorização for implementada.
+- CORS configurável por ambiente; credenciais permitidas apenas com origens
+  explícitas (não use `*` com credenciais).
+- Senhas usarão BCrypt; a sessão/token entra na Fase 1.
+- A autorização é feita no backend. A UI nunca é a barreira de segurança.
 
-```typescript
-// Tabela de permissões por etapa e papel (papel/role)
-export interface PermissionByStage {
-  stageType: StageType;
-  papel: string;
-  permissoes: string[];
-}
+## 8. Referências de negócio
 
-// Definições de permissões padrão
-export const DEFAULT_PERMISSIONS: PermissionByStage[] = [
-  {
-    stageType: StageType.Abertura,
-    papel: 'Solicitante',
-    permissoes: ['criar_ticket', 'acompanhar_ticket'],
-  },
-  {
-    stageType: StageType.Triagem,
-    papel: 'Triagem',
-    permissoes: ['editar_classificacao', 'solicitar_informacao'],
-  },
-  {
-    stageType: StageType.Execução,
-    papel: 'Analista',
-    permissoes: ['registrar_atividades', 'registrar_evidencias', 'registrar_solucao'],
-  },
-  {
-    stageType: StageType.Aprovação,
-    papel: 'Supervisor',
-    permissoes: ['aprovar', 'rejeitar'],
-  },
-  {
-    stageType: StageType.Encerramento,
-    papel: 'Gestor',
-    permissoes: ['fechar_conforme_politica'],
-  },
-];
-```
+Os documentos abaixo descrevem regras e exceções que serão implementadas ao
+longo das fases. Eles são referência, não configuração executável:
 
----
-
-## 8. Configurações de SLA por Etapa (Exemplo SPPREV)
-
-```typescript
-// Configurações de SLA (em horas) para cada tipo de etapa no fluxo SPPREV
-export const SLA_CONFIGURATIONS: Record<StageType, number> = {
-  [StageType.Abertura]: 1,        // 1 hora para abertura
-  [StageType.Triagem]: 2,         // 2 horas para triagem
-  [StageType.Classificação]: 2,   // 2 horas para classificação
-  [StageType.Atribuição]: 1,      // 1 hora para atribuição
-  [StageType.Execução]: 8,        // 8 horas para execução
-  [StageType.Aprovação]: 3,       // 3 horas para aprovação
-  [StageType.Aguardando_informacao]: 5, // 5 horas esperando informação
-  [StageType.Dependencia_externa]: 10,  // 10 horas para dependência externa
-  [StageType.Validação]: 3,       // 3 horas para validação
-  [StageType.Retrabalho]: 5,      // 5 horas para retrabalho
-  [StageType.Encerramento]: 1,    // 1 hora para encerramento
-};
-```
-
----
-
-## 9. Configurações de Checklist por Tipo de Etapa
-
-```typescript
-// Checklist padrão por tipo de etapa
-export const CHECKLIST_DEFAULTS: Record<StageType, string[]> = {
-  [StageType.Abertura]: ['Identificar demanda', 'Preencher formulário'],
-  [StageType.Triagem]: ['Verificar completude', 'Classificar categoria'],
-  [StageType.Classificação]: ['Definir categoria SIGEPREV', 'Definir criticidade'],
-  [StageType.Atribuição]: ['Designar responsável'],
-  [StageType.Execução]: ['Executar atividades', 'Registrar evidências'],
-  [StageType.Aprovação]: [],
-  [StageType.Aguardando_informacao]: ['Solicitar informação ao solicitante'],
-  [StageType.Dependencia_externa]: ['Registrar dependência RDM/deploy'],
-  [StageType.Validação]: ['Validar solução técnica'],
-  [StageType.Retrabalho]: ['Nova solução', 'Motivo do retrabalho'],
-  [StageType.Encerramento]: ['Confirmar fechamento'],
-};
-```
+- [Regras de negócio](../requisitos/regras-de-negocio.md) — RN-01 a RN-10.
+- [Fluxos excepcionais](../casos-de-uso/fluxos-excepcionais.md) — E1 a E11.
+- [Caso de uso SPPREV/SIGEPREV](../casos-de-uso/caso-uso-spprev-sigeprev.md).

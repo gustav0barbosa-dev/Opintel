@@ -1,17 +1,34 @@
-# Documentação - OpIntel
+# Documentação — OpIntel
 
 Índice da documentação oficial da plataforma.
 
+> A documentação descreve o estado real do repositório. Itens de fases futuras
+> são marcados como planejados; protótipos e documentos de referência não
+> substituem código implementado.
+
+## Comece por aqui
+
+- [README do projeto](../README.md) — visão geral, stack e como rodar.
+- [Setup local](desenvolvimento/setup-local.md) — ambiente de desenvolvimento.
+- [Roadmap](desenvolvimento/roadmap.md) — fases e status.
+- [Backlog](desenvolvimento/backlog.md) — o que vem depois.
+
 ## Arquitetura
 
-- [Arquitetura geral](arquitetura/arquitetura-geral.md) - visão consolidada, modelo de dados, APIs e princípios.
-- [Arquitetura do backend](arquitetura/arquitetura-backend.md) - Spring Boot, pacotes, entidades e configuração.
-- [Arquitetura do frontend](arquitetura/arquitetura-frontend.md) - React, Vite, estrutura de features.
-- [Modelo de dados V4](arquitetura/modelo-de-dados-v4.md) - entidades, contratos e fluxos do protótipo.
-- [Rotas da API](arquitetura/api/routes.md) - contratos REST consolidados.
-- [Configuração](arquitetura/configuracao.md) - variáveis, perfis e escala de tempo.
-- [Classes TypeScript](arquitetura/classes/) - modelagem de referência (documentação, não código Java).
-- [Decisões arquiteturais](arquitetura/decisoes-arquiteturais/) - ADRs.
+- [Arquitetura geral](arquitetura/arquitetura-geral.md) — visão consolidada,
+  modelo de dados, APIs e princípios.
+- [Arquitetura do backend](arquitetura/arquitetura-backend.md) — Spring Boot,
+  pacotes, segurança, migrações e testes.
+- [Arquitetura do frontend](arquitetura/arquitetura-frontend.md) — React, Vite,
+  rotas e estrutura de features.
+- [Modelo de dados V4](arquitetura/modelo-de-dados-v4.md) — entidades, contratos
+  e fluxos.
+- [Rotas da API](arquitetura/api/routes.md) — contratos REST planejados.
+- [Configuração](arquitetura/configuracao.md) — variáveis, perfis e escala de
+  tempo.
+- [Classes TypeScript](arquitetura/classes/) — modelagem de referência
+  (documentação, não código Java).
+- [Decisões arquiteturais](arquitetura/decisoes-arquiteturais/) — ADRs.
 
 ## Requisitos
 
@@ -21,8 +38,9 @@
 
 ## Casos de uso
 
-- [Caso de uso SPPREV/SIGEPREV](casos-de-uso/caso-uso-spprev-sigeprev.md) - UC-MACRO-01.
-- [Fluxos excepcionais](casos-de-uso/fluxos-excepcionais.md) - E1 a E11.
+- [Caso de uso SPPREV/SIGEPREV](casos-de-uso/caso-uso-spprev-sigeprev.md) —
+  UC-MACRO-01.
+- [Fluxos excepcionais](casos-de-uso/fluxos-excepcionais.md) — E1 a E11.
 
 ## Desenvolvimento
 
@@ -39,8 +57,9 @@
 
 ## Referências e arquivo
 
-- `referencias/arquitetura-typescript/` - modelagem TypeScript original.
-- `referencias/documentos-originais/` - documentos recebidos.
-- `referencias/skeleton-v4/` - esqueleto de referência.
-- `arquivo/` - material histórico (V2/V3), mantido apenas para consulta.
-- `documentacao/` - documentos originais em DOCX/MD.
+- `arquivo/` — material histórico (V2/V3), mantido apenas para consulta.
+- `documentacao/` — documentos originais em DOCX/MD.
+- `prototipo/` — protótipo HTML e modelagem de referência.
+
+> Os documentos de protótipo representam a interface planejada; não são prova de
+> funcionalidade implementada no backend ou no frontend atual.

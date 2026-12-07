@@ -1,7 +1,11 @@
 -- OpIntel - esquema inicial (V4)
--- Compatível com PostgreSQL 15+.
--- No perfil local o Flyway está desabilitado e o Hibernate usa ddl-auto=update.
--- Para usar migrações versionadas: FLYWAY_ENABLED=true e ddl-auto=validate.
+-- Compatível com PostgreSQL 15+ e H2 em modo PostgreSQL (testes).
+-- Flyway é a fonte de evolução do esquema; Hibernate apenas valida o mapeamento
+-- (spring.jpa.hibernate.ddl-auto=validate).
+--
+-- Observação: colunas JSON usam VARCHAR(1000000) em vez de TEXT para manter o
+-- mesmo tipo JDBC (VARCHAR) em PostgreSQL e H2, permitindo a validação do
+-- Hibernate nos testes.
 
 CREATE TABLE IF NOT EXISTS organizations (
     id          VARCHAR(64) PRIMARY KEY,
@@ -35,7 +39,7 @@ CREATE TABLE IF NOT EXISTS workflow_versions (
     version_number         INTEGER NOT NULL,
     status                 VARCHAR(32) NOT NULL DEFAULT 'Rascunho',
     published_at           TIMESTAMP WITH TIME ZONE,
-    snapshot_json          TEXT,
+    snapshot_json          VARCHAR(1000000),
     created_at             TIMESTAMP WITH TIME ZONE NOT NULL,
     updated_at             TIMESTAMP WITH TIME ZONE,
     CONSTRAINT uk_workflow_version UNIQUE (workflow_definition_id, version_number)
@@ -51,7 +55,7 @@ CREATE TABLE IF NOT EXISTS workflow_stages (
     sla                 INTEGER,
     approval            BOOLEAN NOT NULL DEFAULT FALSE,
     evidence            BOOLEAN NOT NULL DEFAULT FALSE,
-    checklist_json      TEXT,
+    checklist_json      VARCHAR(1000000),
     stage_type          VARCHAR(48) NOT NULL,
     order_index         INTEGER NOT NULL DEFAULT 0,
     created_at          TIMESTAMP WITH TIME ZONE NOT NULL,
@@ -69,9 +73,9 @@ CREATE TABLE IF NOT EXISTS workflow_transitions (
     condition_operator          VARCHAR(32),
     condition_value             VARCHAR(255),
     required_evidence           BOOLEAN NOT NULL DEFAULT FALSE,
-    required_approvals_json     TEXT,
-    required_dependencies_json  TEXT,
-    mandatory_checklist_json    TEXT,
+    required_approvals_json     VARCHAR(1000000),
+    required_dependencies_json  VARCHAR(1000000),
+    mandatory_checklist_json    VARCHAR(1000000),
     created_at                  TIMESTAMP WITH TIME ZONE NOT NULL,
     updated_at                  TIMESTAMP WITH TIME ZONE
 );
@@ -129,12 +133,12 @@ CREATE TABLE IF NOT EXISTS tasks (
     started_at          TIMESTAMP WITH TIME ZONE,
     completed_at        TIMESTAMP WITH TIME ZONE,
     description         VARCHAR(2000),
-    checklist_json      TEXT,
+    checklist_json      VARCHAR(1000000),
     evidence_name       VARCHAR(255),
     evidence_size       BIGINT,
     evidence_type       VARCHAR(64),
     evidence_at         TIMESTAMP WITH TIME ZONE,
-    blockers_json       TEXT,
+    blockers_json       VARCHAR(1000000),
     priority            INTEGER NOT NULL DEFAULT 3,
     created_at          TIMESTAMP WITH TIME ZONE NOT NULL,
     updated_at          TIMESTAMP WITH TIME ZONE
@@ -192,7 +196,7 @@ CREATE TABLE IF NOT EXISTS domain_events (
     event_type      VARCHAR(64) NOT NULL,
     actor           VARCHAR(120),
     occurred_at     TIMESTAMP WITH TIME ZONE NOT NULL,
-    payload_json    TEXT,
+    payload_json    VARCHAR(1000000),
     previous_state  VARCHAR(64),
     new_state       VARCHAR(64),
     justificativa   VARCHAR(2000),
@@ -208,7 +212,7 @@ CREATE TABLE IF NOT EXISTS audit_events (
     operation       VARCHAR(32) NOT NULL,
     affected_entity VARCHAR(120) NOT NULL,
     affected_id     VARCHAR(64) NOT NULL,
-    details_json    TEXT,
+    details_json    VARCHAR(1000000),
     created_at      TIMESTAMP WITH TIME ZONE NOT NULL,
     updated_at      TIMESTAMP WITH TIME ZONE
 );

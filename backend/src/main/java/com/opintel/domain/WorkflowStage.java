@@ -2,7 +2,6 @@ package com.opintel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 /**
@@ -35,8 +34,7 @@ public class WorkflowStage extends BaseEntity {
     private boolean evidence = false;
 
     /** Itens de checklist serializados em JSON. */
-    @Lob
-    @Column(name = "checklist_json", columnDefinition = "text")
+    @Column(name = "checklist_json", length = 1000000)
     private String checklistJson;
 
     /** Abertura, Triagem, Classificação, ... Encerramento. */

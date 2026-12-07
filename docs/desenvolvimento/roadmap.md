@@ -1,96 +1,133 @@
-# OpIntel - Roadmap de Desenvolvimento
+# OpIntel — Roadmap de Desenvolvimento
 
-## Visão Geral
-Roadmap estruturado em 8 fases para evolução da plataforma OpIntel de V3 para V4 com núcleo operacional unificado e integração SPPREV.
+## Visão geral
+
+Evolução da plataforma em fases incrementais. Cada fase entrega uma base
+verificável antes de avançar: primeiro a fundação técnica, depois os cadastros e
+workflows versionados, em seguida a execução operacional e, por fim, a camada
+gerencial e as evoluções.
+
+> **Critério de status:** um item só é marcado como concluído quando existe
+> código, migração e teste correspondentes. Tela, protótipo ou documento de
+> referência **não** contam como funcionalidade implementada.
 
 ---
 
-## Fase 1 - Base (Sprints 1-2) ✅
+## Fase 0 — Fundação (concluída)
+
 ```text
-[√] Estrutura de pastas e configurações principais
-[√] Modelos de dados (WorkflowDefinition, WorkflowStage, Case, Request)
-[√] API REST básica (CRUD de fluxos e tickets)
-[√] Autenticação simulada (login/demo)
-[√] Protótipo HTML V4 funcional
-[√] Integração com caso de uso SPPREV
+[✓] Backend Spring Boot com perfis dev, test e prod
+[✓] PostgreSQL como banco alvo e H2 para testes de integração
+[✓] Flyway como fonte do esquema; Hibernate apenas com ddl-auto=validate
+[✓] Migrações V1 (esquema), V2 (constraints/índices) e V3 (seed)
+[✓] Contrato único de erros da API + Bean Validation
+[✓] Health check, logs com X-Request-Id e OpenAPI/Swagger
+[✓] Segurança base: rotas públicas restritas, 401/403 padronizados
+[✓] Auditoria padrão e exclusão lógica nas entidades de negócio
+[✓] Frontend React/TypeScript com roteamento, layout e componentes compartilhados
+[✓] Cliente HTTP único, sessão preparada e proteção de rota preparada
+[✓] Build do backend (9 testes) e do frontend verdes
+[✓] Documentação alinhada ao estado real
 ```
-**Entregáveis:**
-- Pastas definidas em docs/arquitetura/
-- Classes TypeScript criadas (WorkflowDefinition, Case, Request, Task, ExternalDependency, Approval, WorkflowStage, WorkflowTransition, WorkflowInstance)
-- API routes configuradas
-- Protótipo V4 com núcleo operacional
-- Documentação completa (MODELO_DE_DADOS_v4.md, LEIA-ME_v4.md, caso_uso_SIGEPREV.md, Opintel_Estrutura_principal_plataforma.md)
+
+**Entregáveis**
+
+- Backend que inicia de forma previsível, aplica migrações e valida o esquema.
+- Banco com organizações, workflows, casos, tarefas, aprovações, dependências e
+  eventos; seed `org-demo` com workflow SPPREV de demonstração.
+- Frontend com shell, navegação, páginas de visão geral/workflows/casos/
+  configurações/login e biblioteca de componentes.
+- Segurança e autorização com a barreira no backend; a UI ainda não possui
+  login real.
+
+**Fora do escopo da Fase 0**
+
+- CRUD de negócio, motor de workflow, login real, usuários, papéis e permissões.
+- Qualquer autenticação simulada apresentada como se estivesse concluída.
 
 ---
 
-## Fase 2 - Core (Sprints 3-4) 🔄
+## Fase 1 — Cadastros estruturais e workflows versionados (próxima)
+
 ```text
-[ ] Motor de workflow versionado
-[ ] Tarefas e atribuição (assign/start/complete/return)
-[ ] Aprovações gerenciais
-[ ] Dependências externas
-[ ] Timer e indicadores de SLA
-[ ] Histórico de eventos e auditoria
+[ ] Autenticação real (login, sessão/token, expiração e renovação)
+[ ] Organização ativa e isolamento por organização nas consultas
+[ ] Usuários, papéis e permissões verificados no backend
+[ ] Equipes, categorias e prioridades
+[ ] CRUD de WorkflowDefinition
+[ ] Editor de etapas e transições do rascunho
+[ ] Publicação de WorkflowVersion imutável
+[ ] Telas de cadastro e listagem no frontend
+[ ] Testes de autorização, validação e versionamento
 ```
-**Objetivos Principais:**
-- Implementar motor que gerencia instâncias de workflow vinculadas a tickets
-- API completa de tarefas (assign, start, complete, return)
-- Sistema de aprovações com validação por etapa
-- Integração de dependências externas (RDM, deploy, etc.)
-- Timer temporal com TIME_SCALE=60 implementado nos frontend e backend
-- Auditoria completa de eventos (quando, quem, o que mudou)
 
-**Dependencies:** Fase 1 concluída
+**Objetivo**
+
+Ter a estrutura organizacional e os workflows configurados de ponta a ponta,
+com autorização real e versionamento imutável — sem ainda executar casos.
+
+**Dependência:** Fase 0 concluída.
 
 ---
 
-## Fase 3 - Gerencial (Sprints 5-6) 📋
+## Fase 2 — Execução operacional
+
 ```text
-[ ] Dashboards de indicadores
-[ ] Filtros avançados (período, equipe, workflow)
+[ ] Abertura de caso fixando a versão publicada do workflow
+[ ] WorkflowInstance com etapa atual por id
+[ ] Tarefas: atribuir, iniciar, concluir e devolver
+[ ] Aprovações com validação por etapa
+[ ] Dependências externas (RDM, deploy, infraestrutura, fornecedor)
+[ ] Timer com TIME_SCALE=60 e pausa/retomada
+[ ] Eventos de domínio e auditoria de cada transição
+[ ] Tratamento das exceções E1–E11
+```
+
+**Objetivo**
+
+Executar o fluxo operacional completo, com histórico auditável e SLA
+transparente.
+
+**Dependência:** Fase 1 concluída.
+
+---
+
+## Fase 3 — Gestão e indicadores
+
+```text
+[ ] Dashboards de carga, SLA, espera e retrabalho
+[ ] Filtros por período, equipe, workflow, status e prioridade
 [ ] Ações em lote
-[ ] Permissões granulares por etapa
+[ ] Permissões granulares por etapa e ação
 [ ] Relatórios exportáveis (JSON/CSV)
 [ ] Integração com sistemas externos (Help360)
 ```
-**Objetivos Principais:**
-- Dashboards com indicadores de carga, SLA, espera, retrabalho
-- Filtros por período, equipe, workflow status
-- Ações em lote em tickets e tarefas
-- Permissões granulares configuráveis por etapa e ação
-- Exportação de relatórios em JSON e CSV
-- Webhooks/integração com Help360 e outros sistemas
 
-**Dependencies:** Fase 2 concluída
+**Dependência:** Fase 2 concluída.
 
 ---
 
-## Fase 4 - Evolução (Sprints 7-8) 🚀
+## Fase 4 — Evolução
+
 ```text
-[ ] Editor visual de workflows (node-based lite)
-[ ] Machine learning para predição de gargalos
-[ ] Integração com IA para sugestão de próximos passos
-[ ] Aplicativo mobile para técnicos
+[ ] Editor visual de workflows
+[ ] Predição de gargalos e tempos
+[ ] Sugestões assistidas por IA
+[ ] Aplicativo mobile / PWA para técnicos
 [ ] Notificações push
-[ ] Multi-tenant (múltiplas organizações)
+[ ] Multiempresa avançada (domínio próprio, configuração por tenant)
 ```
-**Objetivos Principais:**
-- Editor arrastar-soltar para criação visual de workflows
-- Algoritmos de predição de tempos e gargalos
-- Sugestões baseadas em IA do próximo passo recomendado
-- Aplicativo mobile nativo ou PWA
-- Notificações push para mudanças de etapa e aprovações
-- Suporte a múltiplas organizações (tenancy)
 
-**Dependencies:** Fase 3 concluída
+**Dependência:** Fase 3 concluída.
 
 ---
 
-## Índice de Progresso Geral
+## Índice de progresso
 
-| Fase | Status | Sprint Inicial | Sprint Final |
-|------|--------|----------------|--------------|
-| 1 - Base | ✅ Concluída | Sprint 1 | Sprint 2 |
-| 2 - Core | 🔄 Em andamento | Sprint 3 | Sprint 4 |
-| 3 - Gerencial | ⏳ Pendente | Sprint 5 | Sprint 6 |
-| 4 - Evolução | ⏳ Pendente | Sprint 7 | Sprint 8 |
+| Fase | Status | Escopo principal |
+|------|--------|------------------|
+| 0 — Fundação | ✅ Concluída | Base técnica, banco, segurança e shell |
+| 1 — Cadastros e workflows | 🔜 Próxima | Auth, organização, usuários, papéis, workflows |
+| 2 — Execução | ⏳ Pendente | Casos, tarefas, aprovações, SLA, auditoria |
+| 3 — Gestão | ⏳ Pendente | Dashboards, filtros, relatórios, integrações |
+| 4 — Evolução | ⏳ Pendente | Editor visual, IA, mobile, notificações |

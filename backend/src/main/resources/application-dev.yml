@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/opintel}
+    username: ${DB_USER:opintel}
+    password: ${DB_PASSWORD:opintel}
+
+  jpa:
+    show-sql: ${JPA_SHOW_SQL:false}
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    # Facilita a adoção em bancos locais criados anteriormente com ddl-auto=update.
+    # Em produção essa opção permanece desabilitada.
+    baseline-on-migrate: true
+    baseline-version: 0
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    com.opintel: ${LOG_LEVEL_APP:DEBUG}
+    org.springframework.web: INFO
+    org.hibernate.SQL: ${LOG_LEVEL_SQL:INFO}

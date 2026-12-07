@@ -15,6 +15,7 @@ backend/target/
 backend/.m2/
 *.class
 *.log
+logs/
 
 # Frontend (Node / Vite)
 frontend/node_modules/

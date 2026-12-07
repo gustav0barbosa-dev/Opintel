@@ -1,4 +1,4 @@
-# Backend - OpIntel
+# Backend — OpIntel
 
 API Java/Spring Boot da plataforma OpIntel.
 
@@ -10,7 +10,7 @@ API Java/Spring Boot da plataforma OpIntel.
 
 ## Estrutura
 
-```
+```text
 backend/
 ├── .mvn/wrapper/maven-wrapper.properties
 ├── mvnw
@@ -18,21 +18,20 @@ backend/
 ├── pom.xml
 └── src/
     ├── main/java/com/opintel/
-    │   ├── OpintelApplication.java
-    │   ├── domain/          # entidades JPA
-    │   ├── repository/      # repositórios Spring Data
-    │   └── shared/api/      # endpoints compartilhados
+    │   ├── api/              # controllers, DTOs e erros
+    │   ├── application/      # serviços e casos de uso
+    │   ├── domain/           # entidades e exceções
+    │   └── infrastructure/   # persistência e configuração
     ├── main/resources/
     │   ├── application.yml
-    │   └── db/migration/
-    └── test/
-        ├── java/com/opintel/
-        └── resources/application-test.yml
+    │   ├── application-dev.yml
+    │   ├── application-prod.yml
+    │   ├── application-test.yml
+    │   └── db/migration/     # V1, V2, V3
+    └── test/java/com/opintel/
 ```
 
 ## Configuração
-
-Variáveis principais:
 
 | Variável | Padrão |
 |----------|--------|
@@ -40,9 +39,15 @@ Variáveis principais:
 | `DB_USER` | `opintel` |
 | `DB_PASSWORD` | `opintel` |
 | `SERVER_PORT` | `8080` |
-| `FLYWAY_ENABLED` | `false` |
+| `SPRING_PROFILES_ACTIVE` | `dev` |
+| `FLYWAY_BASELINE_ON_MIGRATE` | `false` |
+| `TIMELINE_SCALE` | `60` |
 
-`timeline.scale=60` representa 1 segundo real = 1 minuto simulado.
+O Flyway está sempre habilitado e é a fonte do esquema. O Hibernate usa
+`ddl-auto=validate`. `timeline.scale=60` representa 1 segundo real = 1 minuto
+simulado.
+
+Referência completa: [`docs/arquitetura/configuracao.md`](../docs/arquitetura/configuracao.md).
 
 ## Rodar
 
@@ -58,7 +63,8 @@ Windows:
 
 ## Testes
 
-Os testes usam o perfil `test` com H2 em memória:
+Os testes usam o perfil `test` com H2 em modo PostgreSQL e aplicam as mesmas
+migrações:
 
 ```bash
 ./mvnw verify
@@ -66,4 +72,5 @@ Os testes usam o perfil `test` com H2 em memória:
 
 ## Endpoints
 
-- `GET /api/v1/health`
+- `GET /api/v1/health` — público.
+- Demais rotas — exigem autenticação (401 até a Fase 1).

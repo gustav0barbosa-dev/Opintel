@@ -2,7 +2,6 @@ package com.opintel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
@@ -42,8 +41,7 @@ public class Task extends BaseEntity {
     private String description;
 
     /** Itens de checklist serializados em JSON. */
-    @Lob
-    @Column(name = "checklist_json", columnDefinition = "text")
+    @Column(name = "checklist_json", length = 1000000)
     private String checklistJson;
 
     @Column(name = "evidence_name")
@@ -59,8 +57,7 @@ public class Task extends BaseEntity {
     private Instant evidenceAt;
 
     /** Bloqueadores identificados, serializados em JSON. */
-    @Lob
-    @Column(name = "blockers_json", columnDefinition = "text")
+    @Column(name = "blockers_json", length = 1000000)
     private String blockersJson;
 
     /** Prioridade de 1 (mais alta) a 5 (mais baixa). */

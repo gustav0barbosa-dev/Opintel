@@ -2,7 +2,6 @@ package com.opintel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 /**
@@ -42,18 +41,15 @@ public class WorkflowTransition extends BaseEntity {
     private boolean requiredEvidence = false;
 
     /** IDs de papéis/usuários exigidos, serializados em JSON. */
-    @Lob
-    @Column(name = "required_approvals_json", columnDefinition = "text")
+    @Column(name = "required_approvals_json", length = 1000000)
     private String requiredApprovalsJson;
 
     /** IDs de dependências externas exigidas, serializados em JSON. */
-    @Lob
-    @Column(name = "required_dependencies_json", columnDefinition = "text")
+    @Column(name = "required_dependencies_json", length = 1000000)
     private String requiredDependenciesJson;
 
     /** Itens de checklist obrigatórios, serializados em JSON. */
-    @Lob
-    @Column(name = "mandatory_checklist_json", columnDefinition = "text")
+    @Column(name = "mandatory_checklist_json", length = 1000000)
     private String mandatoryChecklistJson;
 
     public String getWorkflowVersionId() {

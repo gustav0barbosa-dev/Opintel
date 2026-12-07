@@ -2,7 +2,6 @@ package com.opintel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
@@ -30,8 +29,7 @@ public class EventoAuditoria extends BaseEntity {
     @Column(name = "affected_id", nullable = false, length = 64)
     private String affectedId;
 
-    @Lob
-    @Column(name = "details_json", columnDefinition = "text")
+    @Column(name = "details_json", length = 1000000)
     private String detailsJson;
 
     public Instant getLoggedAt() {

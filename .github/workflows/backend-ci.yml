@@ -30,7 +30,7 @@ jobs:
       - name: Garantir permissão do Maven Wrapper
         run: chmod +x mvnw
 
-      - name: Compilar e testar
+      - name: Compilar, migrar e testar
         run: ./mvnw -B verify
 
       - name: Publicar relatório de testes

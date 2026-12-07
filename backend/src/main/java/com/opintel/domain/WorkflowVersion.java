@@ -2,7 +2,6 @@ package com.opintel.domain;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
 
 import java.time.Instant;
@@ -31,8 +30,7 @@ public class WorkflowVersion extends BaseEntity {
     private Instant publishedAt;
 
     /** Snapshot congelado da configuração (etapas, transições, políticas). */
-    @Lob
-    @Column(name = "snapshot_json", columnDefinition = "text")
+    @Column(name = "snapshot_json", length = 1000000)
     private String snapshotJson;
 
     public String getWorkflowDefinitionId() {

@@ -3,46 +3,52 @@
 Plataforma de gestão e inteligência operacional: casos (tickets), workflows
 versionados, tarefas, aprovações, dependências externas, SLA e auditoria.
 
-Este repositório é um monorepo com backend Java/Spring Boot, frontend
-React/TypeScript/Vite, documentação e infraestrutura.
+Monorepo com backend Java/Spring Boot, frontend React/TypeScript/Vite,
+documentação e infraestrutura.
+
+## Estado atual — Fase 0 concluída
+
+A fundação técnica está pronta e verificada:
+
+- Backend Spring Boot 4.2 com perfis `dev`, `test` e `prod`.
+- PostgreSQL como banco alvo; Flyway é a fonte do esquema e o Hibernate apenas
+  valida o mapeamento (`ddl-auto=validate`).
+- Migrações V1 (esquema), V2 (constraints, índices, auditoria e exclusão lógica)
+  e V3 (seed `org-demo` + workflow SPPREV de demonstração).
+- Contrato único de erros, Bean Validation, logs com `X-Request-Id` e OpenAPI.
+- Segurança base: health e documentação públicos; todo o restante exige
+  autenticação e responde com 401/403 padronizados.
+- Frontend com roteamento, layout responsivo, componentes compartilhados,
+  cliente HTTP único e sessão/rota protegida preparadas.
+
+**Ainda não existe:** login real, usuários, papéis, permissões, CRUD de
+workflows, motor de execução ou telas de negócio com dados reais. Esses itens
+pertencem à Fase 1 e seguintes — ver [roadmap](docs/desenvolvimento/roadmap.md).
 
 ## Estrutura
 
-```
+```text
 OpIntel/
 ├── .github/workflows/          # CI do backend e do frontend
 ├── backend/                    # Spring Boot (Java 21)
-│   ├── .mvn/wrapper/
 │   ├── mvnw / mvnw.cmd
 │   ├── pom.xml
 │   └── src/
 │       ├── main/java/com/opintel/
-│       ├── main/resources/     # application.yml, db/migration
+│       │   ├── api/            # controllers, DTOs e tratamento de erro
+│       │   ├── application/    # serviços e casos de uso
+│       │   ├── domain/         # entidades e exceções de domínio
+│       │   └── infrastructure/ # persistência e configuração
+│       ├── main/resources/     # application*.yml e db/migration
 │       └── test/java/com/opintel/
 ├── frontend/                   # React + TypeScript + Vite
-│   ├── index.html
-│   ├── package.json
-│   ├── tsconfig.json
-│   ├── vite.config.ts
 │   └── src/
-│       ├── app/                # App, rotas, providers, layouts
-│       ├── shared/             # componentes, hooks, serviços, tipos, utils
+│       ├── app/                # App, rotas, providers e layout
+│       ├── shared/             # componentes, hooks, serviços, tipos e utils
 │       └── features/           # módulos de negócio
 ├── docs/                       # documentação oficial
-│   ├── arquitetura/
-│   ├── requisitos/
-│   ├── casos-de-uso/
-│   ├── desenvolvimento/
-│   ├── prototipo/
-│   ├── documentacao/
-│   ├── referencias/
-│   └── arquivo/                # material histórico (V2/V3)
-├── infrastructure/
-│   ├── docker/                 # docker-compose e Dockerfile
-│   ├── database/postgres/
-│   └── ci/github-actions/
+├── infrastructure/             # Docker e banco
 ├── .env.example
-├── .editorconfig
 ├── .gitignore
 └── README.md
 ```
@@ -55,9 +61,9 @@ OpIntel/
 
 | Camada | Tecnologia |
 |--------|------------|
-| Backend | Java 21, Spring Boot 4.2, Spring Web MVC, Spring Data JPA, Validation, Flyway |
-| Banco | PostgreSQL 16 |
-| Frontend | React 18, TypeScript 5, Vite 5 |
+| Backend | Java 21, Spring Boot 4.2, Spring Web MVC, Spring Data JPA, Bean Validation, Spring Security, Flyway |
+| Banco | PostgreSQL 16 (H2 em modo PostgreSQL nos testes) |
+| Frontend | React 18, TypeScript 7, Vite 8, React Router 7 |
 | Build | Maven Wrapper, npm |
 | Infra | Docker Compose, GitHub Actions |
 
@@ -68,6 +74,8 @@ OpIntel/
 ```bash
 docker compose -f infrastructure/docker/docker-compose.yml up -d postgres
 ```
+
+O Flyway aplica as migrações na primeira inicialização do backend.
 
 ### Backend
 
@@ -84,6 +92,11 @@ cd backend
 ```
 
 Health check: <http://localhost:8080/api/v1/health>
+Swagger UI: <http://localhost:8080/swagger-ui.html> (habilitado no perfil `dev`)
+
+Configuração por variáveis de ambiente: veja [`.env.example`](.env.example) e
+[setup local](docs/desenvolvimento/setup-local.md). O Spring Boot não lê `.env`
+automaticamente; exporte as variáveis no shell ou configure a IDE.
 
 ### Frontend
 
@@ -93,29 +106,45 @@ npm install
 npm run dev
 ```
 
-Acesse <http://localhost:5173>.
+Acesse <http://localhost:5173>. O proxy do Vite encaminha `/api` para
+`http://localhost:8080`.
 
 ## Testes e build
 
 ```bash
-# Backend
+# Backend — 9 testes; Flyway aplica V1–V3 no H2 e o Hibernate valida
 cd backend
 ./mvnw verify
 
-# Frontend
+# Frontend — checagem de tipos + build de produção
 cd frontend
 npm run build
 ```
 
+## Segurança
+
+- `/api/v1/health`, `/actuator/health`, `/v3/api-docs/**`, `/swagger-ui/**` são
+  públicos.
+- Qualquer outra rota exige autenticação e retorna o contrato `ApiError`.
+- A autorização é responsabilidade do backend. Esconder um botão na interface
+  não substitui a verificação no servidor.
+- Todos os dados de negócio carregam `organizationId`; o isolamento por
+  organização será aplicado nas consultas a partir da Fase 1.
+
 ## Conceitos canônicos
 
-- **Organization** — tenant; isolamento multiempresa em todas as entidades de negócio.
+- **Organization** — tenant; isolamento multiempresa em todas as entidades de
+  negócio.
 - **WorkflowDefinition** — definição configurável do fluxo.
-- **WorkflowVersion** — versão publicada e imutável; o caso fixa a versão na abertura.
-- **WorkflowInstance** — execução de um fluxo para um caso; guarda estado e referências leves.
+- **WorkflowVersion** — versão publicada e imutável; o caso fixa a versão na
+  abertura.
+- **WorkflowInstance** — execução de um fluxo para um caso; guarda estado e
+  referências leves.
 - **Case** — termo de domínio para o caso; "Ticket" é o nome usado na interface.
-- **Task** — trabalho atribuído, persistido e consultado separadamente da instância.
-- **Request** — solicitação gerencial (autorização, esclarecimento, escalonamento).
+- **Task** — trabalho atribuído, persistido e consultado separadamente da
+  instância.
+- **Request** — solicitação gerencial (autorização, esclarecimento,
+  escalonamento).
 
 ### Invariantes
 
@@ -131,21 +160,13 @@ npm run build
 
 - [Índice da documentação](docs/README.md)
 - [Arquitetura geral](docs/arquitetura/arquitetura-geral.md)
+- [Arquitetura do backend](docs/arquitetura/arquitetura-backend.md)
+- [Arquitetura do frontend](docs/arquitetura/arquitetura-frontend.md)
 - [Modelo de dados V4](docs/arquitetura/modelo-de-dados-v4.md)
 - [Rotas da API](docs/arquitetura/api/routes.md)
+- [Configuração](docs/arquitetura/configuracao.md)
 - [Caso de uso SPPREV/SIGEPREV](docs/casos-de-uso/caso-uso-spprev-sigeprev.md)
 - [Requisitos](docs/requisitos/requisitos-funcionais.md)
 - [Roadmap](docs/desenvolvimento/roadmap.md) e [backlog](docs/desenvolvimento/backlog.md)
 - [Setup local](docs/desenvolvimento/setup-local.md)
 - [Protótipo V4](docs/prototipo/OpIntel_prototipo_completo.html)
-
-## Estado atual
-
-- Estrutura consolidada na raiz, sem duplicidade de módulos.
-- Backend com entidades e repositórios do modelo V4 e health check.
-- Frontend com bootstrap React/Vite e tela inicial.
-- Documentação de arquitetura, requisitos, casos de uso e desenvolvimento preenchida.
-- Infraestrutura Docker e pipelines de CI configurados.
-
-Próximos passos: implementar os serviços de aplicação (workflow, tarefas,
-aprovações), controllers REST e testes de integração.
