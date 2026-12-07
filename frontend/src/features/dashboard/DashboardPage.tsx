@@ -67,12 +67,15 @@ export function DashboardPage() {
     return () => controller.abort();
   }, [checkHealth]);
 
+  const session = useAuth();
+  const isAuthenticated = Boolean(session.session?.user);
+
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Fase 0 · fundação"
+        eyebrow="Fase 1 fundamentos"
         title="Visão geral"
-        description="Base técnica do OpIntel: backend, banco, frontend, segurança e qualidade alinhados antes das funcionalidades de negócio."
+        description="Cadastros estruturais, autenticação real, autorização multiempresa e workflows versionados"
         actions={
           <Button variant="secondary" onClick={() => void checkHealth()}>
             Verificar API
@@ -84,11 +87,11 @@ export function DashboardPage() {
         <Card className="summary-card">
           <span className="summary-card__label">API</span>
           {health.status === 'loading' ? (
-            <LoadingState compact message="Verificando…" />
+            <LoadingState compact message="Verificando." />
           ) : health.status === 'ready' && health.data.status === 'UP' ? (
             <>
               <strong className="summary-card__value">Disponível</strong>
-              <StatusBadge variant="success">{health.data.application} · {health.data.version}</StatusBadge>
+              <StatusBadge variant="success">{health.data.application} � {health.data.version}</StatusBadge>
             </>
           ) : (
             <>
@@ -101,7 +104,7 @@ export function DashboardPage() {
         <Card className="summary-card">
           <span className="summary-card__label">Banco de dados</span>
           <strong className="summary-card__value">Flyway</strong>
-          <StatusBadge variant="info">migrações V1–V3</StatusBadge>
+          <StatusBadge variant="info">migrações V1-V4</StatusBadge>
         </Card>
 
         <Card className="summary-card">
@@ -111,15 +114,21 @@ export function DashboardPage() {
         </Card>
 
         <Card className="summary-card">
-          <span className="summary-card__label">Escala temporal</span>
-          <strong className="summary-card__value">1s = 1min</strong>
-          <StatusBadge variant="neutral">TIME_SCALE=60</StatusBadge>
+          <span className="summary-card__label">Autenticação</span>
+          <strong className="summary-card__value">Sessão real</strong>
+          <StatusBadge variant="success">Cookie HttpOnly, expirável</StatusBadge>
+        </Card>
+
+        <Card className="summary-card">
+          <span className="summary-card__label">Frontend</span>
+          <strong className="summary-card__value">Vite 8 / TS 7</strong>
+          <StatusBadge variant="info">React Router 7</StatusBadge>
         </Card>
       </div>
 
       {health.status === 'error' ? (
         <ErrorAlert
-          title="A API não respondeu"
+          title="A API nÃo respondeu"
           error={health.error}
           onRetry={() => void checkHealth()}
         />
@@ -133,21 +142,31 @@ export function DashboardPage() {
 
       <Card
         title="O que já está pronto"
-        description="A Fase 0 entrega a fundação, não o CRUD de negócio."
+        description="A Fase 1 entrega cadastros completos, autenticação real e workflows versionados."
       >
         <ul className="check-list">
-          <li>Spring Boot com perfis dev, test e prod e configuração por ambiente.</li>
-          <li>PostgreSQL como banco alvo, Flyway como fonte do esquema e Hibernate apenas validando.</li>
-          <li>Erros globais, validação, logs com identificador de requisição e OpenAPI.</li>
-          <li>Segurança base com rotas públicas restritas e contrato de erro 401/403.</li>
-          <li>Frontend com roteamento, layout, componentes compartilhados e cliente HTTP único.</li>
+          <li>Migrações Flyway V1-V4 completas (organizações, usuários, papéis, permissões, equipes, categorias, prioridades, workflows).</li>
+          <li>Backend: autenticação por sessão, @PreAuthorize, 401/403 padronizados, auditoria e soft delete.</li>
+          <li>Frontend: login via /auth/login, /auth/me, RequireAuth, navegação por rotas protegidas.</li>
+          <li>Workflows versionados: rascunho editável → snapshot congelado → versão publicada imutável.</li>
+          <li>Isolamento por organização: todas as queries filtram por organização da sessão.</li>
+          <li>Permissões nomeadas verificadas via @PreAuthorize, não apenas UI.</li>
         </ul>
         <div className="link-row">
-          <LinkButton to="/configuracoes" variant="secondary">
-            Ver configurações
-          </LinkButton>
-          <LinkButton to="/workflows" variant="ghost">
+          <LinkButton to="/workflows" variant="secondary">
             Conhecer workflows
+          </LinkButton>
+          <LinkButton to="/users" variant="secondary">
+            Ver usuários
+          </LinkButton>
+          <LinkButton to="/roles" variant="secondary">
+            Ver papéis
+          </LinkButton>
+          <LinkButton to="/teams" variant="secondary">
+            Ver equipes
+          </LinkButton>
+          <LinkButton to="/catalog" variant="secondary">
+            Ver catálogo
           </LinkButton>
         </div>
       </Card>

@@ -8,9 +8,14 @@ import java.util.Optional;
 
 public interface WorkflowVersionRepository extends JpaRepository<WorkflowVersion, String> {
 
-    List<WorkflowVersion> findByWorkflowDefinitionIdOrderByVersionNumberDesc(String workflowDefinitionId);
+    List<WorkflowVersion> findByWorkflowDefinitionIdAndOrganizationIdAndDeletedAtIsNullOrderByVersionNumberDesc(
+            String workflowDefinitionId, String organizationId);
 
-    Optional<WorkflowVersion> findByWorkflowDefinitionIdAndVersionNumber(String workflowDefinitionId, Integer versionNumber);
+    Optional<WorkflowVersion> findByIdAndOrganizationIdAndDeletedAtIsNull(String id, String organizationId);
 
-    List<WorkflowVersion> findByOrganizationIdAndStatus(String organizationId, String status);
+    Optional<WorkflowVersion> findFirstByWorkflowDefinitionIdAndOrganizationIdAndStatusAndDeletedAtIsNullOrderByVersionNumberDesc(
+            String workflowDefinitionId, String organizationId, String status);
+
+    Optional<WorkflowVersion> findFirstByWorkflowDefinitionIdAndOrganizationIdAndDeletedAtIsNullOrderByVersionNumberDesc(
+            String workflowDefinitionId, String organizationId);
 }

@@ -2,68 +2,74 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
 import { http, toApiError } from '@/shared/services/httpClient';
 import type {
+  AuthenticatedUser,
   AuthContextValue,
   AuthSession,
   LoginCredentials,
   LoginResponse,
 } from './types';
 
-const STORAGE_KEY = 'opintel.session';
-
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
-
-function readStoredSession(): AuthSession | null {
-  try {
-    const raw = window.sessionStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as AuthSession;
-    if (!parsed?.user || !parsed.expiresAt) return null;
-    if (new Date(parsed.expiresAt).getTime() <= Date.now()) {
-      window.sessionStorage.removeItem(STORAGE_KEY);
-      return null;
-    }
-    return parsed;
-  } catch {
-    return null;
-  }
-}
-
-function storeSession(session: AuthSession | null): void {
-  if (!session) {
-    window.sessionStorage.removeItem(STORAGE_KEY);
-    return;
-  }
-  window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-}
 
 /**
  * Estado de sessão da aplicação.
  *
- * <p>A Fase 0 não implementa autenticação: o provider já sabe receber, guardar,
- * expirar e limpar uma sessão, mas o endpoint {@code POST /auth/login} só será
- * criado na Fase 1. O backend é a autoridade final; esconder um botão no
- * frontend nunca substitui a autorização do servidor.</p>
+ * <p>A sessão real é um cookie HttpOnly mantido pelo backend. O provider
+ * restaura o usuário via {@code GET /auth/me} ao carregar a página e nunca
+ * confia em dados do cliente para autorização. O backend continua sendo a
+ * autoridade final; esconder uma ação na interface é apenas experiência de
+ * uso.</p>
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [session, setSession] = useState<AuthSession | null>(() => readStoredSession());
+  const [session, setSession] = useState<AuthSession | null>(null);
+  const [isRestoring, setIsRestoring] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const mounted = useRef(true);
+
+  useEffect(() => {
+    mounted.current = true;
+    const controller = new AbortController();
+
+    async function restore() {
+      try {
+        const user = await http.get<AuthenticatedUser>('/auth/me', {
+          signal: controller.signal,
+        });
+        if (mounted.current) {
+          setSession({ user });
+        }
+      } catch {
+        // Sem sessão válida: permanece anônimo, sem exibir erro global.
+        if (mounted.current) {
+          setSession(null);
+        }
+      } finally {
+        if (mounted.current) {
+          setIsRestoring(false);
+        }
+      }
+    }
+
+    void restore();
+    return () => {
+      mounted.current = false;
+      controller.abort();
+    };
+  }, []);
 
   const login = useCallback(async (credentials: LoginCredentials) => {
     setIsSubmitting(true);
     try {
       const response = await http.post<LoginResponse>('/auth/login', credentials);
-      const nextSession: AuthSession = {
-        user: response.user,
-        expiresAt: response.expiresAt,
-      };
-      storeSession(nextSession);
-      setSession(nextSession);
+      setSession({ user: response.user, expiresAt: response.expiresAt });
     } catch (cause) {
       throw toApiError(cause);
     } finally {
@@ -71,9 +77,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const logout = useCallback(() => {
-    storeSession(null);
-    setSession(null);
+  const logout = useCallback(async () => {
+    try {
+      await http.post<void>('/auth/logout');
+    } catch {
+      // O estado local precisa ser limpo mesmo se o servidor já expirou.
+    } finally {
+      setSession(null);
+    }
   }, []);
 
   const hasPermission = useCallback(
@@ -86,12 +97,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     () => ({
       session,
       isAuthenticated: Boolean(session),
+      isRestoring,
       isSubmitting,
       login,
       logout,
       hasPermission,
     }),
-    [session, isSubmitting, login, logout, hasPermission],
+    [session, isRestoring, isSubmitting, login, logout, hasPermission],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

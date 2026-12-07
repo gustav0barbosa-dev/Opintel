@@ -14,3 +14,4 @@ export { Select, type SelectOption, type SelectProps } from './Select';
 export { StatusBadge, type StatusBadgeVariant } from './StatusBadge';
 export { TextInput, type TextInputProps } from './TextInput';
 export { ToastProvider, useToast, type ToastInput, type ToastVariant } from './ToastProvider';
+export { TableRow, type DataTableColumn, type DataTableProps } from './DataTable';

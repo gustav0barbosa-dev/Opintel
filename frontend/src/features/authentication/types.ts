@@ -10,7 +10,7 @@ export interface AuthenticatedUser {
 
 export interface AuthSession {
   user: AuthenticatedUser;
-  expiresAt: string;
+  expiresAt?: string;
 }
 
 export interface LoginCredentials {
@@ -26,8 +26,9 @@ export interface LoginResponse {
 export interface AuthContextValue {
   session: AuthSession | null;
   isAuthenticated: boolean;
+  isRestoring: boolean;
   isSubmitting: boolean;
   login: (credentials: LoginCredentials) => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
   hasPermission: (permission: string) => boolean;
 }
