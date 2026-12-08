@@ -17,6 +17,8 @@ export type {
 export type {
   CategoryRequest,
   CategoryView,
+  OperationalSystemRequest,
+  OperationalSystemView,
   OrganizationRequest,
   OrganizationView,
   PermissionView,

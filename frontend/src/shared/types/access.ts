@@ -115,3 +115,21 @@ export interface OrganizationRequest {
   status: string;
   plan: string;
 }
+
+export interface OperationalSystemView {
+  id: string;
+  name: string;
+  code: string;
+  description: string | null;
+  purpose: string | null;
+  status: string;
+  createdAt: string;
+  updatedAt: string | null;
+}
+
+export interface OperationalSystemRequest {
+  name: string;
+  code: string;
+  description: string;
+  purpose: string;
+}

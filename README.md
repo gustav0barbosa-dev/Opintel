@@ -6,7 +6,7 @@ versionados, tarefas, aprovações, dependências externas, SLA e auditoria.
 Monorepo com backend Java/Spring Boot, frontend React/TypeScript/Vite,
 documentação e infraestrutura.
 
-## Estado atual — Fase 0 e Fase 1 parcialmente concluída
+## Estado atual — Fase 0, Fase 1 e Fase 2 parcialmente concluída
 
 A fundação técnica está pronta e verificada:
 
@@ -17,7 +17,7 @@ A fundação técnica está pronta e verificada:
 - **CaseService**: serviço para criação de ticket usando catálogos configuráveis, vinculando workfllows e tarefas iniciais.
 - **Contrato único de erros**, Bean Validation, logs com `X-Request-Id` e OpenAPI.
 - **Segurança**: health e documentação públicos (`/api/v1/health`, `/api/v1/auth/login`); todo o restante exige autenticação e responde com 401/403 padronizados via `@PreAuthorize`. O backend é a única fonte confiável; a interface nunca confia em dados do cliente para autorização.
-- **Frontend**: roteamento, layout, componentes compartilhados, cliente HTTP único, sessão/rota protegida via `RequireAuth`, páginas de login/registro reais, dashboard onboarding-aware.
+- **Frontend**: roteamento, layout, componentes compartilhados, cliente HTTP único, sessão/rota protegida via `RequireAuth`, páginas de login/registro reais, dashboard onboarding-aware, páginas de onboarding, helpdesks e formulário de criação.
 
 ### Funcionalidade da Fase 1 — Onboarding e Fundação Multi-Tenant
 
@@ -98,7 +98,7 @@ A migração V6 adiciona ao banco de dados:
 4. **Coluna `area_id`** na tabela `teams` — cada equipe pertence a uma área.
 5. **Tabela `operational_systems`** — sistemas Helpdesk configuráveis por organização. Uma organização nova nasce sem nenhum sistema; o primeiro é criado explicitamente no onboarding. Status: Rascunho, Validado, Publicado, Desativado. Chave única `(organization_id, code)`.
 6. **Permissões técnicas `helpdesks:read` e `helpdesks:write`** — adicionadas ao papel OWNER e MANAGER.
-7. **Restrição de e-mail global** — removida a constraint `uk_app_users_organization_email` e criada índice único `uk_app_users_email` em `app_users.email`, garantindo que nenhum usuário tenha o mesmo e-mail em qualquer tenant.
+7. **Restrição de e-mail global** — removida a constraint `uk_app_users_organization_email` e criado índice único `uk_app_users_email` em `app_users.email`, garantindo que nenhum usuário tenha o mesmo e-mail em qualquer tenant.
 8. **Atualizações em `cases`** — colunas `descricao` (VARCHAR 500) e `area_id` (VARCHAR 64, FK para areas) adicionadas.
 
 #### Testes
@@ -106,16 +106,38 @@ A migração V6 adiciona ao banco de dados:
 - **Backend**: 17 testes passando (OpintelApplicationTests + AuthFlowTest + ApiErrorHandlingTest + HealthControllerTest + WorkflowPublishingTest).
 - **Frontend**: `npm run typecheck` — zero erros. `npm run build` — build exitoso.
 
-#### Próximos passos (Fase 1 — Onboarding Completo)
+#### Funcionalidade da Fase 2 — Criação e Configuração do Helpdesk
 
-- Página de login real (`LoginPage`) com validação de credenciais via `POST /api/v1/auth/login`.
-- Contexto de autenticação (`AuthContext`) com restore de sessão via `GET /auth/me`.
-- Roteamento protegido: `RequireAuth` para rotas `/dashboard`, `/onboarding`, `/helpdesks`, `/helpdesks/new`, `/users`, `/roles`, `/teams`, `/catalog`.
-- Dashboard como estado vazio orientado à configuração, mostrando mensagem "Seu ambiente está pronto. Crie seu primeiro sistema Helpdesk para começar a organizar suas solicitações e processos."
-- Página `/onboarding` com formulário de criação do primeiro Helpdesk (nome, código, descrição, finalidade).
-- Página `/helpdesks/new` para criar o primeiro sistema Helpdesk (âncora do onboarding).
-- Página `/helpdesks` listando os sistemas da organização.
-- Integração completa: usuário se cadastra → cria organização → login → acessa onboarding → cria primeiro Helpdesk.
+A Fase 2 estende o onboarding permitindo que cada organização configure seu próprio sistema operacional:
+
+- **Página `/onboarding`**: Identifica se a organização já possui Helpdesk e exibe CTA "Criar primeiro Helpdesk"
+- **Página `/helpdesks`**: Lista os Helpdesks pertencentes à organização autenticada
+- **Página `/helpdesks/new`**: Formulário de criação do primeiro sistema operacional
+- **Página `/helpdesks/:id`**: Formulário de configuração do Helpdesk (modo edição)
+- **Estados do Helpdesk**: Rascunho (editável), Validado (consultável), Publicado (operacional), Desativado (inoxuente)
+- **Formulário de criação**: nome (obrigatório), código (obrigatório, minúsculo, hyphen), descrição, finalidade, status
+- **Integração completa**: usuário se cadastra → entra no OpIntel → vê dashboard onboarding → cria primeiro Helpdesk via /helpdesks/new → persiste no PostgreSQL → visualiza configuração → outro tenant não consulta/modifica
+
+### Critério de Conclusão da Fase 2
+
+A fase estará concluída quando for possível executar este cenário de ponta a ponta:
+
+- Um usuário cria sua conta e sua organização.
+- O usuário entra no OpIntel.
+- O dashboard identifica que ainda não existe Helpdesk.
+- O usuário cria seu primeiro Helpdesk.
+- O Helpdesk é persistido no PostgreSQL e vinculado à organização.
+- O usuário consegue visualizar e acessar sua configuração.
+- Outro usuário de outra organização não consegue consultar ou modificar esse Helpdesk.
+
+### Próximos passos (Fase 3)
+
+- Motor de workflows e execução de tickets
+- Categorias e tipos de solicitação
+- Formulários e SLA
+- Fluxos de trabalho configuráveis
+
+---
 
 ## 1. CONTEXTO E VISÃO DO PRODUTO
 
@@ -183,7 +205,7 @@ Backend: 17 testes unitários e de integração. Frontend: typecheck e build exi
 
 Fase 0 — Auditoria técnica. ✓
 Fase 1 — Fundação e onboarding multi-tenant. ✓
-Fase 2 — Criação do Helpdesk. pending
+Fase 2 — Criação do Helpdesk. ✓ (concluído)
 Fase 3 — Tickets. pending
 ... (continua)
 
@@ -199,3 +221,14 @@ O OpIntel será considerado funcional quando uma organização nova puder:
 - Configurar sua estrutura;
 - Criar seu próprio Helpdesk;
 - ...
+
+## 18. CRITÉRIO DE CONCLUSÃO DA FASE 2
+
+A Fase 2 está concluída quando é possível executar o cenário de aceitação:
+- Usuário cria conta e organização
+- Usuário entra no OpIntel
+- Dashboard identifica que não existe Helpdesk
+- Usuário cria primeiro Helpdesk
+- Helpdesk persiste no PostgreSQL vinculado à organização
+- Usuário visualiza e acessa configuração
+outro usuário de outra organização não consegue consultar ou modificar esse Helpdesk

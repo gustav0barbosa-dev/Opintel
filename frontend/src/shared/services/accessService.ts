@@ -1,5 +1,7 @@
 import { http } from './httpClient';
 import type {
+  OperationalSystemRequest,
+  OperationalSystemView,
   OrganizationRequest,
   OrganizationView,
   PermissionView,
@@ -41,4 +43,11 @@ export const teamService = {
   update: (id: string, request: TeamRequest) =>
     http.put<TeamView>(`/teams/${id}`, request),
   remove: (id: string) => http.delete<void>(`/teams/${id}`),
+};
+
+export const operationalSystemService = {
+  list: () => http.get<OperationalSystemView[]>('/operational-systems'),
+  get: (id: string) => http.get<OperationalSystemView>(`/operational-systems/${id}`),
+  create: (request: OperationalSystemRequest) =>
+    http.post<OperationalSystemView>('/operational-systems', request),
 };
