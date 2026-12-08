@@ -1,22 +1,17 @@
 import {
   Card,
+  DataTable,
   EmptyState,
   LinkButton,
   PageHeader,
-  StatusBadge,
-  TableRow,
 } from '@/shared/components';
-import { useAuth } from '@/features/authentication/AuthContext';
 import { useDocumentTitle } from '@/shared/hooks';
-import { useAsyncAction } from '@/shared/hooks/useAsyncAction';
 import { useState } from 'react';
 import { teamService } from '@/shared/services/accessService';
 import type { TeamView } from '@/shared/types/access';
 
 export function TeamsPage() {
   useDocumentTitle('Equipes');
-
-  const { session, hasPermission } = useAuth();
 
   const [teams, setTeams] = useState<TeamView[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -49,48 +44,35 @@ export function TeamsPage() {
       <PageHeader
         eyebrow="Configurações"
         title="Equipes"
-        description="Equipes da organização com seus membros. Requer {@code teams:read} para leitura."
-      >
-        {session && hasPermission('teams:read') ? (
-          <div className="page-header__actions">
-            <LinkButton onClick={load} variant="secondary">
-              Atualizar
-            </LinkButton>
-          </div>
-        ) : null}
-      </PageHeader>
+        description="Equipes da organização ativa."
+      />
 
       <Card>
         <EmptyState
-          title="Nenhuma equipe encontrada"
-          description="Nenhuma equipe cadastrada na organização ativa."
-          action={<LinkButton onClick={load} variant="secondary">Atualizar</LinkButton>}
+          title="Nenhuma equipe cadastrada"
+          description="Nenhuma equipe foi cadastrada na organização ativa."
+          action={<LinkButton to="" onClick={load} variant="secondary">Atualizar</LinkButton>}
         >
           <p>Nenhuma equipe foi encontrada.</p>
         </EmptyState>
 
-        <TableRow
-          columns={[
-            { key: 'name', header: 'Nome', render: (row: TeamView) => <span>{row.name}</span> },
-            { key: 'description', header: 'Descrição', render: (row: TeamView) => <span>{row.description || '-'}</span> },
-            { key: 'status', header: 'Status', render: (row: TeamView) => <span>{row.status}</span> },
-            { key: 'members', header: 'Membros', render: (row: TeamView) =>
-              <span>{row.members.map(m => m.name).join(', ') || '—'}</span> },
-          ]}
-          rows={teams}
-          getRowId={(row: TeamView) => row.id}
-          caption="Equipes"
-        />
-      </Card>
-
-      <Card
-        title="Criar nova equipe"
-        description="Equipes são usadas para atribuir etapas nos workflows."
-      >
-        <p className="muted-text">
-          <strong>Atenção:</strong> cada equipe pertence a uma organização. Usuários
-          podem ser membros de várias equipes ao mesmo tempo.
-        </p>
+        <div className="card-grid">
+          {teams.length === 0 ? (
+            <p>Nenhuma equipe cadastrada.</p>
+          ) : (
+            <DataTable
+              columns={[
+                { key: 'name', header: 'Nome', render: (row: {name: string}) => <span>{row.name}</span> },
+                { key: 'description', header: 'Descrição', render: (row: {description: string | null}) => <span>{row.description || '-'}</span> },
+                { key: 'status', header: 'Status', render: (row: {status: string}) => <span>{row.status}</span> },
+                { key: 'members', header: 'Membros', render: (row: {members: any[]}) => <span>{row.members?.length || 0} membros</span> },
+              ]}
+              rows={teams}
+              getRowId={(row: {id: string}) => row.id}
+              caption="Equipes"
+            />
+          )}
+        </div>
       </Card>
     </div>
   );

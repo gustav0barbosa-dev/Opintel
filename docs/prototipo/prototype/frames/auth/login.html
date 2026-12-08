@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrar · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="auth-page">
+
+  <aside class="auth-visual" aria-hidden="true">
+    <div class="auth-brand">
+      <div class="brand-mark">O</div>
+      <div>
+        <div class="brand-name">OpIntel</div>
+        <div class="brand-sub">Plataforma operacional</div>
+      </div>
+    </div>
+
+    <div class="auth-hero">
+      <span class="tagline"><i data-icon="sparkles"></i> Inteligência operacional</span>
+      <h1>Uma plataforma.<br>Todas as suas operações.</h1>
+      <p>Configure sistemas Helpdesk, desenhe workflows versionados e acompanhe cada atendimento com rastreabilidade de ponta a ponta.</p>
+
+      <div class="auth-features">
+        <div class="auth-feature">
+          <span class="auth-feature-icon"><i data-icon="headset"></i></span>
+          <div>
+            <b>Helpdesk configurável</b>
+            <span>Catálogos, formulários, SLA e permissões por organização.</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <span class="auth-feature-icon"><i data-icon="workflow"></i></span>
+          <div>
+            <b>Workflows versionados</b>
+            <span>Etapas, transições e aprovações sem alterar o código.</span>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <span class="auth-feature-icon"><i data-icon="activity"></i></span>
+          <div>
+            <b>Gestão em tempo real</b>
+            <span>Filas, gargalos, SLA e produtividade em um só lugar.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-visual-foot">
+      <span>© 2026 OpIntel · SPPREV</span>
+      <span class="dots"><i></i><i></i><i></i></span>
+    </div>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-top">
+      <span class="auth-mini-brand">
+        <span class="brand-mark">O</span> OpIntel
+      </span>
+      <span>Ainda não tem acesso?</span>
+      <a href="#" data-go="AUTH-03">Solicitar convite</a>
+    </div>
+
+    <div class="auth-body">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <span class="brand-mark">O</span>
+          <div>
+            <div style="font-size:15px;font-weight:750">OpIntel</div>
+            <div style="font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700">Plataforma operacional</div>
+          </div>
+        </div>
+
+        <div class="auth-kicker">Bem-vindo de volta</div>
+        <h1>Acesse sua operação</h1>
+        <p class="auth-desc">Entre com suas credenciais para continuar no ambiente SPPREV.</p>
+
+        <div class="auth-error" id="loginError">
+          <i data-icon="alert-circle"></i>
+          <div><strong>Não foi possível autenticar.</strong><br>E-mail ou senha inválidos. Verifique os dados e tente novamente.</div>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">E-mail ou usuário</label>
+            <div class="input-icon">
+              <i data-icon="mail"></i>
+              <input class="input" type="email" id="email" name="email" placeholder="nome@organizacao.gov.br" value="mariana.costa@spprev.sp.gov.br" autocomplete="username">
+            </div>
+            <span class="error-text hidden" id="emailError"><i data-icon="alert-circle"></i> Informe um e-mail válido.</span>
+          </div>
+
+          <div class="field">
+            <label for="password">Senha</label>
+            <div class="input-icon">
+              <i data-icon="lock"></i>
+              <input class="input" type="password" id="password" name="password" placeholder="Digite sua senha" value="opintel2026" autocomplete="current-password" style="padding-right:40px">
+              <button type="button" class="btn btn-ghost btn-icon" data-toggle-password="password" aria-label="Mostrar senha"><i data-icon="eye"></i></button>
+            </div>
+            <span class="error-text hidden" id="passwordError"><i data-icon="alert-circle"></i> Informe sua senha.</span>
+          </div>
+
+          <div class="auth-row">
+            <label class="checkbox"><input type="checkbox" checked> Manter conectado</label>
+            <a href="#" data-go="AUTH-02">Esqueci minha senha</a>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="loginBtn">
+            Entrar <i data-icon="arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="auth-divider">ou</div>
+
+        <button class="btn btn-secondary btn-block" type="button" data-go="AUTH-03">
+          <i data-icon="layers"></i> Explorar demonstração
+        </button>
+
+        <div class="auth-demo">
+          <i data-icon="info"></i>
+          <div>
+            <strong>Ambiente de demonstração.</strong> As credenciais já estão preenchidas.
+            Use qualquer senha para entrar — a senha <code>erro</code> simula uma falha de autenticação.
+          </div>
+        </div>
+
+        <div class="auth-security">
+          <i data-icon="shield"></i> Conexão protegida · Política de sessão SPPREV
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-foot">
+      <span>OpIntel v1.0.0 · Protótipo visual</span>
+      <div class="links">
+        <a href="#" data-toast="Termos de uso disponíveis na versão final.">Termos</a>
+        <a href="#" data-toast="Política de privacidade disponível na versão final.">Privacidade</a>
+        <a href="#" data-toast="Suporte: suporte@opintel.com.br">Suporte</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("loginForm");
+  var email = document.getElementById("email");
+  var password = document.getElementById("password");
+  var error = document.getElementById("loginError");
+  var btn = document.getElementById("loginBtn");
+
+  function setFieldError(field, errorEl, invalid) {
+    field.classList.toggle("is-invalid", invalid);
+    errorEl.classList.toggle("hidden", !invalid);
+  }
+
+  [email, password].forEach(function (field) {
+    field.addEventListener("input", function () { field.classList.remove("is-invalid"); error.classList.remove("is-visible"); });
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    var passOk = password.value.trim().length > 0;
+    setFieldError(email, document.getElementById("emailError"), !emailOk);
+    setFieldError(password, document.getElementById("passwordError"), !passOk);
+
+    if (!emailOk) { email.focus(); return; }
+    if (!passOk) { password.focus(); return; }
+
+    if (password.value.trim().toLowerCase() === "erro") {
+      error.classList.add("is-visible");
+      password.focus();
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = "Autenticando...";
+    setTimeout(function () { OP.navigate("AUTH-03"); }, 550);
+  });
+})();
+</script>
+</body>
+</html>

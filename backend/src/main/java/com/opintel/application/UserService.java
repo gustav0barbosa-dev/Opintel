@@ -54,8 +54,7 @@ public class UserService {
     public UserDtos.UserView create(UserDtos.CreateUserRequest request) {
         String organizationId = currentUserService.require().organizationId();
         String email = normalizeEmail(request.email());
-        if (userAccountRepository.existsByOrganizationIdAndEmailIgnoreCaseAndDeletedAtIsNull(
-                organizationId, email)) {
+        if (userAccountRepository.existsByEmailIgnoreCaseAndDeletedAtIsNull(email)) {
             throw new ConflictException("EMAIL_IN_USE", "Já existe um usuário com este e-mail.");
         }
 
@@ -78,8 +77,7 @@ public class UserService {
         UserAccount user = load(id, organizationId);
 
         String email = normalizeEmail(request.email());
-        if (userAccountRepository.existsByOrganizationIdAndEmailIgnoreCaseAndIdNotAndDeletedAtIsNull(
-                organizationId, email, id)) {
+        if (userAccountRepository.existsByEmailIgnoreCaseAndIdNotAndDeletedAtIsNull(email, id)) {
             throw new ConflictException("EMAIL_IN_USE", "Já existe um usuário com este e-mail.");
         }
         if (id.equals(currentUserId) && "Inativo".equals(request.status())) {

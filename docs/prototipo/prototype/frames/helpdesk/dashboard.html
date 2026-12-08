@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu painel · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-01 · Helpdesk do solicitante</span>
+      <h1>Bom dia, Mariana 👋</h1>
+      <p class="page-sub">Acompanhe suas solicitações, responda pendências e abra novos atendimentos no Helpdesk Previdenciário.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="HELP-02"><i data-icon="book"></i> Catálogo de serviços</button>
+      <button type="button" class="btn btn-primary" data-go="HELP-03"><i data-icon="plus"></i> Nova solicitação</button>
+    </div>
+  </div>
+
+  <div class="notice warning mb-16">
+    <i data-icon="alert-circle"></i>
+    <div class="flex items-center gap-12 w-100 wrap">
+      <div><strong>1 solicitação aguardando sua resposta.</strong> O ticket TKT-2026-01482 precisa de um documento complementar até 10/12 às 18h.</div>
+      <button type="button" class="btn btn-sm btn-secondary ml-auto" data-go="HELP-05">Responder pendência <i data-icon="arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-5">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Solicitações abertas</span><span class="kpi-icon"><i data-icon="ticket"></i></span></div>
+      <div class="kpi-value">3 <small>tickets</small></div>
+      <div class="kpi-foot"><span class="trend up"><i data-icon="trending-up"></i> +1</span> na última semana</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Em andamento</span><span class="kpi-icon teal"><i data-icon="refresh"></i></span></div>
+      <div class="kpi-value">4 <small>tickets</small></div>
+      <div class="kpi-foot">2 com a área responsável</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Aguardando resposta</span><span class="kpi-icon amber"><i data-icon="chat"></i></span></div>
+      <div class="kpi-value">1 <small>ticket</small></div>
+      <div class="kpi-foot"><span class="badge badge-amber">Resposta até 10/12</span></div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Concluídas</span><span class="kpi-icon green"><i data-icon="check-circle"></i></span></div>
+      <div class="kpi-value">18 <small>tickets</small></div>
+      <div class="kpi-foot">Elogios registrados: 3</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Atrasadas</span><span class="kpi-icon red"><i data-icon="clock"></i></span></div>
+      <div class="kpi-value">0 <small>tickets</small></div>
+      <div class="kpi-foot"><span class="trend up"><i data-icon="check"></i> Dentro do SLA</span></div>
+    </div>
+  </div>
+
+  <div class="grid grid-3-1 mt-16">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>Minhas solicitações recentes</h2>
+          <div class="sub">Últimas movimentações no Helpdesk Previdenciário</div>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" data-go="HELP-04">Ver todas <i data-icon="arrow-right"></i></button>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Ticket</th>
+              <th>Assunto</th>
+              <th>Categoria</th>
+              <th>Abertura</th>
+              <th>Status</th>
+              <th>Área atual</th>
+              <th>Atualização</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01482</a></td>
+              <td><span class="cell-main">Reenvio de contracheque — competência 11/2026</span><span class="cell-sub">Documento divergente na folha</span></td>
+              <td>Reenvio</td>
+              <td>04/12</td>
+              <td><span class="badge badge-amber"><span class="dot"></span> Aguardando resposta</span></td>
+              <td>Atendimento Previdenciário</td>
+              <td>08/12 · 09:40</td>
+            </tr>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01461</a></td>
+              <td><span class="cell-main">Divergência na base de cálculo da folha</span><span class="cell-sub">Competência 10/2026</span></td>
+              <td>Folha de pagamento</td>
+              <td>02/12</td>
+              <td><span class="badge badge-blue"><span class="dot"></span> Em andamento</span></td>
+              <td>Análise de Folha</td>
+              <td>07/12 · 16:22</td>
+            </tr>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01433</a></td>
+              <td><span class="cell-main">Relatório de pagamentos por vínculo</span><span class="cell-sub">Período jan–nov/2026</span></td>
+              <td>Relatórios</td>
+              <td>28/11</td>
+              <td><span class="badge badge-violet"><span class="dot"></span> Em análise</span></td>
+              <td>Relatórios e Informações</td>
+              <td>06/12 · 11:05</td>
+            </tr>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01412</a></td>
+              <td><span class="cell-main">Retorno de tarefa — validação de vínculo</span><span class="cell-sub">Tarefa TSK-2026-0881</span></td>
+              <td>Retorno de tarefa</td>
+              <td>25/11</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Concluído</span></td>
+              <td>Atendimento Previdenciário</td>
+              <td>01/12 · 14:48</td>
+            </tr>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01398</a></td>
+              <td><span class="cell-main">Extinção de solicitação — protocolo 2024/1188</span><span class="cell-sub">Solicitação antiga sem movimentação</span></td>
+              <td>Extinção</td>
+              <td>21/11</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Concluído</span></td>
+              <td>Atendimento Previdenciário</td>
+              <td>27/11 · 10:12</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card-foot">
+        <span class="small muted">Exibindo 5 de 26 solicitações</span>
+        <button type="button" class="btn btn-sm btn-secondary" data-go="HELP-04">Abrir minhas solicitações</button>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head">
+          <h2>Ações rápidas</h2>
+        </div>
+        <div class="card-body-sm">
+          <div class="list">
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="HELP-03">
+              <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="plus"></i></span>
+              <span class="list-main"><span class="list-title">Abrir nova solicitação</span><span class="list-sub">Escolha um serviço do catálogo</span></span>
+              <i data-icon="chevron-right" style="width:14px;height:14px;color:var(--faint)"></i>
+            </button>
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="HELP-04">
+              <span class="list-icon"><i data-icon="ticket"></i></span>
+              <span class="list-main"><span class="list-title">Consultar solicitações</span><span class="list-sub">Filtre por status e categoria</span></span>
+              <i data-icon="chevron-right" style="width:14px;height:14px;color:var(--faint)"></i>
+            </button>
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="HELP-02">
+              <span class="list-icon"><i data-icon="book"></i></span>
+              <span class="list-main"><span class="list-title">Catálogo de serviços</span><span class="list-sub">Prazos e áreas responsáveis</span></span>
+              <i data-icon="chevron-right" style="width:14px;height:14px;color:var(--faint)"></i>
+            </button>
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="SYS-02">
+              <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="bell"></i></span>
+              <span class="list-main"><span class="list-title">Notificações</span><span class="list-sub">4 não lidas</span></span>
+              <span class="badge badge-red">4</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>Seu contexto</h2>
+        </div>
+        <div class="card-body">
+          <div class="kv"><span class="k">Organização</span><span class="v">SPPREV</span></div>
+          <div class="kv"><span class="k">Sistema Helpdesk</span><span class="v">Previdenciário</span></div>
+          <div class="kv"><span class="k">Área</span><span class="v">Atendimento Previdenciário</span></div>
+          <div class="kv"><span class="k">Perfil</span><span class="v">Solicitante</span></div>
+          <div class="divider" style="margin:10px 0"></div>
+          <div class="flex items-center gap-8">
+            <span class="avatar avatar-sm">AC</span>
+            <div class="small"><strong>Ana Beatriz Lima</strong><br><span class="muted">Seu ponto de contato atual</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="flex items-start gap-10">
+          <span class="kpi-icon violet"><i data-icon="sparkles"></i></span>
+          <div>
+            <div class="small strong">Dica do OpIntel</div>
+            <p class="small muted mb-8" style="margin:3px 0 8px">Anexe documentos no momento da abertura para reduzir o tempo de triagem.</p>
+            <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Abrir solicitação</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

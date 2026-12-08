@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipes · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">MGR-03 · Gestão</span>
+      <h1>Equipes</h1>
+      <p class="page-sub">Estrutura de equipes, gestores responsáveis, carga de trabalho e cumprimento de SLA por grupo.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Relatório de equipes em preparação."><i data-icon="download"></i> Exportar</button>
+      <button type="button" class="btn btn-primary" data-toast="Cadastro de equipe aberto (simulado)."><i data-icon="plus"></i> Nova equipe</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid mb-16">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Equipes ativas</span><span class="kpi-icon"><i data-icon="users"></i></span></div>
+      <div class="kpi-value">4</div>
+      <div class="kpi-foot">18 pessoas alocadas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Atendentes online</span><span class="kpi-icon green"><i data-icon="user-check"></i></span></div>
+      <div class="kpi-value">11<small>/ 18</small></div>
+      <div class="kpi-foot">61% da capacidade</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Carga média</span><span class="kpi-icon amber"><i data-icon="chart"></i></span></div>
+      <div class="kpi-value">68<small>%</small></div>
+      <div class="kpi-foot">Meta entre 60% e 80%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">SLA consolidado</span><span class="kpi-icon teal"><i data-icon="target"></i></span></div>
+      <div class="kpi-value">91,4<small>%</small></div>
+      <div class="kpi-foot">Meta institucional: 90%</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2 mb-16">
+    <div class="card card-pad">
+      <div class="flex items-start justify-between gap-10 mb-12">
+        <div class="flex items-center gap-10">
+          <span class="avatar avatar-green" style="width:40px;height:40px;font-size:13px">N1</span>
+          <div>
+            <h3 style="margin:0">Triagem N1</h3>
+            <div class="tiny muted">Atendimento Previdenciário · Gestor: Carlos Mendes</div>
+          </div>
+        </div>
+        <span class="badge badge-green">Dentro da meta</span>
+      </div>
+      <div class="grid grid-4" style="gap:8px;margin-bottom:12px">
+        <div class="meta"><label>Membros</label><b>6</b></div>
+        <div class="meta"><label>Tickets ativos</label><b>34</b></div>
+        <div class="meta"><label>Espera média</label><b>24 min</b></div>
+        <div class="meta"><label>SLA</label><b style="color:var(--success)">97%</b></div>
+      </div>
+      <div class="flex items-center justify-between mb-8"><span class="tiny muted">Carga da equipe</span><span class="tiny strong">61%</span></div>
+      <div class="progress green mb-12"><span style="width:61%"></span></div>
+      <div class="flex items-center justify-between gap-10">
+        <div class="avatar-group">
+          <span class="avatar avatar-sm avatar-green" title="Ana Beatriz">AB</span>
+          <span class="avatar avatar-sm avatar-violet" title="João Pereira">JP</span>
+          <span class="avatar avatar-sm avatar-teal" title="Luciana Souza">LS</span>
+          <span class="avatar avatar-sm avatar-amber" title="Rafael Costa">RC</span>
+          <span class="avatar avatar-sm" title="+2">+2</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" data-go="MGR-04">Ver membros</button>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="flex items-start justify-between gap-10 mb-12">
+        <div class="flex items-center gap-10">
+          <span class="avatar avatar-amber" style="width:40px;height:40px;font-size:13px">AF</span>
+          <div>
+            <h3 style="margin:0">Análise de Folha</h3>
+            <div class="tiny muted">Cálculos e conferência · Gestora: Patrícia Nunes</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">Atenção</span>
+      </div>
+      <div class="grid grid-4" style="gap:8px;margin-bottom:12px">
+        <div class="meta"><label>Membros</label><b>5</b></div>
+        <div class="meta"><label>Tickets ativos</label><b>42</b></div>
+        <div class="meta"><label>Espera média</label><b>2h 10m</b></div>
+        <div class="meta"><label>SLA</label><b style="color:var(--warning)">86%</b></div>
+      </div>
+      <div class="flex items-center justify-between mb-8"><span class="tiny muted">Carga da equipe</span><span class="tiny strong">84%</span></div>
+      <div class="progress amber mb-12"><span style="width:84%"></span></div>
+      <div class="flex items-center justify-between gap-10">
+        <div class="avatar-group">
+          <span class="avatar avatar-sm avatar-violet" title="João Pereira">JP</span>
+          <span class="avatar avatar-sm avatar-teal" title="Luciana Souza">LS</span>
+          <span class="avatar avatar-sm" title="André Barbosa">AB</span>
+          <span class="avatar avatar-sm avatar-amber" title="Patrícia Nunes">PN</span>
+          <span class="avatar avatar-sm" title="+1">+1</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" data-go="MGR-04">Ver membros</button>
+      </div>
+    </div>
+
+    <div class="card card-pad" style="border-color:#f0b4ae">
+      <div class="flex items-start justify-between gap-10 mb-12">
+        <div class="flex items-center gap-10">
+          <span class="avatar avatar-violet" style="width:40px;height:40px;font-size:13px">N2</span>
+          <div>
+            <h3 style="margin:0">Validação Técnica</h3>
+            <div class="tiny muted">Especialistas N2 · Gestora: Helena Duarte</div>
+          </div>
+        </div>
+        <span class="badge badge-red">Crítica</span>
+      </div>
+      <div class="grid grid-4" style="gap:8px;margin-bottom:12px">
+        <div class="meta"><label>Membros</label><b>4</b></div>
+        <div class="meta"><label>Tickets ativos</label><b>21</b></div>
+        <div class="meta"><label>Espera média</label><b>2d 4h</b></div>
+        <div class="meta"><label>SLA</label><b style="color:var(--danger)">74%</b></div>
+      </div>
+      <div class="flex items-center justify-between mb-8"><span class="tiny muted">Carga da equipe</span><span class="tiny strong">96%</span></div>
+      <div class="progress red mb-12"><span style="width:96%"></span></div>
+      <div class="flex items-center justify-between gap-10">
+        <div class="avatar-group">
+          <span class="avatar avatar-sm avatar-teal" title="Luciana Souza">LS</span>
+          <span class="avatar avatar-sm avatar-amber" title="Rafael Costa">RC</span>
+          <span class="avatar avatar-sm avatar-violet" title="Helena Duarte">HD</span>
+          <span class="avatar avatar-sm" title="+1">+1</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-danger-soft" data-go="MGR-04">Redistribuir</button>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="flex items-start justify-between gap-10 mb-12">
+        <div class="flex items-center gap-10">
+          <span class="avatar avatar-teal" style="width:40px;height:40px;font-size:13px">CV</span>
+          <div>
+            <h3 style="margin:0">Cadastro e Vínculos</h3>
+            <div class="tiny muted">Dados cadastrais · Gestor: Roberto Alves</div>
+          </div>
+        </div>
+        <span class="badge badge-green">Dentro da meta</span>
+      </div>
+      <div class="grid grid-4" style="gap:8px;margin-bottom:12px">
+        <div class="meta"><label>Membros</label><b>3</b></div>
+        <div class="meta"><label>Tickets ativos</label><b>16</b></div>
+        <div class="meta"><label>Espera média</label><b>1h 05m</b></div>
+        <div class="meta"><label>SLA</label><b style="color:var(--success)">94%</b></div>
+      </div>
+      <div class="flex items-center justify-between mb-8"><span class="tiny muted">Carga da equipe</span><span class="tiny strong">52%</span></div>
+      <div class="progress green mb-12"><span style="width:52%"></span></div>
+      <div class="flex items-center justify-between gap-10">
+        <div class="avatar-group">
+          <span class="avatar avatar-sm" title="André Barbosa">AB</span>
+          <span class="avatar avatar-sm avatar-amber" title="Roberto Alves">RA</span>
+          <span class="avatar avatar-sm avatar-teal" title="+1">+1</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-secondary" data-go="MGR-04">Ver membros</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <div class="card">
+      <div class="card-head"><div><h2 style="font-size:14px">Produtividade por equipe</h2><div class="sub">Tickets concluídos nos últimos 30 dias</div></div></div>
+      <div class="card-body">
+        <div class="chart-bars" style="height:140px">
+          <div class="chart-bar"><div class="col is-active" style="height:88%"><span>412</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:72%"><span>338</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:46%"><span>214</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:34%"><span>158</span></div></div>
+        </div>
+        <div class="chart-labels">
+          <span>Triagem N1</span><span>Análise de Folha</span><span>Validação Técnica</span><span>Cadastro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2 style="font-size:13px">Capacidade e alocação</h2></div>
+      <div class="card-body">
+        <div class="progress-row"><span class="label">Alocados</span><div class="progress"><span style="width:72%"></span></div><span class="value">18/25</span></div>
+        <div class="progress-row"><span class="label">Online agora</span><div class="progress green"><span style="width:61%"></span></div><span class="value">11</span></div>
+        <div class="progress-row"><span class="label">Em pausa</span><div class="progress amber"><span style="width:17%"></span></div><span class="value">3</span></div>
+        <div class="progress-row"><span class="label">Ausentes</span><div class="progress red"><span style="width:22%"></span></div><span class="value">4</span></div>
+        <div class="notice info mt-16"><i data-icon="info"></i><div>Há <strong>7 posições</strong> de capacidade não alocadas. Avalie reforçar a Validação Técnica.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

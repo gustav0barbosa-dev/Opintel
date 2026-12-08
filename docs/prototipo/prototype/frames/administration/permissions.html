@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfis e permissões · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">ADM-04 · Administração</span>
+      <h1>Perfis e permissões</h1>
+      <p class="page-sub">Controle granular por perfil, módulo, escopo e ação, com herança e segregação de funções.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Comparativo de perfis aberto (simulado)."><i data-icon="columns"></i> Comparar</button>
+      <button type="button" class="btn btn-primary" data-confirm="Salvar as alterações de permissões do perfil Administrador? A mudança vale para 6 usuários e será auditada." data-confirm-title="Salvar permissões" data-confirm-ok="Salvar" data-toast-ok="Permissões salvas e registradas na auditoria."><i data-icon="check"></i> Salvar alterações</button>
+    </div>
+  </div>
+
+  <div class="notice warning mb-16">
+    <i data-icon="shield"></i>
+    <div><strong>Permissões de administração são sensíveis.</strong> Alterações exigem justificativa, são versionadas e entram em vigor na próxima sessão dos usuários afetados. A segregação de funções impede acumular aprovação e execução no mesmo perfil.</div>
+  </div>
+
+  <div class="grid grid-side-main">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:13px">Perfis</h2><div class="sub">5 perfis padrão · 2 personalizados</div></div><button type="button" class="btn btn-sm btn-soft" data-toast="Criação de novo perfil aberta (simulado)."><i data-icon="plus"></i> Novo</button></div>
+        <div class="card-body-sm">
+          <div class="stack-sm">
+            <button type="button" class="perm-role" style="width:100%;text-align:left" data-profile="Solicitante"><span class="avatar avatar-green">MC</span><span><b>Solicitante</b><small>1.284 usuários · escopo próprio</small></span><span class="count">6</span></button>
+            <button type="button" class="perm-role" style="width:100%;text-align:left" data-profile="Atendente"><span class="avatar avatar-green">AB</span><span><b>Atendente</b><small>86 usuários · escopo por equipe</small></span><span class="count">13</span></button>
+            <button type="button" class="perm-role" style="width:100%;text-align:left" data-profile="Gestor"><span class="avatar avatar-violet">CM</span><span><b>Gestor</b><small>18 usuários · escopo por área</small></span><span class="count">27</span></button>
+            <button type="button" class="perm-role" style="width:100%;text-align:left" data-profile="Configurador"><span class="avatar avatar-amber">RA</span><span><b>Configurador</b><small>6 usuários · escopo organizacional</small></span><span class="count">31</span></button>
+            <button type="button" class="perm-role" style="width:100%;text-align:left;border-color:var(--primary);background:var(--primary-soft-2)" data-profile="Administrador"><span class="avatar avatar-teal">HD</span><span><b>Administrador</b><small>6 usuários · escopo total</small></span><span class="count">52</span></button>
+            <button type="button" class="perm-role" style="width:100%;text-align:left" data-profile="Auditor"><span class="avatar avatar-amber">AU</span><span><b>Auditor</b><small>3 usuários · leitura ampliada</small></span><span class="count">9</span></button>
+            <button type="button" class="perm-role" style="width:100%;text-align:left" data-profile="Gestor de Ativos"><span class="avatar avatar-teal">GA</span><span><b>Gestor de Ativos</b><small>4 usuários · escopo de patrimônio</small></span><span class="count">13</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head">
+          <div><h2 style="font-size:13px">Matriz de permissões — <span id="matrixRole">Administrador</span></h2><div class="sub">Marque as ações permitidas por módulo</div></div>
+          <div class="flex gap-6"><span class="badge badge-green">Permitido</span><span class="badge badge-amber">Parcial</span><span class="badge badge-gray">Negado</span></div>
+        </div>
+        <div class="card-body-sm flex items-center gap-8 wrap" style="border-bottom:1px solid var(--border)">
+          <span class="small muted">Escopo padrão:</span>
+          <select class="select" id="scopeSelect" style="width:auto"><option>Toda a organização</option><option>Por área</option><option>Por equipe</option><option>Somente próprio</option></select>
+          <span class="small muted ml-auto">Herda de:</span>
+          <select class="select" style="width:auto"><option>Nenhum perfil</option><option>Gestor</option><option>Atendente</option></select>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>Módulo</th>
+                <th class="center">Ver</th>
+                <th class="center">Criar</th>
+                <th class="center">Editar</th>
+                <th class="center">Excluir</th>
+                <th class="center">Aprovar</th>
+                <th class="center">Configurar</th>
+                <th class="center">Administrar</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody">
+              <tr><td class="op">Meu espaço</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center no"><i data-icon="minus"></i></td></tr>
+              <tr><td class="op">Atendimento</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center no"><i data-icon="minus"></i></td></tr>
+              <tr><td class="op">Gestão</td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center yes"><i data-icon="check"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center yes"><i data-icon="check"></i></td></tr>
+              <tr><td class="op">Configuração</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center partial">◐</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td></tr>
+              <tr><td class="op">Workflow</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td></tr>
+              <tr><td class="op">Operação</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center partial">◐</td></tr>
+              <tr><td class="op">Administração</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center partial">◐</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td></tr>
+              <tr><td class="op">Sistema</td><td class="center yes"><i data-icon="check"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center partial">◐</td><td class="center no"><i data-icon="minus"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td></tr>
+              <tr><td class="op">Ativos e QR Code</td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center no"><i data-icon="minus"></i></td><td class="center yes"><i data-icon="check"></i></td><td class="center yes"><i data-icon="check"></i></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-foot">
+          <span class="small muted"><span id="permCount">52</span> permissões efetivas · 9 módulos</span>
+          <div class="flex gap-6">
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Permissões restauradas ao padrão do sistema."><i data-icon="rotate-ccw"></i> Restaurar padrão</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-toast="Exportação da matriz gerada (simulado)."><i data-icon="download"></i> Exportar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><div><h2 style="font-size:13px" id="roleCardTitle">Administrador</h2><div class="sub" id="roleCardSub">Perfil padrão do sistema</div></div><span class="badge badge-blue" id="roleCardBadge">6 usuários</span></div>
+        <div class="card-body">
+          <p class="small muted" id="roleCardDesc" style="line-height:1.6">Acesso integral à organização, incluindo configuração de sistemas, permissões e auditoria. Não pode aprovar as próprias ações.</p>
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="side-label">Membros</div>
+          <div class="stack-sm" id="roleMembers">
+            <div class="user-inline"><span class="avatar avatar-teal avatar-sm">HD</span><span><span style="font-size:11px;font-weight:650;display:block">Helena Duarte</span><span class="tiny muted">Administradora geral</span></span></div>
+            <div class="user-inline"><span class="avatar avatar-violet avatar-sm">RA</span><span><span style="font-size:11px;font-weight:650;display:block">Roberto Alves</span><span class="tiny muted">Configurador · OpIntel</span></span></div>
+            <div class="user-inline"><span class="avatar avatar-amber avatar-sm">CM</span><span><span style="font-size:11px;font-weight:650;display:block">Carlos Mendes</span><span class="tiny muted">Gestor · Atendimento</span></span></div>
+            <button type="button" class="btn btn-sm btn-ghost" style="justify-content:flex-start" data-go="ADM-03">+ 3 outros usuários</button>
+          </div>
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="side-label">Escopo efetivo</div>
+          <div class="kv"><span class="k">Organização</span><span class="v">SPPREV</span></div>
+          <div class="kv"><span class="k">Sistemas</span><span class="v" id="roleSys">Todos (3)</span></div>
+          <div class="kv"><span class="k">Dados sensíveis</span><span class="v" id="roleSensitive">Sim</span></div>
+          <div class="kv"><span class="k">Aprovação dupla</span><span class="v" id="roleDual">Obrigatória</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Regras avançadas</h2></div>
+        <div class="card-body">
+          <div class="switch-row">
+            <div><b style="font-size:11px">Segregação de funções</b><div class="tiny muted">Impede acumular execução e aprovação</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Segregação de funções"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11px">Herança de perfil</b><div class="tiny muted">Perfis personalizados herdam permissões</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Herança de perfil"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11px">Aprovação dupla</b><div class="tiny muted">Alterações críticas exigem dois aprovadores</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Aprovação dupla"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11px">Acesso temporário</b><div class="tiny muted">Concessão com expiração automática</div></div>
+            <button type="button" class="switch" data-switch aria-checked="false" aria-label="Acesso temporário"></button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="notice info"><i data-icon="history"></i><div>Última alteração neste perfil em <strong>02/12/2026</strong> por Helena Duarte. <a href="#" data-go="SYS-01">Ver auditoria</a></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  "use strict";
+  var MODULES = ["Meu espaço", "Atendimento", "Gestão", "Configuração", "Workflow", "Operação", "Administração", "Sistema", "Ativos e QR Code"];
+
+  var PROFILES = {
+    "Solicitante": {
+      users: "1.284 usuários", sub: "Perfil personalizado · escopo próprio", scope: "Somente próprio",
+      desc: "Abre solicitações, acompanha o próprio histórico e avalia o atendimento. Enxerga apenas os próprios tickets, tarefas e dados de perfil.",
+      sys: "1 (Atendimento)", sensitive: "Não", dual: "Não",
+      members: [
+        ["MC", "Mariana Costa", "Solicitante · Benefícios", "avatar-green"],
+        ["JB", "João Batista", "Solicitante · Triagem", "avatar-teal"],
+        ["LP", "Larissa Prado", "Solicitante · Cadastro", "avatar-violet"]
+      ],
+      others: "+ 1.281 outros usuários",
+      rows: ["yynnnnn", "yynnnnn", "nnnnnnn", "nnnnnnn", "nnnnnnn", "ynnnnnn", "nnnnnnn", "ynnnnnn", "nnnnnnn"]
+    },
+    "Atendente": {
+      users: "86 usuários", sub: "Perfil padrão do sistema", scope: "Por equipe",
+      desc: "Atende a fila da própria equipe, registra a solução e encaminha casos. Não altera configurações nem aprova exceções de SLA.",
+      sys: "1 (Atendimento)", sensitive: "Não", dual: "Não",
+      members: [
+        ["AB", "Ana Beatriz Lima", "Atendente · Triagem N1", "avatar-green"],
+        ["LF", "Lucas Ferreira", "Atendente · Análise de Folha", "avatar-teal"],
+        ["PG", "Priscila Gomes", "Atendente · Validação Técnica", "avatar-violet"]
+      ],
+      others: "+ 83 outros usuários",
+      rows: ["yyynnnn", "yyynnnn", "ynnnnnn", "nnnnnnn", "ynnnnnn", "yyynnnn", "nnnnnnn", "ynnnnnn", "ynnnnnn"]
+    },
+    "Gestor": {
+      users: "18 usuários", sub: "Perfil padrão do sistema", scope: "Por área",
+      desc: "Gerencia a área, distribui trabalho, aprova exceções e acompanha indicadores. Atua no escopo das áreas e equipes sob sua responsabilidade.",
+      sys: "2 (Atendimento, Gestão)", sensitive: "Não", dual: "Obrigatória",
+      members: [
+        ["CM", "Carlos Mendes", "Gestor · Atendimento", "avatar-violet"],
+        ["RS", "Renata Silva", "Gestora · Triagem N1", "avatar-green"],
+        ["PR", "Paulo Ribeiro", "Gestor · Análise de Folha", "avatar-amber"]
+      ],
+      others: "+ 15 outros usuários",
+      rows: ["yyynnnn", "yyypypn", "ypynyyn", "ynnnnnn", "ynnnynn", "yyynypn", "ynnnpnn", "ynnnnnn", "ynnnnnn"]
+    },
+    "Configurador": {
+      users: "6 usuários", sub: "Perfil personalizado · escopo organizacional", scope: "Toda a organização",
+      desc: "Configura sistemas, catálogos, formulários, SLAs e workflows. Publica versões e regras de encaminhamento sem administrar usuários.",
+      sys: "Todos (3)", sensitive: "Sim", dual: "Recomendada",
+      members: [
+        ["RA", "Roberto Alves", "Configurador · OpIntel", "avatar-amber"],
+        ["FD", "Fernanda Dias", "Configuradora · Workflow", "avatar-teal"]
+      ],
+      others: "+ 4 outros usuários",
+      rows: ["yyynnnn", "yyypppn", "ynnnnnn", "yyyppyn", "yyypyyn", "ynnnnnn", "ynnnpnn", "ynnnnpn", "yyypnyn"]
+    },
+    "Administrador": {
+      users: "6 usuários", sub: "Perfil padrão do sistema", scope: "Toda a organização",
+      desc: "Acesso integral à organização, incluindo configuração de sistemas, permissões e auditoria. Não pode aprovar as próprias ações.",
+      sys: "Todos (3)", sensitive: "Sim", dual: "Obrigatória",
+      members: [
+        ["HD", "Helena Duarte", "Administradora geral", "avatar-teal"],
+        ["RA", "Roberto Alves", "Configurador · OpIntel", "avatar-violet"],
+        ["CM", "Carlos Mendes", "Gestor · Atendimento", "avatar-amber"]
+      ],
+      others: "+ 3 outros usuários",
+      rows: ["yyynnnn", "yyypypn", "ypynypy", "yyyppyy", "yyypyyy", "yyynypp", "yyyypyy", "ynpnnyy", "yyyynyy"]
+    },
+    "Auditor": {
+      users: "3 usuários", sub: "Perfil personalizado · leitura ampliada", scope: "Toda a organização",
+      desc: "Consulta tickets, trilhas de auditoria e relatórios de todos os sistemas, sem criar, editar ou aprovar registros operacionais.",
+      sys: "Todos (3) · leitura", sensitive: "Sim", dual: "Obrigatória",
+      members: [
+        ["TL", "Teresa Lopes", "Auditora · Controle interno", "avatar-amber"],
+        ["SM", "Sérgio Matos", "Auditor · Compliance", "avatar-violet"]
+      ],
+      others: "+ 1 outro usuário",
+      rows: ["ynnnnnn", "ynnnnnn", "ynnnnnn", "ynnnnnn", "ynnnnnn", "ynnnnnn", "ynnnnnn", "ynnnnnn", "ynnnnnn"]
+    },
+    "Gestor de Ativos": {
+      users: "4 usuários", sub: "Perfil personalizado · patrimônio", scope: "Toda a organização",
+      desc: "Mantém o inventário, gera e imprime QR Codes, registra movimentações e termos de responsabilidade dos ativos da organização.",
+      sys: "1 (Ativos)", sensitive: "Não", dual: "Não",
+      members: [
+        ["MV", "Marcos Villela", "Gestor de Ativos · Patrimônio", "avatar-teal"],
+        ["JR", "Juliana Reis", "Gestora de Ativos · TI", "avatar-green"]
+      ],
+      others: "+ 2 outros usuários",
+      rows: ["yyynnnn", "ynnnnnn", "ynnnnnn", "nnnnnnn", "nnnnnnn", "ynnnnnn", "nnnnnnn", "ynnnnnn", "yyyynyy"]
+    }
+  };
+
+  var matrixRole = document.getElementById("matrixRole");
+  var matrixBody = document.getElementById("matrixBody");
+  var permCount = document.getElementById("permCount");
+  var roleCardTitle = document.getElementById("roleCardTitle");
+  var roleCardSub = document.getElementById("roleCardSub");
+  var roleCardBadge = document.getElementById("roleCardBadge");
+  var roleCardDesc = document.getElementById("roleCardDesc");
+  var roleMembers = document.getElementById("roleMembers");
+  var roleSys = document.getElementById("roleSys");
+  var roleSensitive = document.getElementById("roleSensitive");
+  var roleDual = document.getElementById("roleDual");
+  var scopeSelect = document.getElementById("scopeSelect");
+  var saveBtn = document.querySelector("[data-confirm]");
+
+  function cell(char) {
+    if (char === "y") return '<td class="center yes"><i data-icon="check"></i></td>';
+    if (char === "p") return '<td class="center partial">◐</td>';
+    return '<td class="center no"><i data-icon="minus"></i></td>';
+  }
+
+  function select(name) {
+    var data = PROFILES[name];
+    if (!data) return;
+
+    matrixRole.textContent = name;
+    matrixBody.innerHTML = MODULES.map(function (mod, i) {
+      var chars = data.rows[i] || "nnnnnnn";
+      return '<tr><td class="op">' + mod + "</td>" + chars.split("").map(cell).join("") + "</tr>";
+    }).join("");
+    if (window.OpIntelIcons) window.OpIntelIcons.hydrate(matrixBody);
+
+    var total = 0;
+    data.rows.forEach(function (row) {
+      for (var i = 0; i < row.length; i++) if (row[i] === "y" || row[i] === "p") total++;
+    });
+    permCount.textContent = total;
+
+    roleCardTitle.textContent = name;
+    roleCardSub.textContent = data.sub;
+    roleCardBadge.textContent = data.users;
+    roleCardDesc.textContent = data.desc;
+    roleSys.textContent = data.sys;
+    roleSensitive.textContent = data.sensitive;
+    roleDual.textContent = data.dual;
+    if (scopeSelect) scopeSelect.value = data.scope;
+
+    roleMembers.innerHTML = data.members.map(function (m) {
+      return '<div class="user-inline"><span class="avatar avatar-sm ' + m[3] + '">' + m[0] + "</span><span>" +
+        '<span style="font-size:11px;font-weight:650;display:block">' + m[1] + "</span>" +
+        '<span class="tiny muted">' + m[2] + "</span></span></div>";
+    }).join("") + '<button type="button" class="btn btn-sm btn-ghost" style="justify-content:flex-start" data-go="ADM-03">' + data.others + "</button>";
+
+    document.querySelectorAll(".perm-role[data-profile]").forEach(function (b) {
+      var active = b.getAttribute("data-profile") === name;
+      b.style.borderColor = active ? "var(--primary)" : "";
+      b.style.background = active ? "var(--primary-soft-2)" : "";
+    });
+
+    if (saveBtn) {
+      saveBtn.setAttribute("data-confirm", "Salvar as alterações de permissões do perfil " + name + "? A mudança vale para " + data.users + " e será auditada.");
+    }
+  }
+
+  document.querySelectorAll(".perm-role[data-profile]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var name = btn.getAttribute("data-profile");
+      select(name);
+      if (window.OP) window.OP.toast("Perfil " + name + " selecionado.");
+    });
+  });
+
+  select("Administrador");
+})();
+</script>
+</body>
+</html>

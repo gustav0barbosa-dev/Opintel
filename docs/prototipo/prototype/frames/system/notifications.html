@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notificações · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">SYS-02 · Sistema</span>
+      <h1>Notificações</h1>
+      <p class="page-sub">Atribuições, prazos, aprovações e alterações relevantes reunidas em um só lugar.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Todas as notificações foram marcadas como lidas."><i data-icon="check-circle"></i> Marcar todas como lidas</button>
+      <button type="button" class="btn btn-primary" data-toast="Preferências de notificação salvas."><i data-icon="settings"></i> Salvar preferências</button>
+    </div>
+  </div>
+
+  <div class="grid grid-3 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Não lidas</div><div style="font-size:22px;font-weight:750;color:var(--primary)">4</div><div class="small muted">2 de alta prioridade</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Hoje</div><div style="font-size:22px;font-weight:750">12</div><div class="small muted">Atribuições e prazos</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Menções</div><div style="font-size:22px;font-weight:750">2</div><div class="small muted">Em comentários internos</div></div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="card">
+      <div class="filter-bar" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div class="flex items-center gap-6 wrap">
+          <button type="button" class="cat-pill is-active" data-notif-filter="all">Todas</button>
+          <button type="button" class="cat-pill" data-notif-filter="unread">Não lidas <span style="opacity:.7">4</span></button>
+          <button type="button" class="cat-pill" data-notif-filter="assignment">Atribuições</button>
+          <button type="button" class="cat-pill" data-notif-filter="deadline">Prazos</button>
+          <button type="button" class="cat-pill" data-notif-filter="approval">Aprovações</button>
+          <button type="button" class="cat-pill" data-notif-filter="system">Sistema</button>
+        </div>
+        <div class="flex items-center gap-8">
+          <div class="input-icon" style="flex:1"><i data-icon="search"></i><input class="input" id="notifSearch" type="text" placeholder="Buscar notificação..."></div>
+          <select class="select" style="width:auto"><option>Mais recentes</option><option>Não lidas primeiro</option><option>Prioridade</option></select>
+        </div>
+      </div>
+
+      <div class="notif-list" id="notifList">
+        <div class="notif is-unread" data-cat="assignment" data-unread="1">
+          <span class="notif-icon blue"><i data-icon="headset"></i></span>
+          <div class="notif-main">
+            <b>Novo ticket atribuído a você</b>
+            <p>TKT-2026-01482 · Ajuste de folha — rubrica 0213 foi direcionado para sua fila.</p>
+            <span class="at">há 4 min · Fila N1</span>
+          </div>
+          <div class="notif-side">
+            <button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-mark-read title="Marcar como lida"><i data-icon="check"></i></button>
+          </div>
+        </div>
+
+        <div class="notif is-unread" data-cat="approval" data-unread="1">
+          <span class="notif-icon amber"><i data-icon="shield"></i></span>
+          <div class="notif-main">
+            <b>Aprovação pendente com prazo hoje</b>
+            <p>APR-2026-0112 · Ajuste de folha de R$ 184,20 aguarda sua decisão até 18h.</p>
+            <span class="at">há 32 min · Operação</span>
+          </div>
+          <div class="notif-side">
+            <button type="button" class="btn btn-sm btn-soft" data-go="OPS-05">Revisar</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-mark-read title="Marcar como lida"><i data-icon="check"></i></button>
+          </div>
+        </div>
+
+        <div class="notif is-unread" data-cat="deadline" data-unread="1">
+          <span class="notif-icon red"><i data-icon="clock"></i></span>
+          <div class="notif-main">
+            <b>SLA em risco</b>
+            <p>TKT-2026-01476 · Restituição de contribuição entrará em atraso em 1h 20min.</p>
+            <span class="at">há 1 h · Atendimento</span>
+          </div>
+          <div class="notif-side">
+            <button type="button" class="btn btn-sm btn-soft" data-go="HELP-07">Abrir fila</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-mark-read title="Marcar como lida"><i data-icon="check"></i></button>
+          </div>
+        </div>
+
+        <div class="notif is-unread" data-cat="system" data-unread="1">
+          <span class="notif-icon blue"><i data-icon="rocket"></i></span>
+          <div class="notif-main">
+            <b>Workflow publicado</b>
+            <p>Fluxo de folha de pagamento v4 entrou em vigor. 12 casos em andamento foram migrados.</p>
+            <span class="at">há 2 h · Configuração</span>
+          </div>
+          <div class="notif-side">
+            <button type="button" class="btn btn-sm btn-soft" data-go="WF-04">Ver versão</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-mark-read title="Marcar como lida"><i data-icon="check"></i></button>
+          </div>
+        </div>
+
+        <div class="notif" data-cat="assignment" data-unread="0">
+          <span class="notif-icon green"><i data-icon="check-circle"></i></span>
+          <div class="notif-main">
+            <b>Tarefa concluída</b>
+            <p>TSK-2026-0912 · Conferência de cálculo foi concluída por Ana Beatriz Lima.</p>
+            <span class="at">há 3 h · Operação</span>
+          </div>
+          <div class="notif-side"><button type="button" class="btn btn-sm btn-ghost" data-go="OPS-04">Ver tarefa</button></div>
+        </div>
+
+        <div class="notif" data-cat="approval" data-unread="0">
+          <span class="notif-icon green"><i data-icon="shield"></i></span>
+          <div class="notif-main">
+            <b>Aprovação concedida</b>
+            <p>APR-2026-0109 · Concessão de benefício aprovada por Carlos Mendes.</p>
+            <span class="at">há 5 h · Operação</span>
+          </div>
+          <div class="notif-side"><button type="button" class="btn btn-sm btn-ghost" data-go="OPS-05">Ver detalhe</button></div>
+        </div>
+
+        <div class="notif" data-cat="system" data-unread="0">
+          <span class="notif-icon amber"><i data-icon="alert"></i></span>
+          <div class="notif-main">
+            <b>Integração com a folha requer atenção</b>
+            <p>O certificado da integração expira em 5 dias. Renove para evitar interrupção da sincronização.</p>
+            <span class="at">ontem · Administração</span>
+          </div>
+          <div class="notif-side"><button type="button" class="btn btn-sm btn-ghost" data-go="ADM-01">Abrir</button></div>
+        </div>
+
+        <div class="notif" data-cat="deadline" data-unread="0">
+          <span class="notif-icon green"><i data-icon="calendar"></i></span>
+          <div class="notif-main">
+            <b>Prorrogação de SLA aprovada</b>
+            <p>TKT-2026-01398 · Prazo estendido em 2 dias úteis conforme solicitação.</p>
+            <span class="at">07/12 · Atendimento</span>
+          </div>
+          <div class="notif-side"><button type="button" class="btn btn-sm btn-ghost" data-go="HELP-08">Abrir ticket</button></div>
+        </div>
+
+        <div class="notif" data-cat="assignment" data-unread="0">
+          <span class="notif-icon"><i data-icon="chat"></i></span>
+          <div class="notif-main">
+            <b>Você foi mencionado</b>
+            <p>Carlos Mendes mencionou você em um comentário interno no CASE-2026-0417.</p>
+            <span class="at">07/12 · Operação</span>
+          </div>
+          <div class="notif-side"><button type="button" class="btn btn-sm btn-ghost" data-go="OPS-02">Ver caso</button></div>
+        </div>
+      </div>
+
+      <div class="empty hidden" id="notifEmpty"><i data-icon="bell"></i><h3>Nenhuma notificação</h3><p>Não há itens para o filtro selecionado.</p></div>
+      <div class="pagination"><span>Exibindo <strong id="notifShown">9</strong> notificações</span><span class="flex gap-4"><button type="button" class="btn btn-sm btn-secondary">Anterior</button><button type="button" class="btn btn-sm btn-secondary">Próxima</button></span></div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Preferências</h2><span class="badge badge-blue">Por usuário</span></div>
+        <div class="card-body">
+          <div class="side-label">Canais</div>
+          <div class="switch-row">
+            <div><b style="font-size:11px">E-mail</b><div class="tiny muted">Resumo e alertas críticos</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Notificações por e-mail"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11px">Notificação no navegador</b><div class="tiny muted">Atribuições e menções</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Notificação no navegador"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11px">Microsoft Teams</b><div class="tiny muted">Aprovações e prazos</div></div>
+            <button type="button" class="switch" data-switch aria-checked="false" aria-label="Notificações no Teams"></button>
+          </div>
+          <div class="field mt-12"><label>Frequência do resumo</label><select class="select"><option>Diário às 8h</option><option>Semanal (segunda)</option><option>Somente tempo real</option></select></div>
+          <div class="side-label">Categorias</div>
+          <label class="checkbox mb-8" style="font-size:10.5px"><input type="checkbox" checked> Atribuições de tickets e tarefas</label>
+          <label class="checkbox mb-8" style="font-size:10.5px"><input type="checkbox" checked> Prazos e riscos de SLA</label>
+          <label class="checkbox mb-8" style="font-size:10.5px"><input type="checkbox" checked> Aprovações e devoluções</label>
+          <label class="checkbox mb-8" style="font-size:10.5px"><input type="checkbox"> Alterações de configuração</label>
+          <label class="checkbox" style="font-size:10.5px"><input type="checkbox"> Novidades da plataforma</label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Horário de silêncio</h2><span class="badge badge-gray">Ativo</span></div>
+        <div class="card-body">
+          <div class="grid grid-2" style="gap:8px">
+            <div class="field" style="margin:0"><label>Início</label><input class="input" type="time" value="20:00"></div>
+            <div class="field" style="margin:0"><label>Fim</label><input class="input" type="time" value="07:00"></div>
+          </div>
+          <div class="tiny muted mt-8">Notificações críticas de SLA continuam sendo enviadas.</div>
+        </div>
+      </div>
+
+      <div class="notice info"><i data-icon="info"></i><div>As preferências valem apenas para a sua conta. Configurações organizacionais são definidas em <a href="#" data-go="ADM-01">Organização</a>.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var current = "all";
+  var search = document.getElementById("notifSearch");
+  var items = Array.prototype.slice.call(document.querySelectorAll("#notifList .notif"));
+  var pills = document.querySelectorAll("[data-notif-filter]");
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var visible = 0;
+    items.forEach(function (item) {
+      var cat = item.getAttribute("data-cat");
+      var unread = item.getAttribute("data-unread") === "1";
+      var okCat = current === "all" || (current === "unread" ? unread : cat === current);
+      var okText = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okCat && okText;
+      item.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    document.getElementById("notifShown").textContent = visible;
+    document.getElementById("notifEmpty").classList.toggle("hidden", visible > 0);
+  }
+
+  pills.forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      pills.forEach(function (p) { p.classList.toggle("is-active", p === pill); });
+      current = pill.getAttribute("data-notif-filter");
+      apply();
+    });
+  });
+  search.addEventListener("input", apply);
+
+  document.querySelectorAll("[data-mark-read]").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var item = btn.closest(".notif");
+      item.classList.remove("is-unread");
+      item.setAttribute("data-unread", "0");
+      window.OP.toast("Notificação marcada como lida.");
+      apply();
+    });
+  });
+})();
+</script>
+</body>
+</html>

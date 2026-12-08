@@ -14,9 +14,11 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, String
 
     List<UserAccount> findByOrganizationIdAndDeletedAtIsNullOrderByNameAsc(String organizationId);
 
-    boolean existsByOrganizationIdAndEmailIgnoreCaseAndDeletedAtIsNull(String organizationId, String email);
+    boolean existsByEmailIgnoreCaseAndDeletedAtIsNull(String email);
 
-    boolean existsByOrganizationIdAndEmailIgnoreCaseAndIdNotAndDeletedAtIsNull(String organizationId, String email, String id);
+    boolean existsByEmailIgnoreCaseAndIdNotAndDeletedAtIsNull(String email, String id);
+
+    long countByOrganizationIdAndDeletedAtIsNull(String organizationId);
 
     long countByOrganizationIdAndRolesId(String organizationId, String roleId);
 }

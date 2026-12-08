@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatórios · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">MGR-06 · Gestão</span>
+      <h1>Relatórios</h1>
+      <p class="page-sub">Relatórios gerenciais de atendimento, SLA e produtividade, com exportação e agendamento.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Agendamento de relatório aberto (simulado)."><i data-icon="calendar"></i> Agendar</button>
+      <button type="button" class="btn btn-primary" data-toast="Relatório consolidado gerado (simulado)."><i data-icon="file-check"></i> Gerar relatório</button>
+    </div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head">
+          <div><h2 style="font-size:14px">Relatórios disponíveis</h2><div class="sub">Selecione um modelo para visualizar ou exportar</div></div>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-2">
+            <div class="report-card">
+              <span class="report-icon"><i data-icon="chart"></i></span>
+              <div><b>Desempenho de SLA</b><p>Cumprimento por fila, prioridade e período.</p></div>
+              <div class="report-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Relatório de SLA gerado." title="Gerar"><i data-icon="play"></i></button></div>
+            </div>
+            <div class="report-card">
+              <span class="report-icon"><i data-icon="headset"></i></span>
+              <div><b>Produtividade da equipe</b><p>Tickets resolvidos por atendente e tempo médio.</p></div>
+              <div class="report-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Relatório de produtividade gerado." title="Gerar"><i data-icon="play"></i></button></div>
+            </div>
+            <div class="report-card">
+              <span class="report-icon"><i data-icon="workflow"></i></span>
+              <div><b>Gargalos de workflow</b><p>Tempo por etapa e instâncias bloqueadas.</p></div>
+              <div class="report-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Relatório de gargalos gerado." title="Gerar"><i data-icon="play"></i></button></div>
+            </div>
+            <div class="report-card">
+              <span class="report-icon"><i data-icon="ticket"></i></span>
+              <div><b>Volume por categoria</b><p>Distribuição de tickets por tipo e serviço.</p></div>
+              <div class="report-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Relatório de volume gerado." title="Gerar"><i data-icon="play"></i></button></div>
+            </div>
+            <div class="report-card">
+              <span class="report-icon"><i data-icon="star"></i></span>
+              <div><b>Satisfação do solicitante</b><p>Avaliações, elogios e críticas no período.</p></div>
+              <div class="report-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Relatório de satisfação gerado." title="Gerar"><i data-icon="play"></i></button></div>
+            </div>
+            <div class="report-card">
+              <span class="report-icon"><i data-icon="shield"></i></span>
+              <div><b>Auditoria e conformidade</b><p>Eventos sensíveis, acessos e alterações.</p></div>
+              <div class="report-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Relatório de auditoria gerado." title="Gerar"><i data-icon="play"></i></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h2 style="font-size:14px">Prévia — Desempenho de SLA</h2><div class="sub">01/11/2026 a 30/11/2026 · todas as filas</div></div>
+          <div class="flex gap-6">
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Download em PDF iniciado (simulado)."><i data-icon="download"></i> PDF</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Download em planilha iniciado (simulado)."><i data-icon="download"></i> XLSX</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid grid-3 mb-16">
+            <div class="meta"><label>SLA cumprido</label><b style="font-size:16px;color:var(--success)">91,4%</b><small>Meta 90%</small></div>
+            <div class="meta"><label>Tickets avaliados</label><b style="font-size:16px">1.284</b><small>No período</small></div>
+            <div class="meta"><label>Violações</label><b style="font-size:16px;color:var(--danger)">110</b><small>8,6% do total</small></div>
+          </div>
+          <div class="hbars">
+            <div class="hbar green"><span class="name">Triagem N1</span><div class="track"><span style="width:97%"></span></div><span class="val">97%</span></div>
+            <div class="hbar green"><span class="name">Atendimento Prev.</span><div class="track"><span style="width:93%"></span></div><span class="val">93%</span></div>
+            <div class="hbar amber"><span class="name">Análise de Folha</span><div class="track"><span style="width:86%"></span></div><span class="val">86%</span></div>
+            <div class="hbar amber"><span class="name">Cadastro e Vínculos</span><div class="track"><span style="width:88%"></span></div><span class="val">88%</span></div>
+            <div class="hbar red"><span class="name">Validação Técnica</span><div class="track"><span style="width:74%"></span></div><span class="val">74%</span></div>
+          </div>
+          <div class="chart-bars mt-16" style="height:120px">
+            <div class="chart-bar"><div class="col is-active" style="height:92%"><span>92</span></div></div>
+            <div class="chart-bar"><div class="col is-active" style="height:84%"><span>84</span></div></div>
+            <div class="chart-bar"><div class="col is-active" style="height:78%"><span>78</span></div></div>
+            <div class="chart-bar"><div class="col is-active" style="height:96%"><span>96</span></div></div>
+            <div class="chart-bar"><div class="col is-active" style="height:71%"><span>71</span></div></div>
+            <div class="chart-bar"><div class="col is-active" style="height:89%"><span>89</span></div></div>
+          </div>
+          <div class="chart-labels"><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Filtros do relatório</h2></div>
+        <div class="card-body">
+          <div class="field"><label>Período</label>
+            <select class="select"><option>Últimos 30 dias</option><option>Últimos 7 dias</option><option>Mês atual</option><option>Último trimestre</option><option>Personalizado</option></select>
+          </div>
+          <div class="field"><label>Fila</label>
+            <select class="select"><option>Todas as filas</option><option>Triagem N1</option><option>Atendimento Previdenciário</option><option>Análise de Folha</option><option>Validação Técnica</option></select>
+          </div>
+          <div class="field"><label>Prioridade</label>
+            <select class="select"><option>Todas</option><option>Alta</option><option>Média</option><option>Baixa</option></select>
+          </div>
+          <div class="field" style="margin-bottom:0"><label>Agrupamento</label>
+            <select class="select"><option>Por fila</option><option>Por equipe</option><option>Por atendente</option><option>Por categoria</option></select>
+          </div>
+          <button type="button" class="btn btn-primary btn-block mt-16" data-toast="Relatório recalculado com os filtros aplicados."><i data-icon="refresh"></i> Aplicar filtros</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Relatórios agendados</h2><span class="badge badge-blue">3</span></div>
+        <div class="card-body-sm">
+          <div class="list">
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="calendar"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">Desempenho de SLA</span><span class="list-sub">Semanal · segundas, 08h</span></div>
+              <span class="switch on" data-switch role="switch" aria-checked="true" style="width:28px;height:16px"></span>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="calendar"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">Produtividade da equipe</span><span class="list-sub">Mensal · dia 1, 07h</span></div>
+              <span class="switch on" data-switch role="switch" aria-checked="true" style="width:28px;height:16px"></span>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="calendar"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">Auditoria e conformidade</span><span class="list-sub">Trimestral · pausado</span></div>
+              <span class="switch" data-switch role="switch" aria-checked="false" style="width:28px;height:16px"></span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary btn-block mt-12" data-toast="Novo agendamento aberto (simulado)."><i data-icon="plus"></i> Novo agendamento</button>
+        </div>
+      </div>
+
+      <div class="notice info">
+        <i data-icon="info"></i>
+        <div>Relatórios exportados respeitam as permissões do perfil e são registrados na auditoria.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

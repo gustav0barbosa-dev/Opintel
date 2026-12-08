@@ -19,6 +19,10 @@ export interface DataTableProps<T> {
   emptyMessage?: string;
 }
 
+export function TableRow({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <tr className={className}>{children}</tr>;
+}
+
 export function DataTable<T>({
   columns,
   rows,

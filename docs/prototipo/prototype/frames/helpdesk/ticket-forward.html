@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encaminhar TKT-2026-01482 · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-09 · Encaminhar ticket</span>
+      <h1>Encaminhar ticket</h1>
+      <p class="page-sub">Transfira o atendimento de <strong>TKT-2026-01482</strong> para outra área, equipe ou responsável, mantendo rastreabilidade completa.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="HELP-08"><i data-icon="arrow-left"></i> Voltar ao atendimento</button>
+    </div>
+  </div>
+
+  <div class="card card-pad-sm mb-16" style="border-left:3px solid var(--primary)">
+    <div class="flex items-center justify-between gap-12 wrap">
+      <div class="flex items-center gap-10">
+        <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="ticket"></i></span>
+        <div>
+          <div class="flex items-center gap-6"><span class="mono" style="color:var(--primary-700);font-weight:700">TKT-2026-01482</span><span class="badge badge-blue">Em execução</span></div>
+          <div class="small ink" style="font-weight:650">Divergência na rubrica 0213 — competência 11/2026</div>
+          <div class="tiny muted">Folha de pagamento › Divergência · Solicitante: Mariana Costa</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-16 wrap">
+        <div class="right"><div class="side-label" style="margin:0">Área atual</div><div class="small ink" style="font-weight:650">Atendimento Previdenciário</div></div>
+        <div class="right"><div class="side-label" style="margin:0">Responsável</div><div class="small ink" style="font-weight:650">Ana Beatriz Lima</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <form class="stack" data-validate data-success="Ticket encaminhado com sucesso." data-success-go="HELP-08">
+      <div class="card">
+        <div class="card-head">
+          <div><h2 style="font-size:14px">Destino do encaminhamento</h2><div class="sub">Escolha para onde o ticket será transferido.</div></div>
+        </div>
+        <div class="card-body">
+          <div class="segmented mb-16" style="width:100%">
+            <button type="button" class="is-active" data-exclusive="fwdTarget" style="flex:1">Área</button>
+            <button type="button" data-exclusive="fwdTarget" style="flex:1">Equipe</button>
+            <button type="button" data-exclusive="fwdTarget" style="flex:1">Responsável</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label>Área de destino <span class="req">*</span></label>
+              <select class="select" required>
+                <option value="">Selecione a área</option>
+                <option>Atendimento Previdenciário</option>
+                <option>Análise de Folha de Pagamento</option>
+                <option>Cadastro e Vínculos</option>
+                <option>Benefícios e Aposentadoria</option>
+                <option>Auditoria Interna</option>
+                <option>Suporte Técnico</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Equipe de destino</label>
+              <select class="select">
+                <option value="">Sem equipe específica</option>
+                <option>Equipe de Cálculos</option>
+                <option>Equipe de Conferência</option>
+                <option>Equipe N2 · Especialistas</option>
+                <option>Equipe de Retorno</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Responsável sugerido</label>
+              <select class="select">
+                <option value="">Manter na fila da área</option>
+                <option>João Pereira</option>
+                <option>Luciana Souza</option>
+                <option>Rafael Costa</option>
+                <option>André Barbosa</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Prioridade no destino</label>
+              <select class="select">
+                <option>Manter prioridade atual (Alta)</option>
+                <option>Elevar para crítica</option>
+                <option>Reduzir para média</option>
+                <option>Reduzir para baixa</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Motivo do encaminhamento <span class="req">*</span></label>
+            <select class="select" required>
+              <option value="">Selecione o motivo</option>
+              <option>Fora da competência da área atual</option>
+              <option>Necessita análise técnica especializada</option>
+              <option>Exige validação de cálculo</option>
+              <option>Transferência por escala / ausência</option>
+              <option>Retorno de análise anterior</option>
+              <option>Outro motivo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Observações para o destino</label>
+            <textarea class="textarea" placeholder="Contextualize o que já foi analisado e o que precisa ser feito...">Documento complementar recebido em 08/12. Checklist em 40%. A rubrica 0213 apresenta diferença de R$ 184,20 em relação à competência anterior. Necessário recálculo da base e validação do adicional de tempo de serviço.</textarea>
+            <span class="hint">Estas observações ficam visíveis apenas para a equipe interna.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">SLA e notificações</h2><div class="sub">Defina o impacto do encaminhamento no prazo.</div></div></div>
+        <div class="card-body">
+          <div class="form-grid mb-12">
+            <div class="field" style="margin-bottom:0">
+              <label>Política de SLA no destino</label>
+              <select class="select">
+                <option>Manter SLA-02 · Médio (prazo original)</option>
+                <option>Recalcular pela política do destino</option>
+                <option>SLA-03 · Alta prioridade</option>
+                <option>Sem prazo (aguardando definição)</option>
+              </select>
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label>Contagem do prazo</label>
+              <select class="select">
+                <option>Pausar enquanto aguarda aceite</option>
+                <option>Continuar contando</option>
+                <option>Reiniciar no aceite do destino</option>
+              </select>
+            </div>
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">Notificar o solicitante<small>Informa que o atendimento foi direcionado a outra área.</small></div>
+            <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">Notificar a área de destino<small>Envia e-mail e notificação interna com o resumo do ticket.</small></div>
+            <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">Manter acompanhamento como observador<small>Você continua recebendo atualizações do ticket.</small></div>
+            <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad-sm">
+        <div class="flex items-center justify-between gap-10 wrap">
+          <span class="tiny muted"><i data-icon="info" style="width:12px;height:12px;display:inline-block;vertical-align:-2px"></i> O encaminhamento será registrado no histórico e na auditoria.</span>
+          <div class="flex gap-8">
+            <button type="button" class="btn btn-secondary" data-go="HELP-08">Cancelar</button>
+            <button type="submit" class="btn btn-primary"><i data-icon="move-right"></i> Encaminhar ticket</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Prévia do encaminhamento</h2></div>
+        <div class="card-body">
+          <div class="side-label">Origem</div>
+          <div class="flex items-center gap-8 mb-12">
+            <span class="avatar avatar-green avatar-sm">AB</span>
+            <div class="small"><strong>Atendimento Previdenciário</strong><br><span class="muted">Ana Beatriz Lima</span></div>
+          </div>
+          <div class="flex justify-center" style="padding:2px 0"><i data-icon="arrow-down" style="color:var(--faint)"></i></div>
+          <div class="side-label mt-8">Destino</div>
+          <div class="flex items-center gap-8">
+            <span class="avatar avatar-violet avatar-sm">AF</span>
+            <div class="small"><strong>Análise de Folha de Pagamento</strong><br><span class="muted">Fila da área · sem responsável</span></div>
+          </div>
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="kv"><span class="k">Motivo</span><span class="v">Análise especializada</span></div>
+          <div class="kv"><span class="k">Prioridade</span><span class="v"><span class="badge badge-red">Alta</span></span></div>
+          <div class="kv"><span class="k">SLA</span><span class="v">SLA-02 · pausado</span></div>
+          <div class="kv"><span class="k">Checklist</span><span class="v">40% concluído</span></div>
+        </div>
+      </div>
+
+      <div class="notice warning">
+        <i data-icon="alert"></i>
+        <div><strong>Atenção ao prazo.</strong> O ticket já consumiu 78% do SLA atual. O destino precisará aceitar o encaminhamento em até <strong>2 horas</strong>.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Histórico recente</h2></div>
+        <div class="card-body-sm">
+          <div class="timeline" style="margin:0">
+            <div class="tl-item is-current"><span class="tl-dot"></span>
+              <div class="tl-title" style="font-size:11px">Documento recebido</div>
+              <div class="tl-meta">08/12 · 09:12</div>
+            </div>
+            <div class="tl-item is-done"><span class="tl-dot"></span>
+              <div class="tl-title" style="font-size:11px">Atendimento assumido</div>
+              <div class="tl-meta">07/12 · 15:58</div>
+            </div>
+            <div class="tl-item is-done"><span class="tl-dot"></span>
+              <div class="tl-title" style="font-size:11px">Triagem concluída</div>
+              <div class="tl-meta">05/12 · 10:05</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

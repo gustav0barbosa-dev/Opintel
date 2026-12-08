@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de serviços · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-02 · Catálogo configurável</span>
+      <h1>Catálogo de serviços</h1>
+      <p class="page-sub">Escolha o tipo de atendimento desejado. Cada serviço possui formulário, SLA e fluxo configurados pelo gestor do sistema.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="HELP-04"><i data-icon="ticket"></i> Minhas solicitações</button>
+    </div>
+  </div>
+
+  <div class="catalog-hero">
+    <h2>Como podemos ajudar hoje?</h2>
+    <p>Pesquise pelo serviço ou navegue pelas categorias. O prazo estimado considera a política de SLA vigente para o seu perfil.</p>
+    <div class="catalog-search">
+      <i data-icon="search"></i>
+      <input type="text" id="catalogSearch" placeholder="Buscar por folha, documento, relatório...">
+      <button type="button" class="btn btn-primary btn-sm" data-toast="Busca aplicada ao catálogo.">Buscar</button>
+    </div>
+  </div>
+
+  <div class="cat-pills" id="catalogPills">
+    <button type="button" class="cat-pill is-active" data-cat="todos">Todos os serviços</button>
+    <button type="button" class="cat-pill" data-cat="folha">Folha de pagamento</button>
+    <button type="button" class="cat-pill" data-cat="documentos">Documentos</button>
+    <button type="button" class="cat-pill" data-cat="tarefas">Tarefas e fluxos</button>
+    <button type="button" class="cat-pill" data-cat="relatorios">Relatórios</button>
+    <button type="button" class="cat-pill" data-cat="encerramento">Encerramento</button>
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid">
+    <article class="catalog-card" data-cat="folha">
+      <div class="catalog-icon"><i data-icon="chart"></i></div>
+      <h3>Folha de pagamento</h3>
+      <p>Divergências de cálculo, competência, rubricas e análise de valores da folha.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 3 dias úteis</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="documentos">
+      <div class="catalog-icon" style="background:var(--teal-soft);color:var(--teal)"><i data-icon="file"></i></div>
+      <h3>Reenvio de documento</h3>
+      <p>Contracheque, informe de rendimentos, declaração e comprovantes.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 2 dias úteis</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="tarefas">
+      <div class="catalog-icon" style="background:var(--violet-soft);color:var(--violet)"><i data-icon="corner-down-left"></i></div>
+      <h3>Retorno de tarefa</h3>
+      <p>Devolução de tarefa para ajuste, correção ou complementação de dados.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 1 dia útil</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="tarefas">
+      <div class="catalog-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="workflow"></i></div>
+      <h3>Fluxo de tarefas</h3>
+      <p>Acompanhamento de esteira operacional, etapas e responsáveis.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 5 dias úteis</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="relatorios">
+      <div class="catalog-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="file-check"></i></div>
+      <h3>Relatórios</h3>
+      <p>Extrações gerenciais, informações de pagamento e dados consolidados.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 5 dias úteis</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="encerramento">
+      <div class="catalog-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="archive"></i></div>
+      <h3>Extinção de solicitação</h3>
+      <p>Encerramento definitivo de protocolo sem movimentação ou interesse.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 1 dia útil</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="documentos">
+      <div class="catalog-icon" style="background:var(--success-soft);color:var(--success)"><i data-icon="file"></i></div>
+      <h3>Declaração de vínculo</h3>
+      <p>Emissão de declaração funcional e comprovação de vínculo ativo.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 2 dias úteis</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="tarefas">
+      <div class="catalog-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="monitor"></i></div>
+      <h3>Manutenção de ativo</h3>
+      <p>Abertura de manutenção vinculada a um equipamento patrimonial.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 3 dias úteis</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+
+    <article class="catalog-card" data-cat="folha">
+      <div class="catalog-icon" style="background:var(--teal-soft);color:var(--teal)"><i data-icon="clock"></i></div>
+      <h3>Competência de folha</h3>
+      <p>Consulta e correção de competência, período e enquadramento.</p>
+      <div class="catalog-foot">
+        <span class="sla"><i data-icon="clock"></i> 3 dias úteis</span>
+        <button type="button" class="btn btn-sm btn-soft" data-go="HELP-03">Solicitar</button>
+      </div>
+    </article>
+  </div>
+
+  <div class="empty hidden" id="catalogEmpty">
+    <i data-icon="search"></i>
+    <h3>Nenhum serviço encontrado</h3>
+    <p>Ajuste a busca ou selecione outra categoria para visualizar os serviços disponíveis.</p>
+    <button type="button" class="btn btn-sm btn-secondary" id="clearCatalog">Limpar filtros</button>
+  </div>
+
+  <div class="notice info mt-16">
+    <i data-icon="info"></i>
+    <div><strong>Catálogo configurável.</strong> Os serviços, prazos, formulários e áreas responsáveis são definidos pelo gestor em <a href="#" data-go="CFG-03">Catálogos e tipos</a>. Itens inativos não aparecem para novos tickets.</div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var activeCat = "todos";
+  var input = document.getElementById("catalogSearch");
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#catalogGrid .catalog-card"));
+  var empty = document.getElementById("catalogEmpty");
+
+  function apply() {
+    var q = input.value.toLowerCase().trim();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var catOk = activeCat === "todos" || card.getAttribute("data-cat") === activeCat;
+      var textOk = card.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = catOk && textOk;
+      card.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    empty.classList.toggle("hidden", visible > 0);
+  }
+
+  document.querySelectorAll("#catalogPills .cat-pill").forEach(function (pill) {
+    pill.addEventListener("click", function () {
+      document.querySelectorAll("#catalogPills .cat-pill").forEach(function (p) { p.classList.remove("is-active"); });
+      pill.classList.add("is-active");
+      activeCat = pill.getAttribute("data-cat");
+      apply();
+    });
+  });
+
+  input.addEventListener("input", apply);
+  document.getElementById("clearCatalog").addEventListener("click", function () {
+    input.value = "";
+    activeCat = "todos";
+    document.querySelectorAll("#catalogPills .cat-pill").forEach(function (p) {
+      p.classList.toggle("is-active", p.getAttribute("data-cat") === "todos");
+    });
+    apply();
+  });
+})();
+</script>
+</body>
+</html>

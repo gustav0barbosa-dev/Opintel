@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Áreas · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+<style>
+  #areaList .list-meta { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">ADM-02 · Administração</span>
+      <h1>Áreas</h1>
+      <p class="page-sub">Estrutura organizacional, gestores, equipes e sistemas vinculados a cada área.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Estrutura de áreas exportada (simulado)."><i data-icon="download"></i> Exportar</button>
+      <button type="button" class="btn btn-primary" data-toast="Formulário de nova área aberto (simulado)."><i data-icon="plus"></i> Nova área</button>
+    </div>
+  </div>
+
+  <div class="grid grid-4 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Áreas ativas</div><div style="font-size:22px;font-weight:750">12</div><div class="small muted">3 subordinadas</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Equipes</div><div style="font-size:22px;font-weight:750">34</div><div class="small muted">Em 9 áreas</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Usuários lotados</div><div style="font-size:22px;font-weight:750">186</div><div class="small muted">Atendentes e gestores</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Sem gestor</div><div style="font-size:22px;font-weight:750;color:var(--warning)">1</div><div class="small muted">Requer atenção</div></div>
+  </div>
+
+  <div class="grid grid-side-main">
+    <div class="stack">
+      <div class="card">
+        <div class="filter-bar" style="flex-direction:column;align-items:stretch;gap:8px">
+          <div class="input-icon"><i data-icon="search"></i><input class="input" id="areaSearch" type="text" placeholder="Buscar área, gestor ou equipe..."></div>
+          <div class="flex items-center gap-6 wrap">
+            <span class="badge badge-blue">Todas</span>
+            <span class="badge badge-gray">Com sistema</span>
+            <span class="badge badge-gray">Sem gestor</span>
+          </div>
+        </div>
+        <div class="list" id="areaList" style="padding:0 16px">
+          <button type="button" class="list-row" data-area="Atendimento" style="width:100%;text-align:left;background:var(--primary-soft-2);border-left:2px solid var(--primary);padding:12px 10px">
+            <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="sitemap"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">AREA-001</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-title" style="margin-top:2px">Atendimento</span>
+              <span class="list-sub">Gestor: Carlos Mendes · 3 equipes · 42 usuários</span>
+            </div>
+            <span class="list-meta">Nível 1</span>
+          </button>
+
+          <button type="button" class="list-row" data-area="Triagem" style="width:100%;text-align:left;padding:12px 10px 12px 34px">
+            <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="corner-down-left"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">AREA-002</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-title" style="margin-top:2px">Triagem N1</span>
+              <span class="list-sub">Gestora: Renata Silva · 2 equipes · 16 usuários</span>
+            </div>
+            <span class="list-meta">Subárea</span>
+          </button>
+
+          <button type="button" class="list-row" data-area="Análise" style="width:100%;text-align:left;padding:12px 10px 12px 34px">
+            <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="corner-down-left"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">AREA-003</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-title" style="margin-top:2px">Análise de Folha</span>
+              <span class="list-sub">Gestor: Paulo Ribeiro · 2 equipes · 18 usuários</span>
+            </div>
+            <span class="list-meta">Subárea</span>
+          </button>
+
+          <button type="button" class="list-row" data-area="Benefícios" style="width:100%;text-align:left;padding:12px 10px">
+            <span class="list-icon" style="background:var(--violet-soft);color:#4f35c9"><i data-icon="sitemap"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">AREA-004</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-title" style="margin-top:2px">Benefícios</span>
+              <span class="list-sub">Gestora: Luciana Souza · 4 equipes · 38 usuários</span>
+            </div>
+            <span class="list-meta">Nível 1</span>
+          </button>
+
+          <button type="button" class="list-row" data-area="Tecnologia" style="width:100%;text-align:left;padding:12px 10px">
+            <span class="list-icon" style="background:var(--teal-soft);color:var(--teal)"><i data-icon="monitor"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">AREA-005</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-title" style="margin-top:2px">Tecnologia da Informação</span>
+              <span class="list-sub">Gestor: André Martins · 3 equipes · 24 usuários</span>
+            </div>
+            <span class="list-meta">Nível 1</span>
+          </button>
+
+          <button type="button" class="list-row" data-area="Cadastro" style="width:100%;text-align:left;padding:12px 10px">
+            <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="users"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">AREA-006</span><span class="badge badge-amber">Sem gestor</span></div>
+              <span class="list-title" style="margin-top:2px">Cadastro e Vínculos</span>
+              <span class="list-sub">Gestor não definido · 2 equipes · 14 usuários</span>
+            </div>
+            <span class="list-meta">Nível 1</span>
+          </button>
+
+          <button type="button" class="list-row" data-area="Jurídico" style="width:100%;text-align:left;padding:12px 10px">
+            <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="file"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">AREA-007</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-title" style="margin-top:2px">Jurídico</span>
+              <span class="list-sub">Gestora: Patrícia Nunes · 1 equipe · 8 usuários</span>
+            </div>
+            <span class="list-meta">Nível 1</span>
+          </button>
+        </div>
+        <div class="empty hidden" id="areaEmpty"><i data-icon="search"></i><h3>Nenhuma área encontrada</h3><p>Ajuste os termos da busca para localizar a área desejada.</p></div>
+        <div class="pagination"><span>7 de 12 áreas</span><span class="flex gap-4"><button type="button" class="btn btn-sm btn-secondary">Anterior</button><button type="button" class="btn btn-sm btn-secondary">Próxima</button></span></div>
+      </div>
+
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:13px">Atendimento</h2><div class="sub">AREA-001 · Nível 1</div></div><span class="badge badge-green">Ativa</span></div>
+        <div class="card-body">
+          <div class="kv"><span class="k">Gestor</span><span class="v"><span class="user-inline"><span class="avatar avatar-violet avatar-sm">CM</span> Carlos Mendes</span></span></div>
+          <div class="kv"><span class="k">Área superior</span><span class="v">Diretoria de Operações</span></div>
+          <div class="kv"><span class="k">Equipes</span><span class="v">3</span></div>
+          <div class="kv"><span class="k">Usuários</span><span class="v">42</span></div>
+          <div class="kv"><span class="k">Sistemas</span><span class="v">Atendimento Previdenciário</span></div>
+          <div class="kv"><span class="k">SLA consolidado</span><span class="v">91,4%</span></div>
+          <div class="kv"><span class="k">Criada em</span><span class="v">03/2023</span></div>
+          <div class="divider" style="margin:10px 0"></div>
+          <div class="side-label">Sistemas vinculados</div>
+          <div class="flex gap-6 wrap">
+            <span class="badge badge-blue">Atendimento Previdenciário</span>
+            <span class="badge badge-gray">Esteira de Benefícios</span>
+          </div>
+          <div class="flex gap-8 mt-16">
+            <button type="button" class="btn btn-sm btn-primary" data-toast="Edição da área aberta (simulado)."><i data-icon="edit"></i> Editar área</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-go="ADM-03">Usuários</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:13px">Equipes da área</h2><div class="sub">Atendimento · 3 equipes ativas</div></div><div class="flex gap-6"><button type="button" class="btn btn-sm btn-secondary" data-toast="Cadastro de equipe aberto (simulado)."><i data-icon="plus"></i> Nova equipe</button><button type="button" class="btn btn-sm btn-ghost" data-go="MGR-03">Ver todas</button></div></div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead><tr><th>Equipe</th><th>Líder</th><th>Membros</th><th>Fila principal</th><th>SLA</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-main">Triagem N1</span></td><td>Renata Silva</td><td>8</td><td>Fila N1</td><td><span class="badge badge-green">93%</span></td><td><span class="badge badge-green">Ativa</span></td></tr>
+              <tr><td><span class="cell-main">Análise de Folha</span></td><td>Paulo Ribeiro</td><td>10</td><td>Folha</td><td><span class="badge badge-amber">86%</span></td><td><span class="badge badge-green">Ativa</span></td></tr>
+              <tr><td><span class="cell-main">Validação Técnica</span></td><td>Ana Beatriz Lima</td><td>6</td><td>Validação</td><td><span class="badge badge-green">97%</span></td><td><span class="badge badge-green">Ativa</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Indicadores da área</h2><span class="badge badge-blue">30 dias</span></div>
+        <div class="card-body">
+          <div class="progress-row"><span>Tickets resolvidos</span><div class="progress"><span style="width:88%"></span></div><span class="right strong">88%</span></div>
+          <div class="progress-row"><span>SLA cumprido</span><div class="progress"><span style="width:91%;background:var(--success)"></span></div><span class="right strong">91%</span></div>
+          <div class="progress-row"><span>Reaberturas</span><div class="progress"><span style="width:7%;background:var(--warning)"></span></div><span class="right strong">7%</span></div>
+          <div class="progress-row"><span>Ocupação</span><div class="progress"><span style="width:74%"></span></div><span class="right strong">74%</span></div>
+        </div>
+      </div>
+
+      <div class="notice warning"><i data-icon="alert"></i><div><strong>Área sem gestor.</strong> Cadastro e Vínculos está sem gestor responsável há 12 dias. Atribua um gestor para manter as aprovações em dia.</div></div>
+      <button type="button" class="btn btn-secondary btn-block" data-toast="Relatório da área gerado (simulado)."><i data-icon="download"></i> Relatório da área</button>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("areaSearch");
+  search.addEventListener("input", function () {
+    var q = search.value.toLowerCase().trim();
+    var visible = 0;
+    document.querySelectorAll("#areaList .list-row").forEach(function (row) {
+      var show = !q || (row.getAttribute("data-area") + " " + row.textContent).toLowerCase().indexOf(q) !== -1;
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    document.getElementById("areaEmpty").classList.toggle("hidden", visible > 0);
+  });
+})();
+</script>
+</body>
+</html>

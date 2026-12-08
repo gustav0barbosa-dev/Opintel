@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor de workflow · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head" style="margin-bottom:12px">
+    <div class="page-head-copy">
+      <span class="eyebrow">WF-02 · Workflow</span>
+      <h1>Análise de folha <span class="badge badge-green" style="vertical-align:middle">v2 publicada</span> <span class="badge badge-amber" style="vertical-align:middle">rascunho v3</span></h1>
+      <p class="page-sub">Editor visual de etapas, transições condicionais e alçadas de aprovação.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="WF-01"><i data-icon="arrow-left"></i> Workflows</button>
+      <button type="button" class="btn btn-secondary" data-toast="Rascunho v3 salvo às 10:18."><i data-icon="file"></i> Salvar rascunho</button>
+      <button type="button" class="btn btn-secondary" data-toast="Validação estrutural concluída: 1 aviso."><i data-icon="check-circle"></i> Validar</button>
+      <button type="button" class="btn btn-primary" data-go="WF-04"><i data-icon="rocket"></i> Publicar</button>
+    </div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:214px minmax(0,1fr) 282px;gap:12px;align-items:start">
+    <div class="stack">
+      <div class="builder-panel">
+        <div class="builder-panel-head"><h3>Elementos</h3></div>
+        <div class="builder-panel-body">
+          <div class="palette-group-title">Etapas</div>
+          <div class="palette-item"><i data-icon="play"></i> Início</div>
+          <div class="palette-item"><i data-icon="tasks"></i> Tarefa</div>
+          <div class="palette-item"><i data-icon="shield"></i> Aprovação</div>
+          <div class="palette-item"><i data-icon="user-check"></i> Atribuição</div>
+          <div class="palette-item"><i data-icon="chat"></i> Aguardar resposta</div>
+          <div class="palette-item"><i data-icon="flag"></i> Fim</div>
+          <div class="palette-group-title">Controles</div>
+          <div class="palette-item"><i data-icon="route"></i> Condição</div>
+          <div class="palette-item"><i data-icon="layers"></i> Paralelo</div>
+          <div class="palette-item"><i data-icon="clock"></i> Temporizador</div>
+          <div class="palette-item"><i data-icon="zap"></i> Automação</div>
+        </div>
+      </div>
+
+      <div class="builder-panel">
+        <div class="builder-panel-head"><h3>Etapas</h3><span class="badge badge-gray">6</span></div>
+        <div class="builder-panel-body">
+          <div class="stack-sm">
+            <button type="button" class="stage-item is-done" style="width:100%"><span class="stage-num"><i data-icon="check" style="width:10px;height:10px"></i></span><div class="stage-copy"><b>Recebido</b><small>Início</small></div></button>
+            <button type="button" class="stage-item is-done" style="width:100%"><span class="stage-num"><i data-icon="check" style="width:10px;height:10px"></i></span><div class="stage-copy"><b>Triagem</b><small>Tarefa</small></div></button>
+            <button type="button" class="stage-item is-active" style="width:100%"><span class="stage-num">3</span><div class="stage-copy"><b>Análise documental</b><small>Tarefa</small></div></button>
+            <button type="button" class="stage-item" style="width:100%"><span class="stage-num">4</span><div class="stage-copy"><b>Validação</b><small>Aprovação</small></div></button>
+            <button type="button" class="stage-item" style="width:100%"><span class="stage-num">5</span><div class="stage-copy"><b>Conclusão</b><small>Fim</small></div></button>
+            <button type="button" class="stage-item" style="width:100%;opacity:.7"><span class="stage-num"><i data-icon="plus" style="width:10px;height:10px"></i></span><div class="stage-copy"><b>Adicionar etapa</b><small>Arraste um elemento</small></div></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wf-canvas-wrap">
+      <div class="wf-canvas-bar">
+        <div class="left">
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Desfazer (simulado)." title="Desfazer"><i data-icon="rotate-ccw"></i></button>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Refazer (simulado)." title="Refazer"><i data-icon="refresh"></i></button>
+          <span class="divider-vertical"></span>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Auto-organizar aplicado." title="Organizar"><i data-icon="grid"></i></button>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Mini-mapa alternado." title="Mini-mapa"><i data-icon="map-pin"></i></button>
+        </div>
+        <div class="right">
+          <span class="zoom">100%</span>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Zoom reduzido (simulado)." title="Zoom -"><i data-icon="minus"></i></button>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Zoom ampliado (simulado)." title="Zoom +"><i data-icon="plus"></i></button>
+          <span class="badge badge-amber"><i data-icon="edit" style="width:10px;height:10px"></i> Rascunho</span>
+        </div>
+      </div>
+
+      <div class="wf-canvas">
+        <div class="wf-lane-label">Fluxo Análise de folha · v3</div>
+
+        <svg class="wf-connector" style="inset:0;width:100%;height:500px" viewBox="0 0 1000 500" preserveAspectRatio="none">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#b7c4d8"></path>
+            </marker>
+          </defs>
+          <path d="M208 100 H246" marker-end="url(#arrow)"></path>
+          <path d="M428 100 H466" marker-end="url(#arrow)"></path>
+          <path d="M559 142 V250" marker-end="url(#arrow)"></path>
+          <path d="M648 290 H696" marker-end="url(#arrow)"></path>
+          <path d="M559 330 V388 H696" marker-end="url(#arrow)" stroke-dasharray="4 3"></path>
+        </svg>
+
+        <div class="wf-node is-start is-done" style="left:30px;top:66px">
+          <div class="wf-node-top"><span class="wf-node-icon"><i data-icon="play"></i></span><div class="wf-node-title">Recebido</div></div>
+          <div class="wf-node-sub"><i data-icon="clock" style="width:9px;height:9px"></i> automático</div>
+          <div class="wf-node-meta"><span class="tag">Início</span></div>
+        </div>
+
+        <div class="wf-node is-done" style="left:250px;top:66px">
+          <div class="wf-node-top"><span class="wf-node-icon"><i data-icon="tasks"></i></span><div class="wf-node-title">Triagem</div></div>
+          <div class="wf-node-sub"><i data-icon="user" style="width:9px;height:9px"></i> Triagem N1</div>
+          <div class="wf-node-meta"><span class="tag">Tarefa</span><span class="tag">SLA 8h</span></div>
+        </div>
+
+        <div class="wf-node is-selected" style="left:470px;top:66px">
+          <div class="wf-node-top"><span class="wf-node-icon"><i data-icon="file-check"></i></span><div class="wf-node-title">Análise documental</div></div>
+          <div class="wf-node-sub"><i data-icon="user" style="width:9px;height:9px"></i> Atendimento Prev.</div>
+          <div class="wf-node-meta"><span class="tag">Tarefa</span><span class="tag">5 itens</span></div>
+        </div>
+
+        <div class="wf-node" style="left:470px;top:250px">
+          <div class="wf-node-top"><span class="wf-node-icon"><i data-icon="shield"></i></span><div class="wf-node-title">Validação</div></div>
+          <div class="wf-node-sub"><i data-icon="user-check" style="width:9px;height:9px"></i> Gestor da área</div>
+          <div class="wf-node-meta"><span class="tag">Aprovação</span><span class="tag">2 alçadas</span></div>
+        </div>
+
+        <div class="wf-node is-end" style="left:700px;top:250px">
+          <div class="wf-node-top"><span class="wf-node-icon"><i data-icon="flag"></i></span><div class="wf-node-title">Conclusão</div></div>
+          <div class="wf-node-sub"><i data-icon="send" style="width:9px;height:9px"></i> notifica solicitante</div>
+          <div class="wf-node-meta"><span class="tag">Fim</span></div>
+        </div>
+
+        <div class="wf-node" style="left:700px;top:360px;border-style:dashed">
+          <div class="wf-node-top"><span class="wf-node-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="corner-down-left"></i></span><div class="wf-node-title">Retorno ao solicitante</div></div>
+          <div class="wf-node-sub"><i data-icon="chat" style="width:9px;height:9px"></i> aguarda complemento</div>
+          <div class="wf-node-meta"><span class="tag">Condição</span><span class="tag">prazo 2d</span></div>
+        </div>
+
+        <div class="wf-zoom">
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Zoom -"><i data-icon="minus" style="width:11px;height:11px"></i></button>
+          <span>100%</span>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Zoom +"><i data-icon="plus" style="width:11px;height:11px"></i></button>
+        </div>
+        <div class="wf-mini-map" title="Mini-mapa"></div>
+      </div>
+    </div>
+
+    <div class="builder-panel">
+      <div class="builder-panel-head"><h3>Propriedades da etapa</h3><span class="badge badge-blue">Análise</span></div>
+      <div class="builder-panel-body">
+        <div class="field" style="margin-bottom:10px"><label style="font-size:10px">Nome da etapa</label><input class="input" type="text" value="Análise documental" style="height:30px;font-size:11px"></div>
+        <div class="field" style="margin-bottom:10px"><label style="font-size:10px">Tipo</label><select class="select" style="height:30px;font-size:11px"><option>Tarefa</option><option>Aprovação</option><option>Automação</option><option>Espera</option></select></div>
+        <div class="field" style="margin-bottom:10px"><label style="font-size:10px">Responsável</label><select class="select" style="height:30px;font-size:11px"><option>Área · Atendimento Previdenciário</option><option>Equipe de Conferência</option><option>Usuário específico</option></select></div>
+        <div class="field" style="margin-bottom:10px"><label style="font-size:10px">Prazo da etapa</label><div class="flex gap-6"><input class="input" type="text" value="2" style="height:30px;font-size:11px"><select class="select" style="height:30px;font-size:11px"><option>dias úteis</option><option>horas</option></select></div></div>
+
+        <div class="prop-group">
+          <div class="prop-group-title">Checklist obrigatório</div>
+          <div class="stack-sm">
+            <label class="checkbox" style="font-size:10.5px"><input type="checkbox" checked> Conferir dados cadastrais</label>
+            <label class="checkbox" style="font-size:10.5px"><input type="checkbox" checked> Validar documento anexado</label>
+            <label class="checkbox" style="font-size:10.5px"><input type="checkbox" checked> Recalcular base de cálculo</label>
+            <label class="checkbox" style="font-size:10.5px"><input type="checkbox"> Registrar parecer técnico</label>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary btn-block mt-8" data-go="WF-03"><i data-icon="settings"></i> Configurar etapa</button>
+        </div>
+
+        <div class="prop-group" style="margin-bottom:0">
+          <div class="prop-group-title">Ações permitidas</div>
+          <div class="switch-row" style="padding:5px 0"><div class="switch-text" style="font-size:10px">Encaminhar</div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+          <div class="switch-row" style="padding:5px 0"><div class="switch-text" style="font-size:10px">Solicitar retorno</div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+          <div class="switch-row" style="padding:5px 0"><div class="switch-text" style="font-size:10px">Concluir etapa</div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+        </div>
+
+        <div class="notice warning mt-12"><i data-icon="alert"></i><div class="tiny">Existe 1 transição sem condição definida a partir desta etapa.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

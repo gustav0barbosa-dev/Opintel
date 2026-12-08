@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atendimento TKT-2026-01482 · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head" style="margin-bottom:12px">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-08 · Workspace de atendimento</span>
+      <p class="page-sub" style="margin:0">Conduza o atendimento, registre evidências e avance a etapa do workflow.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary btn-sm" data-go="HELP-07"><i data-icon="inbox"></i> Fila</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-go="HELP-09"><i data-icon="move-right"></i> Encaminhar</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-go="HELP-10"><i data-icon="corner-down-left"></i> Solicitar retorno</button>
+      <button type="button" class="btn btn-primary btn-sm" data-confirm="Concluir o atendimento e encerrar o ticket? O SLA será finalizado e o solicitante será notificado." data-confirm-title="Concluir atendimento" data-confirm-tone="danger" data-confirm-ok="Concluir e encerrar" data-confirm-reason data-confirm-placeholder="Descreva a solução aplicada" data-toast-ok="Atendimento concluído. Solicitante notificado."><i data-icon="check-circle"></i> Concluir</button>
+    </div>
+  </div>
+
+  <div class="ticket-top" style="padding-bottom:11px;margin-bottom:12px">
+    <div>
+      <div class="ticket-id"><i data-icon="ticket" style="width:13px;height:13px"></i> TKT-2026-01482 <span class="badge badge-blue">Em execução</span> <span class="badge badge-red">SLA crítico</span></div>
+      <h1 class="ticket-title" style="font-size:18px">Divergência na rubrica 0213 — competência 11/2026</h1>
+      <div class="ticket-meta">
+        <span><i data-icon="tag" style="width:11px;height:11px;display:inline-block;vertical-align:-1px"></i> Folha de pagamento</span>
+        <span class="faint">·</span>
+        <span><i data-icon="flag" style="width:11px;height:11px;display:inline-block;vertical-align:-1px"></i> Prioridade alta</span>
+        <span class="faint">·</span>
+        <span><i data-icon="clock" style="width:11px;height:11px;display:inline-block;vertical-align:-1px"></i> Aberto 04/12 · 14:30</span>
+        <span class="faint">·</span>
+        <span>Etapa <strong>Análise documental</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="workspace-main">
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Conversa com o solicitante</h3>
+            <div class="sub">Mariana Costa · matrícula 0098231</div>
+          </div>
+          <div class="flex items-center gap-6">
+            <span class="badge badge-green"><span class="dot"></span> Online</span>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Histórico completo aberto (simulado)." title="Histórico"><i data-icon="history"></i></button>
+          </div>
+        </div>
+
+        <div class="thread">
+          <div class="msg">
+            <span class="avatar">MC</span>
+            <div class="msg-main">
+              <div class="msg-head"><b>Mariana Costa</b><span class="role">Solicitante</span><span class="at">04/12 · 14:30</span></div>
+              <div class="msg-bubble">Boa tarde. Identifiquei uma diferença na rubrica 0213 do contracheque de novembro. O valor está menor do que no mês anterior. Podem verificar?</div>
+              <div class="msg-attach"><i data-icon="paperclip"></i> contracheque-11-2026.pdf · 248 KB</div>
+            </div>
+          </div>
+
+          <div class="msg is-agent">
+            <span class="avatar avatar-green">AB</span>
+            <div class="msg-main">
+              <div class="msg-head"><b>Ana Beatriz Lima</b><span class="role">Atendente N1</span><span class="at">07/12 · 16:22</span></div>
+              <div class="msg-bubble">Olá, Mariana. Recebemos sua solicitação e iniciamos a análise da base de cálculo. Para concluir, precisamos do contracheque completo da competência 11/2026, incluindo a página de rubricas.</div>
+            </div>
+          </div>
+
+          <div class="msg">
+            <span class="avatar">MC</span>
+            <div class="msg-main">
+              <div class="msg-head"><b>Mariana Costa</b><span class="role">Solicitante</span><span class="at">08/12 · 09:12</span></div>
+              <div class="msg-bubble">Bom dia! Segue o documento completo com a página de rubricas, conforme solicitado.</div>
+              <div class="msg-attach"><i data-icon="paperclip"></i> contracheque-completo-11-2026.pdf · 512 KB</div>
+            </div>
+          </div>
+
+          <div class="msg is-internal">
+            <span class="avatar avatar-amber">CM</span>
+            <div class="msg-main">
+              <div class="msg-head"><b>Carlos Mendes</b><span class="role">Gestor</span><span class="msg-tag"><i data-icon="lock" style="width:9px;height:9px"></i> Nota interna</span><span class="at">08/12 · 09:31</span></div>
+              <div class="msg-bubble">Ana, valide também a base de cálculo do adicional de tempo de serviço antes de concluir. Há outro ticket semelhante na fila (TKT-2026-01461).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="composer-toolbar">
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" title="Anexar"><i data-icon="paperclip"></i></button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" title="Inserir link"><i data-icon="link"></i></button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" title="Modelo de resposta"><i data-icon="book"></i></button>
+            <div class="segmented" style="margin-left:auto">
+              <button type="button" class="is-active" data-exclusive="msgVisibility">Público</button>
+              <button type="button" data-exclusive="msgVisibility"><i data-icon="lock" style="width:11px;height:11px"></i> Interno</button>
+            </div>
+          </div>
+          <textarea class="textarea" placeholder="Escreva uma resposta ao solicitante ou uma nota interna..."></textarea>
+          <div class="composer-foot">
+            <span class="hint"><i data-icon="info" style="width:11px;height:11px;display:inline-block;vertical-align:-1px"></i> Respostas públicas notificam o solicitante por e-mail.</span>
+            <div class="flex gap-6">
+              <button type="button" class="btn btn-secondary btn-sm" data-toast="Rascunho salvo.">Salvar rascunho</button>
+              <button type="button" class="btn btn-primary btn-sm" data-toast="Resposta enviada e registrada no histórico.">Enviar <i data-icon="send"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h3>Checklist da etapa · Análise documental</h3>
+            <div class="sub">2 de 5 itens concluídos · obrigatório para avançar</div>
+          </div>
+          <span class="badge badge-amber">Em andamento</span>
+        </div>
+        <div class="panel-body">
+          <div class="progress mb-16"><span style="width:40%"></span></div>
+          <div class="checklist">
+            <label class="check-item is-done">
+              <input type="checkbox" checked>
+              <div class="check-copy"><b>Conferir dados cadastrais do solicitante</b><small>Nome, matrícula e vínculo conferem com a base.</small></div>
+              <span class="badge badge-green">09:05</span>
+            </label>
+            <label class="check-item is-done">
+              <input type="checkbox" checked>
+              <div class="check-copy"><b>Validar documento anexado</b><small>Contracheque completo recebido em 08/12.</small></div>
+              <span class="badge badge-green">09:12</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <div class="check-copy"><b>Recalcular base de cálculo da rubrica 0213</b><small>Comparar com a competência anterior e registrar memória de cálculo.</small></div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <div class="check-copy"><b>Verificar impacto em outras rubricas</b><small>Avaliar se a correção afeta adicionais e descontos.</small></div>
+            </label>
+            <label class="check-item">
+              <input type="checkbox">
+              <div class="check-copy"><b>Registrar parecer técnico</b><small>Descrever conclusão e anexar evidências no ticket.</small></div>
+            </label>
+          </div>
+
+          <div class="notice info mt-16">
+            <i data-icon="workflow"></i>
+            <div>Ao concluir todos os itens, a etapa <strong>Validação</strong> será liberada automaticamente conforme o workflow <strong>Análise de folha v2</strong>.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-tabs-wrap>
+        <div class="tabs" style="padding:0 14px">
+          <button type="button" class="is-active" data-tab="dados"><i data-icon="file" style="width:13px;height:13px"></i> Dados do ticket</button>
+          <button type="button" data-tab="historico"><i data-icon="history" style="width:13px;height:13px"></i> Histórico <span class="count">9</span></button>
+          <button type="button" data-tab="anexos"><i data-icon="paperclip" style="width:13px;height:13px"></i> Anexos <span class="count">3</span></button>
+        </div>
+
+        <div class="tab-panel is-active" data-panel="dados">
+          <div class="card-body">
+            <div class="grid grid-2">
+              <div>
+                <div class="kv"><span class="k">Sistema Helpdesk</span><span class="v">Atendimento Previdenciário</span></div>
+                <div class="kv"><span class="k">Categoria</span><span class="v">Folha de pagamento › Divergência</span></div>
+                <div class="kv"><span class="k">Canal</span><span class="v">Portal do solicitante</span></div>
+                <div class="kv"><span class="k">Workflow</span><span class="v">Análise de folha v2</span></div>
+              </div>
+              <div>
+                <div class="kv"><span class="k">Área responsável</span><span class="v">Atendimento Previdenciário</span></div>
+                <div class="kv"><span class="k">Responsável</span><span class="v">Ana Beatriz Lima</span></div>
+                <div class="kv"><span class="k">Política de SLA</span><span class="v">SLA-02 · Médio</span></div>
+                <div class="kv"><span class="k">Prazo de resolução</span><span class="v" style="color:var(--danger)">10/12/2026 · 18h</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="historico">
+          <div class="card-body">
+            <div class="timeline">
+              <div class="tl-item is-current"><span class="tl-dot"></span>
+                <div class="tl-title">Documento complementar recebido</div>
+                <div class="tl-meta">08/12/2026 · 09:12 · Mariana Costa</div>
+                <div class="tl-body">Solicitante enviou o contracheque completo com a página de rubricas.</div>
+              </div>
+              <div class="tl-item is-done"><span class="tl-dot"></span>
+                <div class="tl-title">Atendimento assumido</div>
+                <div class="tl-meta">07/12/2026 · 15:58 · Ana Beatriz Lima</div>
+              </div>
+              <div class="tl-item is-done"><span class="tl-dot"></span>
+                <div class="tl-title">Etapa alterada para Análise documental</div>
+                <div class="tl-meta">07/12/2026 · 15:57 · Sistema OpIntel</div>
+              </div>
+              <div class="tl-item is-done"><span class="tl-dot"></span>
+                <div class="tl-title">Triagem concluída</div>
+                <div class="tl-meta">05/12/2026 · 10:05 · Triagem N1</div>
+              </div>
+              <div class="tl-item is-done"><span class="tl-dot"></span>
+                <div class="tl-title">Ticket criado</div>
+                <div class="tl-meta">04/12/2026 · 14:30 · Mariana Costa</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="anexos">
+          <div class="card-body">
+            <div class="list">
+              <div class="list-row">
+                <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="file"></i></span>
+                <div class="list-main"><span class="list-title">contracheque-completo-11-2026.pdf</span><span class="list-sub">512 KB · PDF · Mariana Costa · 08/12</span></div>
+                <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Download iniciado (simulado)." title="Baixar"><i data-icon="download"></i></button>
+              </div>
+              <div class="list-row">
+                <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="file"></i></span>
+                <div class="list-main"><span class="list-title">contracheque-11-2026.pdf</span><span class="list-sub">248 KB · PDF · Mariana Costa · 04/12</span></div>
+                <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Download iniciado (simulado)." title="Baixar"><i data-icon="download"></i></button>
+              </div>
+              <div class="list-row">
+                <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="file"></i></span>
+                <div class="list-main"><span class="list-title">memoria-calculo-0213.xlsx</span><span class="list-sub">38 KB · Planilha · Ana Beatriz Lima · 08/12</span></div>
+                <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Download iniciado (simulado)." title="Baixar"><i data-icon="download"></i></button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm mt-12" data-toast="Seletor de arquivo aberto (simulado)."><i data-icon="paperclip"></i> Anexar evidência</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workspace-side">
+      <div class="panel">
+        <div class="card-pad">
+          <div class="sla-box is-critical">
+            <div class="sla-top"><span>SLA de resolução</span><i data-icon="timer" style="width:13px;height:13px"></i></div>
+            <div class="sla-time">1d 08h 20m</div>
+            <div class="sla-sub">Vence 10/12/2026 às 18h</div>
+            <div class="progress"><span style="width:78%;background:var(--danger)"></span></div>
+          </div>
+          <div class="kv" style="margin-top:10px"><span class="k">Pausado</span><span class="v">Não</span></div>
+          <div class="kv"><span class="k">Prioridade</span><span class="v"><span class="badge badge-red">Alta</span></span></div>
+          <div class="kv"><span class="k">Reaberturas</span><span class="v">0</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Ações do workflow</h3></div>
+        <div class="panel-body">
+          <div class="side-label">Etapa atual · Análise documental</div>
+          <div class="action-grid mb-12">
+            <button type="button" class="action-btn" data-toast="Checklist marcado como concluído.">
+              <i data-icon="check-circle"></i><b>Concluir checklist</b><small>Libera próxima etapa</small>
+            </button>
+            <button type="button" class="action-btn" data-toast="Parecer técnico registrado.">
+              <i data-icon="file-check"></i><b>Registrar parecer</b><small>Evidência obrigatória</small>
+            </button>
+            <button type="button" class="action-btn" data-go="HELP-09">
+              <i data-icon="move-right"></i><b>Encaminhar</b><small>Outra área ou equipe</small>
+            </button>
+            <button type="button" class="action-btn" data-go="HELP-10">
+              <i data-icon="corner-down-left"></i><b>Solicitar retorno</b><small>Complementar dados</small>
+            </button>
+          </div>
+          <div class="side-label">Conclusão</div>
+          <button type="button" class="btn btn-success btn-block" data-confirm="Concluir o atendimento e encerrar o ticket? O SLA será finalizado e o solicitante será notificado." data-confirm-title="Concluir atendimento" data-confirm-ok="Concluir e encerrar" data-confirm-reason data-confirm-placeholder="Descreva a solução aplicada" data-toast-ok="Atendimento concluído. Solicitante notificado."><i data-icon="check"></i> Concluir atendimento</button>
+          <button type="button" class="btn btn-ghost btn-block mt-8" data-confirm="Cancelar o atendimento e devolver o ticket à fila? A ação será registrada na auditoria." data-confirm-title="Devolver à fila" data-confirm-tone="danger" data-confirm-reason data-toast-ok="Ticket devolvido à fila.">Devolver à fila</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Responsáveis</h3><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Seleção de responsável aberta (simulado)."><i data-icon="edit"></i></button></div>
+        <div class="panel-body">
+          <div class="flex items-center gap-8 mb-12">
+            <span class="avatar avatar-green">AB</span>
+            <div class="small"><strong>Ana Beatriz Lima</strong><br><span class="muted">Atendente N1 · responsável</span></div>
+          </div>
+          <div class="flex items-center gap-8">
+            <span class="avatar avatar-amber">CM</span>
+            <div class="small"><strong>Carlos Mendes</strong><br><span class="muted">Gestor · observador</span></div>
+          </div>
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="side-label">Equipe</div>
+          <div class="avatar-group">
+            <span class="avatar avatar-sm avatar-green" title="Ana Beatriz">AB</span>
+            <span class="avatar avatar-sm" title="João Pereira">JP</span>
+            <span class="avatar avatar-sm avatar-violet" title="Luciana Souza">LS</span>
+            <span class="avatar avatar-sm avatar-teal" title="Rafael Costa">RC</span>
+            <span class="avatar avatar-sm avatar-amber" title="+3">+3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Fluxo</h3><span class="badge badge-blue">v2</span></div>
+        <div class="panel-body">
+          <div class="stage-list">
+            <div class="stage-item is-done">
+              <span class="stage-num"><i data-icon="check" style="width:11px;height:11px"></i></span>
+              <div class="stage-copy"><b>Recebido</b><small>04/12 · 14:30</small></div>
+            </div>
+            <div class="stage-item is-done">
+              <span class="stage-num"><i data-icon="check" style="width:11px;height:11px"></i></span>
+              <div class="stage-copy"><b>Triagem</b><small>05/12 · 10:05</small></div>
+            </div>
+            <div class="stage-item is-active">
+              <span class="stage-num">3</span>
+              <div class="stage-copy"><b>Análise documental</b><small>Em execução · Ana Beatriz</small></div>
+            </div>
+            <div class="stage-item">
+              <span class="stage-num">4</span>
+              <div class="stage-copy"><b>Validação</b><small>Pendente</small></div>
+            </div>
+            <div class="stage-item">
+              <span class="stage-num">5</span>
+              <div class="stage-copy"><b>Conclusão</b><small>Pendente</small></div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm btn-block mt-12" data-go="OPS-02"><i data-icon="workflow"></i> Ver caso operacional</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

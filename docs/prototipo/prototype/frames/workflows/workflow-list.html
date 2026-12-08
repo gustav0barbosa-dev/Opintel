@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workflows · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">WF-01 · Workflow</span>
+      <h1>Workflows</h1>
+      <p class="page-sub">Biblioteca de definições de fluxo, versões publicadas e rascunhos em construção.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Importação de workflow aberta (simulado)."><i data-icon="upload"></i> Importar</button>
+      <button type="button" class="btn btn-primary" data-go="WF-02"><i data-icon="plus"></i> Novo workflow</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-5 mb-16">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Workflows</span><span class="kpi-icon"><i data-icon="workflow"></i></span></div>
+      <div class="kpi-value">11</div>
+      <div class="kpi-foot">4 sistemas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Publicados</span><span class="kpi-icon green"><i data-icon="rocket"></i></span></div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-foot">Em produção</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Rascunhos</span><span class="kpi-icon amber"><i data-icon="edit"></i></span></div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-foot">Em construção</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Instâncias ativas</span><span class="kpi-icon teal"><i data-icon="layers"></i></span></div>
+      <div class="kpi-value">147</div>
+      <div class="kpi-foot">Em execução agora</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Tempo médio</span><span class="kpi-icon violet"><i data-icon="timer"></i></span></div>
+      <div class="kpi-value">2,4<small>dias</small></div>
+      <div class="kpi-foot">Por instância concluída</div>
+    </div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="card-head">
+      <div><h2 style="font-size:14px">Fluxos principais</h2><div class="sub">Definições em uso pelos sistemas publicados</div></div>
+      <div class="segmented">
+        <button type="button" class="is-active" data-exclusive="wfView">Cards</button>
+        <button type="button" data-exclusive="wfView">Tabela</button>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="grid grid-3">
+        <div class="card card-pad" style="box-shadow:none">
+          <div class="flex items-start justify-between gap-8 mb-12">
+            <div class="flex items-center gap-8">
+              <span class="kpi-icon" style="width:32px;height:32px"><i data-icon="workflow"></i></span>
+              <div><h3 style="margin:0;font-size:12.5px">Análise de folha</h3><div class="tiny muted">Atendimento Previdenciário</div></div>
+            </div>
+            <span class="badge badge-green">v2 publicada</span>
+          </div>
+          <div class="flow-strip mb-12" style="padding:0">
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Recebido</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Triagem</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Análise</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Validação</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="flag" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Conclusão</b></div>
+          </div>
+          <div class="kv"><span class="k">Etapas</span><span class="v">5</span></div>
+          <div class="kv"><span class="k">Instâncias ativas</span><span class="v">86</span></div>
+          <div class="kv"><span class="k">Publicada em</span><span class="v">12/11/2026</span></div>
+          <div class="flex gap-6 mt-12">
+            <button type="button" class="btn btn-sm btn-soft" style="flex:1" data-go="WF-02"><i data-icon="edit"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1" data-go="WF-04">Versões</button>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="box-shadow:none">
+          <div class="flex items-start justify-between gap-8 mb-12">
+            <div class="flex items-center gap-8">
+              <span class="kpi-icon violet" style="width:32px;height:32px"><i data-icon="workflow"></i></span>
+              <div><h3 style="margin:0;font-size:12.5px">Esteira de benefícios</h3><div class="tiny muted">Esteira de Benefícios</div></div>
+            </div>
+            <span class="badge badge-green">v4 publicada</span>
+          </div>
+          <div class="flow-strip mb-12" style="padding:0">
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Habilitação</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Análise</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Aprovação</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="flag" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Concessão</b></div>
+          </div>
+          <div class="kv"><span class="k">Etapas</span><span class="v">4</span></div>
+          <div class="kv"><span class="k">Instâncias ativas</span><span class="v">38</span></div>
+          <div class="kv"><span class="k">Publicada em</span><span class="v">28/11/2026</span></div>
+          <div class="flex gap-6 mt-12">
+            <button type="button" class="btn btn-sm btn-soft" style="flex:1" data-go="WF-02"><i data-icon="edit"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1" data-go="WF-04">Versões</button>
+          </div>
+        </div>
+
+        <div class="card card-pad" style="box-shadow:none;border-style:dashed">
+          <div class="flex items-start justify-between gap-8 mb-12">
+            <div class="flex items-center gap-8">
+              <span class="kpi-icon amber" style="width:32px;height:32px"><i data-icon="edit"></i></span>
+              <div><h3 style="margin:0;font-size:12.5px">Gestão de férias</h3><div class="tiny muted">Gestão de Pessoas</div></div>
+            </div>
+            <span class="badge badge-amber">Rascunho v1</span>
+          </div>
+          <div class="flow-strip mb-12" style="padding:0">
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Solicitação</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px"><i data-icon="check" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">Gestor</b></div>
+            <div class="flow-step" style="min-width:auto"><div class="flow-dot" style="width:24px;height:24px;border-style:dashed"><i data-icon="plus" style="width:11px;height:11px"></i></div><b style="font-size:8.5px">RH</b></div>
+          </div>
+          <div class="kv"><span class="k">Etapas</span><span class="v">3 de 4</span></div>
+          <div class="kv"><span class="k">Instâncias ativas</span><span class="v">—</span></div>
+          <div class="kv"><span class="k">Última edição</span><span class="v">08/12/2026</span></div>
+          <div class="flex gap-6 mt-12">
+            <button type="button" class="btn btn-sm btn-primary" style="flex:1" data-go="WF-02"><i data-icon="play"></i> Continuar</button>
+            <button type="button" class="btn btn-sm btn-secondary" style="flex:1" data-go="WF-04">Validar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><h2 style="font-size:14px">Todos os workflows</h2><div class="sub">11 definições · ordenadas por última atualização</div></div>
+      <div class="input-icon"><i data-icon="search"></i><input class="input" id="wfSearch" type="text" placeholder="Buscar workflow..." style="height:32px;width:220px"></div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="wfTable">
+        <thead><tr><th>Workflow</th><th>Sistema</th><th>Versão</th><th>Etapas</th><th>Instâncias</th><th>Status</th><th>Atualizado</th><th></th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cell-main">Análise de folha</span><span class="cell-sub">WF-FOLHA-02</span></td>
+            <td>Atendimento Previdenciário</td>
+            <td><span class="mono">v2</span></td>
+            <td>5</td><td>86</td>
+            <td><span class="badge badge-green">Publicado</span></td>
+            <td>12/11/2026</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="WF-02">Abrir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="WF-04" title="Versões"><i data-icon="history"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-main">Esteira de benefícios</span><span class="cell-sub">WF-BENEF-04</span></td>
+            <td>Esteira de Benefícios</td>
+            <td><span class="mono">v4</span></td>
+            <td>4</td><td>38</td>
+            <td><span class="badge badge-green">Publicado</span></td>
+            <td>28/11/2026</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="WF-02">Abrir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="WF-04" title="Versões"><i data-icon="history"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-main">Cadastro de vínculo</span><span class="cell-sub">WF-CAD-01</span></td>
+            <td>Atendimento Previdenciário</td>
+            <td><span class="mono">v1</span></td>
+            <td>3</td><td>14</td>
+            <td><span class="badge badge-green">Publicado</span></td>
+            <td>19/10/2026</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="WF-02">Abrir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="WF-04" title="Versões"><i data-icon="history"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-main">Extinção de protocolo</span><span class="cell-sub">WF-EXT-03</span></td>
+            <td>Atendimento Previdenciário</td>
+            <td><span class="mono">v3</span></td>
+            <td>6</td><td>9</td>
+            <td><span class="badge badge-green">Publicado</span></td>
+            <td>04/09/2026</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="WF-02">Abrir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="WF-04" title="Versões"><i data-icon="history"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-main">Suporte de infraestrutura</span><span class="cell-sub">WF-TI-02</span></td>
+            <td>Suporte Interno de TI</td>
+            <td><span class="mono">v2</span></td>
+            <td>4</td><td>—</td>
+            <td><span class="badge badge-green">Publicado</span></td>
+            <td>21/11/2026</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="WF-02">Abrir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="WF-04" title="Versões"><i data-icon="history"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-main">Gestão de férias</span><span class="cell-sub">WF-RH-01</span></td>
+            <td>Gestão de Pessoas</td>
+            <td><span class="mono">v1</span></td>
+            <td>3</td><td>—</td>
+            <td><span class="badge badge-amber">Rascunho</span></td>
+            <td>08/12/2026</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="WF-02">Continuar</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="WF-03" title="Etapas"><i data-icon="settings"></i></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      <span>Exibindo <strong>1–6</strong> de <strong>11</strong> workflows</span>
+      <div class="pages"><button type="button" class="page-btn is-active">1</button><button type="button" class="page-btn">2</button><button type="button" class="page-btn" aria-label="Próxima"><i data-icon="chevron-right" style="width:12px;height:12px"></i></button></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("wfSearch");
+  search.addEventListener("input", function () {
+    var q = search.value.toLowerCase().trim();
+    document.querySelectorAll("#wfTable tbody tr").forEach(function (row) {
+      row.style.display = !q || row.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+  });
+})();
+</script>
+</body>
+</html>

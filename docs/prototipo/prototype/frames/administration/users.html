@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usuários · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+<style>
+  /* A coluna de origem é secundária e fica oculta para preservar as ações na largura útil. */
+  #usrTable th:nth-child(7), #usrTable td:nth-child(7) { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">ADM-03 · Administração</span>
+      <h1>Usuários</h1>
+      <p class="page-sub">Usuários da organização, vínculos com áreas, perfis de acesso e status de provisionamento.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Importação de usuários via CSV aberta (simulado)."><i data-icon="upload"></i> Importar</button>
+      <button type="button" class="btn btn-primary" data-go="ADM-04"><i data-icon="key"></i> Perfis e permissões</button>
+    </div>
+  </div>
+
+  <div class="grid grid-4 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Usuários ativos</div><div style="font-size:22px;font-weight:750">1.842</div><div class="small muted">96% do cadastro</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Novos no mês</div><div style="font-size:22px;font-weight:750;color:var(--success)">46</div><div class="small muted">12 aguardam aceite</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Sem perfil atribuído</div><div style="font-size:22px;font-weight:750;color:var(--warning)">7</div><div class="small muted">Acesso limitado</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Acessos externos</div><div style="font-size:22px;font-weight:750">23</div><div class="small muted">Prestadores e consultorias</div></div>
+  </div>
+
+  <div class="notice info mb-16">
+    <i data-icon="info"></i>
+    <div><strong>O acesso é concedido por vínculo de área + perfil.</strong> Ao remover um vínculo, as permissões herdadas são revogadas na próxima sessão. Todas as alterações são registradas em <a href="#" data-go="SYS-01">auditoria</a>.</div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="card">
+      <div class="filter-bar">
+        <div class="input-icon" style="min-width:250px"><i data-icon="search"></i><input class="input" id="usrSearch" type="text" placeholder="Buscar por nome, matrícula ou e-mail..."></div>
+        <select class="select" id="usrArea">
+          <option value="">Todas as áreas</option>
+          <option>Atendimento</option>
+          <option>Benefícios</option>
+          <option>Tecnologia</option>
+          <option>Cadastro</option>
+          <option>Jurídico</option>
+        </select>
+        <select class="select" id="usrProfile">
+          <option value="">Todos os perfis</option>
+          <option>Solicitante</option>
+          <option>Atendente</option>
+          <option>Gestor</option>
+          <option>Configurador</option>
+          <option>Administrador</option>
+        </select>
+        <select class="select" id="usrStatus">
+          <option value="">Todos os status</option>
+          <option>Ativo</option>
+          <option>Pendente</option>
+          <option>Bloqueado</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-ghost" id="usrClear"><i data-icon="x"></i> Limpar</button>
+        <span class="filter-state">Resultados: <span class="badge badge-blue" id="usrCount">9</span></span>
+      </div>
+
+      <div class="bulkbar hidden" data-bulkbar>
+        <span><strong data-bulk-count>0</strong> usuário(s) selecionado(s)</span>
+        <button type="button" class="btn btn-sm btn-secondary" data-toast="Atribuição de perfil em lote aberta (simulado)."><i data-icon="key"></i> Atribuir perfil</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-toast="Convite reenviado aos selecionados."><i data-icon="mail"></i> Reenviar convite</button>
+        <button type="button" class="btn btn-sm btn-ghost" data-confirm="Bloquear os usuários selecionados? Eles perderão o acesso imediatamente." data-confirm-title="Bloquear usuários" data-confirm-tone="danger" data-confirm-ok="Bloquear" data-toast-ok="Usuários bloqueados."><i data-icon="lock"></i> Bloquear</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table table-compact" id="usrTable">
+          <thead>
+            <tr>
+              <th style="width:30px"><input type="checkbox" data-select-all aria-label="Selecionar todos"></th>
+              <th>Usuário</th>
+              <th>Matrícula</th>
+              <th>Área principal</th>
+              <th>Perfis</th>
+              <th>Último acesso</th>
+              <th>Origem</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-area="Atendimento" data-profile="Administrador" data-status="Ativo">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar Helena Duarte"></td>
+              <td><span class="user-inline"><span class="avatar avatar-teal">HD</span><span><span class="name">Helena Duarte</span><span class="role">helena.duarte@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0098104</span></td>
+              <td>Atendimento</td>
+              <td><span class="badge badge-blue">Administrador</span></td>
+              <td>agora</td>
+              <td>SSO</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Helena Duarte abertos (simulado)." title="Ver usuário"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Edição de vínculos aberta (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr data-area="Atendimento" data-profile="Atendente" data-status="Ativo">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar Ana Beatriz Lima"></td>
+              <td><span class="user-inline"><span class="avatar avatar-green">AB</span><span><span class="name">Ana Beatriz Lima</span><span class="role">ana.lima@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0098231</span></td>
+              <td>Atendimento</td>
+              <td><span class="badge badge-gray">Atendente</span></td>
+              <td>há 4 min</td>
+              <td>SSO</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Ana Beatriz abertos (simulado)." title="Ver usuário"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Edição de vínculos aberta (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr data-area="Atendimento" data-profile="Gestor" data-status="Ativo">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar Carlos Mendes"></td>
+              <td><span class="user-inline"><span class="avatar avatar-violet">CM</span><span><span class="name">Carlos Mendes</span><span class="role">carlos.mendes@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0097412</span></td>
+              <td>Atendimento</td>
+              <td><span class="badge badge-violet">Gestor</span><span class="badge badge-gray">Atendente</span></td>
+              <td>há 28 min</td>
+              <td>SSO</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Carlos Mendes abertos (simulado)." title="Ver usuário"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Edição de vínculos aberta (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr data-area="Benefícios" data-profile="Configurador" data-status="Ativo">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar Roberto Alves"></td>
+              <td><span class="user-inline"><span class="avatar avatar-amber">RA</span><span><span class="name">Roberto Alves</span><span class="role">roberto.alves@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0097155</span></td>
+              <td>Benefícios</td>
+              <td><span class="badge badge-amber">Configurador</span></td>
+              <td>há 1 h</td>
+              <td>SSO</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Roberto Alves abertos (simulado)." title="Ver usuário"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Edição de vínculos aberta (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr data-area="Benefícios" data-profile="Atendente" data-status="Ativo">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar Luciana Souza"></td>
+              <td><span class="user-inline"><span class="avatar">LS</span><span><span class="name">Luciana Souza</span><span class="role">luciana.souza@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0097888</span></td>
+              <td>Benefícios</td>
+              <td><span class="badge badge-gray">Atendente</span></td>
+              <td>há 2 h</td>
+              <td>SSO</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Luciana Souza abertos (simulado)." title="Ver usuário"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Edição de vínculos aberta (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr data-area="Tecnologia" data-profile="Atendente" data-status="Ativo">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar André Martins"></td>
+              <td><span class="user-inline"><span class="avatar avatar-green">AM</span><span><span class="name">André Martins</span><span class="role">andre.martins@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0096201</span></td>
+              <td>Tecnologia</td>
+              <td><span class="badge badge-gray">Atendente</span><span class="badge badge-violet">Gestor</span></td>
+              <td>ontem · 17:42</td>
+              <td>SSO</td>
+              <td><span class="badge badge-green"><span class="dot"></span> Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de André Martins abertos (simulado)." title="Ver usuário"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Edição de vínculos aberta (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr data-area="Cadastro" data-profile="Solicitante" data-status="Pendente">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar Patrícia Nunes"></td>
+              <td><span class="user-inline"><span class="avatar avatar-amber">PN</span><span><span class="name">Patrícia Nunes</span><span class="role">patricia.nunes@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0100122</span></td>
+              <td>Cadastro</td>
+              <td><span class="badge badge-gray">Solicitante</span></td>
+              <td>nunca acessou</td>
+              <td>Convite</td>
+              <td><span class="badge badge-amber"><span class="dot"></span> Pendente</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Convite reenviado para Patrícia Nunes." title="Reenviar convite"><i data-icon="mail"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-confirm="Cancelar o convite de Patrícia Nunes?" data-confirm-title="Cancelar convite" data-confirm-tone="danger" data-confirm-ok="Cancelar convite" data-toast-ok="Convite cancelado." title="Cancelar"><i data-icon="x"></i></button></div></td>
+            </tr>
+            <tr data-area="Jurídico" data-profile="Solicitante" data-status="Bloqueado">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar Rafael Costa"></td>
+              <td><span class="user-inline"><span class="avatar avatar-amber">RC</span><span><span class="name">Rafael Costa</span><span class="role">rafael.costa@spprev.sp.gov.br</span></span></span></td>
+              <td><span class="mono">0095544</span></td>
+              <td>Jurídico</td>
+              <td><span class="badge badge-gray">Solicitante</span></td>
+              <td>12/11/2026</td>
+              <td>Local</td>
+              <td><span class="badge badge-red"><span class="dot"></span> Bloqueado</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-confirm="Desbloquear o acesso de Rafael Costa?" data-confirm-title="Desbloquear usuário" data-confirm-ok="Desbloquear" data-toast-ok="Acesso desbloqueado." title="Desbloquear"><i data-icon="lock"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Histórico de Rafael Costa aberto (simulado)." title="Histórico"><i data-icon="history"></i></button></div></td>
+            </tr>
+            <tr data-area="Tecnologia" data-profile="Solicitante" data-status="Pendente">
+              <td><input type="checkbox" data-row-check aria-label="Selecionar João Pereira"></td>
+              <td><span class="user-inline"><span class="avatar avatar-teal">JP</span><span><span class="name">João Pereira</span><span class="role">joao.pereira@consultoria.com</span></span></span></td>
+              <td><span class="mono">EXT-0421</span></td>
+              <td>Tecnologia</td>
+              <td><span class="badge badge-gray">Solicitante</span><span class="badge badge-outline">Externo</span></td>
+              <td>há 3 dias</td>
+              <td>Local</td>
+              <td><span class="badge badge-amber"><span class="dot"></span> Pendente</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de João Pereira abertos (simulado)." title="Ver usuário"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Revisão de acesso externo aberta (simulado)." title="Revisar"><i data-icon="shield"></i></button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="usrEmpty"><i data-icon="search"></i><h3>Nenhum usuário encontrado</h3><p>Revise os filtros aplicados ou limpe a busca.</p></div>
+      <div class="pagination"><span>Exibindo <strong id="usrShown">9</strong> de 1.842 usuários</span><span class="flex gap-4"><button type="button" class="btn btn-sm btn-secondary">Anterior</button><button type="button" class="btn btn-sm btn-secondary">Próxima</button></span></div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Convidar usuário</h2><span class="badge badge-blue">Novo</span></div>
+        <form class="card-body" data-validate data-success="Convite enviado ao novo usuário.">
+          <div class="field"><label>Nome completo <span class="req">*</span></label><input class="input" type="text" placeholder="Ex.: Fernanda Oliveira" required></div>
+          <div class="field"><label>E-mail corporativo <span class="req">*</span></label><input class="input" type="email" placeholder="nome@spprev.sp.gov.br" required></div>
+          <div class="field"><label>Área</label><select class="select"><option>Atendimento</option><option>Benefícios</option><option>Tecnologia</option><option>Cadastro</option></select></div>
+          <div class="field"><label>Perfil inicial</label><select class="select"><option>Solicitante</option><option>Atendente</option><option>Gestor</option><option>Configurador</option></select></div>
+          <label class="checkbox mb-12" style="font-size:10.5px"><input type="checkbox" checked> Exigir autenticação multifator no primeiro acesso</label>
+          <button type="submit" class="btn btn-primary btn-block"><i data-icon="send"></i> Enviar convite</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Pendências de acesso</h2><span class="badge badge-amber">3</span></div>
+        <div class="card-body-sm">
+          <div class="list">
+            <div class="list-row"><span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="mail"></i></span><div class="list-main"><span class="list-title">12 convites não aceitos</span><span class="list-sub">Mais antigo: 6 dias</span></div><button type="button" class="btn btn-sm btn-ghost" data-toast="Convites reenviados em lote.">Reenviar</button></div>
+            <div class="list-row"><span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="shield"></i></span><div class="list-main"><span class="list-title">7 usuários sem perfil</span><span class="list-sub">Acesso somente leitura</span></div><button type="button" class="btn btn-sm btn-ghost" data-go="ADM-04">Revisar</button></div>
+            <div class="list-row"><span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="user-check"></i></span><div class="list-main"><span class="list-title">23 acessos externos</span><span class="list-sub">Revisão trimestral em 5 dias</span></div><button type="button" class="btn btn-sm btn-ghost" data-toast="Revisão de acessos externos aberta (simulado).">Abrir</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info"><i data-icon="info"></i><div>Usuários inativos por mais de 90 dias são suspensos automaticamente e notificados por e-mail.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("usrSearch");
+  var area = document.getElementById("usrArea");
+  var profile = document.getElementById("usrProfile");
+  var status = document.getElementById("usrStatus");
+  var table = document.getElementById("usrTable");
+  var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var a = area.value;
+    var p = profile.value;
+    var s = status.value;
+    var visible = 0;
+    rows.forEach(function (row) {
+      var ok = (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!a || row.getAttribute("data-area") === a) &&
+        (!p || row.getAttribute("data-profile") === p) &&
+        (!s || row.getAttribute("data-status") === s);
+      row.style.display = ok ? "" : "none";
+      if (ok) visible++;
+    });
+    document.getElementById("usrCount").textContent = visible;
+    document.getElementById("usrShown").textContent = visible;
+    document.getElementById("usrEmpty").classList.toggle("hidden", visible > 0);
+  }
+
+  [search, area, profile, status].forEach(function (el) {
+    el.addEventListener("input", apply);
+    el.addEventListener("change", apply);
+  });
+  document.getElementById("usrClear").addEventListener("click", function () {
+    search.value = ""; area.value = ""; profile.value = ""; status.value = "";
+    apply();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoria · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">SYS-01 · Sistema</span>
+      <h1>Auditoria</h1>
+      <p class="page-sub">Trilha imutável de eventos, autor, entidade afetada e dados alterados em toda a plataforma.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Política de retenção aberta (simulado)."><i data-icon="clock"></i> Retenção</button>
+      <button type="button" class="btn btn-primary" data-toast="Exportação da trilha de auditoria gerada (simulado)."><i data-icon="download"></i> Exportar trilha</button>
+    </div>
+  </div>
+
+  <div class="grid grid-4 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Eventos hoje</div><div style="font-size:22px;font-weight:750">1.284</div><div class="small muted">+8% vs. ontem</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Ações críticas</div><div style="font-size:22px;font-weight:750;color:var(--danger)">17</div><div class="small muted">Permissões e configuração</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Exportações</div><div style="font-size:22px;font-weight:750">6</div><div class="small muted">Relatórios e trilhas</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Retenção</div><div style="font-size:22px;font-weight:750">24 <small>meses</small></div><div class="small muted">Exigência legal</div></div>
+  </div>
+
+  <div class="notice info mb-16">
+    <i data-icon="lock"></i>
+    <div><strong>Eventos de auditoria não podem ser editados ou excluídos.</strong> Cada registro possui hash de integridade, carimbo de data/hora e identificação do autor, mesmo quando a ação é executada por integração.</div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="card">
+      <div class="filter-bar">
+        <div class="input-icon" style="min-width:220px"><i data-icon="search"></i><input class="input" id="audSearch" type="text" placeholder="Buscar ator, entidade ou ação..."></div>
+        <select class="select" id="audModule">
+          <option value="">Todos os módulos</option>
+          <option>Administração</option>
+          <option>Configuração</option>
+          <option>Atendimento</option>
+          <option>Workflow</option>
+          <option>Sistema</option>
+        </select>
+        <select class="select" id="audResult">
+          <option value="">Todos os resultados</option>
+          <option>Sucesso</option>
+          <option>Falha</option>
+        </select>
+        <select class="select"><option>Últimas 24 h</option><option>Últimos 7 dias</option><option>Últimos 30 dias</option><option>Personalizado</option></select>
+        <span class="filter-state">Eventos: <span class="badge badge-blue" id="audCount">8</span></span>
+      </div>
+
+      <div class="table-wrap audit-table">
+        <table class="table table-compact" id="audTable">
+          <thead>
+            <tr><th>Data / hora</th><th>Ator</th><th>Ação</th><th>Entidade</th><th>Alteração</th><th>IP</th><th>Resultado</th></tr>
+          </thead>
+          <tbody>
+            <tr data-module="Administração" data-result="Sucesso" style="background:var(--primary-soft-2)">
+              <td><span class="mono">08/12 · 09:42:18</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-teal avatar-sm">HD</span> Helena Duarte</span></td>
+              <td><span class="badge badge-red">Permissão alterada</span></td>
+              <td><span class="mono">perfil:administrador</span></td>
+              <td><span class="audit-delta">aprovar_ajuste: <b>false → true</b></span></td>
+              <td><span class="mono">10.12.4.88</span></td>
+              <td><span class="badge badge-green">Sucesso</span></td>
+            </tr>
+            <tr data-module="Configuração" data-result="Sucesso">
+              <td><span class="mono">08/12 · 09:31:04</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-amber avatar-sm">RA</span> Roberto Alves</span></td>
+              <td><span class="badge badge-blue">SLA publicado</span></td>
+              <td><span class="mono">sla:folha-v4</span></td>
+              <td><span class="audit-delta">prazo_alta: <b>4h → 2h</b></span></td>
+              <td><span class="mono">10.12.5.21</span></td>
+              <td><span class="badge badge-green">Sucesso</span></td>
+            </tr>
+            <tr data-module="Atendimento" data-result="Sucesso">
+              <td><span class="mono">08/12 · 09:18:55</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-green avatar-sm">AB</span> Ana Beatriz Lima</span></td>
+              <td><span class="badge badge-gray">Ticket encaminhado</span></td>
+              <td><span class="mono">TKT-2026-01482</span></td>
+              <td><span class="audit-delta">área: <b>Triagem N1 → Análise de Folha</b></span></td>
+              <td><span class="mono">10.12.7.14</span></td>
+              <td><span class="badge badge-green">Sucesso</span></td>
+            </tr>
+            <tr data-module="Workflow" data-result="Sucesso">
+              <td><span class="mono">08/12 · 08:57:12</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-amber avatar-sm">RA</span> Roberto Alves</span></td>
+              <td><span class="badge badge-violet">Workflow publicado</span></td>
+              <td><span class="mono">wf:folha-pagamento v4</span></td>
+              <td><span class="audit-delta">versão: <b>v3 → v4</b></span></td>
+              <td><span class="mono">10.12.5.21</span></td>
+              <td><span class="badge badge-green">Sucesso</span></td>
+            </tr>
+            <tr data-module="Administração" data-result="Falha">
+              <td><span class="mono">08/12 · 08:44:39</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-amber avatar-sm">RC</span> Rafael Costa</span></td>
+              <td><span class="badge badge-amber">Login bloqueado</span></td>
+              <td><span class="mono">usuário:rafael.costa</span></td>
+              <td><span class="audit-delta">motivo: <b>conta suspensa</b></span></td>
+              <td><span class="mono">177.22.9.101</span></td>
+              <td><span class="badge badge-red">Falha</span></td>
+            </tr>
+            <tr data-module="Sistema" data-result="Sucesso">
+              <td><span class="mono">08/12 · 08:30:02</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-teal avatar-sm">HD</span> Helena Duarte</span></td>
+              <td><span class="badge badge-blue">Exportação gerada</span></td>
+              <td><span class="mono">relatório:sla-nov</span></td>
+              <td><span class="audit-delta">formato: <b>CSV · 1.842 linhas</b></span></td>
+              <td><span class="mono">10.12.4.88</span></td>
+              <td><span class="badge badge-green">Sucesso</span></td>
+            </tr>
+            <tr data-module="Atendimento" data-result="Sucesso">
+              <td><span class="mono">08/12 · 08:12:47</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-violet avatar-sm">CM</span> Carlos Mendes</span></td>
+              <td><span class="badge badge-gray">Aprovação concedida</span></td>
+              <td><span class="mono">APR-2026-0109</span></td>
+              <td><span class="audit-delta">status: <b>pendente → aprovada</b></span></td>
+              <td><span class="mono">10.12.3.77</span></td>
+              <td><span class="badge badge-green">Sucesso</span></td>
+            </tr>
+            <tr data-module="Configuração" data-result="Falha">
+              <td><span class="mono">08/12 · 07:55:30</span></td>
+              <td><span class="audit-actor"><span class="avatar avatar-amber avatar-sm">RA</span> Roberto Alves</span></td>
+              <td><span class="badge badge-amber">Publicação rejeitada</span></td>
+              <td><span class="mono">sistema:gestao-pessoas</span></td>
+              <td><span class="audit-delta">erro: <b>workflow ausente</b></span></td>
+              <td><span class="mono">10.12.5.21</span></td>
+              <td><span class="badge badge-red">Falha</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="audEmpty"><i data-icon="search"></i><h3>Nenhum evento encontrado</h3><p>Ajuste os filtros de período, módulo ou resultado.</p></div>
+      <div class="pagination"><span>Exibindo <strong id="audShown">8</strong> de 1.284 eventos</span><span class="flex gap-4"><button type="button" class="btn btn-sm btn-secondary">Anterior</button><button type="button" class="btn btn-sm btn-secondary">Próxima</button></span></div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:13px">Evento selecionado</h2><div class="sub mono">AUD-2026-8841</div></div><span class="badge badge-red">Crítico</span></div>
+        <div class="card-body">
+          <div class="kv"><span class="k">Data / hora</span><span class="v">08/12/2026 · 09:42:18</span></div>
+          <div class="kv"><span class="k">Ator</span><span class="v">Helena Duarte</span></div>
+          <div class="kv"><span class="k">Perfil</span><span class="v">Administrador</span></div>
+          <div class="kv"><span class="k">Ação</span><span class="v">permissao.update</span></div>
+          <div class="kv"><span class="k">Entidade</span><span class="v"><a href="#" data-go="ADM-04">perfil:administrador</a></span></div>
+          <div class="kv"><span class="k">IP / origem</span><span class="v">10.12.4.88 · SSO</span></div>
+          <div class="kv"><span class="k">Sessão</span><span class="v mono">sess_8f21c</span></div>
+          <div class="divider" style="margin:10px 0"></div>
+          <div class="side-label">Dados alterados</div>
+          <div class="stack-sm">
+            <div class="meta"><label>aprovar_ajuste</label><div class="flex items-center gap-6"><span class="badge badge-gray">false</span><i data-icon="arrow-right" style="width:12px;height:12px"></i><span class="badge badge-green">true</span></div></div>
+            <div class="meta"><label>escopo</label><div class="flex items-center gap-6"><span class="badge badge-gray">área</span><i data-icon="arrow-right" style="width:12px;height:12px"></i><span class="badge badge-blue">organização</span></div></div>
+          </div>
+          <div class="field mt-12"><label>Justificativa registrada</label><div class="tl-body" style="margin-top:0">Necessidade de aprovação de ajustes de folha durante o fechamento de dezembro, com revisão prevista em 15/01/2027.</div></div>
+          <div class="notice info mt-12"><i data-icon="shield"></i><div>Hash de integridade<br><span class="mono" style="font-size:9px;word-break:break-all">a91f:7c02:4dbb:88e1:3f6a:0c29:dd74:51ab</span></div></div>
+          <div class="flex gap-8 mt-12">
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Detalhes técnicos copiados."><i data-icon="copy"></i> Copiar JSON</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-go="ADM-04"><i data-icon="external"></i> Abrir entidade</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Atividade do ator</h2><span class="badge badge-gray">24 h</span></div>
+        <div class="card-body-sm">
+          <div class="timeline" style="margin:0">
+            <div class="tl-item is-current"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Permissão alterada</div><div class="tl-meta">09:42 · perfil:administrador</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Exportação gerada</div><div class="tl-meta">08:30 · relatório:sla-nov</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Sistema atualizado</div><div class="tl-meta">07:58 · sistema:TI</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Login realizado</div><div class="tl-meta">07:41 · SSO Microsoft</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("audSearch");
+  var module = document.getElementById("audModule");
+  var result = document.getElementById("audResult");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#audTable tbody tr"));
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var m = module.value;
+    var r = result.value;
+    var visible = 0;
+    rows.forEach(function (row) {
+      var ok = (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!m || row.getAttribute("data-module") === m) &&
+        (!r || row.getAttribute("data-result") === r);
+      row.style.display = ok ? "" : "none";
+      if (ok) visible++;
+    });
+    document.getElementById("audCount").textContent = visible;
+    document.getElementById("audShown").textContent = visible;
+    document.getElementById("audEmpty").classList.toggle("hidden", visible > 0);
+  }
+  [search, module, result].forEach(function (el) {
+    el.addEventListener("input", apply);
+    el.addEventListener("change", apply);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel do atendente · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-06 · Ambiente do atendente</span>
+      <h1>Olá, Ana Beatriz</h1>
+      <p class="page-sub">Sua fila operacional, pendências e prazos do Helpdesk Previdenciário em um só lugar.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="OPS-03"><i data-icon="tasks"></i> Minhas tarefas</button>
+      <button type="button" class="btn btn-primary" data-go="HELP-07"><i data-icon="inbox"></i> Abrir fila</button>
+    </div>
+  </div>
+
+  <div class="notice warning mb-16">
+    <i data-icon="timer"></i>
+    <div class="flex items-center gap-12 w-100 wrap">
+      <div><strong>2 tickets com SLA próximo do vencimento.</strong> TKT-2026-01482 vence hoje às 18h e TKT-2026-01461 vence amanhã às 10h.</div>
+      <button type="button" class="btn btn-sm btn-secondary ml-auto" data-go="HELP-07">Priorizar fila <i data-icon="arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-6">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Atribuídos a mim</span><span class="kpi-icon"><i data-icon="ticket"></i></span></div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-foot">3 iniciados hoje</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Aguardando atendimento</span><span class="kpi-icon amber"><i data-icon="inbox"></i></span></div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-foot">Na minha fila</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Em execução</span><span class="kpi-icon teal"><i data-icon="refresh"></i></span></div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-foot">1 com checklist aberto</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Aguardando solicitante</span><span class="kpi-icon violet"><i data-icon="chat"></i></span></div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-foot">Resposta pendente</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Próximos do SLA</span><span class="kpi-icon amber"><i data-icon="timer"></i></span></div>
+      <div class="kpi-value">2</div>
+      <div class="kpi-foot">Vencem em até 24h</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Atrasados</span><span class="kpi-icon red"><i data-icon="alert"></i></span></div>
+      <div class="kpi-value">1</div>
+      <div class="kpi-foot">Tarefa TSK-2026-0888</div>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side mt-16">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head">
+          <div><h2>Minha fila</h2><div class="sub">Tickets atribuídos diretamente a Ana Beatriz Lima</div></div>
+          <button type="button" class="btn btn-sm btn-ghost" data-go="HELP-07">Ver fila completa <i data-icon="arrow-right"></i></button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr><th>Ticket</th><th>Assunto</th><th>Solicitante</th><th>Prioridade</th><th>Status</th><th>SLA</th><th></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01482</a></td>
+                <td><span class="cell-main">Reenvio de contracheque — 11/2026</span><span class="cell-sub">Reenvio de documento</span></td>
+                <td><span class="user-inline"><span class="avatar avatar-sm">MC</span><span class="name">Mariana Costa</span></span></td>
+                <td><span class="badge badge-amber">Média</span></td>
+                <td><span class="badge badge-amber"><span class="dot"></span> Aguardando solicitante</span></td>
+                <td><span class="badge badge-red">Vence hoje</span></td>
+                <td><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></td>
+              </tr>
+              <tr>
+                <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01461</a></td>
+                <td><span class="cell-main">Divergência na base de cálculo da folha</span><span class="cell-sub">Folha de pagamento</span></td>
+                <td><span class="user-inline"><span class="avatar avatar-sm">JP</span><span class="name">João Pereira</span></span></td>
+                <td><span class="badge badge-red">Alta</span></td>
+                <td><span class="badge badge-blue"><span class="dot"></span> Em execução</span></td>
+                <td><span class="badge badge-amber">6h restantes</span></td>
+                <td><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></td>
+              </tr>
+              <tr>
+                <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01455</a></td>
+                <td><span class="cell-main">Retorno de tarefa — conferência de vínculo</span><span class="cell-sub">Retorno de tarefa</span></td>
+                <td><span class="user-inline"><span class="avatar avatar-sm avatar-violet">LS</span><span class="name">Luciana Souza</span></span></td>
+                <td><span class="badge badge-amber">Média</span></td>
+                <td><span class="badge badge-violet"><span class="dot"></span> Aguardando validação</span></td>
+                <td><span class="badge badge-green">2 dias</span></td>
+                <td><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></td>
+              </tr>
+              <tr>
+                <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01448</a></td>
+                <td><span class="cell-main">Fluxo de tarefas — esteira de benefícios</span><span class="cell-sub">Fluxo de tarefas</span></td>
+                <td><span class="user-inline"><span class="avatar avatar-sm avatar-teal">RC</span><span class="name">Rafael Costa</span></span></td>
+                <td><span class="badge badge-gray">Baixa</span></td>
+                <td><span class="badge badge-blue"><span class="dot"></span> Triagem</span></td>
+                <td><span class="badge badge-green">1 dia</span></td>
+                <td><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></td>
+              </tr>
+              <tr>
+                <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01433</a></td>
+                <td><span class="cell-main">Relatório de pagamentos por vínculo</span><span class="cell-sub">Relatórios</span></td>
+                <td><span class="user-inline"><span class="avatar avatar-sm">MC</span><span class="name">Mariana Costa</span></span></td>
+                <td><span class="badge badge-amber">Média</span></td>
+                <td><span class="badge badge-blue"><span class="dot"></span> Em análise</span></td>
+                <td><span class="badge badge-green">3 dias</span></td>
+                <td><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-foot">
+          <span class="small muted">5 de 8 tickets atribuídos</span>
+          <div class="flex gap-6">
+            <button type="button" class="btn btn-sm btn-secondary" data-go="OPS-03">Ver tarefas</button>
+            <button type="button" class="btn btn-sm btn-primary" data-go="HELP-07">Abrir fila</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Atividade recente</h2><span class="small muted">Hoje</span></div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="tl-item is-current"><span class="tl-dot"></span><div class="tl-title">Informação solicitada em TKT-2026-01482</div><div class="tl-meta">09:40 · você · aguardando solicitante</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title">Checklist da etapa concluído em CASE-2026-0417</div><div class="tl-meta">09:12 · você · Análise documental</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title">Tarefa TSK-2026-0912 iniciada</div><div class="tl-meta">08:55 · você · validação de vínculo</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title">Ticket TKT-2026-01455 atribuído a você</div><div class="tl-meta">08:30 · gestor · redistribuição de fila</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Pendências</h2><span class="badge badge-red">5</span></div>
+        <div class="card-body-sm">
+          <div class="list">
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="HELP-07">
+              <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="chat"></i></span>
+              <span class="list-main"><span class="list-title">Aguardando solicitante</span><span class="list-sub">2 tickets sem resposta</span></span>
+              <span class="badge badge-amber">2</span>
+            </button>
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="OPS-03">
+              <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="clock"></i></span>
+              <span class="list-main"><span class="list-title">Tarefa vencida</span><span class="list-sub">TSK-2026-0888 · 1 dia</span></span>
+              <span class="badge badge-red">1</span>
+            </button>
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="OPS-05">
+              <span class="list-icon" style="background:var(--violet-soft);color:var(--violet)"><i data-icon="shield"></i></span>
+              <span class="list-main"><span class="list-title">Aprovações pendentes</span><span class="list-sub">Solicitações de autorização</span></span>
+              <span class="badge badge-violet">2</span>
+            </button>
+            <button type="button" class="list-row" style="border:0;background:none;text-align:left;width:100%" data-go="HELP-07">
+              <span class="list-icon"><i data-icon="pause"></i></span>
+              <span class="list-main"><span class="list-title">Tickets bloqueados</span><span class="list-sub">Aguardando dependência externa</span></span>
+              <span class="badge badge-gray">1</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Atalhos</h2></div>
+        <div class="card-body">
+          <div class="action-grid">
+            <button type="button" class="action-btn" data-go="HELP-07"><i data-icon="inbox"></i><b>Abrir fila</b><small>Tickets da equipe</small></button>
+            <button type="button" class="action-btn" data-go="HELP-04"><i data-icon="search"></i><b>Consultar</b><small>Buscar tickets</small></button>
+            <button type="button" class="action-btn" data-go="OPS-04"><i data-icon="play"></i><b>Executar tarefa</b><small>TSK-2026-0912</small></button>
+            <button type="button" class="action-btn" data-go="HELP-09"><i data-icon="move-right"></i><b>Encaminhar</b><small>Outra área</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="flex items-center justify-between gap-8 mb-8">
+          <span class="side-label" style="margin:0">Capacidade de hoje</span>
+          <span class="badge badge-blue">6 de 8</span>
+        </div>
+        <div class="progress lg"><span style="width:75%"></span></div>
+        <p class="hint mt-8">Sua carga está dentro do limite configurado para a equipe de Triagem.</p>
+        <div class="divider" style="margin:12px 0"></div>
+        <div class="kv"><span class="k">Equipe</span><span class="v">Triagem N1</span></div>
+        <div class="kv"><span class="k">Gestor</span><span class="v">Carlos Mendes</span></div>
+        <div class="kv"><span class="k">SLA da equipe</span><span class="v"><span class="badge badge-green">96%</span></span></div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="flex items-start gap-10">
+          <span class="kpi-icon amber"><i data-icon="alert"></i></span>
+          <div class="small"><strong>Fila acima do previsto.</strong><br><span class="muted">A equipe tem 14 tickets aguardando distribuição. Avalie solicitar apoio ao gestor.</span>
+            <button type="button" class="btn btn-sm btn-soft mt-8" data-toast="Solicitação de apoio enviada ao gestor.">Solicitar apoio</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

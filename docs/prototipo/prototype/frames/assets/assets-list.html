@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ativos · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">AST-01 · Administração</span>
+      <h1>Ativos</h1>
+      <p class="page-sub">Equipamentos, localização, responsável, status e identificação por QR Code.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Inventário de ativos exportado (simulado)."><i data-icon="download"></i> Exportar</button>
+      <button type="button" class="btn btn-primary" data-toast="Cadastro de novo ativo aberto (simulado)."><i data-icon="plus"></i> Novo ativo</button>
+    </div>
+  </div>
+
+  <div class="grid grid-4 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Total de ativos</div><div style="font-size:22px;font-weight:750">1.246</div><div class="small muted">Em 12 áreas</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Em uso</div><div style="font-size:22px;font-weight:750;color:var(--success)">1.102</div><div class="small muted">88% do inventário</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Em manutenção</div><div style="font-size:22px;font-weight:750;color:var(--warning)">38</div><div class="small muted">7 aguardando peça</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Garantia expirando</div><div style="font-size:22px;font-weight:750;color:var(--danger)">21</div><div class="small muted">Próximos 90 dias</div></div>
+  </div>
+
+  <div class="notice info mb-16">
+    <i data-icon="qr"></i>
+    <div><strong>Cada ativo possui uma etiqueta com QR Code.</strong> A leitura abre diretamente os detalhes do equipamento e o histórico de tickets e manutenções vinculados.</div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="card">
+      <div class="filter-bar">
+        <div class="input-icon" style="min-width:230px"><i data-icon="search"></i><input class="input" id="astSearch" type="text" placeholder="Buscar por patrimônio, modelo ou responsável..."></div>
+        <select class="select" id="astType">
+          <option value="">Todos os tipos</option>
+          <option>Notebook</option>
+          <option>Desktop</option>
+          <option>Monitor</option>
+          <option>Impressora</option>
+          <option>Móvel</option>
+        </select>
+        <select class="select" id="astStatus">
+          <option value="">Todos os status</option>
+          <option>Em uso</option>
+          <option>Manutenção</option>
+          <option>Reserva</option>
+          <option>Baixado</option>
+        </select>
+        <select class="select" id="astLoc">
+          <option value="">Todas as localizações</option>
+          <option>Sede · 4º andar</option>
+          <option>Sede · 3º andar</option>
+          <option>Unidade Santo Amaro</option>
+          <option>Estoque de TI</option>
+        </select>
+        <button type="button" class="btn btn-sm btn-ghost" id="astClear"><i data-icon="x"></i> Limpar</button>
+        <span class="filter-state">Resultados: <span class="badge badge-blue" id="astCount">8</span></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table table-compact" id="astTable">
+          <thead>
+            <tr><th>Ativo</th><th>Tipo</th><th>Responsável</th><th>Localização</th><th>Garantia</th><th>Status</th><th>QR</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr data-type="Notebook" data-status="Em uso" data-loc="Sede · 4º andar">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="monitor"></i></span><span><span class="name mono" style="font-size:11px">PC-1045</span><span class="role">Dell Latitude 5440</span></span></span></td>
+              <td>Notebook</td>
+              <td>Ana Beatriz Lima</td>
+              <td>Sede · 4º andar</td>
+              <td><span class="badge badge-green">05/2028</span></td>
+              <td><span class="badge badge-green"><span class="dot"></span> Em uso</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="AST-02" title="Ler QR Code"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-go="AST-02">Detalhes</button></td>
+            </tr>
+            <tr data-type="Notebook" data-status="Em uso" data-loc="Sede · 3º andar">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="monitor"></i></span><span><span class="name mono" style="font-size:11px">PC-1046</span><span class="role">Lenovo ThinkPad T14</span></span></span></td>
+              <td>Notebook</td>
+              <td>Carlos Mendes</td>
+              <td>Sede · 3º andar</td>
+              <td><span class="badge badge-amber">01/2027</span></td>
+              <td><span class="badge badge-green"><span class="dot"></span> Em uso</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="QR Code de PC-1046 lido (simulado)." title="Ler QR Code"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-go="AST-02">Detalhes</button></td>
+            </tr>
+            <tr data-type="Desktop" data-status="Manutenção" data-loc="Estoque de TI">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="monitor"></i></span><span><span class="name mono" style="font-size:11px">PC-0912</span><span class="role">Dell OptiPlex 7010</span></span></span></td>
+              <td>Desktop</td>
+              <td>Estoque</td>
+              <td>Estoque de TI</td>
+              <td><span class="badge badge-red">Expirada</span></td>
+              <td><span class="badge badge-amber"><span class="dot"></span> Manutenção</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="QR Code de PC-0912 lido (simulado)." title="Ler QR Code"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-go="AST-02">Detalhes</button></td>
+            </tr>
+            <tr data-type="Monitor" data-status="Em uso" data-loc="Sede · 4º andar">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="monitor"></i></span><span><span class="name mono" style="font-size:11px">MON-2231</span><span class="role">LG UltraWide 29"</span></span></span></td>
+              <td>Monitor</td>
+              <td>Ana Beatriz Lima</td>
+              <td>Sede · 4º andar</td>
+              <td><span class="badge badge-green">11/2027</span></td>
+              <td><span class="badge badge-green"><span class="dot"></span> Em uso</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="QR Code de MON-2231 lido (simulado)." title="Ler QR Code"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-go="AST-02">Detalhes</button></td>
+            </tr>
+            <tr data-type="Impressora" data-status="Em uso" data-loc="Sede · 3º andar">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--teal-soft);color:var(--teal)"><i data-icon="printer"></i></span><span><span class="name mono" style="font-size:11px">IMP-0087</span><span class="role">HP LaserJet M428</span></span></span></td>
+              <td>Impressora</td>
+              <td>Uso compartilhado</td>
+              <td>Sede · 3º andar</td>
+              <td><span class="badge badge-gray">Sem garantia</span></td>
+              <td><span class="badge badge-green"><span class="dot"></span> Em uso</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="QR Code de IMP-0087 lido (simulado)." title="Ler QR Code"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-toast="Detalhes de IMP-0087 abertos (simulado).">Detalhes</button></td>
+            </tr>
+            <tr data-type="Notebook" data-status="Reserva" data-loc="Estoque de TI">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--violet-soft);color:#4f35c9"><i data-icon="monitor"></i></span><span><span class="name mono" style="font-size:11px">PC-1102</span><span class="role">Dell Latitude 5450</span></span></span></td>
+              <td>Notebook</td>
+              <td>Reserva</td>
+              <td>Estoque de TI</td>
+              <td><span class="badge badge-green">08/2028</span></td>
+              <td><span class="badge badge-blue"><span class="dot"></span> Reserva</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="QR Code de PC-1102 lido (simulado)." title="Ler QR Code"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-toast="Detalhes de PC-1102 abertos (simulado).">Detalhes</button></td>
+            </tr>
+            <tr data-type="Móvel" data-status="Em uso" data-loc="Unidade Santo Amaro">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--success-soft);color:var(--success)"><i data-icon="phone"></i></span><span><span class="name mono" style="font-size:11px">CEL-0418</span><span class="role">Samsung Galaxy A54</span></span></span></td>
+              <td>Móvel</td>
+              <td>Luciana Souza</td>
+              <td>Unidade Santo Amaro</td>
+              <td><span class="badge badge-amber">03/2027</span></td>
+              <td><span class="badge badge-green"><span class="dot"></span> Em uso</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="QR Code de CEL-0418 lido (simulado)." title="Ler QR Code"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-toast="Detalhes de CEL-0418 abertos (simulado).">Detalhes</button></td>
+            </tr>
+            <tr data-type="Desktop" data-status="Baixado" data-loc="Estoque de TI">
+              <td><span class="user-inline"><span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="monitor"></i></span><span><span class="name mono" style="font-size:11px">PC-0755</span><span class="role">HP ProDesk 400 G7</span></span></span></td>
+              <td>Desktop</td>
+              <td>—</td>
+              <td>Estoque de TI</td>
+              <td><span class="badge badge-red">Expirada</span></td>
+              <td><span class="badge badge-gray"><span class="dot"></span> Baixado</span></td>
+              <td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Ativo baixado: QR Code sem leitura ativa." title="QR Code inativo"><i data-icon="qr"></i></button></td>
+              <td><button type="button" class="btn btn-sm btn-ghost" data-toast="Histórico de baixa aberto (simulado).">Histórico</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="astEmpty"><i data-icon="search"></i><h3>Nenhum ativo encontrado</h3><p>Revise os filtros de tipo, status ou localização.</p></div>
+      <div class="pagination"><span>Exibindo <strong id="astShown">8</strong> de 1.246 ativos</span><span class="flex gap-4"><button type="button" class="btn btn-sm btn-secondary">Anterior</button><button type="button" class="btn btn-sm btn-secondary">Próxima</button></span></div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Leitura por QR Code</h2><span class="badge badge-blue">Câmera</span></div>
+        <div class="card-body">
+          <div class="scan-box">
+            <div class="scan-frame"><i data-icon="qr"></i></div>
+            <b>Aponte a câmera para a etiqueta</b>
+            <p>O ativo será identificado automaticamente pelo patrimônio.</p>
+          </div>
+          <div class="flex gap-8 mt-12">
+            <button type="button" class="btn btn-sm btn-primary btn-block" data-toast="Leitor de QR Code ativado (simulado)."><i data-icon="qr"></i> Abrir leitor</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Digite o patrimônio para buscar (simulado)."><i data-icon="search"></i> Digitar código</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Leituras recentes</h2><span class="badge badge-gray">Hoje</span></div>
+        <div class="card-body-sm">
+          <div class="list">
+            <button type="button" class="list-row" style="width:100%;text-align:left;padding:9px 0" data-go="AST-02"><span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="monitor"></i></span><div class="list-main"><span class="list-title">PC-1045 · Dell Latitude 5440</span><span class="list-sub">Ana Beatriz Lima · há 6 min</span></div></button>
+            <button type="button" class="list-row" style="width:100%;text-align:left;padding:9px 0" data-toast="Detalhes de IMP-0087 abertos (simulado)."><span class="list-icon" style="background:var(--teal-soft);color:var(--teal)"><i data-icon="printer"></i></span><div class="list-main"><span class="list-title">IMP-0087 · HP LaserJet M428</span><span class="list-sub">Uso compartilhado · há 41 min</span></div></button>
+            <button type="button" class="list-row" style="width:100%;text-align:left;padding:9px 0" data-toast="Detalhes de CEL-0418 abertos (simulado)."><span class="list-icon" style="background:var(--success-soft);color:var(--success)"><i data-icon="phone"></i></span><div class="list-main"><span class="list-title">CEL-0418 · Galaxy A54</span><span class="list-sub">Luciana Souza · há 2 h</span></div></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice warning"><i data-icon="alert"></i><div><strong>21 ativos com garantia expirando.</strong> Renove os contratos ou programe a substituição para evitar indisponibilidade.</div></div>
+      <button type="button" class="btn btn-secondary btn-block" data-toast="Relatório de garantias gerado (simulado)."><i data-icon="file-check"></i> Relatório de garantias</button>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("astSearch");
+  var type = document.getElementById("astType");
+  var status = document.getElementById("astStatus");
+  var loc = document.getElementById("astLoc");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#astTable tbody tr"));
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var t = type.value;
+    var s = status.value;
+    var l = loc.value;
+    var visible = 0;
+    rows.forEach(function (row) {
+      var ok = (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!t || row.getAttribute("data-type") === t) &&
+        (!s || row.getAttribute("data-status") === s) &&
+        (!l || row.getAttribute("data-loc") === l);
+      row.style.display = ok ? "" : "none";
+      if (ok) visible++;
+    });
+    document.getElementById("astCount").textContent = visible;
+    document.getElementById("astShown").textContent = visible;
+    document.getElementById("astEmpty").classList.toggle("hidden", visible > 0);
+  }
+  [search, type, status, loc].forEach(function (el) {
+    el.addEventListener("input", apply);
+    el.addEventListener("change", apply);
+  });
+  document.getElementById("astClear").addEventListener("click", function () {
+    search.value = ""; type.value = ""; status.value = ""; loc.value = "";
+    apply();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selecionar ambiente · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="select-page">
+
+  <header class="select-top">
+    <div class="brand-mark">O</div>
+    <div>
+      <div class="brand-name">OpIntel</div>
+      <div class="brand-sub">Plataforma operacional</div>
+    </div>
+    <div class="select-top-right">
+      <div class="user-inline">
+        <span class="avatar avatar-sm">MC</span>
+        <div>
+          <div class="name">Mariana Costa</div>
+          <div class="role">mariana.costa@spprev.sp.gov.br</div>
+        </div>
+      </div>
+      <span style="width:1px;height:22px;background:var(--border)"></span>
+      <a href="#" data-go="AUTH-01" style="font-size:10.5px;font-weight:650;color:var(--muted)">Sair</a>
+    </div>
+  </header>
+
+  <div class="select-body">
+    <div class="select-head">
+      <span class="eyebrow">AUTH-03 · Seleção de ambiente</span>
+      <h1>Selecione seu ambiente de trabalho</h1>
+      <p>Você participa de <strong>2 organizações</strong> e tem acesso a <strong>4 ambientes</strong>. A sidebar e as permissões mudam conforme o perfil escolhido.</p>
+    </div>
+
+    <div class="org-list">
+
+      <section class="org-card">
+        <div class="org-head">
+          <div class="org-logo">SP</div>
+          <div class="org-title">
+            <b>SPPREV</b>
+            <span>São Paulo Previdência · Órgão público estadual</span>
+          </div>
+          <span class="badge badge-blue org-badge"><span class="dot"></span> Organização atual</span>
+        </div>
+
+        <div class="sys-row">
+          <div class="sys-icon"><i data-icon="headset"></i></div>
+          <div class="sys-main">
+            <b>Helpdesk Previdenciário</b>
+            <div class="sys-meta">
+              <span>Área: Atendimento Previdenciário</span><span class="sep">·</span>
+              <span>Perfil: Solicitante</span><span class="sep">·</span>
+              <span>Helpdesk · v3.2</span>
+            </div>
+          </div>
+          <div class="sys-action">
+            <button type="button" class="btn btn-primary btn-sm" onclick="OP.setRole('solicitante');OP.navigate('HELP-01')">
+              Acessar <i data-icon="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="sys-row">
+          <div class="sys-icon" style="background:var(--success-soft);color:var(--success)"><i data-icon="tasks"></i></div>
+          <div class="sys-main">
+            <b>Helpdesk Previdenciário</b>
+            <div class="sys-meta">
+              <span>Área: Atendimento Previdenciário</span><span class="sep">·</span>
+              <span>Perfil: Atendente N1</span><span class="sep">·</span>
+              <span>Equipe: Triagem</span>
+            </div>
+          </div>
+          <div class="sys-action">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="OP.setRole('atendente');OP.navigate('HELP-06')">
+              Acessar <i data-icon="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="sys-row">
+          <div class="sys-icon" style="background:var(--violet-soft);color:var(--violet)"><i data-icon="monitor"></i></div>
+          <div class="sys-main">
+            <b>Helpdesk TI</b>
+            <div class="sys-meta">
+              <span>Área: Infraestrutura e Suporte</span><span class="sep">·</span>
+              <span>Perfil: Gestor</span><span class="sep">·</span>
+              <span>Helpdesk · v1.8</span>
+            </div>
+          </div>
+          <div class="sys-action">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="OP.setRole('gestor');OP.navigate('MGR-01')">
+              Acessar <i data-icon="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="org-card">
+        <div class="org-head">
+          <div class="org-logo alt">AB</div>
+          <div class="org-title">
+            <b>Empresa ABC</b>
+            <span>Organização parceira · Operação de infraestrutura</span>
+          </div>
+          <span class="badge badge-gray org-badge">Convidado</span>
+        </div>
+
+        <div class="sys-row">
+          <div class="sys-icon" style="background:var(--teal-soft);color:var(--teal)"><i data-icon="settings"></i></div>
+          <div class="sys-main">
+            <b>Helpdesk TI</b>
+            <div class="sys-meta">
+              <span>Área: Infraestrutura</span><span class="sep">·</span>
+              <span>Perfil: Administrador da organização</span><span class="sep">·</span>
+              <span>Helpdesk · v2.0</span>
+            </div>
+          </div>
+          <div class="sys-action">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="OP.setRole('admin');OP.navigate('ADM-01')">
+              Acessar <i data-icon="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="select-recent">
+      <span class="recent-label">Acessos recentes</span>
+      <a href="#" class="recent-chip" onclick="event.preventDefault();OP.setRole('solicitante');OP.navigate('HELP-01')">
+        <i data-icon="headset" style="width:12px;height:12px"></i> SPPREV · Helpdesk Previdenciário
+      </a>
+      <a href="#" class="recent-chip" onclick="event.preventDefault();OP.setRole('atendente');OP.navigate('HELP-06')">
+        <i data-icon="tasks" style="width:12px;height:12px"></i> SPPREV · Atendimento N1
+      </a>
+      <a href="#" class="recent-chip" onclick="event.preventDefault();OP.setRole('admin');OP.navigate('ADM-01')">
+        <i data-icon="building" style="width:12px;height:12px"></i> Empresa ABC · Helpdesk TI
+      </a>
+    </div>
+
+    <p class="select-help">
+      Não encontra sua organização? <a href="#" data-toast="Solicitação de acesso enviada ao administrador da organização.">Solicitar acesso</a>
+      · Precisa de ajuda? <a href="#" data-toast="Central de ajuda disponível na versão final.">Fale com o suporte</a>
+    </p>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

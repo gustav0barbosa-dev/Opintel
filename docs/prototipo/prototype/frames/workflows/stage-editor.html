@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configuração de etapa · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">WF-03 · Workflow</span>
+      <h1>Etapa · Análise documental</h1>
+      <p class="page-sub">Fluxo <strong>Análise de folha</strong> · etapa 3 de 5 · configure responsáveis, prazo, checklist, campos e ações.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="WF-02"><i data-icon="arrow-left"></i> Editor visual</button>
+      <button type="button" class="btn btn-secondary" data-toast="Rascunho da etapa salvo."><i data-icon="file"></i> Salvar</button>
+      <button type="button" class="btn btn-primary" data-toast="Etapa publicada no rascunho do workflow."><i data-icon="check"></i> Aplicar etapa</button>
+    </div>
+  </div>
+
+  <div class="card" data-tabs-wrap>
+    <div class="tabs" style="padding:0 14px">
+      <button type="button" class="is-active" data-tab="geral"><i data-icon="settings" style="width:13px;height:13px"></i> Geral</button>
+      <button type="button" data-tab="responsaveis"><i data-icon="users" style="width:13px;height:13px"></i> Responsáveis</button>
+      <button type="button" data-tab="prazo"><i data-icon="clock" style="width:13px;height:13px"></i> Prazo e SLA</button>
+      <button type="button" data-tab="checklist"><i data-icon="tasks" style="width:13px;height:13px"></i> Checklist <span class="count">5</span></button>
+      <button type="button" data-tab="campos"><i data-icon="form" style="width:13px;height:13px"></i> Campos <span class="count">3</span></button>
+      <button type="button" data-tab="acoes"><i data-icon="zap" style="width:13px;height:13px"></i> Ações e notificações</button>
+    </div>
+
+    <div class="tab-panel is-active" data-panel="geral">
+      <div class="card-body">
+        <div class="grid grid-2-1">
+          <div>
+            <h3 class="mb-12">Identificação da etapa</h3>
+            <div class="form-grid">
+              <div class="field"><label>Nome da etapa <span class="req">*</span></label><input class="input" type="text" value="Análise documental"></div>
+              <div class="field"><label>Código</label><input class="input" type="text" value="ETAPA-03" style="font-family:var(--mono)"></div>
+              <div class="field span-2"><label>Descrição</label><textarea class="textarea" style="min-height:70px">Análise dos documentos enviados pelo solicitante, conferência de dados e cálculo da base.</textarea></div>
+              <div class="field"><label>Tipo de etapa</label><select class="select"><option selected>Tarefa</option><option>Aprovação</option><option>Automação</option><option>Espera</option></select></div>
+              <div class="field"><label>Etapa inicial</label><select class="select"><option>Não</option><option>Sim</option></select></div>
+            </div>
+            <div class="divider"></div>
+            <h3 class="mb-8">Comportamento</h3>
+            <div class="switch-row"><div class="switch-text">Permitir assumir a tarefa<small>Atendentes da área podem assumir a etapa sem atribuição.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Exigir checklist completo para avançar<small>Bloqueia a conclusão até todos os itens serem marcados.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Permitir múltiplas instâncias simultâneas<small>Possibilita ramificações paralelas desta etapa.</small></div><span class="switch" data-switch role="switch" aria-checked="false"></span></div>
+          </div>
+
+          <div class="stack">
+            <div class="card card-pad" style="box-shadow:none">
+              <div class="side-label">Contexto da etapa</div>
+              <div class="flow-strip" style="flex-direction:column;align-items:stretch;gap:0">
+                <div class="flow-step is-done" style="text-align:left;padding:0 0 12px 30px"><div class="flow-dot" style="position:absolute;left:0;top:0;margin:0"><i data-icon="check"></i></div><b>Triagem concluída</b><small>Ana Beatriz · 05/12</small></div>
+                <div class="flow-step is-current" style="text-align:left;padding:0 0 12px 30px"><div class="flow-dot" style="position:absolute;left:0;top:0;margin:0"><i data-icon="file"></i></div><b>Análise documental</b><small>Etapa em edição</small></div>
+                <div class="flow-step" style="text-align:left;padding:0 0 0 30px"><div class="flow-dot" style="position:absolute;left:0;top:0;margin:0"><i data-icon="shield"></i></div><b>Validação</b><small>Gestor da área</small></div>
+              </div>
+            </div>
+            <div class="notice info"><i data-icon="info"></i><div>Alterações nesta etapa entram em vigor na próxima publicação do workflow e não afetam instâncias em andamento.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="responsaveis">
+      <div class="card-body">
+        <h3 class="mb-12">Atribuição de responsáveis</h3>
+        <div class="grid grid-2">
+          <div>
+            <div class="field"><label>Modo de atribuição</label><select class="select"><option selected>Área responsável</option><option>Equipe específica</option><option>Usuário específico</option><option>Balanceamento automático</option><option>Expressão / regra</option></select></div>
+            <div class="field"><label>Área</label><select class="select"><option selected>Atendimento Previdenciário</option><option>Análise de Folha de Pagamento</option><option>Validação Técnica</option></select></div>
+            <div class="field"><label>Equipe</label><select class="select"><option selected>Equipe de Conferência</option><option>Equipe N2 · Especialistas</option><option>Qualquer equipe da área</option></select></div>
+            <div class="field" style="margin-bottom:0"><label>Responsável padrão</label><select class="select"><option selected>Sem responsável (fila da equipe)</option><option>Ana Beatriz Lima</option><option>João Pereira</option></select></div>
+          </div>
+          <div>
+            <div class="side-label">Participantes autorizados</div>
+            <div class="stack-sm mb-12">
+              <div class="perm-role"><span class="avatar avatar-green">AB</span><div><b>Ana Beatriz Lima</b><small>Atendente N1 · editar e concluir</small></div><span class="badge badge-blue">Responsável</span></div>
+              <div class="perm-role"><span class="avatar avatar-violet">JP</span><div><b>João Pereira</b><small>Analista · editar</small></div><span class="badge badge-gray">Colaborador</span></div>
+              <div class="perm-role"><span class="avatar avatar-amber">CM</span><div><b>Carlos Mendes</b><small>Gestor · observar</small></div><span class="badge badge-violet">Observador</span></div>
+            </div>
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Seleção de participante aberta (simulado)."><i data-icon="plus"></i> Adicionar participante</button>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="grid grid-2">
+          <div class="switch-row" style="border:0"><div class="switch-text">Notificar ao entrar na etapa<small>Responsável e equipe são avisados.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+          <div class="switch-row" style="border:0"><div class="switch-text">Escalar automaticamente em atraso<small>Encaminha ao gestor da área.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="prazo">
+      <div class="card-body">
+        <div class="grid grid-2">
+          <div>
+            <h3 class="mb-12">Prazo da etapa</h3>
+            <div class="form-grid">
+              <div class="field"><label>Duração</label><div class="input-group"><input class="input" type="text" value="2"><select class="select" style="width:auto"><option>dias úteis</option><option>horas</option><option>dias corridos</option></select></div></div>
+              <div class="field"><label>Contagem</label><select class="select"><option selected>Somente horário útil</option><option>Corrido</option></select></div>
+              <div class="field"><label>Alerta em</label><select class="select"><option selected>75% do prazo</option><option>80% do prazo</option><option>50% do prazo</option></select></div>
+              <div class="field"><label>Escalonar em</label><select class="select"><option selected>90% do prazo</option><option>100% do prazo</option><option>Não escalonar</option></select></div>
+            </div>
+            <div class="field" style="margin-bottom:0"><label>Política de SLA aplicada</label><select class="select"><option selected>Herdar do ticket (SLA-02 · Médio)</option><option>SLA-03 · Alto</option><option>SLA-01 · Baixo</option></select></div>
+          </div>
+          <div>
+            <div class="side-label">Simulação</div>
+            <div class="sla-box mb-12">
+              <div class="sla-top"><span>Prazo previsto</span><i data-icon="timer" style="width:13px;height:13px"></i></div>
+              <div class="sla-time">11/12 · 18:00</div>
+              <div class="sla-sub">2 dias úteis a partir da entrada na etapa</div>
+              <div class="progress"><span style="width:0%"></span></div>
+            </div>
+            <div class="timeline">
+              <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">75% · Alerta ao responsável</div></div>
+              <div class="tl-item is-current"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">90% · Escalonamento ao gestor</div></div>
+              <div class="tl-item"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">100% · SLA violado</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="checklist">
+      <div class="card-body">
+        <div class="flex items-center justify-between gap-10 mb-12 wrap">
+          <div><h3 style="margin:0">Itens do checklist</h3><div class="tiny muted">5 itens · obrigatório para concluir a etapa</div></div>
+          <div class="flex gap-6">
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Item de biblioteca adicionado."><i data-icon="book"></i> Da biblioteca</button>
+            <button type="button" class="btn btn-sm btn-primary" data-toast="Novo item adicionado ao checklist."><i data-icon="plus"></i> Novo item</button>
+          </div>
+        </div>
+        <div class="checklist">
+          <label class="check-item"><input type="checkbox" checked><div class="check-copy"><b>Conferir dados cadastrais do solicitante</b><small>Nome, matrícula e vínculo conferem com a base.</small></div><span class="badge badge-blue">Obrigatório</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item em edição."><i data-icon="edit"></i></button></label>
+          <label class="check-item"><input type="checkbox" checked><div class="check-copy"><b>Validar documento anexado</b><small>Verificar legibilidade e completude.</small></div><span class="badge badge-blue">Obrigatório</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item em edição."><i data-icon="edit"></i></button></label>
+          <label class="check-item"><input type="checkbox" checked><div class="check-copy"><b>Recalcular base de cálculo da rubrica</b><small>Comparar com a competência anterior.</small></div><span class="badge badge-blue">Obrigatório</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item em edição."><i data-icon="edit"></i></button></label>
+          <label class="check-item"><input type="checkbox"><div class="check-copy"><b>Verificar impacto em outras rubricas</b><small>Avaliar adicionais e descontos afetados.</small></div><span class="badge badge-gray">Opcional</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item em edição."><i data-icon="edit"></i></button></label>
+          <label class="check-item"><input type="checkbox" checked><div class="check-copy"><b>Registrar parecer técnico</b><small>Anexar evidência e conclusão.</small></div><span class="badge badge-blue">Obrigatório</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item em edição."><i data-icon="edit"></i></button></label>
+        </div>
+        <div class="notice info mt-16"><i data-icon="info"></i><div>Itens obrigatórios bloqueiam a conclusão da etapa. Itens opcionais são apenas registrados.</div></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="campos">
+      <div class="card-body">
+        <div class="flex items-center justify-between gap-10 mb-12 wrap">
+          <div><h3 style="margin:0">Campos visíveis nesta etapa</h3><div class="tiny muted">3 campos do formulário vinculados à etapa</div></div>
+          <button type="button" class="btn btn-sm btn-secondary" data-go="CFG-04"><i data-icon="form"></i> Editar formulário</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead><tr><th>Campo</th><th>Tipo</th><th>Obrigatório</th><th>Editável na etapa</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="cell-main">Competência</span><span class="cell-sub">competencia</span></td><td>Texto curto</td><td><span class="badge badge-blue">Sim</span></td><td><span class="badge badge-gray">Não</span></td><td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Campo em edição."><i data-icon="edit"></i></button></td></tr>
+              <tr><td><span class="cell-main">Parecer técnico</span><span class="cell-sub">parecer_tecnico</span></td><td>Texto longo</td><td><span class="badge badge-blue">Sim</span></td><td><span class="badge badge-green">Sim</span></td><td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Campo em edição."><i data-icon="edit"></i></button></td></tr>
+              <tr><td><span class="cell-main">Evidência de cálculo</span><span class="cell-sub">evidencia_calculo</span></td><td>Anexo</td><td><span class="badge badge-blue">Sim</span></td><td><span class="badge badge-green">Sim</span></td><td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Campo em edição."><i data-icon="edit"></i></button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="acoes">
+      <div class="card-body">
+        <div class="grid grid-2">
+          <div>
+            <h3 class="mb-12">Ações disponíveis</h3>
+            <div class="switch-row"><div class="switch-text">Concluir etapa<small>Avança para a próxima etapa do fluxo.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Encaminhar<small>Transfere para outra área ou responsável.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Solicitar retorno<small>Devolve ao solicitante para complementação.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Aprovar / reprovar<small>Disponível apenas para etapas de aprovação.</small></div><span class="switch" data-switch role="switch" aria-checked="false"></span></div>
+            <div class="switch-row"><div class="switch-text">Cancelar instância<small>Permite encerrar o caso com justificativa.</small></div><span class="switch" data-switch role="switch" aria-checked="false"></span></div>
+          </div>
+          <div>
+            <h3 class="mb-12">Notificações</h3>
+            <div class="switch-row"><div class="switch-text">Ao entrar na etapa<small>Notifica o responsável e a equipe.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Ao concluir a etapa<small>Notifica o próximo responsável.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Ao solicitar retorno<small>Notifica o destinatário com o prazo.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="switch-row"><div class="switch-text">Ao escalonar<small>Notifica o gestor da área.</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+            <div class="field mt-12" style="margin-bottom:0"><label>Modelo de e-mail</label><select class="select"><option>Etapa atribuída · padrão</option><option>Etapa em atraso</option><option>Retorno solicitado</option></select></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

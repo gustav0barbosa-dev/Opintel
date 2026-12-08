@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casos operacionais · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">OPS-01 · Operação</span>
+      <h1>Casos operacionais</h1>
+      <p class="page-sub">Instâncias de workflow em execução, etapa atual, prazo e responsável por caso.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Lista de casos atualizada."><i data-icon="refresh"></i> Atualizar</button>
+      <button type="button" class="btn btn-primary" data-toast="Novo caso operacional criado (simulado)."><i data-icon="plus"></i> Novo caso</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-5 mb-16">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Casos ativos</span><span class="kpi-icon"><i data-icon="layers"></i></span></div>
+      <div class="kpi-value">147</div>
+      <div class="kpi-foot">Em 11 workflows</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Na etapa atual</span><span class="kpi-icon teal"><i data-icon="tasks"></i></span></div>
+      <div class="kpi-value">42</div>
+      <div class="kpi-foot">Tarefas em execução</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Bloqueados</span><span class="kpi-icon amber"><i data-icon="pause"></i></span></div>
+      <div class="kpi-value">7</div>
+      <div class="kpi-foot">Aguardando terceiros</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Em atraso</span><span class="kpi-icon red"><i data-icon="clock"></i></span></div>
+      <div class="kpi-value">14</div>
+      <div class="kpi-foot">Prazo da etapa vencido</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Concluídos (30d)</span><span class="kpi-icon green"><i data-icon="check-circle"></i></span></div>
+      <div class="kpi-value">412</div>
+      <div class="kpi-foot">Taxa de conclusão 94%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar">
+      <div class="input-icon" style="min-width:220px"><i data-icon="search"></i><input class="input" id="caseSearch" type="text" placeholder="Buscar caso, ticket ou responsável..."></div>
+      <select class="select" id="caseWorkflow">
+        <option value="">Todos os workflows</option>
+        <option>Análise de folha</option>
+        <option>Esteira de benefícios</option>
+        <option>Cadastro de vínculo</option>
+        <option>Extinção de protocolo</option>
+      </select>
+      <select class="select" id="caseStage">
+        <option value="">Todas as etapas</option>
+        <option>Recebido</option>
+        <option>Triagem</option>
+        <option>Análise documental</option>
+        <option>Validação</option>
+        <option>Conclusão</option>
+      </select>
+      <select class="select" id="caseStatus">
+        <option value="">Todos os status</option>
+        <option>Em execução</option>
+        <option>Bloqueado</option>
+        <option>Atrasado</option>
+        <option>Aguardando</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-ghost" id="caseClear"><i data-icon="x"></i> Limpar</button>
+      <span class="filter-state">Resultados: <span class="badge badge-blue" id="caseCount">8</span></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="caseTable">
+        <thead>
+          <tr><th>Caso</th><th>Ticket</th><th>Workflow</th><th>Etapa atual</th><th>Responsável</th><th>SLA da etapa</th><th>Status</th><th>Atualização</th><th></th></tr>
+        </thead>
+        <tbody>
+          <tr data-workflow="Análise de folha" data-stage="Análise documental" data-status="Em execução">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0417</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01482</span></td>
+            <td><span class="cell-main">Análise de folha</span><span class="cell-sub">v2 · 5 etapas</span></td>
+            <td><span class="badge badge-blue">Análise documental</span></td>
+            <td>Ana Beatriz Lima</td>
+            <td><span class="badge badge-red">+18h</span></td>
+            <td><span class="badge badge-red"><span class="dot"></span> Atrasado</span></td>
+            <td>09:41</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Abrir</button></div></td>
+          </tr>
+          <tr data-workflow="Análise de folha" data-stage="Validação" data-status="Aguardando">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0409</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01461</span></td>
+            <td><span class="cell-main">Análise de folha</span><span class="cell-sub">v2 · 5 etapas</span></td>
+            <td><span class="badge badge-violet">Validação</span></td>
+            <td>Carlos Mendes</td>
+            <td><span class="badge badge-amber">6h</span></td>
+            <td><span class="badge badge-amber"><span class="dot"></span> Aguardando</span></td>
+            <td>09:28</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Abrir</button></div></td>
+          </tr>
+          <tr data-workflow="Esteira de benefícios" data-stage="Triagem" data-status="Em execução">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0402</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01455</span></td>
+            <td><span class="cell-main">Esteira de benefícios</span><span class="cell-sub">v4 · 4 etapas</span></td>
+            <td><span class="badge badge-blue">Triagem</span></td>
+            <td>João Pereira</td>
+            <td><span class="badge badge-green">1d</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em execução</span></td>
+            <td>08:52</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Abrir</button></div></td>
+          </tr>
+          <tr data-workflow="Análise de folha" data-stage="Conclusão" data-status="Em execução">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0398</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01448</span></td>
+            <td><span class="cell-main">Análise de folha</span><span class="cell-sub">v2 · 5 etapas</span></td>
+            <td><span class="badge badge-green">Conclusão</span></td>
+            <td>Sistema OpIntel</td>
+            <td><span class="badge badge-green">40m</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em execução</span></td>
+            <td>08:31</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Abrir</button></div></td>
+          </tr>
+          <tr data-workflow="Extinção de protocolo" data-stage="Validação" data-status="Bloqueado">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0391</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01427</span></td>
+            <td><span class="cell-main">Extinção de protocolo</span><span class="cell-sub">v3 · 6 etapas</span></td>
+            <td><span class="badge badge-violet">Validação</span></td>
+            <td>Helena Duarte</td>
+            <td><span class="badge badge-red">+1d</span></td>
+            <td><span class="badge badge-amber"><span class="dot"></span> Bloqueado</span></td>
+            <td>06/12</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Abrir</button></div></td>
+          </tr>
+          <tr data-workflow="Cadastro de vínculo" data-stage="Recebido" data-status="Em execução">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0387</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01444</span></td>
+            <td><span class="cell-main">Cadastro de vínculo</span><span class="cell-sub">v1 · 3 etapas</span></td>
+            <td><span class="badge badge-gray">Recebido</span></td>
+            <td><span class="badge badge-outline">Sem responsável</span></td>
+            <td><span class="badge badge-green">2d</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em execução</span></td>
+            <td>07:15</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Caso assumido por você.">Assumir</button></div></td>
+          </tr>
+          <tr data-workflow="Esteira de benefícios" data-stage="Análise documental" data-status="Atrasado">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0381</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01419</span></td>
+            <td><span class="cell-main">Esteira de benefícios</span><span class="cell-sub">v4 · 4 etapas</span></td>
+            <td><span class="badge badge-violet">Análise</span></td>
+            <td>Luciana Souza</td>
+            <td><span class="badge badge-red">+3h</span></td>
+            <td><span class="badge badge-red"><span class="dot"></span> Atrasado</span></td>
+            <td>06/12</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Abrir</button></div></td>
+          </tr>
+          <tr data-workflow="Cadastro de vínculo" data-stage="Triagem" data-status="Aguardando">
+            <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0376</a></td>
+            <td><span class="mono" style="font-size:10.5px">TKT-2026-01412</span></td>
+            <td><span class="cell-main">Cadastro de vínculo</span><span class="cell-sub">v1 · 3 etapas</span></td>
+            <td><span class="badge badge-blue">Triagem</span></td>
+            <td>André Barbosa</td>
+            <td><span class="badge badge-green">2d</span></td>
+            <td><span class="badge badge-amber"><span class="dot"></span> Aguardando</span></td>
+            <td>05/12</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Abrir</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty hidden" id="caseEmpty">
+      <i data-icon="layers"></i>
+      <h3>Nenhum caso encontrado</h3>
+      <p>Ajuste os filtros de workflow, etapa ou status para ver outros casos operacionais.</p>
+      <button type="button" class="btn btn-sm btn-secondary" id="caseEmptyClear">Limpar filtros</button>
+    </div>
+
+    <div class="pagination">
+      <span>Exibindo <strong>1–8</strong> de <strong>147</strong> casos</span>
+      <div class="pages">
+        <button type="button" class="page-btn" aria-label="Anterior"><i data-icon="chevron-left" style="width:12px;height:12px"></i></button>
+        <button type="button" class="page-btn is-active">1</button>
+        <button type="button" class="page-btn">2</button>
+        <button type="button" class="page-btn">3</button>
+        <button type="button" class="page-btn" aria-label="Próxima"><i data-icon="chevron-right" style="width:12px;height:12px"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("caseSearch");
+  var wf = document.getElementById("caseWorkflow");
+  var stage = document.getElementById("caseStage");
+  var status = document.getElementById("caseStatus");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#caseTable tbody tr"));
+  var empty = document.getElementById("caseEmpty");
+  var count = document.getElementById("caseCount");
+  var table = document.getElementById("caseTable");
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var visible = 0;
+    rows.forEach(function (row) {
+      var show = (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!wf.value || row.getAttribute("data-workflow") === wf.value) &&
+        (!stage.value || row.getAttribute("data-stage") === stage.value) &&
+        (!status.value || row.getAttribute("data-status") === status.value);
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    count.textContent = visible;
+    empty.classList.toggle("hidden", visible > 0);
+    table.style.display = visible > 0 ? "" : "none";
+  }
+  [search, wf, stage, status].forEach(function (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); });
+  function clearAll() { search.value = ""; wf.value = ""; stage.value = ""; status.value = ""; apply(); }
+  document.getElementById("caseClear").addEventListener("click", clearAll);
+  document.getElementById("caseEmptyClear").addEventListener("click", clearAll);
+})();
+</script>
+</body>
+</html>

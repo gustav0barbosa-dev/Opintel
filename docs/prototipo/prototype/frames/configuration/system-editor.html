@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Criar sistema · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">CFG-02 · Configuração</span>
+      <h1>Novo sistema Helpdesk</h1>
+      <p class="page-sub">Assistente em cinco etapas para configurar identificação, estrutura, operação, permissões e publicação.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="CFG-01"><i data-icon="arrow-left"></i> Voltar</button>
+      <button type="button" class="btn btn-secondary" data-toast="Rascunho salvo às 10:12."><i data-icon="file"></i> Salvar rascunho</button>
+    </div>
+  </div>
+
+  <div class="setup-steps">
+    <button type="button" class="setup-step is-active"><span class="num">1</span><span class="txt">Identificação</span></button>
+    <button type="button" class="setup-step" data-toast="Conclua a identificação para avançar."><span class="num">2</span><span class="txt">Estrutura</span></button>
+    <button type="button" class="setup-step" data-toast="Conclua a etapa anterior para avançar."><span class="num">3</span><span class="txt">Operação</span></button>
+    <button type="button" class="setup-step" data-toast="Conclua a etapa anterior para avançar."><span class="num">4</span><span class="txt">Permissões</span></button>
+    <button type="button" class="setup-step" data-toast="Conclua a etapa anterior para avançar."><span class="num">5</span><span class="txt">Publicação</span></button>
+  </div>
+
+  <div class="grid grid-2-1">
+    <form class="stack" data-validate data-success="Sistema criado como rascunho. Etapa Estrutura liberada.">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Identificação do sistema</h2><div class="sub">Dados básicos que identificam o sistema na plataforma.</div></div><span class="badge badge-blue">Etapa 1 de 5</span></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field">
+              <label>Nome do sistema <span class="req">*</span></label>
+              <input class="input" type="text" required placeholder="Ex.: Atendimento Previdenciário" value="Gestão de Pessoas">
+            </div>
+            <div class="field">
+              <label>Código interno <span class="req">*</span></label>
+              <input class="input" type="text" required value="RH-GP" placeholder="Ex.: HELP-PREV">
+              <span class="hint">Usado em integrações e URLs. Não pode ser alterado após a publicação.</span>
+            </div>
+            <div class="field span-2">
+              <label>Descrição</label>
+              <textarea class="textarea" placeholder="Descreva o propósito do sistema...">Centraliza solicitações de férias, afastamentos, licenças e demais demandas de gestão de pessoas.</textarea>
+            </div>
+            <div class="field">
+              <label>Organização <span class="req">*</span></label>
+              <select class="select" required>
+                <option selected>SPPREV — São Paulo Previdência</option>
+                <option>Governo do Estado de São Paulo</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Sistema pai</label>
+              <select class="select">
+                <option selected>Nenhum (sistema raiz)</option>
+                <option>Atendimento Previdenciário</option>
+                <option>Suporte Interno de TI</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Área responsável <span class="req">*</span></label>
+              <select class="select" required>
+                <option value="">Selecione a área</option>
+                <option>Atendimento Previdenciário</option>
+                <option selected>Gestão de Pessoas</option>
+                <option>Análise de Folha de Pagamento</option>
+                <option>Suporte Técnico</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Fuso horário</label>
+              <select class="select"><option selected>(GMT-3) Brasília</option><option>(GMT-4) Manaus</option><option>(GMT-3) Fernando de Noronha</option></select>
+            </div>
+            <div class="field">
+              <label>Idioma padrão</label>
+              <select class="select"><option selected>Português (Brasil)</option><option>English (US)</option><option>Español</option></select>
+            </div>
+            <div class="field">
+              <label>Visibilidade</label>
+              <select class="select"><option selected>Interno à organização</option><option>Restrito a áreas selecionadas</option><option>Público para todos os usuários</option></select>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3 class="mb-8">Identidade visual</h3>
+          <div class="flex items-center gap-16 wrap">
+            <div class="avatar-upload" style="border-radius:10px"><i data-icon="upload"></i></div>
+            <div style="flex:1;min-width:220px">
+              <div class="small strong mb-8">Logo do sistema</div>
+              <div class="tiny muted mb-8">PNG ou SVG, até 1 MB. Exibido no catálogo e no topo do sistema.</div>
+              <div class="field" style="margin-bottom:0">
+                <label>Cor de destaque</label>
+                <div class="flex gap-6">
+                  <span style="width:26px;height:26px;border-radius:7px;background:#0b57d0;box-shadow:0 0 0 2px #fff,0 0 0 3px #0b57d0"></span>
+                  <span style="width:26px;height:26px;border-radius:7px;background:#6d4aff"></span>
+                  <span style="width:26px;height:26px;border-radius:7px;background:#0b8f7d"></span>
+                  <span style="width:26px;height:26px;border-radius:7px;background:#a86400"></span>
+                  <span style="width:26px;height:26px;border-radius:7px;background:#c0261f"></span>
+                  <button type="button" class="btn btn-icon btn-sm btn-secondary" data-toast="Seletor de cor aberto (simulado)." title="Outra cor"><i data-icon="palette"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="flex items-center justify-between gap-10 wrap">
+            <div class="switch-row" style="border:0;padding:0">
+              <div class="switch-text">Permitir múltiplas áreas por ticket<small>O ticket pode envolver mais de uma área responsável.</small></div>
+              <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+            </div>
+            <label class="checkbox"><input type="checkbox" checked> Exibir no catálogo do solicitante</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad-sm">
+        <div class="flex items-center justify-between gap-10 wrap">
+          <span class="tiny muted">As etapas 2 a 5 podem ser concluídas depois. O sistema ficará em rascunho até a publicação.</span>
+          <div class="flex gap-8">
+            <button type="button" class="btn btn-secondary" data-go="CFG-01">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Salvar e continuar <i data-icon="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Prévia no catálogo</h2><span class="badge badge-amber">Rascunho</span></div>
+        <div class="card-body">
+          <div class="catalog-card" style="min-height:auto">
+            <div class="catalog-icon" style="background:var(--violet-soft);color:#4f35c9">RH</div>
+            <h3>Gestão de Pessoas</h3>
+            <p>Centraliza solicitações de férias, afastamentos, licenças e demais demandas de gestão de pessoas.</p>
+            <div class="catalog-foot"><span class="sla"><i data-icon="clock"></i> SLA a definir</span><span class="badge badge-gray">Novo</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Checklist de configuração</h2></div>
+        <div class="card-body">
+          <div class="checklist">
+            <label class="check-item is-done"><input type="checkbox" checked><div class="check-copy"><b>Identificação</b><small>Nome, código e área</small></div></label>
+            <label class="check-item"><input type="checkbox" disabled><div class="check-copy"><b>Estrutura</b><small>Categorias e formulários</small></div></label>
+            <label class="check-item"><input type="checkbox" disabled><div class="check-copy"><b>Operação</b><small>SLA, workflow e regras</small></div></label>
+            <label class="check-item"><input type="checkbox" disabled><div class="check-copy"><b>Permissões</b><small>Perfis e escopos</small></div></label>
+            <label class="check-item"><input type="checkbox" disabled><div class="check-copy"><b>Publicação</b><small>Validação e ativação</small></div></label>
+          </div>
+          <div class="progress mt-12"><span style="width:20%"></span></div>
+          <div class="tiny muted mt-8">20% concluído · 1 de 5 etapas</div>
+        </div>
+      </div>
+
+      <div class="notice info">
+        <i data-icon="info"></i>
+        <div>O código interno <strong>não poderá ser alterado</strong> após a primeira publicação do sistema.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

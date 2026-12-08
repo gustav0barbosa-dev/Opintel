@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogos e tipos · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">CFG-03 · Configuração</span>
+      <h1>Catálogos e tipos</h1>
+      <p class="page-sub">Tipos de ticket, categorias, serviços, SLA e workflow associados a cada item do catálogo.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Importação de catálogo aberta (simulado)."><i data-icon="upload"></i> Importar</button>
+      <button type="button" class="btn btn-primary" data-toast="Novo tipo de ticket criado (simulado)."><i data-icon="plus"></i> Novo tipo</button>
+    </div>
+  </div>
+
+  <div class="grid grid-side-main">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Estrutura do catálogo</h2><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Nova categoria raiz (simulado)." title="Adicionar"><i data-icon="plus"></i></button></div>
+        <div class="card-body-sm">
+          <div class="side-label">Atendimento Previdenciário</div>
+          <div class="stack-sm mb-16">
+            <button type="button" class="stage-item is-active" style="width:100%"><span class="stage-num">6</span><div class="stage-copy"><b>Folha de pagamento</b><small>6 tipos de ticket</small></div></button>
+            <button type="button" class="stage-item" style="width:100%"><span class="stage-num">4</span><div class="stage-copy"><b>Benefícios</b><small>4 tipos de ticket</small></div></button>
+            <button type="button" class="stage-item" style="width:100%"><span class="stage-num">3</span><div class="stage-copy"><b>Cadastro e vínculos</b><small>3 tipos de ticket</small></div></button>
+            <button type="button" class="stage-item" style="width:100%"><span class="stage-num">5</span><div class="stage-copy"><b>Documentos e relatórios</b><small>5 tipos de ticket</small></div></button>
+          </div>
+          <div class="side-label">Suporte Interno de TI</div>
+          <div class="stack-sm">
+            <button type="button" class="stage-item" style="width:100%"><span class="stage-num">3</span><div class="stage-copy"><b>Infraestrutura</b><small>3 tipos de ticket</small></div></button>
+            <button type="button" class="stage-item" style="width:100%"><span class="stage-num">2</span><div class="stage-copy"><b>Acessos e sistemas</b><small>2 tipos de ticket</small></div></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info">
+        <i data-icon="info"></i>
+        <div>Categorias inativas permanecem visíveis em tickets históricos, mas não aparecem no catálogo do solicitante.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h2 style="font-size:14px">Folha de pagamento</h2><div class="sub">6 tipos de ticket · 2 formulários associados</div></div>
+        <div class="flex gap-6">
+          <div class="input-icon"><i data-icon="search"></i><input class="input" id="typeSearch" type="text" placeholder="Buscar tipo..." style="height:30px;width:200px"></div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="typeTable">
+          <thead>
+            <tr><th>Tipo de ticket</th><th>Categoria</th><th>Formulário</th><th>SLA</th><th>Workflow</th><th>Área</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="cell-main">Divergência de cálculo</span><span class="cell-sub">TIPO-FOLHA-01</span></td>
+              <td>Folha de pagamento</td>
+              <td>Form. divergência</td>
+              <td><span class="badge badge-amber">SLA-02 · Médio</span></td>
+              <td>Análise de folha v2</td>
+              <td>Análise de Folha</td>
+              <td><span class="badge badge-green">Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="CFG-04" title="Formulário"><i data-icon="form"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Tipo em edição (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr>
+              <td><span class="cell-main">Rubrica não processada</span><span class="cell-sub">TIPO-FOLHA-02</span></td>
+              <td>Folha de pagamento</td>
+              <td>Form. rubrica</td>
+              <td><span class="badge badge-red">SLA-03 · Alto</span></td>
+              <td>Análise de folha v2</td>
+              <td>Análise de Folha</td>
+              <td><span class="badge badge-green">Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="CFG-04" title="Formulário"><i data-icon="form"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Tipo em edição (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr>
+              <td><span class="cell-main">Reenvio de contracheque</span><span class="cell-sub">TIPO-FOLHA-03</span></td>
+              <td>Folha de pagamento</td>
+              <td>Form. reenvio</td>
+              <td><span class="badge badge-amber">SLA-02 · Médio</span></td>
+              <td>Análise de folha v2</td>
+              <td>Atendimento Prev.</td>
+              <td><span class="badge badge-green">Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="CFG-04" title="Formulário"><i data-icon="form"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Tipo em edição (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr>
+              <td><span class="cell-main">Revisão de adicional</span><span class="cell-sub">TIPO-FOLHA-04</span></td>
+              <td>Folha de pagamento</td>
+              <td>Form. adicional</td>
+              <td><span class="badge badge-amber">SLA-02 · Médio</span></td>
+              <td>Análise de folha v2</td>
+              <td>Validação Técnica</td>
+              <td><span class="badge badge-green">Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="CFG-04" title="Formulário"><i data-icon="form"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Tipo em edição (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr>
+              <td><span class="cell-main">Relatório de pagamentos</span><span class="cell-sub">TIPO-FOLHA-05</span></td>
+              <td>Folha de pagamento</td>
+              <td>Form. relatório</td>
+              <td><span class="badge badge-green">SLA-01 · Baixo</span></td>
+              <td>Esteira de relatórios v1</td>
+              <td>Análise de Folha</td>
+              <td><span class="badge badge-green">Ativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="CFG-04" title="Formulário"><i data-icon="form"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Tipo em edição (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+            <tr>
+              <td><span class="cell-main">Extinção de protocolo</span><span class="cell-sub">TIPO-FOLHA-06</span></td>
+              <td>Folha de pagamento</td>
+              <td>Form. extinção</td>
+              <td><span class="badge badge-red">SLA-03 · Alto</span></td>
+              <td>Extinção de protocolo v3</td>
+              <td>Validação Técnica</td>
+              <td><span class="badge badge-gray">Inativo</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="CFG-04" title="Formulário"><i data-icon="form"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Tipo em edição (simulado)." title="Editar"><i data-icon="edit"></i></button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span>6 tipos de ticket nesta categoria</span>
+        <div class="pages"><button type="button" class="page-btn is-active">1</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("typeSearch");
+  search.addEventListener("input", function () {
+    var q = search.value.toLowerCase().trim();
+    document.querySelectorAll("#typeTable tbody tr").forEach(function (row) {
+      row.style.display = !q || row.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+  });
+})();
+</script>
+</body>
+</html>

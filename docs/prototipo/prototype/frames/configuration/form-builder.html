@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Construtor de formulários · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head" style="margin-bottom:12px">
+    <div class="page-head-copy">
+      <span class="eyebrow">CFG-04 · Configuração</span>
+      <h1>Construtor de formulários</h1>
+      <p class="page-sub">Formulário <strong>Divergência de cálculo</strong> · versão rascunho · 7 campos</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Prévia do formulário aberta (simulado)."><i data-icon="eye"></i> Prévia</button>
+      <button type="button" class="btn btn-secondary" data-toast="Rascunho do formulário salvo."><i data-icon="file"></i> Salvar</button>
+      <button type="button" class="btn btn-primary" data-confirm="Publicar esta versão do formulário? Tickets novos passarão a usá-la imediatamente." data-confirm-title="Publicar formulário" data-confirm-ok="Publicar versão" data-toast-ok="Formulário publicado como v4."><i data-icon="rocket"></i> Publicar</button>
+    </div>
+  </div>
+
+  <div class="builder-3col">
+    <div class="builder-panel">
+      <div class="builder-panel-head"><h3>Campos disponíveis</h3><i data-icon="search" style="width:13px;height:13px;color:var(--faint)"></i></div>
+      <div class="builder-panel-body">
+        <div class="palette-group-title">Básicos</div>
+        <div class="palette-item"><i data-icon="form"></i> Texto curto</div>
+        <div class="palette-item"><i data-icon="file"></i> Texto longo</div>
+        <div class="palette-item"><i data-icon="list"></i> Lista suspensa</div>
+        <div class="palette-item"><i data-icon="check-circle"></i> Múltipla escolha</div>
+        <div class="palette-item"><i data-icon="dot"></i> Escolha única</div>
+        <div class="palette-item"><i data-icon="calendar"></i> Data</div>
+        <div class="palette-item"><i data-icon="clock"></i> Data e hora</div>
+        <div class="palette-item"><i data-icon="target"></i> Número</div>
+
+        <div class="palette-group-title">Avançados</div>
+        <div class="palette-item"><i data-icon="paperclip"></i> Anexo</div>
+        <div class="palette-item"><i data-icon="user"></i> Usuário / matrícula</div>
+        <div class="palette-item"><i data-icon="tag"></i> Categoria</div>
+        <div class="palette-item"><i data-icon="link"></i> Campo condicional</div>
+        <div class="palette-item"><i data-icon="shield"></i> Aceite / consentimento</div>
+        <div class="palette-item"><i data-icon="info"></i> Texto informativo</div>
+        <div class="palette-item"><i data-icon="columns"></i> Seção / agrupador</div>
+
+        <div class="palette-group-title">Biblioteca</div>
+        <div class="palette-item"><i data-icon="book"></i> Bloco reutilizável</div>
+        <div class="palette-item"><i data-icon="database"></i> Dados do solicitante</div>
+        <div class="palette-item"><i data-icon="route"></i> Campo de roteamento</div>
+        <div class="notice info mt-12"><i data-icon="info"></i><div>Arraste um campo para o formulário ou clique para adicioná-lo ao final.</div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="canvas-toolbar">
+        <div class="left">
+          <div class="segmented">
+            <button type="button" class="is-active" data-exclusive="device"><i data-icon="monitor" style="width:12px;height:12px"></i> Desktop</button>
+            <button type="button" data-exclusive="device"><i data-icon="phone" style="width:12px;height:12px"></i> Mobile</button>
+          </div>
+          <span class="tiny muted">7 campos · 2 seções</span>
+        </div>
+        <div class="right">
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Desfazer (simulado)." title="Desfazer"><i data-icon="rotate-ccw"></i></button>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Refazer (simulado)." title="Refazer"><i data-icon="refresh"></i></button>
+          <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Visualização em tela cheia (simulado)." title="Expandir"><i data-icon="external"></i></button>
+        </div>
+      </div>
+
+      <div class="canvas-form">
+        <div class="canvas-doc">
+          <div class="canvas-doc-head">
+            <div class="flex items-center gap-6 mb-8"><span class="badge badge-blue">TIPO-FOLHA-01</span><span class="badge badge-amber">Rascunho</span></div>
+            <h3>Divergência de cálculo</h3>
+            <p>Informe os dados da competência para análise da folha de pagamento.</p>
+          </div>
+
+          <div class="fld-block" data-toast="Campo selecionado. Propriedades à direita.">
+            <div class="fld-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Mover"><i data-icon="grip"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Duplicar"><i data-icon="copy"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Excluir"><i data-icon="trash"></i></button></div>
+            <div class="fld-label">Competência <span class="req">*</span></div>
+            <div class="fld-preview">MM/AAAA</div>
+          </div>
+
+          <div class="fld-block is-selected">
+            <div class="fld-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Mover"><i data-icon="grip"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Duplicar"><i data-icon="copy"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Excluir"><i data-icon="trash"></i></button></div>
+            <div class="fld-label">Tipo de ocorrência <span class="req">*</span></div>
+            <div class="fld-preview select">Selecione uma opção <i data-icon="chevron-down"></i></div>
+          </div>
+
+          <div class="fld-block">
+            <div class="fld-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Mover"><i data-icon="grip"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Duplicar"><i data-icon="copy"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Excluir"><i data-icon="trash"></i></button></div>
+            <div class="fld-label">Número de referência</div>
+            <div class="fld-preview">Ex.: MAT-0098231</div>
+          </div>
+
+          <div class="fld-block">
+            <div class="fld-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Mover"><i data-icon="grip"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Duplicar"><i data-icon="copy"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Excluir"><i data-icon="trash"></i></button></div>
+            <div class="fld-label">Descrição da divergência <span class="req">*</span></div>
+            <div class="fld-preview area">Descreva o valor esperado e o valor identificado...</div>
+          </div>
+
+          <div class="fld-block">
+            <div class="fld-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Mover"><i data-icon="grip"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Duplicar"><i data-icon="copy"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Excluir"><i data-icon="trash"></i></button></div>
+            <div class="fld-label">Prioridade</div>
+            <div class="fld-preview options"><span><i></i> Baixa</span><span><i></i> Média</span><span><i></i> Alta</span></div>
+          </div>
+
+          <div class="fld-block">
+            <div class="fld-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Mover"><i data-icon="grip"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Duplicar"><i data-icon="copy"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Excluir"><i data-icon="trash"></i></button></div>
+            <div class="fld-label">Documento comprobatório <span class="req">*</span></div>
+            <div class="fld-preview" style="justify-content:center;color:var(--primary)"><i data-icon="paperclip" style="width:13px;height:13px;margin-right:5px"></i> Anexar arquivo</div>
+          </div>
+
+          <div class="fld-block">
+            <div class="fld-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Mover"><i data-icon="grip"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Duplicar"><i data-icon="copy"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" title="Excluir"><i data-icon="trash"></i></button></div>
+            <div class="fld-label">Declaração de veracidade <span class="req">*</span></div>
+            <div class="fld-preview options"><span><i></i> Declaro que as informações são verdadeiras</span></div>
+          </div>
+
+          <div class="notice" style="margin-top:12px"><i data-icon="plus"></i><div class="tiny">Solte um campo aqui para adicionar ao final do formulário.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="builder-panel">
+      <div class="builder-panel-head"><h3>Propriedades</h3><span class="badge badge-blue">Campo</span></div>
+      <div class="builder-panel-body">
+        <div class="prop-group">
+          <div class="prop-group-title">Identificação</div>
+          <div class="field" style="margin-bottom:8px"><label style="font-size:10px">Rótulo</label><input class="input" type="text" value="Tipo de ocorrência" style="height:30px;font-size:11px"></div>
+          <div class="field" style="margin-bottom:8px"><label style="font-size:10px">Nome técnico</label><input class="input" type="text" value="tipo_ocorrencia" style="height:30px;font-size:11px;font-family:var(--mono)"></div>
+          <div class="field" style="margin-bottom:8px"><label style="font-size:10px">Texto de ajuda</label><input class="input" type="text" placeholder="Orientação ao solicitante" style="height:30px;font-size:11px"></div>
+        </div>
+
+        <div class="prop-group">
+          <div class="prop-group-title">Validação</div>
+          <div class="switch-row" style="padding:6px 0"><div class="switch-text" style="font-size:10.5px">Obrigatório</div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+          <div class="switch-row" style="padding:6px 0"><div class="switch-text" style="font-size:10.5px">Visível no catálogo</div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+          <div class="field mt-8" style="margin-bottom:0"><label style="font-size:10px">Máximo de caracteres</label><input class="input" type="text" value="120" style="height:30px;font-size:11px"></div>
+        </div>
+
+        <div class="prop-group">
+          <div class="prop-group-title">Opções</div>
+          <div class="stack-sm">
+            <div class="flex items-center gap-6"><i data-icon="grip" style="width:11px;height:11px;color:var(--faint)"></i><input class="input" type="text" value="Divergência de cálculo" style="height:28px;font-size:10.5px"></div>
+            <div class="flex items-center gap-6"><i data-icon="grip" style="width:11px;height:11px;color:var(--faint)"></i><input class="input" type="text" value="Rubrica não processada" style="height:28px;font-size:10.5px"></div>
+            <div class="flex items-center gap-6"><i data-icon="grip" style="width:11px;height:11px;color:var(--faint)"></i><input class="input" type="text" value="Valor incorreto" style="height:28px;font-size:10.5px"></div>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary btn-block mt-8" data-toast="Nova opção adicionada."><i data-icon="plus"></i> Adicionar opção</button>
+        </div>
+
+        <div class="prop-group">
+          <div class="prop-group-title">Visibilidade condicional</div>
+          <div class="field" style="margin-bottom:0"><label style="font-size:10px">Exibir quando</label>
+            <select class="select" style="height:30px;font-size:11px"><option>Sempre visível</option><option>Competência preenchida</option><option>Prioridade = Alta</option><option>Campo anterior = Sim</option></select>
+          </div>
+        </div>
+
+        <div class="flex gap-6 mt-12">
+          <button type="button" class="btn btn-sm btn-secondary" style="flex:1" data-toast="Campo duplicado."><i data-icon="copy"></i> Duplicar</button>
+          <button type="button" class="btn btn-sm btn-danger-soft" style="flex:1" data-confirm="Remover o campo Tipo de ocorrência do formulário?" data-confirm-title="Remover campo" data-confirm-tone="danger" data-confirm-ok="Remover" data-toast-ok="Campo removido."><i data-icon="trash"></i> Remover</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

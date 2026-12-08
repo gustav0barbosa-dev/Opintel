@@ -5,9 +5,11 @@ spring:
     default: dev
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/opintel
-    username: postgres
-    password: gust@v09
+    # Nenhuma credencial real fica versionada. O perfil `dev` fornece padrões
+    # locais; `prod` exige as variáveis de ambiente e falha rápido sem elas.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/opintel}
+    username: ${DB_USER:opintel}
+    password: ${DB_PASSWORD:opintel}
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: ${DB_POOL_MAX_SIZE:10}

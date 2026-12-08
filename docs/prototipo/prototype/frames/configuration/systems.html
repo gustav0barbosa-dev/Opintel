@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistemas Helpdesk · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">CFG-01 · Configuração</span>
+      <h1>Sistemas Helpdesk</h1>
+      <p class="page-sub">Sistemas operacionais da organização, status de publicação, versão e volume de atendimento.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Catálogo de sistemas atualizado."><i data-icon="refresh"></i> Atualizar</button>
+      <button type="button" class="btn btn-primary" data-go="CFG-02"><i data-icon="plus"></i> Novo sistema</button>
+    </div>
+  </div>
+
+  <div class="notice info mb-16">
+    <i data-icon="info"></i>
+    <div><strong>Um sistema Helpdesk agrupa catálogo, formulários, SLAs, workflows e permissões.</strong> Cada sistema pode ser publicado de forma independente e vinculado a uma ou mais áreas.</div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <div class="stack">
+      <div class="system-grid">
+        <div class="system-card">
+          <div class="system-card-top">
+            <span class="system-logo">AP</span>
+            <div class="system-main">
+              <h3>Atendimento Previdenciário</h3>
+              <p>Serviços de folha, benefícios e cadastro para servidores ativos e inativos.</p>
+            </div>
+            <span class="badge badge-green"><span class="dot"></span> Publicado</span>
+          </div>
+          <div class="sys-stats">
+            <div class="sys-stat"><b>1.284</b> tickets / mês</div>
+            <div class="sys-stat"><b>6</b> categorias</div>
+            <div class="sys-stat"><b>v3.2</b> versão</div>
+          </div>
+          <div class="system-card-foot">
+            <button type="button" class="btn btn-sm btn-soft" data-go="CFG-02"><i data-icon="edit"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-go="CFG-03">Catálogo</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost ml-auto" data-toast="Link do sistema copiado." title="Copiar link"><i data-icon="link"></i></button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Histórico de versões aberto (simulado)." title="Versões"><i data-icon="history"></i></button>
+          </div>
+        </div>
+
+        <div class="system-card">
+          <div class="system-card-top">
+            <span class="system-logo violet">BE</span>
+            <div class="system-main">
+              <h3>Esteira de Benefícios</h3>
+              <p>Habilitação, revisão e manutenção de benefícios previdenciários.</p>
+            </div>
+            <span class="badge badge-green"><span class="dot"></span> Publicado</span>
+          </div>
+          <div class="sys-stats">
+            <div class="sys-stat"><b>842</b> tickets / mês</div>
+            <div class="sys-stat"><b>9</b> categorias</div>
+            <div class="sys-stat"><b>v4.0</b> versão</div>
+          </div>
+          <div class="system-card-foot">
+            <button type="button" class="btn btn-sm btn-soft" data-go="CFG-02"><i data-icon="edit"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-go="CFG-03">Catálogo</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost ml-auto" data-toast="Link do sistema copiado." title="Copiar link"><i data-icon="link"></i></button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Histórico de versões aberto (simulado)." title="Versões"><i data-icon="history"></i></button>
+          </div>
+        </div>
+
+        <div class="system-card">
+          <div class="system-card-top">
+            <span class="system-logo teal">TI</span>
+            <div class="system-main">
+              <h3>Suporte Interno de TI</h3>
+              <p>Chamados de infraestrutura, acessos, equipamentos e sistemas internos.</p>
+            </div>
+            <span class="badge badge-green"><span class="dot"></span> Publicado</span>
+          </div>
+          <div class="sys-stats">
+            <div class="sys-stat"><b>476</b> tickets / mês</div>
+            <div class="sys-stat"><b>5</b> categorias</div>
+            <div class="sys-stat"><b>v1.8</b> versão</div>
+          </div>
+          <div class="system-card-foot">
+            <button type="button" class="btn btn-sm btn-soft" data-go="CFG-02"><i data-icon="edit"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-go="CFG-03">Catálogo</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost ml-auto" data-toast="Link do sistema copiado." title="Copiar link"><i data-icon="link"></i></button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Histórico de versões aberto (simulado)." title="Versões"><i data-icon="history"></i></button>
+          </div>
+        </div>
+
+        <div class="system-card" style="border-style:dashed;border-color:var(--border-strong)">
+          <div class="system-card-top">
+            <span class="system-logo amber">RH</span>
+            <div class="system-main">
+              <h3>Gestão de Pessoas <span class="badge badge-amber" style="margin-left:4px">Rascunho</span></h3>
+              <p>Férias, afastamentos e solicitações de RH. Ainda não publicado.</p>
+            </div>
+          </div>
+          <div class="sys-stats">
+            <div class="sys-stat"><b>0</b> tickets / mês</div>
+            <div class="sys-stat"><b>3</b> categorias</div>
+            <div class="sys-stat"><b>v0.4</b> rascunho</div>
+          </div>
+          <div class="system-card-foot">
+            <button type="button" class="btn btn-sm btn-soft" data-go="CFG-02"><i data-icon="edit"></i> Continuar</button>
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Estrutura do rascunho validada."><i data-icon="check-circle"></i> Validar</button>
+            <button type="button" class="btn btn-icon btn-sm btn-ghost ml-auto" data-confirm="Descartar o rascunho do sistema Gestão de Pessoas? Esta ação não pode ser desfeita." data-confirm-title="Descartar rascunho" data-confirm-tone="danger" data-confirm-ok="Descartar" data-toast-ok="Rascunho descartado." title="Descartar"><i data-icon="trash"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Publicações recentes</h2><div class="sub">Alterações de configuração com impacto em produção</div></div></div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead><tr><th>Sistema</th><th>Versão</th><th>Alteração</th><th>Autor</th><th>Data</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="cell-main">Atendimento Previdenciário</span></td>
+                <td><span class="mono">v3.2</span></td>
+                <td>Nova política de SLA para folha</td>
+                <td>Roberto Alves</td>
+                <td>02/12/2026</td>
+                <td><span class="badge badge-green">Publicada</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-main">Esteira de Benefícios</span></td>
+                <td><span class="mono">v4.0</span></td>
+                <td>Workflow de revisão com dupla aprovação</td>
+                <td>Roberto Alves</td>
+                <td>28/11/2026</td>
+                <td><span class="badge badge-green">Publicada</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-main">Suporte Interno de TI</span></td>
+                <td><span class="mono">v1.8</span></td>
+                <td>Ajuste nas regras de encaminhamento</td>
+                <td>Helena Duarte</td>
+                <td>21/11/2026</td>
+                <td><span class="badge badge-green">Publicada</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-main">Gestão de Pessoas</span></td>
+                <td><span class="mono">v0.4</span></td>
+                <td>Rascunho de estrutura inicial</td>
+                <td>Roberto Alves</td>
+                <td>08/12/2026</td>
+                <td><span class="badge badge-amber">Rascunho</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Visão consolidada</h2></div>
+        <div class="card-body">
+          <div class="kpi-grid cols-3" style="gap:8px">
+            <div class="meta"><label>Sistemas</label><b style="font-size:18px">4</b><small>3 publicados</small></div>
+            <div class="meta"><label>Categorias</label><b style="font-size:18px">23</b><small>ativas</small></div>
+            <div class="meta"><label>Workflows</label><b style="font-size:18px">11</b><small>publicados</small></div>
+          </div>
+          <div class="divider" style="margin:14px 0"></div>
+          <div class="kv"><span class="k">Tickets no mês</span><span class="v">2.602</span></div>
+          <div class="kv"><span class="k">SLA consolidado</span><span class="v">91,4%</span></div>
+          <div class="kv"><span class="k">Última publicação</span><span class="v">02/12/2026</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Ações de configuração</h2></div>
+        <div class="card-body">
+          <div class="action-grid">
+            <button type="button" class="action-btn" data-go="CFG-03"><i data-icon="tag"></i><b>Catálogos</b><small>Tipos e categorias</small></button>
+            <button type="button" class="action-btn" data-go="CFG-04"><i data-icon="form"></i><b>Formulários</b><small>Campos e validações</small></button>
+            <button type="button" class="action-btn" data-go="CFG-05"><i data-icon="clock"></i><b>SLA</b><small>Prazos e escalonamento</small></button>
+            <button type="button" class="action-btn" data-go="CFG-06"><i data-icon="route"></i><b>Regras</b><small>Encaminhamento automático</small></button>
+            <button type="button" class="action-btn" data-go="WF-01"><i data-icon="workflow"></i><b>Workflows</b><small>Etapas e versões</small></button>
+            <button type="button" class="action-btn" data-go="ADM-04"><i data-icon="key"></i><b>Permissões</b><small>Perfis e escopos</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice warning">
+        <i data-icon="alert"></i>
+        <div><strong>Rascunho pendente.</strong> O sistema <strong>Gestão de Pessoas</strong> possui uma estrutura incompleta e não pode ser publicado.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

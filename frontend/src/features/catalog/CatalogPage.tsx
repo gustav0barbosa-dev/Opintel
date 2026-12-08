@@ -1,22 +1,16 @@
 import {
   Card,
+  DataTable,
   EmptyState,
   LinkButton,
   PageHeader,
-  StatusBadge,
-  TableRow,
 } from '@/shared/components';
-import { useAuth } from '@/features/authentication/AuthContext';
 import { useDocumentTitle } from '@/shared/hooks';
-import { useAsyncAction } from '@/shared/hooks/useAsyncAction';
 import { useState } from 'react';
 import { catalogService } from '@/shared/services/catalogService';
-import type { CategoryView, PriorityView } from '@/shared/types/access';
 
 export function CatalogPage() {
   useDocumentTitle('Catálogo de categorias e prioridades');
-
-  const { session, hasPermission } = useAuth();
 
   const [categories, setCategories] = useState<Array<{id: string; name: string; status: string}>>([]);
   const [priorities, setPriorities] = useState<Array<{id: string; name: string; level: number; status: string}>>([]);
@@ -64,21 +58,13 @@ export function CatalogPage() {
         eyebrow="Configurações"
         title="Catálogo de categorias e prioridades"
         description="Categorias e prioridades configuráveis por organização."
-      >
-        {session && hasPermission('catalogs:read') ? (
-          <div className="page-header__actions">
-            <LinkButton onClick={load} variant="secondary">
-              Atualizar
-            </LinkButton>
-          </div>
-        ) : null}
-      </PageHeader>
+      />
 
       <Card>
         <EmptyState
           title="Nenhum registro encontrado"
           description="Nenhuma categoria ou prioridade cadastrada na organização ativa."
-          action={<LinkButton onClick={load} variant="secondary">Atualizar</LinkButton>}
+          action={<LinkButton to="" onClick={load} variant="secondary">Atualizar</LinkButton>}
         >
           <p>Nenhum registro foi encontrado.</p>
         </EmptyState>
@@ -88,15 +74,15 @@ export function CatalogPage() {
             <EmptyState
               title="Nenhuma categoria"
               description="Nenhuma categoria cadastrada."
-              action={<LinkButton variant="primary" onClick={load}>Criar categoria</LinkButton>}
+              action={<LinkButton to="" variant="primary" onClick={load}>Criar categoria</LinkButton>}
             >
               {categories.length === 0
                 ? <p>Nenhuma categoria cadastrada.</p>
                 : (
-                    <TableRow
+                    <DataTable
                       columns={[
-                        { key: 'name', header: 'Nome', render: (row) => <span>{row.name}</span> },
-                        { key: 'status', header: 'Status', render: (row) => <span>{row.status}</span> },
+                        { key: 'name', header: 'Nome', render: (row: {name: string}) => <span>{row.name}</span> },
+                        { key: 'status', header: 'Status', render: (row: {status: string}) => <span>{row.status}</span> },
                       ]}
                       rows={categories}
                       getRowId={(row: {id: string}) => row.id}
@@ -110,16 +96,16 @@ export function CatalogPage() {
             <EmptyState
               title="Nenhuma prioridade"
               description="Nenhuma prioridade cadastrada."
-              action={<LinkButton variant="primary" onClick={load}>Criar prioridade</LinkButton>}
+              action={<LinkButton to="" variant="primary" onClick={load}>Criar prioridade</LinkButton>}
             >
               {priorities.length === 0
                 ? <p>Nenhuma prioridade cadastrada.</p>
                 : (
-                    <TableRow
+                    <DataTable
                       columns={[
-                        { key: 'name', header: 'Nome', render: (row) => <span>{row.name}</span> },
-                        { key: 'level', header: 'Nível', render: (row) => <span>{row.level}°</span> },
-                        { key: 'status', header: 'Status', render: (row) => <span>{row.status}</span> },
+                        { key: 'name', header: 'Nome', render: (row: {name: string}) => <span>{row.name}</span> },
+                        { key: 'level', header: 'Nível', render: (row: {level: number}) => <span>{row.level}°</span> },
+                        { key: 'status', header: 'Status', render: (row: {status: string}) => <span>{row.status}</span> },
                       ]}
                       rows={priorities}
                       getRowId={(row: {id: string}) => row.id}

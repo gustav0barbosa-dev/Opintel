@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usuários operacionais · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">MGR-04 · Gestão</span>
+      <h1>Usuários operacionais</h1>
+      <p class="page-sub">Atendentes, perfis de atuação, equipes, carga de trabalho e produtividade individual.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Relatório de produtividade exportado (simulado)."><i data-icon="download"></i> Exportar</button>
+      <button type="button" class="btn btn-primary" data-go="ADM-03"><i data-icon="user-check"></i> Gerenciar usuários</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid mb-16">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Atendentes</span><span class="kpi-icon"><i data-icon="headset"></i></span></div>
+      <div class="kpi-value">18</div>
+      <div class="kpi-foot">11 online agora</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Tickets por atendente</span><span class="kpi-icon teal"><i data-icon="ticket"></i></span></div>
+      <div class="kpi-value">14<small>média</small></div>
+      <div class="kpi-foot">Faixa ideal: 10–16</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Resolução média</span><span class="kpi-icon green"><i data-icon="check-circle"></i></span></div>
+      <div class="kpi-value">2,8<small>dias</small></div>
+      <div class="kpi-foot"><span class="trend up"><i data-icon="arrow-down" style="width:11px;height:11px"></i> 0,4 dia</span> no período</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Acima da capacidade</span><span class="kpi-icon amber"><i data-icon="alert"></i></span></div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-foot">Requer redistribuição</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar">
+      <div class="input-icon" style="min-width:230px"><i data-icon="search"></i><input class="input" id="userSearch" type="text" placeholder="Buscar por nome, matrícula ou e-mail..."></div>
+      <select class="select" id="userTeam">
+        <option value="">Todas as equipes</option>
+        <option>Triagem N1</option>
+        <option>Análise de Folha</option>
+        <option>Validação Técnica</option>
+        <option>Cadastro e Vínculos</option>
+      </select>
+      <select class="select" id="userProfile">
+        <option value="">Todos os perfis</option>
+        <option>Atendente N1</option>
+        <option>Atendente N2</option>
+        <option>Analista</option>
+        <option>Validador</option>
+      </select>
+      <select class="select" id="userStatus">
+        <option value="">Todos os status</option>
+        <option>Online</option>
+        <option>Em pausa</option>
+        <option>Ausente</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-ghost" id="userClear"><i data-icon="x"></i> Limpar</button>
+      <span class="filter-state">Resultados: <span class="badge badge-blue" id="userCount">8</span></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="userTable">
+        <thead>
+          <tr>
+            <th>Atendente</th>
+            <th>Perfil</th>
+            <th>Equipe</th>
+            <th>Tickets ativos</th>
+            <th>Resolvidos (30d)</th>
+            <th>Tempo médio</th>
+            <th>SLA</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-team="Triagem N1" data-profile="Atendente N1" data-status="Online">
+            <td><span class="user-inline"><span class="avatar avatar-green">AB</span><span><span class="name">Ana Beatriz Lima</span><span class="role">Matrícula 0098231</span></span></span></td>
+            <td>Atendente N1</td>
+            <td>Triagem N1</td>
+            <td><div class="flex items-center gap-8"><span class="strong">18</span><div class="meter" style="width:52px"><div class="bar"><span style="width:82%"></span></div></div></div></td>
+            <td>96</td>
+            <td>2h 12m</td>
+            <td><span class="badge badge-green">94%</span></td>
+            <td><span class="badge badge-green"><span class="dot"></span> Online</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Ana Beatriz abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+          <tr data-team="Análise de Folha" data-profile="Analista" data-status="Online">
+            <td><span class="user-inline"><span class="avatar avatar-violet">JP</span><span><span class="name">João Pereira</span><span class="role">Matrícula 0076412</span></span></span></td>
+            <td>Analista</td>
+            <td>Análise de Folha</td>
+            <td><div class="flex items-center gap-8"><span class="strong">14</span><div class="meter" style="width:52px"><div class="bar"><span style="width:64%"></span></div></div></div></td>
+            <td>88</td>
+            <td>4h 05m</td>
+            <td><span class="badge badge-green">92%</span></td>
+            <td><span class="badge badge-green"><span class="dot"></span> Online</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de João Pereira abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+          <tr data-team="Validação Técnica" data-profile="Validador" data-status="Em pausa">
+            <td><span class="user-inline"><span class="avatar avatar-teal">LS</span><span><span class="name">Luciana Souza</span><span class="role">Matrícula 0055088</span></span></span></td>
+            <td>Validador</td>
+            <td>Validação Técnica</td>
+            <td><div class="flex items-center gap-8"><span class="strong" style="color:var(--danger)">21</span><div class="meter red" style="width:52px"><div class="bar"><span style="width:94%"></span></div></div></div></td>
+            <td>64</td>
+            <td>6h 42m</td>
+            <td><span class="badge badge-red">71%</span></td>
+            <td><span class="badge badge-amber"><span class="dot"></span> Em pausa</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Luciana Souza abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+          <tr data-team="Validação Técnica" data-profile="Atendente N2" data-status="Online">
+            <td><span class="user-inline"><span class="avatar avatar-amber">RC</span><span><span class="name">Rafael Costa</span><span class="role">Matrícula 0081209</span></span></span></td>
+            <td>Atendente N2</td>
+            <td>Validação Técnica</td>
+            <td><div class="flex items-center gap-8"><span class="strong">9</span><div class="meter green" style="width:52px"><div class="bar"><span style="width:42%"></span></div></div></div></td>
+            <td>72</td>
+            <td>3h 18m</td>
+            <td><span class="badge badge-green">89%</span></td>
+            <td><span class="badge badge-green"><span class="dot"></span> Online</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Rafael Costa abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+          <tr data-team="Análise de Folha" data-profile="Analista" data-status="Online">
+            <td><span class="user-inline"><span class="avatar">AB</span><span><span class="name">André Barbosa</span><span class="role">Matrícula 0069321</span></span></span></td>
+            <td>Analista</td>
+            <td>Análise de Folha</td>
+            <td><div class="flex items-center gap-8"><span class="strong">11</span><div class="meter" style="width:52px"><div class="bar"><span style="width:50%"></span></div></div></div></td>
+            <td>79</td>
+            <td>4h 40m</td>
+            <td><span class="badge badge-green">90%</span></td>
+            <td><span class="badge badge-green"><span class="dot"></span> Online</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de André Barbosa abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+          <tr data-team="Triagem N1" data-profile="Atendente N1" data-status="Ausente">
+            <td><span class="user-inline"><span class="avatar avatar-green">CS</span><span><span class="name">Camila Santos</span><span class="role">Matrícula 0104772</span></span></span></td>
+            <td>Atendente N1</td>
+            <td>Triagem N1</td>
+            <td><div class="flex items-center gap-8"><span class="strong">7</span><div class="meter green" style="width:52px"><div class="bar"><span style="width:32%"></span></div></div></div></td>
+            <td>61</td>
+            <td>2h 55m</td>
+            <td><span class="badge badge-green">93%</span></td>
+            <td><span class="badge badge-gray"><span class="dot"></span> Ausente</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Camila Santos abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+          <tr data-team="Cadastro e Vínculos" data-profile="Atendente N1" data-status="Online">
+            <td><span class="user-inline"><span class="avatar avatar-teal">PN</span><span><span class="name">Patrícia Nunes</span><span class="role">Matrícula 0047820</span></span></span></td>
+            <td>Atendente N1</td>
+            <td>Cadastro e Vínculos</td>
+            <td><div class="flex items-center gap-8"><span class="strong">6</span><div class="meter green" style="width:52px"><div class="bar"><span style="width:28%"></span></div></div></div></td>
+            <td>58</td>
+            <td>1h 48m</td>
+            <td><span class="badge badge-green">96%</span></td>
+            <td><span class="badge badge-green"><span class="dot"></span> Online</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Patrícia Nunes abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+          <tr data-team="Validação Técnica" data-profile="Validador" data-status="Em pausa">
+            <td><span class="user-inline"><span class="avatar avatar-violet">HD</span><span><span class="name">Helena Duarte</span><span class="role">Matrícula 0021154</span></span></span></td>
+            <td>Validador</td>
+            <td>Validação Técnica</td>
+            <td><div class="flex items-center gap-8"><span class="strong">12</span><div class="meter" style="width:52px"><div class="bar"><span style="width:55%"></span></div></div></div></td>
+            <td>84</td>
+            <td>5h 02m</td>
+            <td><span class="badge badge-amber">82%</span></td>
+            <td><span class="badge badge-amber"><span class="dot"></span> Em pausa</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes de Helena Duarte abertos (simulado)." title="Ver perfil"><i data-icon="user"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Redistribuição aberta (simulado)." title="Redistribuir"><i data-icon="refresh"></i></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty hidden" id="userEmpty">
+      <i data-icon="users"></i>
+      <h3>Nenhum usuário encontrado</h3>
+      <p>Ajuste os filtros de equipe, perfil ou status para ver outros atendentes.</p>
+      <button type="button" class="btn btn-sm btn-secondary" id="userEmptyClear">Limpar filtros</button>
+    </div>
+
+    <div class="pagination">
+      <span>Exibindo <strong>1–8</strong> de <strong>18</strong> usuários</span>
+      <div class="pages">
+        <button type="button" class="page-btn" aria-label="Anterior"><i data-icon="chevron-left" style="width:12px;height:12px"></i></button>
+        <button type="button" class="page-btn is-active">1</button>
+        <button type="button" class="page-btn">2</button>
+        <button type="button" class="page-btn">3</button>
+        <button type="button" class="page-btn" aria-label="Próxima"><i data-icon="chevron-right" style="width:12px;height:12px"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("userSearch");
+  var team = document.getElementById("userTeam");
+  var profile = document.getElementById("userProfile");
+  var status = document.getElementById("userStatus");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#userTable tbody tr"));
+  var empty = document.getElementById("userEmpty");
+  var count = document.getElementById("userCount");
+  var table = document.getElementById("userTable");
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var visible = 0;
+    rows.forEach(function (row) {
+      var show = (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!team.value || row.getAttribute("data-team") === team.value) &&
+        (!profile.value || row.getAttribute("data-profile") === profile.value) &&
+        (!status.value || row.getAttribute("data-status") === status.value);
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    count.textContent = visible;
+    empty.classList.toggle("hidden", visible > 0);
+    table.style.display = visible > 0 ? "" : "none";
+  }
+  [search, team, profile, status].forEach(function (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); });
+  function clearAll() { search.value = ""; team.value = ""; profile.value = ""; status.value = ""; apply(); }
+  document.getElementById("userClear").addEventListener("click", clearAll);
+  document.getElementById("userEmptyClear").addEventListener("click", clearAll);
+})();
+</script>
+</body>
+</html>

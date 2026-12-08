@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regras de encaminhamento · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">CFG-06 · Configuração</span>
+      <h1>Regras de encaminhamento</h1>
+      <p class="page-sub">Roteamento automático por condição, categoria, prioridade e carga de trabalho. A ordem de execução importa.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Simulador de regras aberto (simulado)."><i data-icon="play"></i> Simular</button>
+      <button type="button" class="btn btn-primary" data-toast="Nova regra de encaminhamento (simulado)."><i data-icon="plus"></i> Nova regra</button>
+    </div>
+  </div>
+
+  <div class="notice info mb-16">
+    <i data-icon="info"></i>
+    <div><strong>As regras são avaliadas de cima para baixo.</strong> A primeira condição satisfeita é aplicada; regras abaixo não são executadas. Arraste para reordenar.</div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Regras configuradas</h2><div class="sub">7 regras · 4 ativas</div></div><span class="badge badge-green">Sistema ativo</span></div>
+        <div class="list" style="padding:0 16px">
+          <div class="list-row" style="padding:12px 0">
+            <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="grip"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono tiny" style="color:var(--faint)">1</span><span class="list-title">R-07 · Encaminhar Folha para Análise</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-sub">SE categoria = Folha de pagamento E área = Triagem → encaminhar para Análise de Folha</span>
+            </div>
+            <span class="list-meta">1.284 exec.</span>
+            <div class="flex gap-4">
+              <span class="switch on" data-switch role="switch" aria-checked="true" style="width:28px;height:16px"></span>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Regra R-07 em edição." title="Editar"><i data-icon="edit"></i></button>
+            </div>
+          </div>
+
+          <div class="list-row" style="padding:12px 0">
+            <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="grip"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono tiny" style="color:var(--faint)">2</span><span class="list-title">R-02 · Balancear por carga</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-sub">SE responsável vazio → atribuir ao atendente da equipe com menor carga</span>
+            </div>
+            <span class="list-meta">940 exec.</span>
+            <div class="flex gap-4">
+              <span class="switch on" data-switch role="switch" aria-checked="true" style="width:28px;height:16px"></span>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Regra R-02 em edição." title="Editar"><i data-icon="edit"></i></button>
+            </div>
+          </div>
+
+          <div class="list-row" style="padding:12px 0">
+            <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="grip"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono tiny" style="color:var(--faint)">3</span><span class="list-title">R-11 · Priorizar SLA crítico</span><span class="badge badge-amber">Pausada</span></div>
+              <span class="list-sub">SE prazo restante &lt; 2h → elevar prioridade para Alta e notificar gestor</span>
+            </div>
+            <span class="list-meta">—</span>
+            <div class="flex gap-4">
+              <span class="switch" data-switch role="switch" aria-checked="false" style="width:28px;height:16px"></span>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Regra R-11 em edição." title="Editar"><i data-icon="edit"></i></button>
+            </div>
+          </div>
+
+          <div class="list-row" style="padding:12px 0">
+            <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="grip"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono tiny" style="color:var(--faint)">4</span><span class="list-title">R-04 · Aplicar SLA por prioridade</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-sub">SE prioridade = Alta → aplicar SLA-03 · Alto; senão aplicar SLA-02</span>
+            </div>
+            <span class="list-meta">2.106 exec.</span>
+            <div class="flex gap-4">
+              <span class="switch on" data-switch role="switch" aria-checked="true" style="width:28px;height:16px"></span>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Regra R-04 em edição." title="Editar"><i data-icon="edit"></i></button>
+            </div>
+          </div>
+
+          <div class="list-row" style="padding:12px 0">
+            <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="grip"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono tiny" style="color:var(--faint)">5</span><span class="list-title">R-09 · Encaminhar TI para Suporte</span><span class="badge badge-green">Ativa</span></div>
+              <span class="list-sub">SE sistema = Suporte Interno E categoria = Infraestrutura → fila de Suporte Técnico</span>
+            </div>
+            <span class="list-meta">418 exec.</span>
+            <div class="flex gap-4">
+              <span class="switch on" data-switch role="switch" aria-checked="true" style="width:28px;height:16px"></span>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Regra R-09 em edição." title="Editar"><i data-icon="edit"></i></button>
+            </div>
+          </div>
+
+          <div class="list-row" style="padding:12px 0">
+            <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="grip"></i></span>
+            <div class="list-main">
+              <div class="flex items-center gap-6"><span class="mono tiny" style="color:var(--faint)">6</span><span class="list-title">R-13 · Retorno automático ao solicitante</span><span class="badge badge-gray">Rascunho</span></div>
+              <span class="list-sub">SE status = Aguardando solicitante por 3 dias → encerrar com notificação</span>
+            </div>
+            <span class="list-meta">—</span>
+            <div class="flex gap-4">
+              <span class="switch" data-switch role="switch" aria-checked="false" style="width:28px;height:16px"></span>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Regra R-13 em edição." title="Editar"><i data-icon="edit"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="tiny muted">A ordem de avaliação é definida pela posição na lista.</span>
+          <button type="button" class="btn btn-sm btn-secondary" data-toast="Ordem das regras atualizada."><i data-icon="check"></i> Salvar ordem</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Teste de roteamento</h2><div class="sub">Simule um ticket e veja qual regra será aplicada</div></div></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field"><label>Sistema</label><select class="select"><option>Atendimento Previdenciário</option><option>Suporte Interno de TI</option></select></div>
+            <div class="field"><label>Categoria</label><select class="select"><option>Folha de pagamento</option><option>Benefícios</option><option>Relatórios</option></select></div>
+            <div class="field"><label>Prioridade</label><select class="select"><option>Alta</option><option>Média</option><option>Baixa</option></select></div>
+            <div class="field"><label>Área de origem</label><select class="select"><option>Triagem N1</option><option>Portal do solicitante</option></select></div>
+          </div>
+          <div class="flex items-center gap-8">
+            <button type="button" class="btn btn-primary btn-sm" data-toast="Regra R-07 aplicada: encaminhar para Análise de Folha."><i data-icon="play"></i> Executar teste</button>
+            <span class="tiny muted">Resultado esperado: <strong>R-07 → Análise de Folha · SLA-03</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Resumo de execução</h2><span class="badge badge-blue">30 dias</span></div>
+        <div class="card-body">
+          <div class="kpi-grid cols-3" style="gap:8px">
+            <div class="meta"><label>Execuções</label><b style="font-size:16px">4.766</b><small>no período</small></div>
+            <div class="meta"><label>Regras ativas</label><b style="font-size:16px">4</b><small>de 7</small></div>
+            <div class="meta"><label>Sem regra</label><b style="font-size:16px;color:var(--warning)">3%</b><small>fallback manual</small></div>
+          </div>
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="hbar mb-12"><span class="name">R-04 · SLA</span><div class="track"><span style="width:92%"></span></div><span class="val">44%</span></div>
+          <div class="hbar mb-12"><span class="name">R-07 · Folha</span><div class="track"><span style="width:56%"></span></div><span class="val">27%</span></div>
+          <div class="hbar mb-12"><span class="name">R-02 · Carga</span><div class="track"><span style="width:40%"></span></div><span class="val">20%</span></div>
+          <div class="hbar"><span class="name">R-09 · TI</span><div class="track"><span style="width:18%"></span></div><span class="val">9%</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Blocos de condição</h2></div>
+        <div class="card-body">
+          <div class="side-label">Campos disponíveis</div>
+          <div class="stack-sm">
+            <span class="chip"><i data-icon="tag"></i> Categoria</span>
+            <span class="chip"><i data-icon="layers"></i> Sistema</span>
+            <span class="chip"><i data-icon="flag"></i> Prioridade</span>
+            <span class="chip"><i data-icon="sitemap"></i> Área</span>
+            <span class="chip"><i data-icon="user"></i> Solicitante</span>
+            <span class="chip"><i data-icon="clock"></i> Prazo restante</span>
+          </div>
+          <div class="side-label mt-16">Ações</div>
+          <div class="stack-sm">
+            <span class="chip"><i data-icon="move-right"></i> Encaminhar</span>
+            <span class="chip"><i data-icon="user-check"></i> Atribuir</span>
+            <span class="chip"><i data-icon="clock"></i> Aplicar SLA</span>
+            <span class="chip"><i data-icon="flag"></i> Alterar prioridade</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info">
+        <i data-icon="info"></i>
+        <div>Regras em rascunho não são executadas. Publique o sistema para ativar as alterações.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

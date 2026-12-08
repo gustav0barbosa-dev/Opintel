@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Políticas de SLA · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">CFG-05 · Configuração</span>
+      <h1>Políticas de SLA</h1>
+      <p class="page-sub">Prazos por prioridade, calendário de atendimento, pausas e regras de escalonamento.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Calendário corporativo aberto (simulado)."><i data-icon="calendar"></i> Calendário</button>
+      <button type="button" class="btn btn-primary" data-toast="Nova política de SLA criada (simulado)."><i data-icon="plus"></i> Nova política</button>
+    </div>
+  </div>
+
+  <div class="grid grid-3 mb-16">
+    <button type="button" class="card card-pad" style="text-align:left;border-color:var(--primary);box-shadow:0 0 0 2px rgba(11,87,208,.08)" data-toast="Política SLA-02 selecionada.">
+      <div class="flex items-start justify-between gap-8 mb-8">
+        <div><div class="flex items-center gap-6"><span class="kpi-icon" style="width:26px;height:26px"><i data-icon="clock" style="width:13px;height:13px"></i></span><h3 style="margin:0;font-size:13px">SLA-02 · Médio</h3></div><div class="tiny muted mt-8">Política padrão do Atendimento Previdenciário</div></div>
+        <span class="badge badge-green">Ativa</span>
+      </div>
+      <div class="flex gap-16">
+        <div><div class="tiny muted">Resposta</div><div style="font-size:17px;font-weight:750">8h</div></div>
+        <div><div class="tiny muted">Resolução</div><div style="font-size:17px;font-weight:750">3d</div></div>
+        <div><div class="tiny muted">Em uso</div><div style="font-size:17px;font-weight:750">142</div></div>
+      </div>
+    </button>
+
+    <button type="button" class="card card-pad" style="text-align:left" data-toast="Política SLA-03 selecionada.">
+      <div class="flex items-start justify-between gap-8 mb-8">
+        <div><div class="flex items-center gap-6"><span class="kpi-icon red" style="width:26px;height:26px"><i data-icon="zap" style="width:13px;height:13px"></i></span><h3 style="margin:0;font-size:13px">SLA-03 · Alto</h3></div><div class="tiny muted mt-8">Prioridade alta e casos críticos</div></div>
+        <span class="badge badge-green">Ativa</span>
+      </div>
+      <div class="flex gap-16">
+        <div><div class="tiny muted">Resposta</div><div style="font-size:17px;font-weight:750">2h</div></div>
+        <div><div class="tiny muted">Resolução</div><div style="font-size:17px;font-weight:750">1d</div></div>
+        <div><div class="tiny muted">Em uso</div><div style="font-size:17px;font-weight:750">38</div></div>
+      </div>
+    </button>
+
+    <button type="button" class="card card-pad" style="text-align:left" data-toast="Política SLA-01 selecionada.">
+      <div class="flex items-start justify-between gap-8 mb-8">
+        <div><div class="flex items-center gap-6"><span class="kpi-icon green" style="width:26px;height:26px"><i data-icon="check-circle" style="width:13px;height:13px"></i></span><h3 style="margin:0;font-size:13px">SLA-01 · Baixo</h3></div><div class="tiny muted mt-8">Solicitações de baixa urgência</div></div>
+        <span class="badge badge-green">Ativa</span>
+      </div>
+      <div class="flex gap-16">
+        <div><div class="tiny muted">Resposta</div><div style="font-size:17px;font-weight:750">24h</div></div>
+        <div><div class="tiny muted">Resolução</div><div style="font-size:17px;font-weight:750">5d</div></div>
+        <div><div class="tiny muted">Em uso</div><div style="font-size:17px;font-weight:750">68</div></div>
+      </div>
+    </button>
+  </div>
+
+  <div class="grid grid-2-1">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">SLA-02 · Médio</h2><div class="sub">Configuração de prazos e calendário</div></div><span class="badge badge-blue">Em edição</span></div>
+        <div class="card-body">
+          <h3 class="mb-8">Prazos por prioridade</h3>
+          <div class="table-wrap mb-16">
+            <table class="table table-compact matrix">
+              <thead><tr><th>Prioridade</th><th>Primeira resposta</th><th>Resolução</th><th>Alerta em</th><th>Escalonar para</th></tr></thead>
+              <tbody>
+                <tr><td class="op">Alta</td><td>1 hora</td><td>4 horas</td><td>75% do prazo</td><td>Gestor da área</td></tr>
+                <tr><td class="op">Média</td><td>8 horas</td><td>3 dias úteis</td><td>75% do prazo</td><td>Gestor da área</td></tr>
+                <tr><td class="op">Baixa</td><td>24 horas</td><td>5 dias úteis</td><td>80% do prazo</td><td>Fila da equipe</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-2">
+            <div>
+              <h3 class="mb-8">Calendário de atendimento</h3>
+              <div class="field"><label>Calendário</label><select class="select"><option selected>Corporativo — seg. a sex., 8h às 18h</option><option>24 horas, 7 dias</option><option>Sábados e feriados</option></select></div>
+              <div class="field" style="margin-bottom:0"><label>Contagem do prazo</label><select class="select"><option selected>Somente horário útil</option><option>Corrido (24h)</option><option>Dias úteis corridos</option></select></div>
+            </div>
+            <div>
+              <h3 class="mb-8">Pausas</h3>
+              <label class="checkbox mb-8"><input type="checkbox" checked> Pausar em “Aguardando solicitante”</label>
+              <label class="checkbox mb-8"><input type="checkbox" checked> Pausar em “Aguardando terceiros”</label>
+              <label class="checkbox mb-8"><input type="checkbox"> Pausar fora do horário comercial</label>
+              <label class="checkbox"><input type="checkbox" checked> Pausar durante aprovação externa</label>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="flex items-center justify-between gap-10 wrap">
+            <div class="switch-row" style="border:0;padding:0">
+              <div class="switch-text">Notificar solicitante antes do vencimento<small>Aviso automático a 80% do prazo de resolução.</small></div>
+              <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+            </div>
+            <label class="checkbox"><input type="checkbox" checked> Reabrir SLA ao retornar de pausa</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Escalonamento</h2><div class="sub">Ações automáticas quando o prazo se aproxima do fim</div></div><button type="button" class="btn btn-sm btn-secondary" data-toast="Nova regra de escalonamento (simulado)."><i data-icon="plus"></i> Adicionar</button></div>
+        <div class="card-body">
+          <div class="timeline">
+            <div class="tl-item is-done"><span class="tl-dot"></span>
+              <div class="tl-title">75% do prazo · Alerta</div>
+              <div class="tl-meta">Notifica o responsável e o gestor imediato</div>
+              <div class="tl-body">Canal: notificação interna + e-mail. Sem alteração de prioridade.</div>
+            </div>
+            <div class="tl-item is-current"><span class="tl-dot"></span>
+              <div class="tl-title">90% do prazo · Escalonamento</div>
+              <div class="tl-meta">Reatribui para o gestor e eleva prioridade</div>
+              <div class="tl-body">Canal: e-mail + push. Prioridade elevada automaticamente para Alta.</div>
+            </div>
+            <div class="tl-item"><span class="tl-dot"></span>
+              <div class="tl-title">100% do prazo · Violação</div>
+              <div class="tl-meta">Marca SLA violado e notifica a coordenação</div>
+              <div class="tl-body">Registra evento na auditoria e abre alerta no painel do gestor.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Simulador de prazo</h2></div>
+        <div class="card-body">
+          <div class="field"><label>Prioridade</label><select class="select"><option>Média</option><option>Alta</option><option>Baixa</option></select></div>
+          <div class="field"><label>Abertura</label><input class="input" type="text" value="08/12/2026 · 10:00"></div>
+          <div class="field" style="margin-bottom:0"><label>Calendário</label><select class="select"><option>Corporativo (8h–18h)</option><option>24 horas</option></select></div>
+          <div class="sla-box mt-12">
+            <div class="sla-top"><span>Resolução prevista</span><i data-icon="timer" style="width:13px;height:13px"></i></div>
+            <div class="sla-time">11/12 · 10:00</div>
+            <div class="sla-sub">3 dias úteis · 24h de calendário</div>
+          </div>
+          <button type="button" class="btn btn-secondary btn-block mt-12" data-toast="Simulação recalculada."><i data-icon="refresh"></i> Simular</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Aplicação da política</h2></div>
+        <div class="card-body-sm">
+          <div class="kv"><span class="k">Sistemas</span><span class="v">Atendimento Previdenciário</span></div>
+          <div class="kv"><span class="k">Categorias</span><span class="v">Folha · Benefícios</span></div>
+          <div class="kv"><span class="k">Tickets ativos</span><span class="v">142</span></div>
+          <div class="kv"><span class="k">Cumprimento</span><span class="v" style="color:var(--warning)">86%</span></div>
+          <div class="kv"><span class="k">Última alteração</span><span class="v">02/12/2026</span></div>
+        </div>
+      </div>
+
+      <div class="notice warning">
+        <i data-icon="alert"></i>
+        <div>Alterar prazos afeta apenas tickets criados após a publicação. Tickets em andamento mantêm a política vigente na abertura.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

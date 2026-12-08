@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu perfil · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">SYS-03 · Sistema</span>
+      <h1>Meu perfil</h1>
+      <p class="page-sub">Dados pessoais, preferências, segurança e aparência da sua conta.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Atividade da conta aberta (simulado)."><i data-icon="history"></i> Minha atividade</button>
+      <button type="button" class="btn btn-primary" data-toast="Perfil atualizado com sucesso."><i data-icon="check"></i> Salvar alterações</button>
+    </div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="profile-hero">
+      <span class="avatar avatar-teal" id="pfAvatar">HD</span>
+      <div>
+        <h2 id="pfName">Helena Duarte</h2>
+        <p id="pfRoleLine">Administradora · SPPREV · Matrícula 0098104</p>
+        <div class="profile-badges">
+          <span class="badge badge-blue" id="pfRoleBadge">Administrador</span>
+          <span class="badge badge-green"><span class="dot"></span> Ativo</span>
+          <span class="badge badge-violet">MFA habilitado</span>
+        </div>
+      </div>
+      <div class="ml-auto flex gap-20 wrap">
+        <div class="center"><div class="kpi-label">Na plataforma</div><div class="strong" style="font-size:14px" id="pfSince">2 anos e 9 meses</div></div>
+        <div class="center"><div class="kpi-label">Último acesso</div><div class="strong" style="font-size:14px">hoje · 09:42</div></div>
+        <div class="center"><div class="kpi-label">Área</div><div class="strong" style="font-size:14px" id="pfArea">Atendimento</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="card" data-tabs-wrap>
+      <div class="tabs" style="padding:0 14px">
+        <button type="button" data-tab="dados" class="is-active"><i data-icon="user"></i> Dados pessoais</button>
+        <button type="button" data-tab="prefs"><i data-icon="bell"></i> Preferências</button>
+        <button type="button" data-tab="seguranca"><i data-icon="shield"></i> Segurança</button>
+        <button type="button" data-tab="aparencia"><i data-icon="palette"></i> Aparência</button>
+      </div>
+
+      <div class="tab-panel is-active" data-panel="dados">
+        <div class="card-body">
+          <div class="flex items-center gap-12 mb-16">
+            <div class="avatar-upload"><i data-icon="upload"></i></div>
+            <div>
+              <div class="strong" style="font-size:12px">Foto de perfil</div>
+              <div class="tiny muted">JPG ou PNG · até 2 MB · recomendado 256×256 px</div>
+              <div class="flex gap-6 mt-8"><button type="button" class="btn btn-sm btn-secondary" data-toast="Seletor de imagem aberto (simulado).">Alterar foto</button><button type="button" class="btn btn-sm btn-ghost" data-toast="Foto removida (simulado).">Remover</button></div>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>Nome <span class="req">*</span></label><input class="input" id="pfFirstName" type="text" value="Helena" required></div>
+            <div class="field"><label>Sobrenome <span class="req">*</span></label><input class="input" id="pfLastName" type="text" value="Duarte" required></div>
+            <div class="field"><label>E-mail corporativo <span class="req">*</span></label><input class="input" id="pfEmail" type="email" value="helena.duarte@spprev.sp.gov.br" required></div>
+            <div class="field"><label>Telefone</label><input class="input" id="pfPhone" type="text" value="(11) 99876-5432"></div>
+            <div class="field"><label>Matrícula</label><input class="input" id="pfMatricula" type="text" value="0098104" disabled></div>
+            <div class="field"><label>Cargo</label><input class="input" id="pfCargo" type="text" value="Coordenadora de Atendimento"></div>
+            <div class="field"><label>Área</label><select class="select" id="pfAreaSelect"><option>Atendimento</option><option>Benefícios</option><option>Tecnologia</option></select></div>
+            <div class="field"><label>Gestor imediato</label><input class="input" id="pfGestor" type="text" value="Carlos Mendes" disabled></div>
+            <div class="field"><label>Idioma</label><select class="select"><option>Português (Brasil)</option><option>English (US)</option><option>Español</option></select></div>
+            <div class="field"><label>Fuso horário</label><select class="select"><option>(GMT-3) Brasília</option><option>(GMT-4) Manaus</option></select></div>
+          </div>
+          <div class="notice info"><i data-icon="info"></i><div>Nome, matrícula e e-mail são sincronizados com o diretório corporativo. Alterações cadastrais devem ser solicitadas à área de Recursos Humanos.</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="prefs">
+        <div class="card-body">
+          <div class="section-head" style="margin-top:0"><h2 style="font-size:14px">Notificações</h2><button type="button" class="btn btn-sm btn-ghost" data-go="SYS-02">Central de notificações</button></div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Resumo diário por e-mail</b><div class="tiny muted">Enviado às 8h com pendências e prazos</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Resumo diário"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Alertas de SLA</b><div class="tiny muted">Notificar quando um ticket estiver em risco</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Alertas de SLA"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Menções e comentários</b><div class="tiny muted">Avisar quando você for mencionado</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Menções"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Novidades da plataforma</b><div class="tiny muted">Comunicados de versão e melhorias</div></div>
+            <button type="button" class="switch" data-switch aria-checked="false" aria-label="Novidades"></button>
+          </div>
+
+          <div class="section-head"><h2 style="font-size:14px">Experiência</h2></div>
+          <div class="form-grid">
+            <div class="field"><label>Idioma da interface</label><select class="select"><option>Português (Brasil)</option><option>English (US)</option></select></div>
+            <div class="field"><label>Densidade da interface</label><select class="select"><option>Confortável</option><option>Compacta</option></select></div>
+            <div class="field"><label>Itens por página</label><select class="select"><option>25</option><option>50</option><option>100</option></select></div>
+            <div class="field"><label>Tela inicial</label><select class="select"><option>Painel do perfil</option><option>Meu painel</option><option>Fila de atendimento</option><option>Visão geral</option></select></div>
+          </div>
+          <div class="notice warning"><i data-icon="alert"></i><div>Reduzir a densidade pode ocultar colunas em telas menores. A pré-visualização abaixo reflete a escolha.</div></div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="seguranca">
+        <div class="card-body">
+          <div class="section-head" style="margin-top:0"><h2 style="font-size:14px">Autenticação</h2><span class="badge badge-green">Protegida</span></div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Autenticação multifator (MFA)</b><div class="tiny muted">Aplicativo autenticador · configurado em 12/04/2026</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="MFA"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Aprovar acesso por SSO</b><div class="tiny muted">Microsoft 365 · helena.duarte@spprev.sp.gov.br</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="SSO"></button>
+          </div>
+          <div class="flex gap-8 mt-12 mb-16">
+            <button type="button" class="btn btn-sm btn-secondary" data-toast="Códigos de recuperação gerados."><i data-icon="key"></i> Gerar códigos de recuperação</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-confirm="Redefinir sua senha? Você será desconectado de todas as sessões ativas." data-confirm-title="Redefinir senha" data-confirm-ok="Continuar" data-confirm-reason data-toast-ok="Link de redefinição enviado ao seu e-mail."><i data-icon="lock"></i> Alterar senha</button>
+          </div>
+
+          <div class="section-head"><h2 style="font-size:14px">Sessões ativas</h2><button type="button" class="btn btn-sm btn-danger-soft" data-confirm="Encerrar todas as outras sessões ativas?" data-confirm-title="Encerrar sessões" data-confirm-tone="danger" data-confirm-ok="Encerrar" data-toast-ok="Sessões encerradas.">Encerrar outras</button></div>
+          <div class="table-wrap">
+            <table class="table table-compact">
+              <thead><tr><th>Dispositivo</th><th>Localização</th><th>Início</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><span class="cell-main">Chrome · Windows 11</span></td><td>São Paulo, BR</td><td>hoje · 08:31</td><td><span class="badge badge-green">Sessão atual</span></td><td class="right"><button type="button" class="btn btn-sm btn-ghost" disabled>Atual</button></td></tr>
+                <tr><td><span class="cell-main">Edge · Windows 11</span></td><td>São Paulo, BR</td><td>07/12 · 14:02</td><td><span class="badge badge-gray">Ativa</span></td><td class="right"><button type="button" class="btn btn-sm btn-ghost" data-confirm="Encerrar esta sessão?" data-confirm-title="Encerrar sessão" data-confirm-tone="danger" data-confirm-ok="Encerrar" data-toast-ok="Sessão encerrada.">Encerrar</button></td></tr>
+                <tr><td><span class="cell-main">App OpIntel · iOS</span></td><td>São Paulo, BR</td><td>06/12 · 19:44</td><td><span class="badge badge-gray">Ativa</span></td><td class="right"><button type="button" class="btn btn-sm btn-ghost" data-confirm="Encerrar esta sessão?" data-confirm-title="Encerrar sessão" data-confirm-tone="danger" data-confirm-ok="Encerrar" data-toast-ok="Sessão encerrada.">Encerrar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" data-panel="aparencia">
+        <div class="card-body">
+          <div class="section-head" style="margin-top:0"><h2 style="font-size:14px">Tema</h2><span class="badge badge-gray">Aplicado neste navegador</span></div>
+          <div class="grid grid-3">
+            <label class="card card-pad-sm" style="cursor:pointer;border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)">
+              <div class="flex items-center justify-between mb-8"><span class="strong" style="font-size:11.5px">Claro</span><input type="radio" name="tema" checked></div>
+              <div style="height:58px;border:1px solid var(--border);border-radius:6px;background:#fff;display:flex;overflow:hidden"><div style="width:24%;background:#0f1d33"></div><div style="flex:1;padding:6px"><div style="height:6px;width:70%;background:#e2e8f0;border-radius:2px"></div><div style="height:6px;width:50%;background:#eef2f7;border-radius:2px;margin-top:5px"></div></div></div>
+            </label>
+            <label class="card card-pad-sm" style="cursor:pointer">
+              <div class="flex items-center justify-between mb-8"><span class="strong" style="font-size:11.5px">Escuro</span><input type="radio" name="tema"></div>
+              <div style="height:58px;border:1px solid #23324a;border-radius:6px;background:#0b1220;display:flex;overflow:hidden"><div style="width:24%;background:#060d19"></div><div style="flex:1;padding:6px"><div style="height:6px;width:70%;background:#23324a;border-radius:2px"></div><div style="height:6px;width:50%;background:#17233a;border-radius:2px;margin-top:5px"></div></div></div>
+            </label>
+            <label class="card card-pad-sm" style="cursor:pointer">
+              <div class="flex items-center justify-between mb-8"><span class="strong" style="font-size:11.5px">Sistema</span><input type="radio" name="tema"></div>
+              <div style="height:58px;border:1px solid var(--border);border-radius:6px;background:linear-gradient(90deg,#fff 50%,#0b1220 50%);display:flex;overflow:hidden"><div style="width:12%;background:#0f1d33"></div><div style="flex:1;padding:6px"><div style="height:6px;width:70%;background:#cbd5e1;border-radius:2px"></div><div style="height:6px;width:50%;background:#e2e8f0;border-radius:2px;margin-top:5px"></div></div></div>
+            </label>
+          </div>
+
+          <div class="section-head"><h2 style="font-size:14px">Cor de destaque</h2></div>
+          <div class="flex gap-8 wrap">
+            <button type="button" style="width:30px;height:30px;border-radius:50%;background:#0b57d0;border:2px solid #fff;box-shadow:0 0 0 2px #0b57d0" aria-label="Azul" data-toast="Cor de destaque alterada para azul."></button>
+            <button type="button" style="width:30px;height:30px;border-radius:50%;background:#0e7c5a;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)" aria-label="Verde" data-toast="Cor de destaque alterada para verde."></button>
+            <button type="button" style="width:30px;height:30px;border-radius:50%;background:#6d3bd6;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)" aria-label="Violeta" data-toast="Cor de destaque alterada para violeta."></button>
+            <button type="button" style="width:30px;height:30px;border-radius:50%;background:#b45309;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)" aria-label="Âmbar" data-toast="Cor de destaque alterada para âmbar."></button>
+            <button type="button" style="width:30px;height:30px;border-radius:50%;background:#0f172a;border:2px solid #fff;box-shadow:0 0 0 1px var(--border)" aria-label="Grafite" data-toast="Cor de destaque alterada para grafite."></button>
+          </div>
+
+          <div class="divider"></div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Reduzir animações</b><div class="tiny muted">Desativa transições e movimentos não essenciais</div></div>
+            <button type="button" class="switch" data-switch aria-checked="false" aria-label="Reduzir animações"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Alto contraste</b><div class="tiny muted">Aumenta a legibilidade de textos e bordas</div></div>
+            <button type="button" class="switch" data-switch aria-checked="false" aria-label="Alto contraste"></button>
+          </div>
+          <div class="notice info mt-12"><i data-icon="info"></i><div>As preferências de aparência são salvas neste navegador. Em outros dispositivos, o tema padrão da organização é aplicado.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Resumo da conta</h2><span class="badge badge-green">Verificada</span></div>
+        <div class="card-body">
+          <div class="kv"><span class="k">ID do usuário</span><span class="v mono" id="pfUserId">USR-0098104</span></div>
+          <div class="kv"><span class="k">Perfil</span><span class="v" id="pfProfile">Administrador</span></div>
+          <div class="kv"><span class="k">Área</span><span class="v" id="pfAreaSummary">Atendimento</span></div>
+          <div class="kv"><span class="k">Vínculos</span><span class="v" id="pfLinks">3 áreas</span></div>
+          <div class="kv"><span class="k">Desde</span><span class="v" id="pfSinceShort">03/2023</span></div>
+          <div class="kv"><span class="k">Última senha</span><span class="v">há 42 dias</span></div>
+          <div class="divider" style="margin:10px 0"></div>
+          <div class="side-label">Segurança da conta</div>
+          <div class="checklist">
+            <div class="check-item is-done"><span class="list-icon" style="width:22px;height:22px;background:var(--success-soft);color:var(--success)"><i data-icon="check"></i></span><div class="check-copy"><b>MFA habilitado</b><small>Aplicativo autenticador</small></div></div>
+            <div class="check-item is-done"><span class="list-icon" style="width:22px;height:22px;background:var(--success-soft);color:var(--success)"><i data-icon="check"></i></span><div class="check-copy"><b>E-mail verificado</b><small>SSO corporativo</small></div></div>
+            <div class="check-item"><span class="list-icon" style="width:22px;height:22px;background:var(--warning-soft);color:var(--warning)"><i data-icon="clock"></i></span><div class="check-copy"><b>Revisão de acessos</b><small>Pendente até 15/12</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Acesso rápido</h2></div>
+        <div class="card-body">
+          <div class="action-grid" id="pfQuick">
+            <button type="button" class="action-btn" data-go="SYS-02"><i data-icon="bell"></i><b>Notificações</b><small>Central completa</small></button>
+            <button type="button" class="action-btn" data-go="SYS-01"><i data-icon="history"></i><b>Auditoria</b><small>Minha atividade</small></button>
+            <button type="button" class="action-btn" data-go="ADM-04"><i data-icon="key"></i><b>Permissões</b><small>Meus acessos</small></button>
+            <button type="button" class="action-btn" data-go="ADM-03"><i data-icon="users"></i><b>Usuários</b><small>Gerenciar equipe</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice warning"><i data-icon="alert"></i><div><strong>Revisão de acessos pendente.</strong> Confirme seus vínculos e permissões até 15/12 para manter o acesso ativo.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var PROFILES = {
+    solicitante: {
+      first: "Mariana", last: "Costa", email: "mariana.costa@spprev.sp.gov.br", phone: "(11) 98765-4321",
+      matricula: "0102455", cargo: "Servidora pública", area: "Benefícios", gestor: "Carlos Mendes",
+      roleLine: "Solicitante · SPPREV · Matrícula 0102455", badge: "Solicitante", badgeClass: "badge-blue",
+      initials: "MC", avatarClass: "", since: "1 ano e 2 meses", sinceShort: "10/2025",
+      links: "1 área", userId: "USR-0102455", profile: "Solicitante"
+    },
+    atendente: {
+      first: "Ana Beatriz", last: "Lima", email: "ana.lima@spprev.sp.gov.br", phone: "(11) 99123-8877",
+      matricula: "0098231", cargo: "Atendente N1", area: "Atendimento", gestor: "Carlos Mendes",
+      roleLine: "Atendente N1 · SPPREV · Matrícula 0098231", badge: "Atendente", badgeClass: "badge-gray",
+      initials: "AB", avatarClass: "avatar-green", since: "1 ano e 8 meses", sinceShort: "04/2025",
+      links: "2 áreas", userId: "USR-0098231", profile: "Atendente"
+    },
+    gestor: {
+      first: "Carlos", last: "Mendes", email: "carlos.mendes@spprev.sp.gov.br", phone: "(11) 99876-1122",
+      matricula: "0097412", cargo: "Coordenador de Atendimento", area: "Atendimento", gestor: "Helena Duarte",
+      roleLine: "Gestor · SPPREV · Matrícula 0097412", badge: "Gestor", badgeClass: "badge-violet",
+      initials: "CM", avatarClass: "avatar-violet", since: "3 anos e 1 mês", sinceShort: "11/2023",
+      links: "2 áreas", userId: "USR-0097412", profile: "Gestor"
+    },
+    config: {
+      first: "Roberto", last: "Alves", email: "roberto.alves@spprev.sp.gov.br", phone: "(11) 99765-3344",
+      matricula: "0097155", cargo: "Analista de sistemas", area: "Benefícios", gestor: "Helena Duarte",
+      roleLine: "Configurador · OpIntel · Matrícula 0097155", badge: "Configurador", badgeClass: "badge-amber",
+      initials: "RA", avatarClass: "avatar-amber", since: "2 anos e 2 meses", sinceShort: "10/2024",
+      links: "3 áreas", userId: "USR-0097155", profile: "Configurador"
+    },
+    admin: {
+      first: "Helena", last: "Duarte", email: "helena.duarte@spprev.sp.gov.br", phone: "(11) 99876-5432",
+      matricula: "0098104", cargo: "Coordenadora de Atendimento", area: "Atendimento", gestor: "Diretoria de Operações",
+      roleLine: "Administradora · SPPREV · Matrícula 0098104", badge: "Administrador", badgeClass: "badge-blue",
+      initials: "HD", avatarClass: "avatar-teal", since: "2 anos e 9 meses", sinceShort: "03/2023",
+      links: "3 áreas", userId: "USR-0098104", profile: "Administrador"
+    }
+  };
+
+  var QUICK = {
+    solicitante: [
+      ["SYS-02", "bell", "Notificações", "Central completa"],
+      ["HELP-04", "ticket", "Minhas solicitações", "Acompanhar tickets"],
+      ["HELP-02", "book", "Catálogo", "Serviços disponíveis"],
+      ["HELP-01", "home", "Meu painel", "Visão do solicitante"]
+    ],
+    atendente: [
+      ["SYS-02", "bell", "Notificações", "Central completa"],
+      ["HELP-07", "inbox", "Fila", "Tickets da equipe"],
+      ["OPS-03", "tasks", "Minhas tarefas", "Pendências do dia"],
+      ["AST-01", "monitor", "Ativos", "Equipamentos e QR"]
+    ],
+    gestor: [
+      ["SYS-02", "bell", "Notificações", "Central completa"],
+      ["MGR-01", "chart", "Visão geral", "Indicadores da operação"],
+      ["MGR-06", "file", "Relatórios", "Exportações gerenciais"],
+      ["SYS-01", "history", "Auditoria", "Trilha de eventos"]
+    ],
+    config: [
+      ["SYS-02", "bell", "Notificações", "Central completa"],
+      ["CFG-01", "grid", "Sistemas", "Helpdesks publicados"],
+      ["WF-01", "workflow", "Workflows", "Etapas e versões"],
+      ["ADM-04", "key", "Permissões", "Perfis e escopos"]
+    ],
+    admin: [
+      ["SYS-02", "bell", "Notificações", "Central completa"],
+      ["SYS-01", "history", "Auditoria", "Minha atividade"],
+      ["ADM-04", "key", "Permissões", "Meus acessos"],
+      ["ADM-03", "users", "Usuários", "Gerenciar equipe"]
+    ]
+  };
+
+  function text(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+  function value(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.value = val;
+  }
+
+  function apply(role) {
+    var p = PROFILES[role];
+    if (!p) return;
+    var avatar = document.getElementById("pfAvatar");
+    avatar.textContent = p.initials;
+    avatar.className = "avatar " + p.avatarClass;
+    text("pfName", p.first + " " + p.last);
+    text("pfRoleLine", p.roleLine);
+    text("pfRoleBadge", p.badge);
+    document.getElementById("pfRoleBadge").className = "badge " + p.badgeClass;
+    text("pfArea", p.area);
+    text("pfSince", p.since);
+    text("pfUserId", p.userId);
+    text("pfProfile", p.profile);
+    text("pfAreaSummary", p.area);
+    text("pfLinks", p.links);
+    text("pfSinceShort", p.sinceShort);
+    value("pfFirstName", p.first);
+    value("pfLastName", p.last);
+    value("pfEmail", p.email);
+    value("pfPhone", p.phone);
+    value("pfMatricula", p.matricula);
+    value("pfCargo", p.cargo);
+    value("pfGestor", p.gestor);
+    var areaSelect = document.getElementById("pfAreaSelect");
+    if (areaSelect) {
+      var found = false;
+      Array.prototype.forEach.call(areaSelect.options, function (opt) {
+        if (opt.value === p.area || opt.text === p.area) found = true;
+      });
+      if (!found) {
+        var opt = document.createElement("option");
+        opt.textContent = p.area;
+        areaSelect.appendChild(opt);
+      }
+      areaSelect.value = p.area;
+    }
+    var quick = document.getElementById("pfQuick");
+    if (quick && QUICK[role]) {
+      quick.innerHTML = QUICK[role].map(function (item) {
+        return '<button type="button" class="action-btn" data-go="' + item[0] + '">' +
+          "<i data-icon='" + item[1] + "'></i><b>" + item[2] + "</b><small>" + item[3] + "</small></button>";
+      }).join("");
+      window.OpIntelIcons.hydrate(quick);
+    }
+  }
+
+  window.addEventListener("message", function (e) {
+    var data = e.data || {};
+    if (data.type === "opintel:init" && data.role) apply(data.role);
+  });
+})();
+</script>
+</body>
+</html>

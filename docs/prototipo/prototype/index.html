@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpIntel · Protótipo navegável</title>
+<link rel="stylesheet" href="assets/css/design-system.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/frames.css">
+</head>
+<body>
+<div class="shell" id="shell">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" aria-label="Navegação principal">
+    <div class="sidebar-brand">
+      <div class="brand-mark">O</div>
+      <div class="brand-copy">
+        <div class="brand-name">OpIntel</div>
+        <div class="brand-sub">Plataforma operacional</div>
+      </div>
+    </div>
+
+    <button type="button" class="workspace-card" id="workspaceSwitch" title="Trocar ambiente">
+      <span class="workspace-logo">SP</span>
+      <span class="workspace-copy">
+        <span class="workspace-org">SPPREV</span>
+        <span class="workspace-name">Helpdesk Previdenciário</span>
+      </span>
+      <i data-icon="chevron-down"></i>
+    </button>
+
+    <div class="role-switch">
+      <label for="roleSelect"><i data-icon="user-check"></i> Visualizar como</label>
+      <select class="role-select" id="roleSelect" aria-label="Perfil de visualização">
+        <option value="solicitante">Solicitante</option>
+        <option value="atendente">Atendente</option>
+        <option value="gestor">Gestor</option>
+        <option value="config">Configurador</option>
+        <option value="admin">Administrador</option>
+      </select>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav" aria-label="Módulos"></nav>
+
+    <div class="sidebar-foot">
+      <div class="help-card">
+        <div class="help-title"><i data-icon="help"></i> Central de ajuda</div>
+        <p>Consulte orientações sobre abertura, atendimento e configuração de sistemas.</p>
+        <button type="button" class="help-link" data-toast="Central de ajuda disponível na versão final.">Abrir central de ajuda →</button>
+      </div>
+      <button type="button" class="map-link" data-open-map>
+        <i data-icon="grid"></i> Mapa do protótipo · 43 telas
+      </button>
+      <button type="button" class="map-link" id="logoutBtn">
+        <i data-icon="logout"></i> Encerrar sessão
+      </button>
+    </div>
+  </aside>
+
+  <!-- Área principal -->
+  <div class="shell-main">
+    <header class="topbar">
+      <button type="button" class="mobile-menu" id="menuToggle" aria-label="Abrir menu">
+        <i data-icon="list"></i>
+      </button>
+
+      <div class="topbar-context">
+        <div class="ctx-badge">SP</div>
+        <div class="ctx-copy">
+          <div class="ctx-line1">
+            <span class="org">SPPREV</span>
+            <span class="sep">/</span>
+            <span>Helpdesk Previdenciário</span>
+          </div>
+          <div class="ctx-line2">
+            <span class="live"></span>
+            Área: Atendimento Previdenciário
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-search">
+        <i data-icon="search"></i>
+        <input class="search-input" id="globalSearch" type="text" placeholder="Buscar telas, tickets, pessoas..." autocomplete="off" aria-label="Busca global">
+        <span class="kbd">/</span>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-primary" data-shell-screen="HELP-03">
+          <i data-icon="plus"></i> Nova solicitação
+        </button>
+        <button type="button" class="icon-btn" data-shell-screen="SYS-02" aria-label="Notificações" title="Notificações">
+          <i data-icon="bell"></i><span class="ping"></span>
+        </button>
+        <div class="topbar-divider"></div>
+        <button type="button" class="user-chip" data-shell-screen="SYS-03" title="Meu perfil">
+          <span class="avatar" id="userAvatar">MC</span>
+          <span class="u-copy">
+            <span class="u-name" id="userName">Mariana Costa</span>
+            <span class="u-role" id="userRole">Solicitante · SPPREV</span>
+          </span>
+          <i data-icon="chevron-down"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="crumbar">
+      <div class="breadcrumb" id="breadcrumb"></div>
+      <div class="crumbar-right">
+        <span class="env-chip"><i data-icon="map-pin"></i> SPPREV · Atendimento Previdenciário</span>
+        <span class="env-chip proto"><i data-icon="sparkles"></i> Protótipo visual</span>
+      </div>
+    </div>
+
+    <main class="frame-area">
+      <div class="frame-shell" id="frameShell">
+        <iframe id="frame" src="frames/auth/login.html" title="Tela do OpIntel" loading="eager"></iframe>
+      </div>
+    </main>
+
+    <footer class="statusbar">
+      <span class="status-item"><i data-icon="database"></i> OpIntel v1.0.0 · protótipo navegável</span>
+      <span class="status-item" id="statusScreen"><span class="status-dot"></span><strong>AUTH-01</strong> · Login</span>
+      <span class="spacer"></span>
+      <span class="status-item">Perfil: <strong id="statusRole">Solicitante</strong></span>
+      <span class="status-item">Ambiente: <strong>SPPREV / Helpdesk Previdenciário</strong></span>
+      <span class="status-item">Dados fictícios</span>
+    </footer>
+  </div>
+</div>
+
+<button type="button" class="auth-return" id="authReturn">
+  <i data-icon="arrow-right"></i> Ir para o protótipo
+</button>
+
+<div class="map-backdrop" id="mapBackdrop">
+  <div class="map-panel" role="dialog" aria-modal="true" aria-label="Mapa do protótipo">
+    <div class="map-head">
+      <div>
+        <h2>Mapa do protótipo</h2>
+        <p>43 telas navegáveis organizadas por ambiente. Clique em qualquer tela para abri-la no shell.</p>
+      </div>
+      <button type="button" class="modal-close" id="mapClose" aria-label="Fechar">×</button>
+    </div>
+    <div class="map-body" id="mapBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/navigation.js"></script>
+<script src="assets/js/prototype.js"></script>
+</body>
+</html>

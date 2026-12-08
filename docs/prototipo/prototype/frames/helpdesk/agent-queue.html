@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fila de atendimento · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-07 · Fila operacional</span>
+      <h1>Fila de atendimento</h1>
+      <p class="page-sub">Concentre os tickets que precisam de atuação, assuma atendimentos e distribua o trabalho da equipe.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Fila atualizada às 09:58."><i data-icon="refresh"></i> Atualizar</button>
+      <button type="button" class="btn btn-primary" data-go="HELP-08"><i data-icon="play"></i> Iniciar atendimento</button>
+    </div>
+  </div>
+
+  <div class="grid grid-4 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Minha fila</div><div style="font-size:22px;font-weight:750">8</div><div class="small muted">3 aguardando início</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Sem responsável</div><div style="font-size:22px;font-weight:750;color:var(--warning)">12</div><div class="small muted">Na fila da equipe</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Atrasados</div><div style="font-size:22px;font-weight:750;color:var(--danger)">3</div><div class="small muted">SLA violado</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Prioridade alta</div><div style="font-size:22px;font-weight:750;color:var(--violet)">4</div><div class="small muted">Requer atenção</div></div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar" style="justify-content:space-between">
+      <div class="segmented" id="scopeSeg">
+        <button type="button" class="is-active" data-scope="mine">Minha fila</button>
+        <button type="button" data-scope="team">Fila da equipe</button>
+        <button type="button" data-scope="none">Sem responsável</button>
+        <button type="button" data-scope="all">Todos</button>
+      </div>
+      <span class="filter-state">Atualizado há 2 min</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="input-icon" style="min-width:210px">
+        <i data-icon="search"></i>
+        <input class="input" id="queueSearch" type="text" placeholder="Buscar ticket ou assunto...">
+      </div>
+      <select class="select" id="queueStatus">
+        <option value="">Todos os status</option>
+        <option value="Aguardando atendimento">Aguardando atendimento</option>
+        <option value="Em execução">Em execução</option>
+        <option value="Aguardando solicitante">Aguardando solicitante</option>
+        <option value="Aguardando validação">Aguardando validação</option>
+      </select>
+      <select class="select" id="queuePriority">
+        <option value="">Todas as prioridades</option>
+        <option value="Alta">Alta</option>
+        <option value="Média">Média</option>
+        <option value="Baixa">Baixa</option>
+      </select>
+      <select class="select" id="queueCat">
+        <option value="">Todas as categorias</option>
+        <option value="Folha de pagamento">Folha de pagamento</option>
+        <option value="Reenvio de documento">Reenvio de documento</option>
+        <option value="Retorno de tarefa">Retorno de tarefa</option>
+        <option value="Relatórios">Relatórios</option>
+        <option value="Extinção">Extinção</option>
+        <option value="Fluxo de tarefas">Fluxo de tarefas</option>
+      </select>
+      <select class="select" id="queueSla">
+        <option value="">SLA: todos</option>
+        <option value="risk">Em risco / atrasado</option>
+        <option value="ok">Dentro do prazo</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-ghost" id="queueClear"><i data-icon="x"></i> Limpar</button>
+      <span class="filter-state">Resultados: <span class="badge badge-blue" id="queueCount">9</span></span>
+    </div>
+
+    <div class="bulkbar hidden" data-bulkbar>
+      <i data-icon="check-circle"></i>
+      <strong><span data-bulk-count>0</span> tickets selecionados</strong>
+      <span class="spacer" style="flex:1"></span>
+      <button type="button" class="btn btn-sm btn-secondary" data-toast="Tickets atribuídos a você.">Atribuir a mim</button>
+      <button type="button" class="btn btn-sm btn-secondary" data-toast="Prioridade alterada em lote.">Alterar prioridade</button>
+      <button type="button" class="btn btn-sm btn-primary" data-go="HELP-09">Encaminhar</button>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="queueTable">
+        <thead>
+          <tr>
+            <th class="check-cell"><input type="checkbox" data-select-all aria-label="Selecionar todos"></th>
+            <th>Ticket</th>
+            <th>Assunto</th>
+            <th>Solicitante</th>
+            <th>Categoria</th>
+            <th>Prioridade</th>
+            <th>Status</th>
+            <th>Responsável</th>
+            <th>SLA</th>
+            <th>Atualização</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-scope="mine team" data-status="Aguardando solicitante" data-priority="Média" data-cat="Reenvio de documento" data-sla="risk">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01482"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01482</a></td>
+            <td><span class="cell-main">Reenvio de contracheque — 11/2026</span><span class="cell-sub">Documento divergente</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm">MC</span><span class="name">Mariana C.</span></span></td>
+            <td>Reenvio</td>
+            <td><span class="badge badge-amber">Média</span></td>
+            <td><span class="badge badge-amber"><span class="dot"></span> Aguardando solicitante</span></td>
+            <td>Ana Beatriz</td>
+            <td><span class="badge badge-red">Vence hoje</span></td>
+            <td>09:40</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-09" title="Encaminhar"><i data-icon="move-right"></i></button></div></td>
+          </tr>
+          <tr data-scope="mine team" data-status="Em execução" data-priority="Alta" data-cat="Folha de pagamento" data-sla="risk">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01461"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01461</a></td>
+            <td><span class="cell-main">Divergência na base de cálculo da folha</span><span class="cell-sub">Competência 10/2026</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm avatar-violet">JP</span><span class="name">João P.</span></span></td>
+            <td>Folha</td>
+            <td><span class="badge badge-red">Alta</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em execução</span></td>
+            <td>Ana Beatriz</td>
+            <td><span class="badge badge-amber">6h</span></td>
+            <td>09:31</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-09" title="Encaminhar"><i data-icon="move-right"></i></button></div></td>
+          </tr>
+          <tr data-scope="mine team" data-status="Aguardando validação" data-priority="Média" data-cat="Retorno de tarefa" data-sla="ok">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01455"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01455</a></td>
+            <td><span class="cell-main">Retorno de tarefa — conferência de vínculo</span><span class="cell-sub">TSK-2026-0881</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm avatar-violet">LS</span><span class="name">Luciana S.</span></span></td>
+            <td>Retorno</td>
+            <td><span class="badge badge-amber">Média</span></td>
+            <td><span class="badge badge-violet"><span class="dot"></span> Aguardando validação</span></td>
+            <td>Ana Beatriz</td>
+            <td><span class="badge badge-green">2 dias</span></td>
+            <td>08:52</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></div></td>
+          </tr>
+          <tr data-scope="team none" data-status="Aguardando atendimento" data-priority="Alta" data-cat="Folha de pagamento" data-sla="risk">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01441"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01441</a></td>
+            <td><span class="cell-main">Rubrica não processada na folha</span><span class="cell-sub">Competência 11/2026</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm avatar-teal">RC</span><span class="name">Rafael C.</span></span></td>
+            <td>Folha</td>
+            <td><span class="badge badge-red">Alta</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Aguardando atendimento</span></td>
+            <td><span class="badge badge-outline">Sem responsável</span></td>
+            <td><span class="badge badge-red">Atrasado 4h</span></td>
+            <td>08:47</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket assumido por você.">Assumir</button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-09" title="Encaminhar"><i data-icon="move-right"></i></button></div></td>
+          </tr>
+          <tr data-scope="team none" data-status="Aguardando atendimento" data-priority="Média" data-cat="Fluxo de tarefas" data-sla="ok">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01448"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01448</a></td>
+            <td><span class="cell-main">Fluxo de tarefas — esteira de benefícios</span><span class="cell-sub">Acompanhamento operacional</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm">MC</span><span class="name">Mariana C.</span></span></td>
+            <td>Fluxo</td>
+            <td><span class="badge badge-amber">Média</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Aguardando atendimento</span></td>
+            <td><span class="badge badge-outline">Sem responsável</span></td>
+            <td><span class="badge badge-green">1 dia</span></td>
+            <td>08:30</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket assumido por você.">Assumir</button></div></td>
+          </tr>
+          <tr data-scope="mine team" data-status="Em execução" data-priority="Média" data-cat="Relatórios" data-sla="ok">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01439"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01439</a></td>
+            <td><span class="cell-main">Relatório de pagamentos por vínculo</span><span class="cell-sub">Período jan–nov/2026</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm avatar-green">AB</span><span class="name">André B.</span></span></td>
+            <td>Relatórios</td>
+            <td><span class="badge badge-amber">Média</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em execução</span></td>
+            <td>João Pereira</td>
+            <td><span class="badge badge-green">2 dias</span></td>
+            <td>07/12</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></div></td>
+          </tr>
+          <tr data-scope="mine team" data-status="Aguardando atendimento" data-priority="Baixa" data-cat="Retorno de tarefa" data-sla="ok">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01435"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01435</a></td>
+            <td><span class="cell-main">Retorno de tarefa — ajuste de cadastro</span><span class="cell-sub">Cadastro previdenciário</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm avatar-teal">RC</span><span class="name">Rafael C.</span></span></td>
+            <td>Retorno</td>
+            <td><span class="badge badge-gray">Baixa</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Aguardando atendimento</span></td>
+            <td>Ana Beatriz</td>
+            <td><span class="badge badge-green">3 dias</span></td>
+            <td>07/12</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></div></td>
+          </tr>
+          <tr data-scope="team none" data-status="Aguardando atendimento" data-priority="Alta" data-cat="Extinção" data-sla="risk">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01427"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01427</a></td>
+            <td><span class="cell-main">Extinção de protocolo sem movimentação</span><span class="cell-sub">Protocolo 2023/0912</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm avatar-violet">LS</span><span class="name">Luciana S.</span></span></td>
+            <td>Extinção</td>
+            <td><span class="badge badge-red">Alta</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Aguardando atendimento</span></td>
+            <td><span class="badge badge-outline">Sem responsável</span></td>
+            <td><span class="badge badge-red">Atrasado 1d</span></td>
+            <td>06/12</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket assumido por você.">Assumir</button></div></td>
+          </tr>
+          <tr data-scope="team" data-status="Em execução" data-priority="Média" data-cat="Reenvio de documento" data-sla="ok">
+            <td class="check-cell"><input type="checkbox" data-row-check aria-label="Selecionar TKT-2026-01419"></td>
+            <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01419</a></td>
+            <td><span class="cell-main">Reenvio de informe de rendimentos</span><span class="cell-sub">Exercício 2025</span></td>
+            <td><span class="user-inline"><span class="avatar avatar-sm avatar-green">AB</span><span class="name">André B.</span></span></td>
+            <td>Reenvio</td>
+            <td><span class="badge badge-amber">Média</span></td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em execução</span></td>
+            <td>Luciana Souza</td>
+            <td><span class="badge badge-green">4 dias</span></td>
+            <td>05/12</td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty hidden" id="queueEmpty">
+      <i data-icon="inbox"></i>
+      <h3>Nenhum ticket nesta visão</h3>
+      <p>Não existem tickets que correspondam ao escopo e aos filtros selecionados.</p>
+      <button type="button" class="btn btn-sm btn-secondary" id="queueEmptyClear">Limpar filtros</button>
+    </div>
+
+    <div class="pagination">
+      <span>Exibindo <strong>1–9</strong> de <strong>26</strong> tickets</span>
+      <div class="pages">
+        <button type="button" class="page-btn" aria-label="Página anterior"><i data-icon="chevron-left" style="width:12px;height:12px"></i></button>
+        <button type="button" class="page-btn is-active">1</button>
+        <button type="button" class="page-btn">2</button>
+        <button type="button" class="page-btn">3</button>
+        <button type="button" class="page-btn" aria-label="Próxima página"><i data-icon="chevron-right" style="width:12px;height:12px"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var scope = "mine";
+  var search = document.getElementById("queueSearch");
+  var status = document.getElementById("queueStatus");
+  var priority = document.getElementById("queuePriority");
+  var cat = document.getElementById("queueCat");
+  var sla = document.getElementById("queueSla");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#queueTable tbody tr"));
+  var empty = document.getElementById("queueEmpty");
+  var count = document.getElementById("queueCount");
+  var table = document.getElementById("queueTable");
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var visible = 0;
+    rows.forEach(function (row) {
+      var scopeOk = scope === "all" || (row.getAttribute("data-scope") || "").split(" ").indexOf(scope) !== -1;
+      var show = scopeOk &&
+        (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!status.value || row.getAttribute("data-status") === status.value) &&
+        (!priority.value || row.getAttribute("data-priority") === priority.value) &&
+        (!cat.value || row.getAttribute("data-cat") === cat.value) &&
+        (!sla.value || row.getAttribute("data-sla") === sla.value);
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    count.textContent = visible;
+    empty.classList.toggle("hidden", visible > 0);
+    table.style.display = visible > 0 ? "" : "none";
+  }
+
+  document.querySelectorAll("#scopeSeg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#scopeSeg button").forEach(function (x) { x.classList.remove("is-active"); });
+      b.classList.add("is-active");
+      scope = b.getAttribute("data-scope");
+      apply();
+    });
+  });
+
+  [search, status, priority, cat, sla].forEach(function (el) {
+    el.addEventListener("input", apply);
+    el.addEventListener("change", apply);
+  });
+
+  function clearAll() {
+    search.value = ""; status.value = ""; priority.value = ""; cat.value = ""; sla.value = "";
+    apply();
+  }
+  document.getElementById("queueClear").addEventListener("click", clearAll);
+  document.getElementById("queueEmptyClear").addEventListener("click", clearAll);
+})();
+</script>
+</body>
+</html>

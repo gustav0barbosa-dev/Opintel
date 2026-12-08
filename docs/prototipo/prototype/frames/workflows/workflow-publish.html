@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publicação e versionamento · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">WF-04 · Workflow</span>
+      <h1>Publicação e versionamento</h1>
+      <p class="page-sub">Fluxo <strong>Análise de folha</strong> · valide a estrutura, compare versões e publique de forma imutável.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="WF-02"><i data-icon="arrow-left"></i> Voltar ao editor</button>
+      <button type="button" class="btn btn-primary" data-confirm="Publicar o workflow v3? A versão v2 será mantida para instâncias em andamento e a v3 valerá para novos tickets." data-confirm-title="Publicar workflow v3" data-confirm-ok="Publicar v3" data-toast-ok="Workflow v3 publicado. Versão v2 preservada."><i data-icon="rocket"></i> Publicar versão v3</button>
+    </div>
+  </div>
+
+  <div class="steps mb-16 stepper">
+    <div class="step is-done"><span class="step-dot"><i data-icon="check" style="width:12px;height:12px"></i></span><div class="step-label">Rascunho</div><div class="step-sub">v3</div></div>
+    <div class="step is-done"><span class="step-dot"><i data-icon="check" style="width:12px;height:12px"></i></span><div class="step-label">Validação</div><div class="step-sub">1 aviso</div></div>
+    <div class="step is-current"><span class="step-dot">3</span><div class="step-label">Revisão</div><div class="step-sub">em análise</div></div>
+    <div class="step"><span class="step-dot">4</span><div class="step-label">Publicação</div><div class="step-sub">pendente</div></div>
+    <div class="step"><span class="step-dot">5</span><div class="step-label">Ativação</div><div class="step-sub">pendente</div></div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Validação estrutural</h2><div class="sub">Executada em 08/12/2026 às 10:20</div></div><span class="badge badge-amber">1 aviso</span></div>
+        <div class="card-body">
+          <div class="stack-sm">
+            <div class="flex items-start gap-8" style="padding:8px 0;border-bottom:1px solid var(--border)">
+              <i data-icon="check-circle" style="color:var(--success);width:15px;height:15px;margin-top:1px"></i>
+              <div class="small"><strong>Todas as etapas possuem transição de saída</strong><br><span class="muted">5 de 5 etapas validadas.</span></div>
+            </div>
+            <div class="flex items-start gap-8" style="padding:8px 0;border-bottom:1px solid var(--border)">
+              <i data-icon="check-circle" style="color:var(--success);width:15px;height:15px;margin-top:1px"></i>
+              <div class="small"><strong>Etapa inicial e etapa final definidas</strong><br><span class="muted">Recebido → Conclusão.</span></div>
+            </div>
+            <div class="flex items-start gap-8" style="padding:8px 0;border-bottom:1px solid var(--border)">
+              <i data-icon="check-circle" style="color:var(--success);width:15px;height:15px;margin-top:1px"></i>
+              <div class="small"><strong>Responsáveis configurados em todas as etapas</strong><br><span class="muted">Nenhuma etapa sem atribuição.</span></div>
+            </div>
+            <div class="flex items-start gap-8" style="padding:8px 0;border-bottom:1px solid var(--border)">
+              <i data-icon="check-circle" style="color:var(--success);width:15px;height:15px;margin-top:1px"></i>
+              <div class="small"><strong>Checklists obrigatórios preenchidos</strong><br><span class="muted">Análise documental e Validação possuem itens.</span></div>
+            </div>
+            <div class="flex items-start gap-8" style="padding:8px 0">
+              <i data-icon="alert" style="color:var(--warning);width:15px;height:15px;margin-top:1px"></i>
+              <div class="small" style="flex:1"><strong>Transição condicional sem condição explícita</strong><br><span class="muted">A transição “Validação → Retorno ao solicitante” usa a condição padrão. Recomenda-se definir um critério objetivo.</span></div>
+              <button type="button" class="btn btn-sm btn-secondary" data-go="WF-02">Corrigir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Comparação de versões</h2><div class="sub">v2 publicada · 12/11/2026 → v3 rascunho</div></div><span class="badge badge-violet">3 alterações</span></div>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table class="table table-compact">
+              <thead><tr><th>Elemento</th><th>Versão v2</th><th>Versão v3</th><th>Impacto</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><span class="cell-main">Etapa Validação</span></td>
+                  <td>1 alçada · gestor</td>
+                  <td><span class="badge badge-amber">2 alçadas</span></td>
+                  <td>Novos tickets exigirão dupla aprovação</td>
+                </tr>
+                <tr>
+                  <td><span class="cell-main">SLA da etapa Análise</span></td>
+                  <td>3 dias úteis</td>
+                  <td><span class="badge badge-amber">2 dias úteis</span></td>
+                  <td>Prazo mais restritivo</td>
+                </tr>
+                <tr>
+                  <td><span class="cell-main">Checklist Análise</span></td>
+                  <td>4 itens</td>
+                  <td><span class="badge badge-green">5 itens</span></td>
+                  <td>Novo item obrigatório</td>
+                </tr>
+                <tr>
+                  <td><span class="cell-main">Etapas totais</span></td>
+                  <td>5</td>
+                  <td>5</td>
+                  <td>Sem alteração</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="notice info mt-16"><i data-icon="info"></i><div>Instâncias já em andamento continuam na <strong>v2</strong> até a conclusão. A <strong>v3</strong> será aplicada apenas a novos tickets após a publicação.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Histórico de versões</h2><div class="sub">Versões publicadas são imutáveis</div></div></div>
+        <div class="table-wrap">
+          <table class="table table-compact">
+            <thead><tr><th>Versão</th><th>Publicada em</th><th>Autor</th><th>Instâncias</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="mono strong">v3</span></td>
+                <td>—</td>
+                <td>Roberto Alves</td>
+                <td>0</td>
+                <td><span class="badge badge-amber">Rascunho</span></td>
+                <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Comparação de v3 aberta.">Comparar</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="mono strong">v2</span></td>
+                <td>12/11/2026</td>
+                <td>Roberto Alves</td>
+                <td>86</td>
+                <td><span class="badge badge-green">Ativa</span></td>
+                <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes da v2 abertos." title="Ver"><i data-icon="eye"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-confirm="Restaurar a versão v2 como base de um novo rascunho?" data-confirm-title="Restaurar v2" data-confirm-ok="Restaurar" data-toast-ok="Rascunho criado a partir da v2." title="Restaurar"><i data-icon="rotate-ccw"></i></button></div></td>
+              </tr>
+              <tr>
+                <td><span class="mono strong">v1</span></td>
+                <td>03/08/2026</td>
+                <td>Helena Duarte</td>
+                <td>0</td>
+                <td><span class="badge badge-gray">Arquivada</span></td>
+                <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Detalhes da v1 abertos." title="Ver"><i data-icon="eye"></i></button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Resumo da publicação</h2><span class="badge badge-violet">v3</span></div>
+        <div class="card-body">
+          <div class="kv"><span class="k">Workflow</span><span class="v">Análise de folha</span></div>
+          <div class="kv"><span class="k">Sistema</span><span class="v">Atendimento Previdenciário</span></div>
+          <div class="kv"><span class="k">Etapas</span><span class="v">5</span></div>
+          <div class="kv"><span class="k">Transições</span><span class="v">7</span></div>
+          <div class="kv"><span class="k">Alterações</span><span class="v">3</span></div>
+          <div class="kv"><span class="k">Avisos</span><span class="v" style="color:var(--warning)">1</span></div>
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="field" style="margin-bottom:10px"><label>Nota da versão</label><textarea class="textarea" style="min-height:64px;font-size:11px">Ajuste de alçadas na validação e redução do prazo de análise.</textarea></div>
+          <div class="switch-row" style="padding:7px 0"><div class="switch-text" style="font-size:10.5px">Notificar gestores<small>Comunicar publicação</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+          <div class="switch-row" style="padding:7px 0"><div class="switch-text" style="font-size:10.5px">Ativar imediatamente<small>Aplicar a novos tickets</small></div><span class="switch on" data-switch role="switch" aria-checked="true"></span></div>
+          <button type="button" class="btn btn-primary btn-block mt-12" data-confirm="Publicar o workflow v3? A versão v2 será mantida para instâncias em andamento e a v3 valerá para novos tickets." data-confirm-title="Publicar workflow v3" data-confirm-ok="Publicar v3" data-toast-ok="Workflow v3 publicado. Versão v2 preservada."><i data-icon="rocket"></i> Publicar versão v3</button>
+          <button type="button" class="btn btn-ghost btn-block mt-8" data-go="WF-02">Salvar como rascunho</button>
+        </div>
+      </div>
+
+      <div class="notice warning">
+        <i data-icon="alert"></i>
+        <div><strong>Versões são imutáveis.</strong> Após publicar, a v3 não poderá ser editada. Correções exigirão um novo rascunho (v4).</div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="side-label">Impacto esperado</div>
+        <div class="kv"><span class="k">Novos tickets / mês</span><span class="v">~320</span></div>
+        <div class="kv"><span class="k">Etapas afetadas</span><span class="v">2</span></div>
+        <div class="kv"><span class="k">Prazo médio</span><span class="v">2,4 → 2,1 dias</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova solicitação · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-03 · Abertura de solicitação</span>
+      <h1>Nova solicitação</h1>
+      <p class="page-sub">O formulário abaixo foi gerado a partir do tipo de ticket selecionado. Campos, regras de SLA e workflow são definidos por configuração.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="HELP-02"><i data-icon="arrow-left"></i> Voltar ao catálogo</button>
+    </div>
+  </div>
+
+  <div class="stepper mb-16">
+    <div class="step is-done">
+      <div class="step-dot"><i data-icon="check" style="width:11px;height:11px"></i></div>
+      <div class="step-label">Serviço</div>
+      <div class="step-sub">Folha de pagamento</div>
+    </div>
+    <div class="step is-current">
+      <div class="step-dot">2</div>
+      <div class="step-label">Detalhes</div>
+      <div class="step-sub">Formulário e anexos</div>
+    </div>
+    <div class="step">
+      <div class="step-dot">3</div>
+      <div class="step-label">Revisão</div>
+      <div class="step-sub">Confirmar e enviar</div>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="stack">
+      <div class="card">
+        <div class="card-body" style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+          <span class="catalog-icon" style="margin:0;background:var(--primary-soft);color:var(--primary)"><i data-icon="chart"></i></span>
+          <div style="flex:1;min-width:220px">
+            <div class="flex items-center gap-8 wrap">
+              <h2 style="margin:0">Folha de pagamento</h2>
+              <span class="badge badge-blue">Formulário F-03 · v2</span>
+            </div>
+            <p class="small muted" style="margin:3px 0 0">Divergências de cálculo, competência, rubricas e análise de valores da folha.</p>
+            <div class="flex items-center gap-12 wrap mt-8">
+              <span class="small muted"><i data-icon="sitemap" style="width:12px;height:12px;display:inline-block;vertical-align:-2px"></i> Análise de Folha</span>
+              <span class="small muted"><i data-icon="clock" style="width:12px;height:12px;display:inline-block;vertical-align:-2px"></i> Resolução em 3 dias úteis</span>
+              <span class="small muted"><i data-icon="workflow" style="width:12px;height:12px;display:inline-block;vertical-align:-2px"></i> Workflow Análise de folha · v2</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm btn-secondary" data-go="HELP-02">Alterar serviço</button>
+        </div>
+      </div>
+
+      <form class="card" id="createTicket" data-validate data-success="Solicitação TKT-2026-01490 criada e encaminhada para Análise de Folha." data-success-go="HELP-04">
+        <div class="card-head">
+          <div>
+            <h2>Detalhes da solicitação</h2>
+            <div class="sub">Os campos com <span class="req">*</span> são obrigatórios</div>
+          </div>
+          <span class="badge badge-gray"><i data-icon="sliders" style="width:11px;height:11px"></i> Campos dinâmicos</span>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="titulo">Título da solicitação <span class="req">*</span></label>
+              <input class="input" id="titulo" type="text" required placeholder="Resuma o problema em uma frase" value="Divergência na base de cálculo da folha — competência 11/2026">
+            </div>
+
+            <div class="field">
+              <label for="competencia">Competência <span class="req">*</span></label>
+              <select class="select" id="competencia" required>
+                <option value="">Selecione a competência</option>
+                <option selected>11/2026</option>
+                <option>10/2026</option>
+                <option>09/2026</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="ocorrencia">Tipo de ocorrência <span class="req">*</span></label>
+              <select class="select" id="ocorrencia" required>
+                <option value="">Selecione a ocorrência</option>
+                <option selected>Divergência de cálculo</option>
+                <option>Rubrica incorreta</option>
+                <option>Valor não processado</option>
+                <option>Desconto indevido</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="referencia">Número de referência</label>
+              <input class="input" id="referencia" type="text" placeholder="Ex.: matrícula, protocolo ou rubrica" value="MAT-0098231">
+              <span class="hint">Ajuda a localizar o registro no sistema de folha.</span>
+            </div>
+
+            <div class="field">
+              <label for="prioridade">Prioridade</label>
+              <select class="select" id="prioridade">
+                <option>Média (calculada automaticamente)</option>
+                <option>Alta</option>
+                <option>Baixa</option>
+              </select>
+              <span class="hint">A prioridade pode ser recalculada pelas regras do sistema.</span>
+            </div>
+
+            <div class="field span-2">
+              <label for="descricao">Descrição do problema <span class="req">*</span></label>
+              <textarea class="textarea" id="descricao" required placeholder="Descreva o que aconteceu, quando ocorreu e qual resultado é esperado.">Ao consultar o contracheque da competência 11/2026, o valor da rubrica 0213 (adicional de tempo de serviço) apresenta diferença em relação ao mês anterior. Solicito análise e correção da base de cálculo.</textarea>
+            </div>
+
+            <div class="field span-2">
+              <label>Documento comprobatório</label>
+              <label class="file-drop" for="anexo" style="cursor:pointer">
+                <i data-icon="upload"></i>
+                <div><b>Clique para selecionar</b> ou arraste o arquivo até aqui</div>
+                <div class="hint">PDF, PNG ou JPG · até 10 MB por arquivo</div>
+                <input type="file" id="anexo" class="hidden">
+              </label>
+              <div class="flex items-center gap-8 mt-8" style="border:1px solid var(--border);border-radius:7px;padding:7px 9px">
+                <i data-icon="file-check" style="width:15px;height:15px;color:var(--success)"></i>
+                <div style="flex:1;min-width:0">
+                  <div class="small strong truncate">contracheque-11-2026.pdf</div>
+                  <div class="tiny muted">248 KB · enviado agora</div>
+                </div>
+                <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Anexo removido." aria-label="Remover anexo"><i data-icon="x"></i></button>
+              </div>
+            </div>
+
+            <div class="field span-2" style="margin-bottom:0">
+              <label class="checkbox" style="align-items:flex-start">
+                <input type="checkbox" required checked>
+                <span>Declaro que as informações prestadas são verdadeiras e autorizo o tratamento dos dados para análise desta solicitação.</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="card-foot">
+          <span class="small muted">Ticket será criado com status <strong>Recebido</strong></span>
+          <div class="flex gap-8 wrap">
+            <button type="button" class="btn btn-secondary" data-toast="Rascunho salvo em Minhas solicitações.">Salvar rascunho</button>
+            <button type="submit" class="btn btn-primary" form="createTicket">Enviar solicitação <i data-icon="send"></i></button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Resumo do atendimento</h2></div>
+        <div class="card-body">
+          <div class="kv"><span class="k">Sistema</span><span class="v">Helpdesk Previdenciário</span></div>
+          <div class="kv"><span class="k">Área de destino</span><span class="v">Análise de Folha</span></div>
+          <div class="kv"><span class="k">Prioridade calculada</span><span class="v"><span class="badge badge-amber">Média</span></span></div>
+          <div class="kv"><span class="k">Resposta</span><span class="v">8 horas úteis</span></div>
+          <div class="kv"><span class="k">Resolução</span><span class="v">3 dias úteis</span></div>
+          <div class="kv"><span class="k">Calendário</span><span class="v">Comercial SPPREV</span></div>
+          <div class="divider" style="margin:10px 0"></div>
+          <div class="small strong mb-8">Etapas previstas</div>
+          <div class="timeline" style="margin-left:4px">
+            <div class="tl-item is-current"><span class="tl-dot"></span><div class="tl-title">Recebido</div><div class="tl-meta">Criação e classificação automática</div></div>
+            <div class="tl-item"><span class="tl-dot"></span><div class="tl-title">Triagem</div><div class="tl-meta">Atendimento Previdenciário</div></div>
+            <div class="tl-item"><span class="tl-dot"></span><div class="tl-title">Análise documental</div><div class="tl-meta">Análise de Folha</div></div>
+            <div class="tl-item"><span class="tl-dot"></span><div class="tl-title">Conclusão</div><div class="tl-meta">Validação e encerramento</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info">
+        <i data-icon="sliders"></i>
+        <div><strong>Formulário configurável.</strong> Ao trocar o tipo de ticket, os campos, regras de validação e o workflow associado são atualizados automaticamente.</div>
+      </div>
+
+      <div class="card card-pad-sm">
+        <div class="flex items-center gap-8">
+          <i data-icon="alert-circle" style="width:15px;height:15px;color:var(--warning)"></i>
+          <div class="small"><strong>Atenção ao anexo.</strong> O arquivo deve estar legível e conter a competência analisada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-import { useAuth } from '@/features/authentication/AuthContext';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Button,
@@ -67,8 +66,6 @@ export function DashboardPage() {
     void checkHealth(controller.signal);
     return () => controller.abort();
   }, [checkHealth]);
-
-  const session = useAuth();
 
   return (
     <div className="page">

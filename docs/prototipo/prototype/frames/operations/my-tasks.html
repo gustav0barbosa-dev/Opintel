@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas tarefas · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">OPS-03 · Operação</span>
+      <h1>Minhas tarefas</h1>
+      <p class="page-sub">Tarefas atribuídas a você, com prioridade, prazo, origem e status de execução.</p>
+    </div>
+    <div class="page-actions">
+      <div class="segmented">
+        <button type="button" class="is-active" data-exclusive="taskView"><i data-icon="list" style="width:12px;height:12px"></i> Lista</button>
+        <button type="button" data-exclusive="taskView"><i data-icon="columns" style="width:12px;height:12px"></i> Quadro</button>
+      </div>
+      <button type="button" class="btn btn-secondary" data-toast="Tarefas atualizadas."><i data-icon="refresh"></i> Atualizar</button>
+    </div>
+  </div>
+
+  <div class="grid grid-4 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Minhas tarefas</div><div style="font-size:22px;font-weight:750">12</div><div class="small muted">4 para hoje</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Em atraso</div><div style="font-size:22px;font-weight:750;color:var(--danger)">3</div><div class="small muted">Requer atenção imediata</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Concluídas hoje</div><div style="font-size:22px;font-weight:750;color:var(--success)">5</div><div class="small muted">Meta diária: 8</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Tempo médio</div><div style="font-size:22px;font-weight:750">42<small style="font-size:12px;color:var(--muted)">min</small></div><div class="small muted">Por tarefa executada</div></div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="card">
+      <div class="filter-bar">
+        <div class="segmented" id="taskScope">
+          <button type="button" class="is-active" data-scope="open">Abertas</button>
+          <button type="button" data-scope="late">Atrasadas</button>
+          <button type="button" data-scope="done">Concluídas</button>
+          <button type="button" data-scope="all">Todas</button>
+        </div>
+        <span class="filter-state" style="margin-left:0">Prioridade:</span>
+        <select class="select" id="taskPriority">
+          <option value="">Todas</option>
+          <option>Alta</option>
+          <option>Média</option>
+          <option>Baixa</option>
+        </select>
+        <span class="filter-state">Resultados: <span class="badge badge-blue" id="taskCount">9</span></span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="taskTable">
+          <thead><tr><th>Tarefa</th><th>Origem</th><th>Etapa</th><th>Prioridade</th><th>Prazo</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr data-scope="open late" data-priority="Alta">
+              <td><span class="cell-main">Recalcular base de cálculo da rubrica 0213</span><span class="cell-sub">TSK-2026-0912</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0417</a></td>
+              <td>Análise documental</td>
+              <td><span class="badge badge-red">Alta</span></td>
+              <td><span class="badge badge-red">Atrasada 18h</span></td>
+              <td><span class="badge badge-red">Em atraso</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Executar</button></div></td>
+            </tr>
+            <tr data-scope="open late" data-priority="Alta">
+              <td><span class="cell-main">Validar enquadramento do benefício</span><span class="cell-sub">TSK-2026-0908</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0409</a></td>
+              <td>Validação</td>
+              <td><span class="badge badge-red">Alta</span></td>
+              <td><span class="badge badge-red">Atrasada 3h</span></td>
+              <td><span class="badge badge-red">Em atraso</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Executar</button></div></td>
+            </tr>
+            <tr data-scope="open" data-priority="Média">
+              <td><span class="cell-main">Conferir documentação complementar</span><span class="cell-sub">TSK-2026-0904</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0402</a></td>
+              <td>Triagem</td>
+              <td><span class="badge badge-amber">Média</span></td>
+              <td><span class="badge badge-amber">Hoje · 17h</span></td>
+              <td><span class="badge badge-blue">Em execução</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Executar</button></div></td>
+            </tr>
+            <tr data-scope="open" data-priority="Média">
+              <td><span class="cell-main">Registrar parecer técnico</span><span class="cell-sub">TSK-2026-0901</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0398</a></td>
+              <td>Análise documental</td>
+              <td><span class="badge badge-amber">Média</span></td>
+              <td><span class="badge badge-green">Amanhã</span></td>
+              <td><span class="badge badge-blue">Em execução</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Executar</button></div></td>
+            </tr>
+            <tr data-scope="open" data-priority="Baixa">
+              <td><span class="cell-main">Anexar evidência de cálculo</span><span class="cell-sub">TSK-2026-0897</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0391</a></td>
+              <td>Validação</td>
+              <td><span class="badge badge-gray">Baixa</span></td>
+              <td><span class="badge badge-green">12/12</span></td>
+              <td><span class="badge badge-gray">Pendente</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Executar</button></div></td>
+            </tr>
+            <tr data-scope="open" data-priority="Alta">
+              <td><span class="cell-main">Aprovar ajuste de folha</span><span class="cell-sub">TSK-2026-0893</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-05">APR-2026-0112</a></td>
+              <td>Aprovação</td>
+              <td><span class="badge badge-red">Alta</span></td>
+              <td><span class="badge badge-amber">Hoje · 18h</span></td>
+              <td><span class="badge badge-violet">Aguardando</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-05">Revisar</button></div></td>
+            </tr>
+            <tr data-scope="open done" data-priority="Média">
+              <td><span class="cell-main">Conferir dados cadastrais</span><span class="cell-sub">TSK-2026-0888</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0417</a></td>
+              <td>Análise documental</td>
+              <td><span class="badge badge-amber">Média</span></td>
+              <td><span class="badge badge-green">Concluída 09:05</span></td>
+              <td><span class="badge badge-green">Concluída</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="OPS-04" title="Ver"><i data-icon="eye"></i></button></div></td>
+            </tr>
+            <tr data-scope="done" data-priority="Baixa">
+              <td><span class="cell-main">Validar documento anexado</span><span class="cell-sub">TSK-2026-0885</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0417</a></td>
+              <td>Análise documental</td>
+              <td><span class="badge badge-gray">Baixa</span></td>
+              <td><span class="badge badge-green">Concluída 09:12</span></td>
+              <td><span class="badge badge-green">Concluída</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="OPS-04" title="Ver"><i data-icon="eye"></i></button></div></td>
+            </tr>
+            <tr data-scope="done" data-priority="Média">
+              <td><span class="cell-main">Notificar solicitante da conclusão</span><span class="cell-sub">TSK-2026-0880</span></td>
+              <td><a href="#" class="cell-ticket" data-go="OPS-02">CASE-2026-0387</a></td>
+              <td>Conclusão</td>
+              <td><span class="badge badge-amber">Média</span></td>
+              <td><span class="badge badge-green">Concluída 08:40</span></td>
+              <td><span class="badge badge-green">Concluída</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="OPS-04" title="Ver"><i data-icon="eye"></i></button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty hidden" id="taskEmpty">
+        <i data-icon="check-circle"></i>
+        <h3>Nenhuma tarefa nesta visão</h3>
+        <p>Ajuste o escopo ou a prioridade para visualizar outras tarefas.</p>
+      </div>
+
+      <div class="pagination">
+        <span>Exibindo <strong>1–9</strong> de <strong>12</strong> tarefas</span>
+        <div class="pages"><button type="button" class="page-btn is-active">1</button><button type="button" class="page-btn">2</button><button type="button" class="page-btn" aria-label="Próxima"><i data-icon="chevron-right" style="width:12px;height:12px"></i></button></div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Foco do dia</h2><span class="badge badge-red">3 atrasadas</span></div>
+        <div class="card-body-sm">
+          <div class="notice danger mb-12"><i data-icon="alert"></i><div><strong>2 tarefas</strong> exigem ação imediata para evitar violação de SLA.</div></div>
+          <div class="list">
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="tasks"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">Recalcular base de cálculo</span><span class="list-sub">CASE-2026-0417 · +18h</span></div>
+              <button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Ir</button>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="tasks"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">Validar enquadramento</span><span class="list-sub">CASE-2026-0409 · +3h</span></div>
+              <button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Ir</button>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="shield"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">Aprovar ajuste de folha</span><span class="list-sub">APR-2026-0112 · hoje 18h</span></div>
+              <button type="button" class="btn btn-sm btn-soft" data-go="OPS-05">Ir</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Distribuição por status</h2></div>
+        <div class="card-body">
+          <div class="progress-row"><span class="label">Em execução</span><div class="progress"><span style="width:50%"></span></div><span class="value">6</span></div>
+          <div class="progress-row"><span class="label">Pendentes</span><div class="progress amber"><span style="width:25%"></span></div><span class="value">3</span></div>
+          <div class="progress-row"><span class="label">Em atraso</span><div class="progress red"><span style="width:25%"></span></div><span class="value">3</span></div>
+          <div class="progress-row"><span class="label">Concluídas hoje</span><div class="progress green"><span style="width:42%"></span></div><span class="value">5</span></div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="side-label">Meta de produtividade</div>
+        <div class="flex items-end justify-between mb-8"><span style="font-size:24px;font-weight:750">62%</span><span class="tiny muted">5 de 8 tarefas</span></div>
+        <div class="progress green"><span style="width:62%"></span></div>
+        <div class="tiny muted mt-8">Faltam 3 tarefas para atingir a meta diária.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var scope = "open";
+  var priority = document.getElementById("taskPriority");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#taskTable tbody tr"));
+  var empty = document.getElementById("taskEmpty");
+  var count = document.getElementById("taskCount");
+  var table = document.getElementById("taskTable");
+
+  function apply() {
+    var visible = 0;
+    rows.forEach(function (row) {
+      var scopeOk = scope === "all" || (row.getAttribute("data-scope") || "").split(" ").indexOf(scope) !== -1;
+      var show = scopeOk && (!priority.value || row.getAttribute("data-priority") === priority.value);
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    count.textContent = visible;
+    empty.classList.toggle("hidden", visible > 0);
+    table.style.display = visible > 0 ? "" : "none";
+  }
+
+  document.querySelectorAll("#taskScope button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      document.querySelectorAll("#taskScope button").forEach(function (x) { x.classList.remove("is-active"); });
+      b.classList.add("is-active");
+      scope = b.getAttribute("data-scope");
+      apply();
+    });
+  });
+  priority.addEventListener("change", apply);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas solicitações · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-04 · Consulta de solicitações</span>
+      <h1>Minhas solicitações</h1>
+      <p class="page-sub">Consulte o andamento de todas as demandas abertas por você no Helpdesk Previdenciário.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Exportação CSV gerada para as 26 solicitações."><i data-icon="download"></i> Exportar</button>
+      <button type="button" class="btn btn-primary" data-go="HELP-03"><i data-icon="plus"></i> Nova solicitação</button>
+    </div>
+  </div>
+
+  <div class="grid grid-3 mb-16" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <div class="card card-pad-sm"><div class="kpi-label">Total de solicitações</div><div style="font-size:22px;font-weight:750;letter-spacing:-.03em">26</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Em aberto</div><div style="font-size:22px;font-weight:750;letter-spacing:-.03em;color:var(--primary)">7</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Aguardando você</div><div style="font-size:22px;font-weight:750;letter-spacing:-.03em;color:var(--warning)">1</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Concluídas</div><div style="font-size:22px;font-weight:750;letter-spacing:-.03em;color:var(--success)">18</div></div>
+  </div>
+
+  <div class="card">
+    <div class="filter-bar">
+      <div class="input-icon" style="min-width:220px;flex:1;max-width:320px">
+        <i data-icon="search"></i>
+        <input class="input" id="ticketSearch" type="text" placeholder="Buscar por número ou assunto..." style="height:32px">
+      </div>
+      <select class="select" id="statusFilter">
+        <option value="">Todos os status</option>
+        <option value="Em andamento">Em andamento</option>
+        <option value="Aguardando resposta">Aguardando resposta</option>
+        <option value="Em análise">Em análise</option>
+        <option value="Concluído">Concluído</option>
+        <option value="Cancelado">Cancelado</option>
+      </select>
+      <select class="select" id="catFilter">
+        <option value="">Todas as categorias</option>
+        <option value="Folha de pagamento">Folha de pagamento</option>
+        <option value="Reenvio">Reenvio de documento</option>
+        <option value="Retorno de tarefa">Retorno de tarefa</option>
+        <option value="Relatórios">Relatórios</option>
+        <option value="Extinção">Extinção</option>
+        <option value="Fluxo de tarefas">Fluxo de tarefas</option>
+      </select>
+      <select class="select" id="periodFilter">
+        <option value="">Últimos 90 dias</option>
+        <option>Últimos 30 dias</option>
+        <option>Este ano</option>
+      </select>
+      <button type="button" class="btn btn-sm btn-ghost" id="clearFilters"><i data-icon="x"></i> Limpar</button>
+      <span class="filter-state">Resultados: <span class="badge badge-blue" id="resultCount">9</span></span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table" id="ticketsTable">
+        <thead>
+          <tr>
+            <th>Ticket</th>
+            <th>Assunto</th>
+            <th>Categoria</th>
+            <th>Status</th>
+            <th>Área responsável</th>
+            <th>Abertura</th>
+            <th>Atualização</th>
+            <th>SLA</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-status="Aguardando resposta" data-cat="Reenvio">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01482</a></td>
+            <td><span class="cell-main">Reenvio de contracheque — competência 11/2026</span><span class="cell-sub">Documento divergente na folha</span></td>
+            <td>Reenvio</td>
+            <td><span class="badge badge-amber"><span class="dot"></span> Aguardando resposta</span></td>
+            <td>Atendimento Previdenciário</td>
+            <td>04/12/2026</td>
+            <td>08/12 · 09:40</td>
+            <td><span class="badge badge-amber">Vence hoje</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Responder"><i data-icon="chat"></i></button></div></td>
+          </tr>
+          <tr data-status="Em andamento" data-cat="Folha de pagamento">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01461</a></td>
+            <td><span class="cell-main">Divergência na base de cálculo da folha</span><span class="cell-sub">Competência 10/2026 · matrícula 0098231</span></td>
+            <td>Folha de pagamento</td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em andamento</span></td>
+            <td>Análise de Folha</td>
+            <td>02/12/2026</td>
+            <td>07/12 · 16:22</td>
+            <td><span class="badge badge-green">No prazo</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Mensagens"><i data-icon="chat"></i></button></div></td>
+          </tr>
+          <tr data-status="Em análise" data-cat="Relatórios">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01433</a></td>
+            <td><span class="cell-main">Relatório de pagamentos por vínculo</span><span class="cell-sub">Período jan–nov/2026</span></td>
+            <td>Relatórios</td>
+            <td><span class="badge badge-violet"><span class="dot"></span> Em análise</span></td>
+            <td>Relatórios e Informações</td>
+            <td>28/11/2026</td>
+            <td>06/12 · 11:05</td>
+            <td><span class="badge badge-green">No prazo</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Mensagens"><i data-icon="chat"></i></button></div></td>
+          </tr>
+          <tr data-status="Concluído" data-cat="Retorno de tarefa">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01412</a></td>
+            <td><span class="cell-main">Retorno de tarefa — validação de vínculo</span><span class="cell-sub">Tarefa TSK-2026-0881</span></td>
+            <td>Retorno de tarefa</td>
+            <td><span class="badge badge-green"><span class="dot"></span> Concluído</span></td>
+            <td>Atendimento Previdenciário</td>
+            <td>25/11/2026</td>
+            <td>01/12 · 14:48</td>
+            <td><span class="badge badge-green">Cumprido</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button><button type="button" class="btn btn-icon btn-sm btn-ghost" data-confirm="Deseja solicitar a reabertura deste ticket? A regra permite reabertura em até 30 dias após a conclusão." data-confirm-title="Solicitar reabertura" data-confirm-ok="Solicitar reabertura" data-toast-ok="Solicitação de reabertura registrada." title="Reabrir"><i data-icon="rotate-ccw"></i></button></div></td>
+          </tr>
+          <tr data-status="Concluído" data-cat="Extinção">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01398</a></td>
+            <td><span class="cell-main">Extinção de solicitação — protocolo 2024/1188</span><span class="cell-sub">Solicitação antiga sem movimentação</span></td>
+            <td>Extinção</td>
+            <td><span class="badge badge-green"><span class="dot"></span> Concluído</span></td>
+            <td>Atendimento Previdenciário</td>
+            <td>21/11/2026</td>
+            <td>27/11 · 10:12</td>
+            <td><span class="badge badge-green">Cumprido</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button></div></td>
+          </tr>
+          <tr data-status="Concluído" data-cat="Reenvio">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01375</a></td>
+            <td><span class="cell-main">Reenvio de informe de rendimentos 2025</span><span class="cell-sub">Documento para declaração anual</span></td>
+            <td>Reenvio</td>
+            <td><span class="badge badge-green"><span class="dot"></span> Concluído</span></td>
+            <td>Atendimento Previdenciário</td>
+            <td>18/11/2026</td>
+            <td>20/11 · 09:30</td>
+            <td><span class="badge badge-green">Cumprido</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button></div></td>
+          </tr>
+          <tr data-status="Cancelado" data-cat="Fluxo de tarefas">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01351</a></td>
+            <td><span class="cell-main">Acompanhamento de esteira operacional</span><span class="cell-sub">Cancelado pelo solicitante</span></td>
+            <td>Fluxo de tarefas</td>
+            <td><span class="badge badge-gray"><span class="dot"></span> Cancelado</span></td>
+            <td>Operações</td>
+            <td>14/11/2026</td>
+            <td>15/11 · 17:20</td>
+            <td><span class="badge badge-gray">Encerrado</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button></div></td>
+          </tr>
+          <tr data-status="Concluído" data-cat="Folha de pagamento">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01326</a></td>
+            <td><span class="cell-main">Correção de rubrica de adicional</span><span class="cell-sub">Competência 09/2026</span></td>
+            <td>Folha de pagamento</td>
+            <td><span class="badge badge-green"><span class="dot"></span> Concluído</span></td>
+            <td>Análise de Folha</td>
+            <td>09/11/2026</td>
+            <td>13/11 · 15:02</td>
+            <td><span class="badge badge-green">Cumprido</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button></div></td>
+          </tr>
+          <tr data-status="Em andamento" data-cat="Relatórios">
+            <td><a href="#" class="cell-ticket" data-go="HELP-05">TKT-2026-01302</a></td>
+            <td><span class="cell-main">Relatório de contribuições previdenciárias</span><span class="cell-sub">Competência 08/2026</span></td>
+            <td>Relatórios</td>
+            <td><span class="badge badge-blue"><span class="dot"></span> Em andamento</span></td>
+            <td>Relatórios e Informações</td>
+            <td>05/11/2026</td>
+            <td>04/12 · 10:18</td>
+            <td><span class="badge badge-green">No prazo</span></td>
+            <td><div class="cell-actions"><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="HELP-05" title="Visualizar"><i data-icon="eye"></i></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="empty hidden" id="ticketsEmpty">
+      <i data-icon="search"></i>
+      <h3>Nenhuma solicitação encontrada</h3>
+      <p>Não há registros que correspondam aos filtros aplicados. Ajuste os critérios e tente novamente.</p>
+      <button type="button" class="btn btn-sm btn-secondary" id="emptyClear">Limpar filtros</button>
+    </div>
+
+    <div class="pagination">
+      <span>Exibindo <strong>1–9</strong> de <strong>26</strong> solicitações</span>
+      <div class="pages">
+        <button type="button" class="page-btn" aria-label="Página anterior"><i data-icon="chevron-left" style="width:12px;height:12px"></i></button>
+        <button type="button" class="page-btn is-active">1</button>
+        <button type="button" class="page-btn">2</button>
+        <button type="button" class="page-btn">3</button>
+        <button type="button" class="page-btn" aria-label="Próxima página"><i data-icon="chevron-right" style="width:12px;height:12px"></i></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("ticketSearch");
+  var status = document.getElementById("statusFilter");
+  var cat = document.getElementById("catFilter");
+  var period = document.getElementById("periodFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#ticketsTable tbody tr"));
+  var empty = document.getElementById("ticketsEmpty");
+  var count = document.getElementById("resultCount");
+  var table = document.getElementById("ticketsTable");
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var s = status.value;
+    var c = cat.value;
+    var visible = 0;
+    rows.forEach(function (row) {
+      var show = (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!s || row.getAttribute("data-status") === s) &&
+        (!c || row.getAttribute("data-cat") === c);
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    count.textContent = visible;
+    empty.classList.toggle("hidden", visible > 0);
+    table.style.display = visible > 0 ? "" : "none";
+  }
+
+  [search, status, cat, period].forEach(function (el) {
+    el.addEventListener("input", apply);
+    el.addEventListener("change", apply);
+  });
+
+  function clearAll() {
+    search.value = "";
+    status.value = "";
+    cat.value = "";
+    period.value = "";
+    apply();
+  }
+  document.getElementById("clearFilters").addEventListener("click", clearAll);
+  document.getElementById("emptyClear").addEventListener("click", clearAll);
+})();
+</script>
+</body>
+</html>

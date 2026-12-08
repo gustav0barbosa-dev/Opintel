@@ -6,167 +6,196 @@ versionados, tarefas, aprovações, dependências externas, SLA e auditoria.
 Monorepo com backend Java/Spring Boot, frontend React/TypeScript/Vite,
 documentação e infraestrutura.
 
-## Estado atual — Fase 0 concluída
+## Estado atual — Fase 0 e Fase 1 parcialmente concluída
 
 A fundação técnica está pronta e verificada:
 
-- Backend Spring Boot 4.2 com perfis `dev`, `test` e `prod`.
-- PostgreSQL como banco alvo; Flyway é a fonte do esquema e o Hibernate apenas
-  valida o mapeamento (`ddl-auto=validate`).
-- Migrações V1 (esquema), V2 (constraints, índices, auditoria e exclusão lógica)
-  e V3 (seed `org-demo` + workflow SPPREV de demonstração).
-- Contrato único de erros, Bean Validation, logs com `X-Request-Id` e OpenAPI.
-- Segurança base: health e documentação públicos; todo o restante exige
-  autenticação e responde com 401/403 padronizados.
-- Frontend com roteamento, layout responsivo, componentes compartilhados,
-  cliente HTTP único e sessão/rota protegida preparadas.
+- **Backend**: Spring Boot 4.2 com perfis `dev`, `test` e `prod`.
+- **Banco de dados**: PostgreSQL como banco alvo; Flyway é a fonte do esquema e o Hibernate apenas valida o mapeamento (`ddl-auto=validate`).
+- **Migrações**: V1 (esquema), V2 (constraints, índices, auditoria e exclusão lógica), V3 (seed `org-demo` + workflow SPPREV de demonstração), V4 (cadastros estruturais: organizações, usuários, papéis, permissões, equipes, categorias e prioridades), V5 (catálogos helpdesk configuráveis por organização), e **V6 (fundação do onboarding multi-tenant: áreas, sistemas Helpdesk, permissões técnicas e unicidade global de e-mail)**.
+- **Novas entidades**: `Area` (área/departamento organizacional), `OperationalSystem` (sistema Helpdesk configurável), `Role` (com papel OWNER técnico), `Permission` (catálogo global).
+- **CaseService**: serviço para criação de ticket usando catálogos configuráveis, vinculando workfllows e tarefas iniciais.
+- **Contrato único de erros**, Bean Validation, logs com `X-Request-Id` e OpenAPI.
+- **Segurança**: health e documentação públicos (`/api/v1/health`, `/api/v1/auth/login`); todo o restante exige autenticação e responde com 401/403 padronizados via `@PreAuthorize`. O backend é a única fonte confiável; a interface nunca confia em dados do cliente para autorização.
+- **Frontend**: roteamento, layout, componentes compartilhados, cliente HTTP único, sessão/rota protegida via `RequireAuth`, páginas de login/registro reais, dashboard onboarding-aware.
 
-**Ainda não existe:** login real, usuários, papéis, permissões, CRUD de
-workflows, motor de execução ou telas de negócio com dados reais. Esses itens
-pertencem à Fase 1 e seguintes — ver [roadmap](docs/desenvolvimento/roadmap.md).
+### Funcionalidade da Fase 1 — Onboarding e Fundação Multi-Tenant
 
-## Estrutura
+Quando uma nova organização se cadastra, o fluxo é:
 
-```text
-OpIntel/
-├── .github/workflows/          # CI do backend e do frontend
-├── backend/                    # Spring Boot (Java 21)
-│   ├── mvnw / mvnw.cmd
-│   ├── pom.xml
-│   └── src/
-│       ├── main/java/com/opintel/
-│       │   ├── api/            # controllers, DTOs e tratamento de erro
-│       │   ├── application/    # serviços e casos de uso
-│       │   ├── domain/         # entidades e exceções de domínio
-│       │   └── infrastructure/ # persistência e configuração
-│       ├── main/resources/     # application*.yml e db/migration
-│       └── test/java/com/opintel/
-├── frontend/                   # React + TypeScript + Vite
-│   └── src/
-│       ├── app/                # App, rotas, providers e layout
-│       ├── shared/             # componentes, hooks, serviços, tipos e utils
-│       └── features/           # módulos de negócio
-├── docs/                       # documentação oficial
-├── infrastructure/             # Docker e banco
-├── .env.example
-├── .gitignore
-└── README.md
-```
+1. Usuário acessa a página de cadastro.
+2. Usuário cria sua conta (nome, e-mail, senha).
+3. Usuário informa o nome da empresa/organização.
+4. O sistema cria a organização, o papel de proprietário técnico e o primeiro usuário administrador — tudo na mesma transação.
+5. O usuário passa a ser o proprietário ou administrador inicial dessa organização.
+6. O sistema apresenta um onboarding para criação do primeiro Helpdesk.
+7. O usuário é direcionado ao ambiente inicial da organização.
 
-> **Diretório canônico:** a raiz `OpIntel/` é a única fonte do projeto. A antiga
-> pasta interna `opintel/` foi consolidada aqui e removida. Não recrie cópias de
-> `backend/`, `frontend/` ou `docs/`.
+A organização nasce **em branco**: não há Helpdesk SPPREV, categorias, áreas, equipes, workflows ou tickets pré-preenchidos. A organização é apenas o contêiner raiz do isolamento de dados.
 
-## Stack
+#### O que NÃO é criado automaticamente
 
-| Camada | Tecnologia |
-|--------|------------|
-| Backend | Java 21, Spring Boot 4.2, Spring Web MVC, Spring Data JPA, Bean Validation, Spring Security, Flyway |
-| Banco | PostgreSQL 16 (H2 em modo PostgreSQL nos testes) |
-| Frontend | React 18, TypeScript 7, Vite 8, React Router 7 |
-| Build | Maven Wrapper, npm |
-| Infra | Docker Compose, GitHub Actions |
+Não inicializa uma organização com:
 
-## Como rodar
+- Helpdesk SPPREV;
+- Helpdesk TI;
+- Categorias de folha de pagamento;
+- Categorias de reenvio;
+- Tickets fictícios;
+- Áreas operacionais fictícias;
+- Equipes fictícias;
+- SLA de exemplo aplicado;
+- Workflow de atendimento previamente publicado;
+- Instâncias de workflow;
+- Tarefas operacionais fictícias;
+- Ativos de demonstração.
 
-### Banco de dados
+#### Estado inicial da organização
 
-```bash
-docker compose -f infrastructure/docker/docker-compose.yml up -d postgres
-```
+Após o cadastro, a organização apresenta:
 
-O Flyway aplica as migrações na primeira inicialização do backend.
+- Nome da organização;
+- Perfil do administrador;
+- Indicador de que ainda não existem sistemas Helpdesk;
+- Ação “Criar meu primeiro Helpdesk”;
+- Acesso à configuração da organização;
+- Acesso à gestão de usuários;
+- Acesso à estrutura de áreas e equipes.
 
-### Backend
+O dashboard inicial é um **estado vazio orientado à configuração**, e não um dashboard preenchido com métricas fictícias.
 
-```bash
-cd backend
-./mvnw spring-boot:run
-```
+#### Cadastro (Registro) — Contrato `POST /api/v1/auth/register`
 
-Windows:
+O cadastro cria, atomicamente, a organização, o usuário e o papel de proprietário:
 
-```powershell
-cd backend
-.\mvnw.cmd spring-boot:run
-```
+- **Corpo da requisição** (`AuthDtos.RegisterRequest`):
+  - `name` — nome do administrador (obrigatório)
+  - `email` — e-mail do administrador (obrigatório, válido, único globalmente)
+  - `password` — senha (obrigatória, mínimo 8 caracteres)
+  - `organizationName` — nome da organização (obrigatório)
+  - `organizationSubdomain` — identificador da organização (opcional; quando ausente, o backend deriva um identificador seguro a partir do nome)
 
-Health check: <http://localhost:8080/api/v1/health>
-Swagger UI: <http://localhost:8080/swagger-ui.html> (habilitado no perfil `dev`)
+- **Resposta** (`AuthDtos.LoginResponse`):
+  - `user` — dados do usuário autenticado (id, name, email, organizationId, organizationName, roles, permissions)
+  - `expiresAt` — data de expiração do token (deslizante, renovada a cada requisição)
 
-Configuração por variáveis de ambiente: veja [`.env.example`](.env.example) e
-[setup local](docs/desenvolvimento/setup-local.md). O Spring Boot não lê `.env`
-automaticamente; exporte as variáveis no shell ou configure a IDE.
+- **Endpoints públicos** (sem autenticação):
+  - `POST /api/v1/auth/register` — registro + login automático
+  - `POST /api/v1/auth/login` — login tradicional
+  - `GET /api/v1/auth/me` — recuperar sessão atual
+  - `GET /api/v1/health` — health check
+  - `GET /api/v1/auth/public-key` — chave pública para o frontend
 
-### Frontend
+- **Autorização**: o e-mail é normalizado para minúsculas e deve ser único em todo o sistema (global unique email), eliminando ambiguidade entre tenants.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+#### Migração V6 — Onboarding e Fundação Multi-Tenant
 
-Acesse <http://localhost:5173>. O proxy do Vite encaminha `/api` para
-`http://localhost:8080`.
+A migração V6 adiciona ao banco de dados:
 
-## Testes e build
+1. **Tabela `areas`** — áreas/departamentos por organização, com hierarquia pai/filha, status e índices.
+2. **Tabela `area_members`** — vínculo entre áreas e usuários.
+3. **Tabela `area_teams`** — vínculo entre áreas e equipes.
+4. **Coluna `area_id`** na tabela `teams` — cada equipe pertence a uma área.
+5. **Tabela `operational_systems`** — sistemas Helpdesk configuráveis por organização. Uma organização nova nasce sem nenhum sistema; o primeiro é criado explicitamente no onboarding. Status: Rascunho, Validado, Publicado, Desativado. Chave única `(organization_id, code)`.
+6. **Permissões técnicas `helpdesks:read` e `helpdesks:write`** — adicionadas ao papel OWNER e MANAGER.
+7. **Restrição de e-mail global** — removida a constraint `uk_app_users_organization_email` e criada índice único `uk_app_users_email` em `app_users.email`, garantindo que nenhum usuário tenha o mesmo e-mail em qualquer tenant.
+8. **Atualizações em `cases`** — colunas `descricao` (VARCHAR 500) e `area_id` (VARCHAR 64, FK para areas) adicionadas.
 
-```bash
-# Backend — 9 testes; Flyway aplica V1–V3 no H2 e o Hibernate valida
-cd backend
-./mvnw verify
+#### Testes
 
-# Frontend — checagem de tipos + build de produção
-cd frontend
-npm run build
-```
+- **Backend**: 17 testes passando (OpintelApplicationTests + AuthFlowTest + ApiErrorHandlingTest + HealthControllerTest + WorkflowPublishingTest).
+- **Frontend**: `npm run typecheck` — zero erros. `npm run build` — build exitoso.
 
-## Segurança
+#### Próximos passos (Fase 1 — Onboarding Completo)
 
-- `/api/v1/health`, `/actuator/health`, `/v3/api-docs/**`, `/swagger-ui/**` são
-  públicos.
-- Qualquer outra rota exige autenticação e retorna o contrato `ApiError`.
-- A autorização é responsabilidade do backend. Esconder um botão na interface
-  não substitui a verificação no servidor.
-- Todos os dados de negócio carregam `organizationId`; o isolamento por
-  organização será aplicado nas consultas a partir da Fase 1.
+- Página de login real (`LoginPage`) com validação de credenciais via `POST /api/v1/auth/login`.
+- Contexto de autenticação (`AuthContext`) com restore de sessão via `GET /auth/me`.
+- Roteamento protegido: `RequireAuth` para rotas `/dashboard`, `/onboarding`, `/helpdesks`, `/helpdesks/new`, `/users`, `/roles`, `/teams`, `/catalog`.
+- Dashboard como estado vazio orientado à configuração, mostrando mensagem "Seu ambiente está pronto. Crie seu primeiro sistema Helpdesk para começar a organizar suas solicitações e processos."
+- Página `/onboarding` com formulário de criação do primeiro Helpdesk (nome, código, descrição, finalidade).
+- Página `/helpdesks/new` para criar o primeiro sistema Helpdesk (âncora do onboarding).
+- Página `/helpdesks` listando os sistemas da organização.
+- Integração completa: usuário se cadastra → cria organização → login → acessa onboarding → cria primeiro Helpdesk.
 
-## Conceitos canônicos
+## 1. CONTEXTO E VISÃO DO PRODUTO
 
-- **Organization** — tenant; isolamento multiempresa em todas as entidades de
-  negócio.
-- **WorkflowDefinition** — definição configurável do fluxo.
-- **WorkflowVersion** — versão publicada e imutável; o caso fixa a versão na
-  abertura.
-- **WorkflowInstance** — execução de um fluxo para um caso; guarda estado e
-  referências leves.
-- **Case** — termo de domínio para o caso; "Ticket" é o nome usado na interface.
-- **Task** — trabalho atribuído, persistido e consultado separadamente da
-  instância.
-- **Request** — solicitação gerencial (autorização, esclarecimento,
-  escalonamento).
+O OpIntel é uma plataforma web configurável de Helpdesk, Workflow Engine, Gestão Operacional, Administração organizacional e Execução e acompanhamento de processos.
 
-### Invariantes
+A proposta central é: **O OpIntel fornece o motor e as ferramentas. O próprio usuário configura o sistema operacional que deseja utilizar.**
 
-1. Versão publicada não recebe alteração estrutural.
-2. O caso fixa `workflowVersionId` na abertura.
-3. A etapa atual é referenciada por `currentStageId` (não por índice).
-4. `organizationId` é obrigatório nas entidades de negócio.
-5. Transições usam condição estruturada (`FIELD_EQUALS`, etc.).
-6. SLA considera apenas tempo ativo (desconta pausas).
-7. Eventos de domínio e eventos de auditoria são separados.
+Cada organização poderá criar um ou mais sistemas Helpdesk, configurar seus próprios processos, definir etapas, atribuir responsáveis, criar formulários e acompanhar a execução das demandas.
 
-## Documentação
+## 2. REGRA FUNDAMENTAL: O SISTEMA DEVE NASCER EM BRANCO
 
-- [Índice da documentação](docs/README.md)
-- [Arquitetura geral](docs/arquitetura/arquitetura-geral.md)
-- [Arquitetura do backend](docs/arquitetura/arquitetura-backend.md)
-- [Arquitetura do frontend](docs/arquitetura/arquitetura-frontend.md)
-- [Modelo de dados V4](docs/arquitetura/modelo-de-dados-v4.md)
-- [Rotas da API](docs/arquitetura/api/routes.md)
-- [Configuração](docs/arquitetura/configuracao.md)
-- [Caso de uso SPPREV/SIGEPREV](docs/casos-de-uso/caso-uso-spprev-sigeprev.md)
-- [Requisitos](docs/requisitos/requisitos-funcionais.md)
-- [Roadmap](docs/desenvolvimento/roadmap.md) e [backlog](docs/desenvolvimento/backlog.md)
-- [Setup local](docs/desenvolvimento/setup-local.md)
-- [Protótipo V4](docs/prototipo/OpIntel_prototipo_completo.html)
+Quando uma nova organização entrar no OpIntel, ela deverá encontrar um ambiente vazio, pronto para ser configurado.
+
+## 3. REQUISITOS TÉCNICOS E DE ARQUITETURA
+
+Backend: Java 21+, Spring Boot, Spring Web, Spring Data JPA, Hibernate, PostgreSQL, Flyway, Bean Validation, REST API.
+Frontend: React 18, TypeScript, Vite, React Router, componentes compartilhados, organização por features.
+
+## 4. REPOSITÓRIO E CÓDIGO EXISTENTE
+
+Repositório: https://github.com/gustavobarbosa-dev/Opintel
+
+## 5. STACK TECNOLÓGICA
+
+Backend: Java, Spring Boot, Spring Data JPA, Hibernate, PostgreSQL, Flyway, Bean Validation, REST API.
+Frontend: React, TypeScript, Vite, React Router.
+
+## 6. ARQUITETURA DO BACKEND
+
+Estrutura modular monolito com pacotes `api`, `application`, `domain`, `infrastructure`.
+
+## 7. ARQUITETURA DO FRONTEND
+
+Estrutura por features: auth, onboarding, organization, users, access, operational-systems, helpdesk, tickets, workflows, etc.
+
+## 8. MÓDULO DE AUTENTICAÇÃO E ONBOARDING
+
+Cadastro inicial, login, logout, perfil, sessão autenticada, proteção de rotas, controle de acesso.
+
+## 9. MÓDULO DE ORGANIZAÇÃO
+
+Gestão de organização, áreas, equipes, usuários, papéis, permissões.
+
+## 10. MÓDULO DE CRIAÇÃO DO HELPDESK
+
+Cadastro do sistema, categorias, tipos, prioridades, status, formulários, SLA, regras, publicação.
+
+## 11. BANCO DE DADOS E MIGRATIONS
+
+Migrações Flyway V1 através de V6, refletindo o modelo de domínio documentado.
+
+## 12. API REST
+
+Recursos: `/api/auth`, `/api/organizations`, `/api/users`, `/api/areas`, `/api/teams`, `/api/operational-systems`, `/api/tickets`, `/api/workflows`, etc.
+
+## 13. INTEGRAÇÃO FRONTEND E BACKEND
+
+Frontend consome a API real, com serviço HTTP centralizado, tratamento de autenticação, interceptors, estados de loading/vazio/erro, mensagens de sucesso, validação de formulários.
+
+## 14. TESTES
+
+Backend: 17 testes unitários e de integração. Frontend: typecheck e build exitosos.
+
+## 15. PLANO DE IMPLEMENTAÇÃO
+
+Fase 0 — Auditoria técnica. ✓
+Fase 1 — Fundação e onboarding multi-tenant. ✓
+Fase 2 — Criação do Helpdesk. pending
+Fase 3 — Tickets. pending
+... (continua)
+
+## 16. MODO DE TRABALHO DA IA
+
+Atuar como agente de desenvolvimento responsável por entregar código funcional.
+
+## 17. CRITÉRIO DE CONCLUSÃO
+
+O OpIntel será considerado funcional quando uma organização nova puder:
+- Criar sua conta;
+- Criar sua empresa;
+- Configurar sua estrutura;
+- Criar seu próprio Helpdesk;
+- ...

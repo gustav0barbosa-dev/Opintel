@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Execução de tarefa TSK-2026-0912 · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">OPS-04 · Operação</span>
+      <h1>Execução de tarefa</h1>
+      <p class="page-sub">Tarefa <strong>TSK-2026-0912</strong> · etapa <strong>Análise documental</strong> · caso <a href="#" data-go="OPS-02">CASE-2026-0417</a></p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="OPS-03"><i data-icon="arrow-left"></i> Minhas tarefas</button>
+      <button type="button" class="btn btn-secondary" data-toast="Rascunho da execução salvo."><i data-icon="file"></i> Salvar rascunho</button>
+      <button type="button" class="btn btn-success" data-confirm="Concluir a tarefa? O checklist e os campos obrigatórios serão validados e a etapa poderá avançar." data-confirm-title="Concluir tarefa" data-confirm-ok="Concluir tarefa" data-toast-ok="Tarefa concluída. Etapa atualizada."><i data-icon="check"></i> Concluir tarefa</button>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="flex items-start justify-between gap-10 wrap">
+          <div>
+            <div class="flex items-center gap-6 mb-8"><span class="mono" style="color:var(--primary-700);font-weight:700;font-size:11px">TSK-2026-0912</span><span class="badge badge-red">Alta</span><span class="badge badge-red">Atrasada 18h</span></div>
+            <h2 style="margin-bottom:2px">Recalcular base de cálculo da rubrica 0213</h2>
+            <div class="small muted">Compare a competência 11/2026 com 10/2026, identifique a diferença e registre a memória de cálculo.</div>
+          </div>
+          <div class="right">
+            <div class="side-label">Prazo</div>
+            <div class="small" style="font-weight:700;color:var(--danger)">10/12/2026 · 18h</div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="grid grid-4" style="gap:8px">
+          <div class="meta"><label>Responsável</label><b>Ana Beatriz Lima</b></div>
+          <div class="meta"><label>Origem</label><b>CASE-2026-0417</b></div>
+          <div class="meta"><label>Checklist</label><b>2 de 4 itens</b></div>
+          <div class="meta"><label>Campos</label><b>3 obrigatórios</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Checklist de execução</h2><div class="sub">2 de 4 itens concluídos · obrigatório para concluir</div></div><span class="badge badge-amber">Em andamento</span></div>
+        <div class="card-body">
+          <div class="progress amber mb-16"><span style="width:50%"></span></div>
+          <div class="checklist">
+            <label class="check-item is-done"><input type="checkbox" checked><div class="check-copy"><b>Localizar os contracheques das competências 10 e 11</b><small>Anexos do ticket e histórico do caso.</small></div><span class="badge badge-green">Concluído</span></label>
+            <label class="check-item is-done"><input type="checkbox" checked><div class="check-copy"><b>Comparar o valor da rubrica 0213</b><small>10/2026: R$ 1.842,50 · 11/2026: R$ 1.658,30.</small></div><span class="badge badge-green">Concluído</span></label>
+            <label class="check-item"><input type="checkbox"><div class="check-copy"><b>Recalcular a base de cálculo do adicional</b><small>Registrar a memória de cálculo e a diferença apurada.</small></div><span class="badge badge-blue">Obrigatório</span></label>
+            <label class="check-item"><input type="checkbox"><div class="check-copy"><b>Validar o resultado com a área de folha</b><small>Confirmar se a correção afeta outras rubricas.</small></div><span class="badge badge-blue">Obrigatório</span></label>
+          </div>
+        </div>
+      </div>
+
+      <form class="card" data-validate data-success="Execução registrada. Tarefa concluída com sucesso." data-success-go="OPS-03">
+        <div class="card-head"><div><h2 style="font-size:14px">Dados da execução</h2><div class="sub">Campos obrigatórios marcados com *</div></div></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field"><label>Valor apurado (R$) <span class="req">*</span></label><input class="input" type="text" required placeholder="0,00" value="1.842,50"></div>
+            <div class="field"><label>Diferença identificada (R$) <span class="req">*</span></label><input class="input" type="text" required placeholder="0,00" value="184,20"></div>
+            <div class="field"><label>Tipo de correção</label><select class="select"><option selected>Reprocessamento de rubrica</option><option>Ajuste manual</option><option>Correção cadastral</option><option>Sem correção necessária</option></select></div>
+            <div class="field"><label>Impacto em outras rubricas</label><select class="select"><option selected>Sim — adicional de tempo de serviço</option><option>Não</option><option>A verificar</option></select></div>
+            <div class="field span-2"><label>Parecer técnico <span class="req">*</span></label><textarea class="textarea" required placeholder="Descreva a análise, o cálculo e a conclusão...">A base de cálculo da rubrica 0213 foi reduzida indevidamente em novembro. O adicional de tempo de serviço não foi recalculado após a alteração de faixa. A diferença apurada é de R$ 184,20 e deve ser reprocessada na folha de 12/2026.</textarea></div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="side-label">Evidências</div>
+          <div class="list mb-12">
+            <div class="list-row">
+              <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="file"></i></span>
+              <div class="list-main"><span class="list-title">memoria-calculo-0213.xlsx</span><span class="list-sub">38 KB · anexado por Ana Beatriz · 08/12</span></div>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Download iniciado (simulado)." title="Baixar"><i data-icon="download"></i></button>
+            </div>
+          </div>
+          <div class="file-drop"><i data-icon="upload"></i><div class="small">Arraste evidências ou <b>selecione um arquivo</b><br>PDF, imagem ou planilha até 20 MB</div></div>
+        </div>
+        <div class="card-foot">
+          <span class="tiny muted"><i data-icon="lock" style="width:11px;height:11px;display:inline-block;vertical-align:-1px"></i> A execução será registrada na auditoria com autor e data.</span>
+          <div class="flex gap-8">
+            <button type="button" class="btn btn-secondary" data-go="OPS-03">Cancelar</button>
+            <button type="submit" class="btn btn-success"><i data-icon="check"></i> Concluir tarefa</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card card-pad">
+        <div class="sla-box is-critical">
+          <div class="sla-top"><span>Prazo da tarefa</span><i data-icon="timer" style="width:13px;height:13px"></i></div>
+          <div class="sla-time">-18h 20m</div>
+          <div class="sla-sub">Venceu em 10/12/2026 às 18h</div>
+          <div class="progress"><span style="width:100%;background:var(--danger)"></span></div>
+        </div>
+        <div class="kv mt-12"><span class="k">Etapa</span><span class="v">Análise documental</span></div>
+        <div class="kv"><span class="k">Caso</span><span class="v">CASE-2026-0417</span></div>
+        <div class="kv"><span class="k">Prioridade</span><span class="v"><span class="badge badge-red">Alta</span></span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Contexto do caso</h2><button type="button" class="btn btn-sm btn-ghost" data-go="OPS-02">Ver caso</button></div>
+        <div class="card-body-sm">
+          <div class="kv"><span class="k">Ticket</span><span class="v">TKT-2026-01482</span></div>
+          <div class="kv"><span class="k">Workflow</span><span class="v">Análise de folha v2</span></div>
+          <div class="kv"><span class="k">Solicitante</span><span class="v">Mariana Costa</span></div>
+          <div class="kv"><span class="k">Etapa</span><span class="v">3 de 5</span></div>
+          <div class="kv"><span class="k">Tarefas da etapa</span><span class="v">5</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Ações rápidas</h2></div>
+        <div class="card-body">
+          <div class="action-grid">
+            <button type="button" class="action-btn" data-go="HELP-08"><i data-icon="chat"></i><b>Abrir conversa</b><small>Falar com solicitante</small></button>
+            <button type="button" class="action-btn" data-go="HELP-09"><i data-icon="move-right"></i><b>Encaminhar</b><small>Transferir ticket</small></button>
+            <button type="button" class="action-btn" data-toast="Tarefa suspensa (simulado)."><i data-icon="pause"></i><b>Suspender</b><small>Pausar a tarefa</small></button>
+            <button type="button" class="action-btn danger" data-confirm="Devolver a tarefa para a fila? Será necessário informar o motivo." data-confirm-title="Devolver tarefa" data-confirm-tone="danger" data-confirm-reason data-toast-ok="Tarefa devolvida à fila."><i data-icon="corner-down-left"></i><b>Devolver</b><small>Retornar à fila</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info"><i data-icon="info"></i><div>Concluir a tarefa não encerra o ticket. A etapa seguinte depende do workflow configurado.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

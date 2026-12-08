@@ -8,9 +8,13 @@ import java.util.Optional;
 
 public interface AreaRepository extends JpaRepository<Area, String> {
 
-    Optional<Area> findByOrganizationIdAndDeletedAtIsNull(String organizationId);
+    Optional<Area> findFirstByOrganizationIdAndDeletedAtIsNullOrderByNameAsc(String organizationId);
+
+    List<Area> findByOrganizationIdAndDeletedAtIsNullOrderByNameAsc(String organizationId);
 
     List<Area> findByOrganizationIdAndStatus(String organizationId, String status);
 
     Optional<Area> findByIdAndOrganizationIdAndDeletedAtIsNull(String id, String organizationId);
+
+    long countByOrganizationIdAndDeletedAtIsNull(String organizationId);
 }

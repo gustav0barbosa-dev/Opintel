@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visão geral da operação · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">MGR-01 · Gestão</span>
+      <h1>Visão geral da operação</h1>
+      <p class="page-sub">Indicadores consolidados de atendimento, gargalos do workflow e saúde do SLA em tempo quase real.</p>
+    </div>
+    <div class="page-actions">
+      <div class="segmented">
+        <button type="button" data-exclusive="period">7 dias</button>
+        <button type="button" class="is-active" data-exclusive="period">30 dias</button>
+        <button type="button" data-exclusive="period">90 dias</button>
+      </div>
+      <button type="button" class="btn btn-secondary" data-toast="Painel atualizado às 10:04."><i data-icon="refresh"></i> Atualizar</button>
+      <button type="button" class="btn btn-primary" data-go="MGR-06"><i data-icon="download"></i> Exportar</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-5 mb-16">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Tickets abertos</span><span class="kpi-icon"><i data-icon="ticket"></i></span></div>
+      <div class="kpi-value">248</div>
+      <div class="kpi-foot"><span class="trend up"><i data-icon="arrow-up" style="width:11px;height:11px"></i> 12%</span> vs. período anterior</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Tempo médio de resposta</span><span class="kpi-icon green"><i data-icon="timer"></i></span></div>
+      <div class="kpi-value">3h 42m</div>
+      <div class="kpi-foot"><span class="trend up"><i data-icon="arrow-down" style="width:11px;height:11px"></i> 18m</span> mais rápido</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">SLA cumprido</span><span class="kpi-icon teal"><i data-icon="target"></i></span></div>
+      <div class="kpi-value">91,4<small>%</small></div>
+      <div class="kpi-foot"><span class="trend up"><i data-icon="arrow-up" style="width:11px;height:11px"></i> 2,1 p.p.</span> no período</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Em risco de atraso</span><span class="kpi-icon amber"><i data-icon="alert"></i></span></div>
+      <div class="kpi-value">17</div>
+      <div class="kpi-foot"><span class="trend down"><i data-icon="arrow-up" style="width:11px;height:11px"></i> 4</span> novos hoje</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Atrasados</span><span class="kpi-icon red"><i data-icon="clock"></i></span></div>
+      <div class="kpi-value">9</div>
+      <div class="kpi-foot"><span class="trend down"><i data-icon="arrow-down" style="width:11px;height:11px"></i> 3</span> vs. ontem</div>
+    </div>
+  </div>
+
+  <div class="grid grid-2-1 mb-16">
+    <div class="card">
+      <div class="card-head">
+        <div><h2 style="font-size:14px">Volume de tickets por dia</h2><div class="sub">Abertos x concluídos · últimos 14 dias</div></div>
+        <div class="legend"><span><i style="background:var(--primary)"></i> Abertos</span><span><i style="background:#c9dcff"></i> Concluídos</span></div>
+      </div>
+      <div class="card-body">
+        <div class="chart-bars">
+          <div class="chart-bar"><div class="col" style="height:48%"><span>18</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:62%"><span>22</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:44%"><span>16</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:84%"><span>31</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:70%"><span>26</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:38%"><span>14</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:30%"><span>11</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:76%"><span>28</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:56%"><span>20</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:66%"><span>24</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:50%"><span>19</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:90%"><span>33</span></div></div>
+          <div class="chart-bar"><div class="col" style="height:60%"><span>23</span></div></div>
+          <div class="chart-bar"><div class="col is-active" style="height:72%"><span>27</span></div></div>
+        </div>
+        <div class="chart-labels">
+          <span>25/11</span><span>26/11</span><span>27/11</span><span>28/11</span><span>29/11</span><span>30/11</span><span>01/12</span><span>02/12</span><span>03/12</span><span>04/12</span><span>05/12</span><span>06/12</span><span>07/12</span><span>08/12</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2 style="font-size:14px">Distribuição por status</h2><div class="sub">248 tickets ativos</div></div></div>
+      <div class="card-body">
+        <div class="flex items-center gap-20 mb-16">
+          <div class="donut" style="background:conic-gradient(var(--primary) 0 42%, #6d4aff 42% 62%, #e19b1a 62% 78%, var(--success) 78% 91%, var(--danger) 91% 100%)">
+            <div class="donut-center"><b>248</b><small>ativos</small></div>
+          </div>
+          <div class="legend" style="flex-direction:column;gap:7px">
+            <span><i style="background:var(--primary)"></i> Em execução · 104</span>
+            <span><i style="background:#6d4aff"></i> Aguardando validação · 50</span>
+            <span><i style="background:#e19b1a"></i> Aguardando solicitante · 40</span>
+            <span><i style="background:var(--success)"></i> Em triagem · 32</span>
+            <span><i style="background:var(--danger)"></i> Atrasados · 22</span>
+          </div>
+        </div>
+        <div class="progress-row"><span class="label">Dentro do prazo</span><div class="progress green"><span style="width:91%"></span></div><span class="value">91%</span></div>
+        <div class="progress-row"><span class="label">Em risco</span><div class="progress amber"><span style="width:7%"></span></div><span class="value">7%</span></div>
+        <div class="progress-row"><span class="label">Violado</span><div class="progress red"><span style="width:2%"></span></div><span class="value">2%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-3 mb-16">
+    <div class="card">
+      <div class="card-head"><div><h2 style="font-size:14px">Gargalos por etapa</h2><div class="sub">Tempo médio acima do configurado</div></div><button type="button" class="btn btn-sm btn-ghost" data-go="MGR-05">Monitor</button></div>
+      <div class="card-body">
+        <div class="hbars">
+          <div class="hbar red"><span class="name">Validação de cálculo</span><div class="track"><span style="width:94%"></span></div><span class="val">+2d</span></div>
+          <div class="hbar amber"><span class="name">Análise documental</span><div class="track"><span style="width:78%"></span></div><span class="val">+9h</span></div>
+          <div class="hbar amber"><span class="name">Aprovação do gestor</span><div class="track"><span style="width:64%"></span></div><span class="val">+5h</span></div>
+          <div class="hbar green"><span class="name">Triagem N1</span><div class="track"><span style="width:38%"></span></div><span class="val">-2h</span></div>
+          <div class="hbar green"><span class="name">Conclusão</span><div class="track"><span style="width:28%"></span></div><span class="val">-4h</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2 style="font-size:14px">SLA por fila</h2><div class="sub">Cumprimento no período</div></div></div>
+      <div class="card-body">
+        <div class="hbar green mb-12"><span class="name">Triagem N1</span><div class="track"><span style="width:97%"></span></div><span class="val">97%</span></div>
+        <div class="hbar green mb-12"><span class="name">Atendimento Prev.</span><div class="track"><span style="width:93%"></span></div><span class="val">93%</span></div>
+        <div class="hbar amber mb-12"><span class="name">Análise de Folha</span><div class="track"><span style="width:86%"></span></div><span class="val">86%</span></div>
+        <div class="hbar red mb-12"><span class="name">Validação Técnica</span><div class="track"><span style="width:74%"></span></div><span class="val">74%</span></div>
+        <div class="notice warning mt-16"><i data-icon="alert"></i><div><strong>Validação Técnica</strong> está abaixo da meta de 90% pelo 3º dia consecutivo.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div><h2 style="font-size:14px">Carga por atendente</h2><div class="sub">Tickets ativos por pessoa</div></div><button type="button" class="btn btn-sm btn-ghost" data-go="MGR-04">Equipe</button></div>
+      <div class="card-body">
+        <div class="list">
+          <div class="list-row" style="padding:7px 0">
+            <span class="avatar avatar-green avatar-sm">AB</span>
+            <div class="list-main"><span class="list-title" style="font-size:11px">Ana Beatriz Lima</span><span class="list-sub">18 ativos · 2 atrasados</span></div>
+            <div class="meter" style="width:74px"><div class="bar"><span style="width:82%"></span></div></div>
+          </div>
+          <div class="list-row" style="padding:7px 0">
+            <span class="avatar avatar-violet avatar-sm">JP</span>
+            <div class="list-main"><span class="list-title" style="font-size:11px">João Pereira</span><span class="list-sub">14 ativos · 0 atrasados</span></div>
+            <div class="meter" style="width:74px"><div class="bar"><span style="width:64%"></span></div></div>
+          </div>
+          <div class="list-row" style="padding:7px 0">
+            <span class="avatar avatar-teal avatar-sm">LS</span>
+            <div class="list-main"><span class="list-title" style="font-size:11px">Luciana Souza</span><span class="list-sub">21 ativos · 4 atrasados</span></div>
+            <div class="meter red" style="width:74px"><div class="bar"><span style="width:94%"></span></div></div>
+          </div>
+          <div class="list-row" style="padding:7px 0">
+            <span class="avatar avatar-amber avatar-sm">RC</span>
+            <div class="list-main"><span class="list-title" style="font-size:11px">Rafael Costa</span><span class="list-sub">9 ativos · 1 atrasado</span></div>
+            <div class="meter green" style="width:74px"><div class="bar"><span style="width:42%"></span></div></div>
+          </div>
+          <div class="list-row" style="padding:7px 0">
+            <span class="avatar avatar-sm">AB</span>
+            <div class="list-main"><span class="list-title" style="font-size:11px">André Barbosa</span><span class="list-sub">11 ativos · 0 atrasados</span></div>
+            <div class="meter" style="width:74px"><div class="bar"><span style="width:48%"></span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <div class="card">
+      <div class="card-head">
+        <div><h2 style="font-size:14px">Tickets que exigem atenção</h2><div class="sub">Prioridade alta, SLA em risco ou sem responsável</div></div>
+        <button type="button" class="btn btn-sm btn-secondary" data-go="MGR-02">Ver filas</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table table-compact">
+          <thead><tr><th>Ticket</th><th>Assunto</th><th>Fila</th><th>Responsável</th><th>SLA</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01482</a></td>
+              <td><span class="cell-main">Rubrica 0213 divergente</span><span class="cell-sub">Folha de pagamento</span></td>
+              <td>Atendimento Prev.</td>
+              <td>Ana Beatriz</td>
+              <td><span class="badge badge-red">Vence hoje</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></div></td>
+            </tr>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01461</a></td>
+              <td><span class="cell-main">Divergência na base de cálculo</span><span class="cell-sub">Competência 10/2026</span></td>
+              <td>Análise de Folha</td>
+              <td><span class="badge badge-outline">Sem responsável</span></td>
+              <td><span class="badge badge-red">Atrasado 4h</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a você.">Assumir</button></div></td>
+            </tr>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01441</a></td>
+              <td><span class="cell-main">Rubrica não processada na folha</span><span class="cell-sub">Competência 11/2026</span></td>
+              <td>Análise de Folha</td>
+              <td>Luciana Souza</td>
+              <td><span class="badge badge-amber">Em risco</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="HELP-08">Abrir</button></div></td>
+            </tr>
+            <tr>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01427</a></td>
+              <td><span class="cell-main">Extinção de protocolo parado</span><span class="cell-sub">Protocolo 2023/0912</span></td>
+              <td>Validação Técnica</td>
+              <td><span class="badge badge-outline">Sem responsável</span></td>
+              <td><span class="badge badge-red">Atrasado 1d</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a você.">Assumir</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Alertas operacionais</h2><span class="badge badge-red">3</span></div>
+        <div class="card-body-sm">
+          <div class="list">
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="alert"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">SLA da Validação Técnica abaixo da meta</span><span class="list-sub">3 dias consecutivos · 74%</span></div>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="users"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">12 tickets sem responsável</span><span class="list-sub">Fila da equipe há mais de 2h</span></div>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="workflow"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">Etapa com tempo 94% acima</span><span class="list-sub">Validação de cálculo</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad">
+        <div class="side-label">Satisfação do solicitante</div>
+        <div class="flex items-center gap-12">
+          <div style="font-size:32px;font-weight:750;letter-spacing:-.03em">4,6</div>
+          <div>
+            <div class="flex gap-4" style="color:#e19b1a"><i data-icon="star" style="width:13px;height:13px"></i><i data-icon="star" style="width:13px;height:13px"></i><i data-icon="star" style="width:13px;height:13px"></i><i data-icon="star" style="width:13px;height:13px"></i><i data-icon="star" style="width:13px;height:13px"></i></div>
+            <div class="tiny muted">312 avaliações no período</div>
+          </div>
+        </div>
+        <div class="divider" style="margin:12px 0"></div>
+        <div class="kv"><span class="k">Respostas recebidas</span><span class="v">68%</span></div>
+        <div class="kv"><span class="k">Elogios</span><span class="v">241</span></div>
+        <div class="kv"><span class="k">Críticas</span><span class="v">19</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

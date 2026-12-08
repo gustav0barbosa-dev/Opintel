@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitar retorno TKT-2026-01482 · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">HELP-10 · Solicitar retorno</span>
+      <h1>Solicitar retorno</h1>
+      <p class="page-sub">Devolva o ticket para complementação com prazo, responsável e itens obrigatórios — sem encerrar o atendimento.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-go="HELP-08"><i data-icon="arrow-left"></i> Voltar ao atendimento</button>
+    </div>
+  </div>
+
+  <div class="card card-pad-sm mb-16" style="border-left:3px solid var(--warning)">
+    <div class="flex items-center justify-between gap-12 wrap">
+      <div class="flex items-center gap-10">
+        <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="corner-down-left"></i></span>
+        <div>
+          <div class="flex items-center gap-6"><span class="mono" style="color:var(--primary-700);font-weight:700">TKT-2026-01482</span><span class="badge badge-amber">Aguardando complementação</span></div>
+          <div class="small ink" style="font-weight:650">Divergência na rubrica 0213 — competência 11/2026</div>
+          <div class="tiny muted">Etapa atual: Análise documental · Responsável: Ana Beatriz Lima</div>
+        </div>
+      </div>
+      <span class="badge badge-gray">O ticket permanece aberto durante o retorno</span>
+    </div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <form class="stack" data-validate data-success="Solicitação de retorno enviada. Prazo registrado no ticket." data-success-go="HELP-08">
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Quem deve complementar</h2><div class="sub">O ticket voltará ao destino informado, mantendo o histórico atual.</div></div></div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="field">
+              <label>Destinatário do retorno <span class="req">*</span></label>
+              <select class="select" required>
+                <option value="">Selecione o destinatário</option>
+                <option selected>Solicitante — Mariana Costa</option>
+                <option>Área — Cadastro e Vínculos</option>
+                <option>Área — Análise de Folha de Pagamento</option>
+                <option>Equipe — Conferência</option>
+                <option>Responsável — João Pereira</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Motivo do retorno <span class="req">*</span></label>
+              <select class="select" required>
+                <option value="">Selecione o motivo</option>
+                <option selected>Documento ilegível ou incompleto</option>
+                <option>Informação obrigatória ausente</option>
+                <option>Divergência entre dados informados</option>
+                <option>Necessita validação do solicitante</option>
+                <option>Recusa de atendimento / contestação</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Prazo para retorno <span class="req">*</span></label>
+              <select class="select" required>
+                <option>24 horas</option>
+                <option selected>2 dias úteis</option>
+                <option>3 dias úteis</option>
+                <option>5 dias úteis</option>
+                <option>Data personalizada</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Se não houver retorno</label>
+              <select class="select">
+                <option selected>Encerrar automaticamente</option>
+                <option>Manter em espera e escalar gestor</option>
+                <option>Reabrir para a fila da área</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Orientação ao destinatário <span class="req">*</span></label>
+            <textarea class="textarea" required placeholder="Explique exatamente o que precisa ser complementado...">Precisamos do contracheque completo da competência 11/2026, incluindo a página de rubricas e o comprovante da rubrica 0213. O documento anterior está com a última página cortada.</textarea>
+            <span class="hint">A orientação será enviada no canal do ticket e ficará registrada no histórico.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div><h2 style="font-size:14px">Itens obrigatórios para retorno</h2><div class="sub">O destino deverá cumprir todos os itens antes de devolver o ticket.</div></div>
+          <button type="button" class="btn btn-sm btn-secondary" data-toast="Item adicionado ao checklist de retorno."><i data-icon="plus"></i> Adicionar item</button>
+        </div>
+        <div class="card-body">
+          <div class="checklist">
+            <label class="check-item"><input type="checkbox" checked>
+              <div class="check-copy"><b>Contracheque completo da competência 11/2026</b><small>Incluindo a página de rubricas.</small></div>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item removido (simulado)." title="Remover"><i data-icon="x"></i></button>
+            </label>
+            <label class="check-item"><input type="checkbox" checked>
+              <div class="check-copy"><b>Comprovante da rubrica 0213</b><small>Documento que evidencie o valor creditado.</small></div>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item removido (simulado)." title="Remover"><i data-icon="x"></i></button>
+            </label>
+            <label class="check-item"><input type="checkbox">
+              <div class="check-copy"><b>Confirmação de vínculo e matrícula</b><small>Validar se os dados cadastrais permanecem os mesmos.</small></div>
+              <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Item removido (simulado)." title="Remover"><i data-icon="x"></i></button>
+            </label>
+          </div>
+          <div class="file-drop mt-16">
+            <i data-icon="upload"></i>
+            <div class="small">Arraste arquivos de modelo ou anexe referências<br><b>Selecionar arquivo</b> · PDF, DOCX ou imagem até 10 MB</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div><h2 style="font-size:14px">Comunicação</h2><div class="sub">Escolha quem será avisado sobre o retorno.</div></div></div>
+        <div class="card-body">
+          <div class="switch-row">
+            <div class="switch-text">Notificar o destinatário por e-mail<small>Envia a orientação e o prazo para retorno.</small></div>
+            <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">Notificar o gestor da área<small>O gestor acompanha retornos em atraso.</small></div>
+            <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+          </div>
+          <div class="switch-row">
+            <div class="switch-text">Enviar lembrete 24h antes do prazo<small>Reforça o prazo configurado no retorno.</small></div>
+            <span class="switch on" data-switch role="switch" aria-checked="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-pad-sm">
+        <div class="flex items-center justify-between gap-10 wrap">
+          <span class="tiny muted"><i data-icon="lock" style="width:12px;height:12px;display:inline-block;vertical-align:-2px"></i> O retorno e o prazo serão registrados na auditoria.</span>
+          <div class="flex gap-8">
+            <button type="button" class="btn btn-secondary" data-go="HELP-08">Cancelar</button>
+            <button type="submit" class="btn btn-primary"><i data-icon="send"></i> Solicitar retorno</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="stack side-panel">
+      <div class="card card-pad">
+        <div class="side-label">Prazo de retorno</div>
+        <div class="sla-box">
+          <div class="sla-top"><span>Aguardando complementação</span><i data-icon="clock" style="width:13px;height:13px"></i></div>
+          <div class="sla-time">2 dias úteis</div>
+          <div class="sla-sub">Até 10/12/2026 às 18h</div>
+          <div class="progress"><span style="width:0%"></span></div>
+        </div>
+        <div class="kv mt-12"><span class="k">SLA do ticket</span><span class="v">Pausado durante o retorno</span></div>
+        <div class="kv"><span class="k">Status resultante</span><span class="v">Aguardando solicitante</span></div>
+        <div class="kv"><span class="k">Reaberturas</span><span class="v">0</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">O que acontece ao enviar</h2></div>
+        <div class="card-body-sm">
+          <div class="timeline" style="margin:0">
+            <div class="tl-item is-current"><span class="tl-dot"></span>
+              <div class="tl-title" style="font-size:11px">Ticket aguardando complementação</div>
+              <div class="tl-meta">Notificação enviada ao destinatário</div>
+            </div>
+            <div class="tl-item"><span class="tl-dot"></span>
+              <div class="tl-title" style="font-size:11px">Destinatário complementa</div>
+              <div class="tl-meta">Itens marcados como concluídos</div>
+            </div>
+            <div class="tl-item"><span class="tl-dot"></span>
+              <div class="tl-title" style="font-size:11px">Ticket volta para sua fila</div>
+              <div class="tl-meta">Atendimento é retomado automaticamente</div>
+            </div>
+            <div class="tl-item"><span class="tl-dot"></span>
+              <div class="tl-title" style="font-size:11px">Sem retorno até o prazo</div>
+              <div class="tl-meta">Regra configurada será aplicada</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info">
+        <i data-icon="info"></i>
+        <div><strong>Retorno é diferente de encaminhamento.</strong> Use o retorno quando a resolução depende de uma informação do destinatário. Para transferir a responsabilidade, use <a href="#" data-go="HELP-09">Encaminhar ticket</a>.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

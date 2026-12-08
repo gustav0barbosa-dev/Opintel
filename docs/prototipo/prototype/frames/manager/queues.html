@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Filas e distribuição · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">MGR-02 · Gestão</span>
+      <h1>Filas e distribuição</h1>
+      <p class="page-sub">Acompanhe o volume por fila, identifique tickets sem responsável e redistribua a carga da equipe.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Distribuição recalculada (simulado)."><i data-icon="refresh"></i> Recalcular</button>
+      <button type="button" class="btn btn-primary" data-toast="Regras de distribuição abertas (simulado)."><i data-icon="route"></i> Regras de distribuição</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid mb-16">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Tickets na fila</span><span class="kpi-icon"><i data-icon="inbox"></i></span></div>
+      <div class="kpi-value">61</div>
+      <div class="kpi-foot">Em 5 filas ativas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Sem responsável</span><span class="kpi-icon amber"><i data-icon="user"></i></span></div>
+      <div class="kpi-value">12</div>
+      <div class="kpi-foot">9 há mais de 2 horas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Tempo médio de espera</span><span class="kpi-icon teal"><i data-icon="timer"></i></span></div>
+      <div class="kpi-value">1h 58m</div>
+      <div class="kpi-foot"><span class="trend up"><i data-icon="arrow-down" style="width:11px;height:11px"></i> 22m</span> vs. ontem</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Fila mais crítica</span><span class="kpi-icon red"><i data-icon="alert"></i></span></div>
+      <div class="kpi-value" style="font-size:20px">Validação Técnica</div>
+      <div class="kpi-foot">74% de SLA · 8 atrasados</div>
+    </div>
+  </div>
+
+  <div class="grid grid-3 mb-16">
+    <div class="card card-pad">
+      <div class="flex items-start justify-between gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-6"><span class="kpi-icon" style="width:28px;height:28px;background:var(--primary-soft);color:var(--primary)"><i data-icon="headset" style="width:13px;height:13px"></i></span><h3 style="margin:0;font-size:13px">Triagem N1</h3></div>
+          <div class="tiny muted mt-8">Atendimento Previdenciário</div>
+        </div>
+        <span class="badge badge-green">Saudável</span>
+      </div>
+      <div class="flex items-end justify-between mb-8"><span style="font-size:24px;font-weight:750">9</span><span class="tiny muted">tickets · 1 atrasado</span></div>
+      <div class="progress green mb-12"><span style="width:30%"></span></div>
+      <div class="kv"><span class="k">Espera média</span><span class="v">24 min</span></div>
+      <div class="kv"><span class="k">SLA</span><span class="v">97%</span></div>
+      <button type="button" class="btn btn-sm btn-secondary btn-block mt-12" data-go="HELP-07">Abrir fila</button>
+    </div>
+
+    <div class="card card-pad" style="border-color:#f0c98f">
+      <div class="flex items-start justify-between gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-6"><span class="kpi-icon" style="width:28px;height:28px;background:var(--warning-soft);color:var(--warning)"><i data-icon="chart" style="width:13px;height:13px"></i></span><h3 style="margin:0;font-size:13px">Análise de Folha</h3></div>
+          <div class="tiny muted mt-8">Cálculos e conferência</div>
+        </div>
+        <span class="badge badge-amber">Atenção</span>
+      </div>
+      <div class="flex items-end justify-between mb-8"><span style="font-size:24px;font-weight:750">18</span><span class="tiny muted">tickets · 2 atrasados</span></div>
+      <div class="progress amber mb-12"><span style="width:64%"></span></div>
+      <div class="kv"><span class="k">Espera média</span><span class="v">2h 10m</span></div>
+      <div class="kv"><span class="k">SLA</span><span class="v">86%</span></div>
+      <button type="button" class="btn btn-sm btn-secondary btn-block mt-12" data-go="HELP-07">Abrir fila</button>
+    </div>
+
+    <div class="card card-pad" style="border-color:#f0b4ae">
+      <div class="flex items-start justify-between gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-6"><span class="kpi-icon" style="width:28px;height:28px;background:var(--danger-soft);color:var(--danger)"><i data-icon="shield" style="width:13px;height:13px"></i></span><h3 style="margin:0;font-size:13px">Validação Técnica</h3></div>
+          <div class="tiny muted mt-8">Especialistas N2</div>
+        </div>
+        <span class="badge badge-red">Crítica</span>
+      </div>
+      <div class="flex items-end justify-between mb-8"><span style="font-size:24px;font-weight:750">14</span><span class="tiny muted">tickets · 8 atrasados</span></div>
+      <div class="progress red mb-12"><span style="width:88%"></span></div>
+      <div class="kv"><span class="k">Espera média</span><span class="v">2d 4h</span></div>
+      <div class="kv"><span class="k">SLA</span><span class="v" style="color:var(--danger)">74%</span></div>
+      <button type="button" class="btn btn-sm btn-danger-soft btn-block mt-12" data-go="HELP-07">Priorizar fila</button>
+    </div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="card">
+      <div class="card-head">
+        <div><h2 style="font-size:14px">Tickets sem responsável</h2><div class="sub">Ordenados por tempo de espera · atualizado há 2 min</div></div>
+        <div class="flex gap-6">
+          <button type="button" class="btn btn-sm btn-secondary" data-toast="Todos os tickets foram atribuídos por balanceamento.">Distribuir automaticamente</button>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <div class="input-icon" style="min-width:220px"><i data-icon="search"></i><input class="input" id="unassignedSearch" type="text" placeholder="Buscar ticket ou assunto..."></div>
+        <select class="select" id="unassignedQueue">
+          <option value="">Todas as filas</option>
+          <option>Atendimento Previdenciário</option>
+          <option>Análise de Folha</option>
+          <option>Validação Técnica</option>
+          <option>Cadastro e Vínculos</option>
+        </select>
+        <select class="select" id="unassignedPriority">
+          <option value="">Todas as prioridades</option>
+          <option>Alta</option>
+          <option>Média</option>
+          <option>Baixa</option>
+        </select>
+        <span class="filter-state">Resultados: <span class="badge badge-blue" id="unassignedCount">6</span></span>
+      </div>
+      <div class="table-wrap">
+        <table class="table table-compact" id="unassignedTable">
+          <thead><tr><th>Ticket</th><th>Assunto</th><th>Fila</th><th>Prioridade</th><th>Espera</th><th>SLA</th><th></th></tr></thead>
+          <tbody>
+            <tr data-queue="Validação Técnica" data-priority="Alta">
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01427</a></td>
+              <td><span class="cell-main">Extinção de protocolo parado</span><span class="cell-sub">Protocolo 2023/0912</span></td>
+              <td>Validação Técnica</td>
+              <td><span class="badge badge-red">Alta</span></td>
+              <td>3d 6h</td>
+              <td><span class="badge badge-red">Atrasado 1d</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a Luciana Souza.">Atribuir</button></div></td>
+            </tr>
+            <tr data-queue="Análise de Folha" data-priority="Alta">
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01461</a></td>
+              <td><span class="cell-main">Divergência na base de cálculo</span><span class="cell-sub">Competência 10/2026</span></td>
+              <td>Análise de Folha</td>
+              <td><span class="badge badge-red">Alta</span></td>
+              <td>2d 1h</td>
+              <td><span class="badge badge-red">Atrasado 4h</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a João Pereira.">Atribuir</button></div></td>
+            </tr>
+            <tr data-queue="Validação Técnica" data-priority="Média">
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01454</a></td>
+              <td><span class="cell-main">Revisão de enquadramento</span><span class="cell-sub">Benefício 4412</span></td>
+              <td>Validação Técnica</td>
+              <td><span class="badge badge-amber">Média</span></td>
+              <td>1d 3h</td>
+              <td><span class="badge badge-amber">Em risco</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a Rafael Costa.">Atribuir</button></div></td>
+            </tr>
+            <tr data-queue="Atendimento Previdenciário" data-priority="Média">
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01448</a></td>
+              <td><span class="cell-main">Fluxo de tarefas — esteira</span><span class="cell-sub">Acompanhamento</span></td>
+              <td>Atendimento Prev.</td>
+              <td><span class="badge badge-amber">Média</span></td>
+              <td>5h</td>
+              <td><span class="badge badge-green">1 dia</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a Ana Beatriz.">Atribuir</button></div></td>
+            </tr>
+            <tr data-queue="Cadastro e Vínculos" data-priority="Baixa">
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01444</a></td>
+              <td><span class="cell-main">Atualização de vínculo empregatício</span><span class="cell-sub">Matrícula 0102455</span></td>
+              <td>Cadastro</td>
+              <td><span class="badge badge-gray">Baixa</span></td>
+              <td>4h</td>
+              <td><span class="badge badge-green">2 dias</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a André Barbosa.">Atribuir</button></div></td>
+            </tr>
+            <tr data-queue="Análise de Folha" data-priority="Média">
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01439</a></td>
+              <td><span class="cell-main">Relatório de pagamentos por vínculo</span><span class="cell-sub">Jan–nov/2026</span></td>
+              <td>Análise de Folha</td>
+              <td><span class="badge badge-amber">Média</span></td>
+              <td>3h</td>
+              <td><span class="badge badge-green">2 dias</span></td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-toast="Ticket atribuído a João Pereira.">Atribuir</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="empty hidden" id="unassignedEmpty">
+        <i data-icon="check-circle"></i>
+        <h3>Nenhum ticket sem responsável</h3>
+        <p>Não há tickets pendentes de atribuição com os filtros atuais.</p>
+      </div>
+      <div class="pagination">
+        <span>Exibindo <strong>1–6</strong> de <strong>12</strong> tickets</span>
+        <div class="pages">
+          <button type="button" class="page-btn is-active">1</button>
+          <button type="button" class="page-btn">2</button>
+          <button type="button" class="page-btn" aria-label="Próxima"><i data-icon="chevron-right" style="width:12px;height:12px"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Distribuição por responsável</h2></div>
+        <div class="card-body">
+          <div class="side-label">Tickets ativos</div>
+          <div class="hbar mb-12"><span class="name">Ana Beatriz</span><div class="track"><span style="width:82%"></span></div><span class="val">18</span></div>
+          <div class="hbar mb-12"><span class="name">Luciana Souza</span><div class="track"><span style="width:94%"></span></div><span class="val">21</span></div>
+          <div class="hbar mb-12"><span class="name">João Pereira</span><div class="track"><span style="width:64%"></span></div><span class="val">14</span></div>
+          <div class="hbar mb-12"><span class="name">André Barbosa</span><div class="track"><span style="width:50%"></span></div><span class="val">11</span></div>
+          <div class="hbar green"><span class="name">Rafael Costa</span><div class="track"><span style="width:41%"></span></div><span class="val">9</span></div>
+          <div class="notice warning mt-16"><i data-icon="alert"></i><div><strong>Luciana Souza</strong> está acima da capacidade recomendada. Considere redistribuir 4 tickets.</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Regras ativas</h2><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="CFG-06"><i data-icon="edit"></i></button></div>
+        <div class="card-body-sm">
+          <div class="list">
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="route"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">R-07 · Encaminhar por categoria</span><span class="list-sub">Ativa · 1.284 execuções</span></div>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="route"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">R-02 · Balancear por carga</span><span class="list-sub">Ativa · 940 execuções</span></div>
+            </div>
+            <div class="list-row" style="padding:8px 0">
+              <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="route"></i></span>
+              <div class="list-main"><span class="list-title" style="font-size:11px">R-11 · Priorizar SLA crítico</span><span class="list-sub">Pausada</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("unassignedSearch");
+  var queue = document.getElementById("unassignedQueue");
+  var priority = document.getElementById("unassignedPriority");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#unassignedTable tbody tr"));
+  var empty = document.getElementById("unassignedEmpty");
+  var count = document.getElementById("unassignedCount");
+  var table = document.getElementById("unassignedTable");
+
+  function apply() {
+    var q = search.value.toLowerCase().trim();
+    var visible = 0;
+    rows.forEach(function (row) {
+      var show = (!q || row.textContent.toLowerCase().indexOf(q) !== -1) &&
+        (!queue.value || row.getAttribute("data-queue") === queue.value) &&
+        (!priority.value || row.getAttribute("data-priority") === priority.value);
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    count.textContent = visible;
+    empty.classList.toggle("hidden", visible > 0);
+    table.style.display = visible > 0 ? "" : "none";
+  }
+  [search, queue, priority].forEach(function (el) { el.addEventListener("input", apply); el.addEventListener("change", apply); });
+})();
+</script>
+</body>
+</html>

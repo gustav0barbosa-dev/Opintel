@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organização · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">ADM-01 · Administração</span>
+      <h1>Organização</h1>
+      <p class="page-sub">Dados cadastrais, identidade visual, sistemas associados e configurações gerais da organização.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Histórico de alterações cadastrais aberto (simulado)."><i data-icon="history"></i> Histórico</button>
+      <button type="button" class="btn btn-primary" data-toast="Alterações da organização salvas."><i data-icon="check"></i> Salvar alterações</button>
+    </div>
+  </div>
+
+  <div class="org-banner mb-16">
+    <span class="org-logo">SP</span>
+    <div>
+      <h2>SPPREV — São Paulo Previdência</h2>
+      <p>CNPJ 12.345.678/0001-90 · Entidade gestora do regime próprio de previdência</p>
+    </div>
+    <div class="org-banner-meta">
+      <div>Colaboradores<b>1.842</b></div>
+      <div>Áreas<b>12</b></div>
+      <div>Sistemas<b>3</b></div>
+      <div>Desde<b>2023</b></div>
+    </div>
+  </div>
+
+  <div class="card" data-tabs-wrap>
+    <div class="tabs" style="padding:0 14px">
+      <button type="button" data-tab="visao" class="is-active"><i data-icon="building"></i> Visão geral</button>
+      <button type="button" data-tab="dados"><i data-icon="form"></i> Dados cadastrais</button>
+      <button type="button" data-tab="identidade"><i data-icon="palette"></i> Identidade visual</button>
+      <button type="button" data-tab="sistemas"><i data-icon="grid"></i> Sistemas e integrações <span class="count">3</span></button>
+    </div>
+
+    <div class="tab-panel is-active" data-panel="visao">
+      <div class="grid grid-2-1">
+        <div class="stack">
+          <div class="card-body">
+            <div class="section-head" style="margin-top:0"><h2 style="font-size:14px">Perfil institucional</h2><span class="badge badge-green"><span class="dot"></span> Cadastro completo</span></div>
+            <p class="small muted" style="line-height:1.65">A SPPREV é responsável pela gestão previdenciária dos servidores do Estado de São Paulo. Na plataforma OpIntel, a organização concentra os sistemas Helpdesk, as áreas executoras e os perfis de acesso dos 1.842 colaboradores ativos.</p>
+            <div class="meta-grid mt-16">
+              <div class="meta"><label>CNPJ</label><b style="font-size:12px">12.345.678/0001-90</b><small>Matriz</small></div>
+              <div class="meta"><label>Natureza jurídica</label><b style="font-size:12px">Autarquia estadual</b><small>Administração indireta</small></div>
+              <div class="meta"><label>Fundação</label><b style="font-size:12px">01/03/2012</b><small>Regime próprio</small></div>
+              <div class="meta"><label>Fuso horário</label><b style="font-size:12px">(GMT-3) Brasília</b><small>Idioma: pt-BR</small></div>
+            </div>
+          </div>
+          <div class="card-body" style="border-top:1px solid var(--border)">
+            <div class="section-head" style="margin-top:0"><h2 style="font-size:14px">Contato institucional</h2></div>
+            <div class="grid grid-2">
+              <div>
+                <div class="kv"><span class="k">E-mail</span><span class="v">contato@spprev.sp.gov.br</span></div>
+                <div class="kv"><span class="k">Telefone</span><span class="v">(11) 3123-4567</span></div>
+                <div class="kv"><span class="k">Site</span><span class="v"><a href="#" data-toast="Site institucional aberto em nova aba (simulado).">spprev.sp.gov.br</a></span></div>
+              </div>
+              <div>
+                <div class="kv"><span class="k">Endereço</span><span class="v">Rua do Carmo, 123</span></div>
+                <div class="kv"><span class="k">Cidade / UF</span><span class="v">São Paulo / SP</span></div>
+                <div class="kv"><span class="k">CEP</span><span class="v">01019-020</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack side-panel">
+          <div class="card">
+            <div class="card-head"><h2 style="font-size:13px">Completude do cadastro</h2><span class="badge badge-green">92%</span></div>
+            <div class="card-body">
+              <div class="progress mb-12"><span style="width:92%"></span></div>
+              <div class="checklist">
+                <label class="check-item is-done"><input type="checkbox" checked><span class="check-copy"><b>Dados fiscais</b><small>CNPJ e razão social validados</small></span></label>
+                <label class="check-item is-done"><input type="checkbox" checked><span class="check-copy"><b>Identidade visual</b><small>Logo e cores aplicadas</small></span></label>
+                <label class="check-item is-done"><input type="checkbox" checked><span class="check-copy"><b>Sistemas vinculados</b><small>3 sistemas publicados</small></span></label>
+                <label class="check-item"><input type="checkbox"><span class="check-copy"><b>Domínio de e-mail</b><small>Registro SPF/DKIM pendente</small></span></label>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 style="font-size:13px">Administradores</h2><button type="button" class="btn btn-sm btn-ghost" data-go="ADM-03">Gerenciar</button></div>
+            <div class="card-body-sm">
+              <div class="list">
+                <div class="list-row"><span class="avatar avatar-teal">HD</span><div class="list-main"><span class="list-title">Helena Duarte</span><span class="list-sub">Administradora geral</span></div><span class="badge badge-blue">Você</span></div>
+                <div class="list-row"><span class="avatar avatar-violet">RA</span><div class="list-main"><span class="list-title">Roberto Alves</span><span class="list-sub">Configurador · OpIntel</span></div></div>
+                <div class="list-row"><span class="avatar avatar-amber">CM</span><div class="list-main"><span class="list-title">Carlos Mendes</span><span class="list-sub">Gestor · Atendimento</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="notice info"><i data-icon="info"></i><div>Organizações multiunidade podem herdar dados cadastrais e políticas de segurança da matriz.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="dados">
+      <div class="grid grid-2-1">
+        <form class="card-body" data-validate data-success="Dados cadastrais salvos com sucesso.">
+          <div class="section-head" style="margin-top:0"><h2 style="font-size:14px">Dados cadastrais</h2><span class="badge badge-gray">Editável</span></div>
+          <div class="form-grid">
+            <div class="field span-2"><label>Razão social <span class="req">*</span></label><input class="input" type="text" value="São Paulo Previdência — SPPREV" required></div>
+            <div class="field"><label>Nome fantasia</label><input class="input" type="text" value="SPPREV"></div>
+            <div class="field"><label>CNPJ <span class="req">*</span></label><input class="input" type="text" value="12.345.678/0001-90" required></div>
+            <div class="field"><label>Inscrição estadual</label><input class="input" type="text" value="Isento"></div>
+            <div class="field"><label>Natureza jurídica</label><select class="select"><option>Autarquia estadual</option><option>Fundação pública</option><option>Empresa pública</option></select></div>
+            <div class="field"><label>E-mail institucional <span class="req">*</span></label><input class="input" type="email" value="contato@spprev.sp.gov.br" required></div>
+            <div class="field"><label>Telefone</label><input class="input" type="text" value="(11) 3123-4567"></div>
+            <div class="field span-2"><label>Endereço</label><input class="input" type="text" value="Rua do Carmo, 123 — Centro"></div>
+            <div class="field"><label>Cidade</label><input class="input" type="text" value="São Paulo"></div>
+            <div class="field"><label>UF</label><select class="select"><option>SP</option><option>RJ</option><option>MG</option><option>PR</option></select></div>
+            <div class="field"><label>CEP</label><input class="input" type="text" value="01019-020"></div>
+            <div class="field"><label>Fuso horário</label><select class="select"><option>(GMT-3) Brasília</option><option>(GMT-4) Manaus</option></select></div>
+          </div>
+          <div class="flex gap-8 mt-8">
+            <button type="submit" class="btn btn-primary"><i data-icon="check"></i> Salvar dados</button>
+            <button type="button" class="btn btn-secondary" data-toast="Formulário restaurado ao último estado salvo.">Descartar</button>
+          </div>
+        </form>
+        <div class="stack side-panel card-body">
+          <div class="notice warning"><i data-icon="alert"></i><div><strong>Alteração de CNPJ</strong> exige validação documental e é registrada na auditoria com aprovação dupla.</div></div>
+          <div class="side-label">Campos obrigatórios</div>
+          <div class="small muted" style="line-height:1.6">Razão social, CNPJ e e-mail institucional são usados em notificações oficiais e na emissão de relatórios gerenciais.</div>
+          <div class="divider" style="margin:4px 0"></div>
+          <div class="kv"><span class="k">Última alteração</span><span class="v">02/12/2026</span></div>
+          <div class="kv"><span class="k">Responsável</span><span class="v">Helena Duarte</span></div>
+          <div class="kv"><span class="k">Registro</span><span class="v"><a href="#" data-go="SYS-01">AUD-2026-8841</a></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="identidade">
+      <div class="grid grid-2-1">
+        <div class="card-body">
+          <div class="section-head" style="margin-top:0"><h2 style="font-size:14px">Identidade visual</h2></div>
+          <div class="grid grid-2">
+            <div>
+              <div class="side-label">Logotipo</div>
+              <div class="file-drop" data-toast="Seletor de arquivo aberto (simulado).">
+                <span class="org-logo" style="margin:0 auto 8px">SP</span>
+                <div class="small strong">spprev-logo.svg</div>
+                <div class="tiny muted">SVG ou PNG · até 2 MB</div>
+              </div>
+              <div class="flex gap-8 mt-12">
+                <button type="button" class="btn btn-sm btn-secondary" data-toast="Upload de logotipo simulado."><i data-icon="upload"></i> Substituir</button>
+                <button type="button" class="btn btn-sm btn-ghost" data-toast="Logotipo original restaurado."><i data-icon="rotate-ccw"></i> Restaurar</button>
+              </div>
+            </div>
+            <div>
+              <div class="side-label">Cores da marca</div>
+              <div class="stack-sm">
+                <div class="flex items-center gap-8"><span style="width:24px;height:24px;border-radius:6px;background:#0b2a57;display:inline-block"></span><div class="list-main"><span class="list-title">Primária</span><span class="list-sub mono">#0B2A57</span></div></div>
+                <div class="flex items-center gap-8"><span style="width:24px;height:24px;border-radius:6px;background:#0b57d0;display:inline-block"></span><div class="list-main"><span class="list-title">Destaque</span><span class="list-sub mono">#0B57D0</span></div></div>
+                <div class="flex items-center gap-8"><span style="width:24px;height:24px;border-radius:6px;background:#0e7c5a;display:inline-block"></span><div class="list-main"><span class="list-title">Sucesso</span><span class="list-sub mono">#0E7C5A</span></div></div>
+                <div class="flex items-center gap-8"><span style="width:24px;height:24px;border-radius:6px;background:#b42318;display:inline-block"></span><div class="list-main"><span class="list-title">Alerta</span><span class="list-sub mono">#B42318</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="side-label">Aplicação da marca</div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Usar marca nos e-mails</b><div class="tiny muted">Notificações e confirmações enviadas pela plataforma</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Usar marca nos e-mails"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Portal do solicitante personalizado</b><div class="tiny muted">Cabeçalho e rodapé com a identidade da organização</div></div>
+            <button type="button" class="switch on" data-switch aria-checked="true" aria-label="Portal personalizado"></button>
+          </div>
+          <div class="switch-row">
+            <div><b style="font-size:11.5px">Ocultar marca OpIntel</b><div class="tiny muted">Disponível apenas no plano Enterprise</div></div>
+            <button type="button" class="switch" data-switch aria-checked="false" aria-label="Ocultar marca OpIntel"></button>
+          </div>
+        </div>
+        <div class="stack side-panel card-body">
+          <div class="side-label">Pré-visualização</div>
+          <div class="card" style="overflow:hidden">
+            <div style="background:linear-gradient(115deg,#0c1b36,#12315c);padding:16px;color:#fff">
+              <div class="flex items-center gap-8"><span class="org-logo" style="width:32px;height:32px;font-size:9px">SP</span><div><div style="font-size:12px;font-weight:700">SPPREV</div><div style="font-size:8.5px;color:#8fa3c4;text-transform:uppercase;letter-spacing:.1em">Portal de serviços</div></div></div>
+              <div style="font-size:15px;font-weight:700;margin-top:14px">Como podemos ajudar?</div>
+              <div style="font-size:10px;color:#9fb1cc">Abra uma solicitação ou acompanhe seus tickets.</div>
+            </div>
+            <div class="card-body-sm">
+              <div class="flex gap-6"><span class="badge badge-blue">Folha</span><span class="badge badge-green">Benefícios</span><span class="badge badge-gray">TI</span></div>
+            </div>
+          </div>
+          <div class="notice info"><i data-icon="info"></i><div>As cores são validadas automaticamente para contraste mínimo AA antes da publicação.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" data-panel="sistemas">
+      <div class="grid grid-2-1">
+        <div class="stack">
+          <div class="table-wrap">
+            <table class="table table-compact">
+              <thead><tr><th>Sistema</th><th>Tipo</th><th>Área responsável</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><span class="cell-main">Atendimento Previdenciário</span></td><td>Helpdesk</td><td>Atendimento</td><td><span class="badge badge-green">Publicado</span></td><td class="right"><button type="button" class="btn btn-sm btn-ghost" data-go="CFG-01">Abrir</button></td></tr>
+                <tr><td><span class="cell-main">Esteira de Benefícios</span></td><td>Workflow</td><td>Benefícios</td><td><span class="badge badge-green">Publicado</span></td><td class="right"><button type="button" class="btn btn-sm btn-ghost" data-go="CFG-01">Abrir</button></td></tr>
+                <tr><td><span class="cell-main">Suporte Interno de TI</span></td><td>Helpdesk</td><td>Tecnologia</td><td><span class="badge badge-green">Publicado</span></td><td class="right"><button type="button" class="btn btn-sm btn-ghost" data-go="CFG-01">Abrir</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2 style="font-size:13px">Integrações</h2><div class="sub">Serviços conectados à organização</div></div><button type="button" class="btn btn-sm btn-primary" data-toast="Catálogo de integrações aberto (simulado)."><i data-icon="plus"></i> Nova integração</button></div>
+            <div class="card-body-sm">
+              <div class="list">
+                <div class="list-row"><span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="mail"></i></span><div class="list-main"><span class="list-title">Microsoft 365</span><span class="list-sub">SSO, e-mail e calendário</span></div><span class="badge badge-green">Conectado</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Configuração da integração aberta (simulado)."><i data-icon="settings"></i></button></div>
+                <div class="list-row"><span class="list-icon" style="background:var(--success-soft);color:var(--success)"><i data-icon="chat"></i></span><div class="list-main"><span class="list-title">Teams</span><span class="list-sub">Notificações e aprovações</span></div><span class="badge badge-green">Conectado</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Configuração da integração aberta (simulado)."><i data-icon="settings"></i></button></div>
+                <div class="list-row"><span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="database"></i></span><div class="list-main"><span class="list-title">Folha de pagamento</span><span class="list-sub">Sincronização de matrículas · pendente</span></div><span class="badge badge-amber">Atenção</span><button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Teste de conexão executado: falha de certificado." data-toast-tone="warning"><i data-icon="refresh"></i></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stack side-panel card-body">
+          <div class="side-label">Resumo de vínculos</div>
+          <div class="kv"><span class="k">Sistemas publicados</span><span class="v">3</span></div>
+          <div class="kv"><span class="k">Integrações ativas</span><span class="v">2 de 3</span></div>
+          <div class="kv"><span class="k">Última sincronização</span><span class="v">08/12 · 06:00</span></div>
+          <div class="divider" style="margin:4px 0"></div>
+          <div class="notice warning"><i data-icon="alert"></i><div>A integração com a folha está com certificado expirado. A sincronização de novos usuários pode atrasar.</div></div>
+          <button type="button" class="btn btn-secondary btn-block" data-go="CFG-01"><i data-icon="grid"></i> Abrir sistemas Helpdesk</button>
+          <button type="button" class="btn btn-ghost btn-block" data-go="ADM-04"><i data-icon="key"></i> Revisar permissões</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

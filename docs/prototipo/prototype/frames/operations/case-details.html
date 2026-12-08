@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CASE-2026-0417 · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page page-tight">
+  <div class="page-head" style="margin-bottom:12px">
+    <div class="page-head-copy">
+      <span class="eyebrow">OPS-02 · Operação</span>
+      <p class="page-sub" style="margin:0">Instância de workflow, histórico de transições, tarefas, evidências e prazos.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary btn-sm" data-go="OPS-01"><i data-icon="arrow-left"></i> Casos</button>
+      <button type="button" class="btn btn-secondary btn-sm" data-go="HELP-08"><i data-icon="ticket"></i> Ver ticket</button>
+      <button type="button" class="btn btn-primary btn-sm" data-confirm="Avançar a etapa Análise documental para Validação? O checklist deve estar completo." data-confirm-title="Avançar etapa" data-confirm-ok="Avançar para Validação" data-toast-ok="Etapa avançada para Validação."><i data-icon="play"></i> Avançar etapa</button>
+    </div>
+  </div>
+
+  <div class="ticket-top" style="padding-bottom:11px;margin-bottom:12px">
+    <div>
+      <div class="ticket-id"><i data-icon="layers" style="width:13px;height:13px"></i> CASE-2026-0417 <span class="badge badge-red">Atrasado</span> <span class="badge badge-blue">v2</span></div>
+      <h1 class="ticket-title" style="font-size:18px">Análise de folha — divergência na rubrica 0213</h1>
+      <div class="ticket-meta">
+        <span>Ticket <a href="#" data-go="HELP-08" style="font-weight:650">TKT-2026-01482</a></span>
+        <span class="faint">·</span>
+        <span>Etapa <strong>Análise documental</strong></span>
+        <span class="faint">·</span>
+        <span>Responsável <strong>Ana Beatriz Lima</strong></span>
+        <span class="faint">·</span>
+        <span>Iniciado em 04/12/2026</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="meta-grid mb-16">
+    <div class="meta"><label><i data-icon="workflow"></i> Workflow</label><b>Análise de folha</b><small>Versão v2 publicada</small></div>
+    <div class="meta"><label><i data-icon="sitemap"></i> Área atual</label><b>Atendimento Previdenciário</b><small>Equipe de Conferência</small></div>
+    <div class="meta"><label><i data-icon="user"></i> Responsável</label><b>Ana Beatriz Lima</b><small>Atendente N1</small></div>
+    <div class="meta"><label><i data-icon="timer"></i> SLA da etapa</label><b style="color:var(--danger)">Vencido há 18h</b><small>Prazo: 10/12 · 18h</small></div>
+  </div>
+
+  <div class="grid grid-main-side">
+    <div class="stack">
+      <div class="card card-pad">
+        <div class="flex items-center justify-between gap-10 mb-16 wrap">
+          <div><h3 style="margin:0">Progresso do caso</h3><div class="tiny muted">3 de 5 etapas concluídas</div></div>
+          <span class="badge badge-red"><i data-icon="alert" style="width:11px;height:11px"></i> Etapa em atraso</span>
+        </div>
+        <div class="flow-strip">
+          <div class="flow-step is-done"><div class="flow-dot"><i data-icon="check"></i></div><b>Recebido</b><small>04/12 · 14:30</small></div>
+          <div class="flow-step is-done"><div class="flow-dot"><i data-icon="check"></i></div><b>Triagem</b><small>05/12 · 10:05</small></div>
+          <div class="flow-step is-late"><div class="flow-dot"><i data-icon="clock"></i></div><b>Análise documental</b><small>Vencida há 18h</small></div>
+          <div class="flow-step"><div class="flow-dot"><i data-icon="shield"></i></div><b>Validação</b><small>Pendente</small></div>
+          <div class="flow-step"><div class="flow-dot"><i data-icon="flag"></i></div><b>Conclusão</b><small>Pendente</small></div>
+        </div>
+      </div>
+
+      <div class="card" data-tabs-wrap>
+        <div class="tabs" style="padding:0 14px">
+          <button type="button" class="is-active" data-tab="transicoes"><i data-icon="history" style="width:13px;height:13px"></i> Transições</button>
+          <button type="button" data-tab="tarefas"><i data-icon="tasks" style="width:13px;height:13px"></i> Tarefas <span class="count">5</span></button>
+          <button type="button" data-tab="evidencias"><i data-icon="paperclip" style="width:13px;height:13px"></i> Evidências <span class="count">3</span></button>
+          <button type="button" data-tab="prazos"><i data-icon="timer" style="width:13px;height:13px"></i> Prazos</button>
+        </div>
+
+        <div class="tab-panel is-active" data-panel="transicoes">
+          <div class="card-body">
+            <div class="timeline">
+              <div class="tl-item is-late"><span class="tl-dot"></span>
+                <div class="tl-title">Etapa Análise documental vencida</div>
+                <div class="tl-meta">10/12/2026 · 18:00 · Sistema OpIntel</div>
+                <div class="tl-body">Prazo da etapa excedido em 18h. Escalonamento automático enviado ao gestor da área.</div>
+              </div>
+              <div class="tl-item is-current"><span class="tl-dot"></span>
+                <div class="tl-title">Entrada na etapa Análise documental</div>
+                <div class="tl-meta">07/12/2026 · 16:20 · Ana Beatriz Lima</div>
+                <div class="tl-body">Checklist atribuído: 5 itens, 3 obrigatórios.</div>
+              </div>
+              <div class="tl-item is-done"><span class="tl-dot"></span>
+                <div class="tl-title">Transição Triagem → Análise documental</div>
+                <div class="tl-meta">07/12/2026 · 16:19 · Sistema OpIntel</div>
+                <div class="tl-body">Condição satisfeita: documentos obrigatórios recebidos.</div>
+              </div>
+              <div class="tl-item is-done"><span class="tl-dot"></span>
+                <div class="tl-title">Entrada na etapa Triagem</div>
+                <div class="tl-meta">04/12/2026 · 14:32 · Regra R-07</div>
+              </div>
+              <div class="tl-item is-done"><span class="tl-dot"></span>
+                <div class="tl-title">Caso criado a partir do ticket</div>
+                <div class="tl-meta">04/12/2026 · 14:30 · Mariana Costa</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="tarefas">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead><tr><th>Tarefa</th><th>Responsável</th><th>Prazo</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><span class="cell-main">Conferir dados cadastrais</span></td><td>Ana Beatriz</td><td>08/12 · 10:00</td><td><span class="badge badge-green">Concluída</span></td><td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="OPS-04" title="Abrir"><i data-icon="external"></i></button></td></tr>
+                  <tr><td><span class="cell-main">Validar documento anexado</span></td><td>Ana Beatriz</td><td>08/12 · 12:00</td><td><span class="badge badge-green">Concluída</span></td><td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="OPS-04" title="Abrir"><i data-icon="external"></i></button></td></tr>
+                  <tr><td><span class="cell-main">Recalcular base de cálculo</span></td><td>Ana Beatriz</td><td>10/12 · 18:00</td><td><span class="badge badge-red">Em atraso</span></td><td><button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Executar</button></td></tr>
+                  <tr><td><span class="cell-main">Verificar impacto em outras rubricas</span></td><td>—</td><td>10/12 · 18:00</td><td><span class="badge badge-gray">Pendente</span></td><td><button type="button" class="btn btn-sm btn-soft" data-go="OPS-04">Executar</button></td></tr>
+                  <tr><td><span class="cell-main">Registrar parecer técnico</span></td><td>—</td><td>11/12 · 12:00</td><td><span class="badge badge-gray">Pendente</span></td><td><button type="button" class="btn btn-icon btn-sm btn-ghost" data-go="OPS-04" title="Abrir"><i data-icon="external"></i></button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="evidencias">
+          <div class="card-body">
+            <div class="list">
+              <div class="list-row">
+                <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="file"></i></span>
+                <div class="list-main"><span class="list-title">contracheque-completo-11-2026.pdf</span><span class="list-sub">512 KB · anexado por Mariana Costa · 08/12</span></div>
+                <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Download iniciado (simulado)." title="Baixar"><i data-icon="download"></i></button>
+              </div>
+              <div class="list-row">
+                <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="file"></i></span>
+                <div class="list-main"><span class="list-title">memoria-calculo-0213.xlsx</span><span class="list-sub">38 KB · anexado por Ana Beatriz · 08/12</span></div>
+                <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Download iniciado (simulado)." title="Baixar"><i data-icon="download"></i></button>
+              </div>
+              <div class="list-row">
+                <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="file"></i></span>
+                <div class="list-main"><span class="list-title">parecer-triagem.pdf</span><span class="list-sub">96 KB · anexado por Triagem N1 · 05/12</span></div>
+                <button type="button" class="btn btn-icon btn-sm btn-ghost" data-toast="Download iniciado (simulado)." title="Baixar"><i data-icon="download"></i></button>
+              </div>
+            </div>
+            <div class="file-drop mt-16"><i data-icon="upload"></i><div class="small">Arraste evidências ou <b>selecione um arquivo</b><br>PDF, imagem ou planilha até 20 MB</div></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" data-panel="prazos">
+          <div class="card-body">
+            <div class="table-wrap">
+              <table class="table table-compact">
+                <thead><tr><th>Etapa</th><th>Entrada</th><th>Prazo</th><th>Conclusão</th><th>Duração</th><th>Situação</th></tr></thead>
+                <tbody>
+                  <tr><td>Recebido</td><td>04/12 · 14:30</td><td>04/12 · 16:30</td><td>04/12 · 14:32</td><td>2 min</td><td><span class="badge badge-green">No prazo</span></td></tr>
+                  <tr><td>Triagem</td><td>04/12 · 14:32</td><td>05/12 · 10:32</td><td>05/12 · 10:05</td><td>19h 33m</td><td><span class="badge badge-green">No prazo</span></td></tr>
+                  <tr><td>Análise documental</td><td>07/12 · 16:20</td><td>10/12 · 18:00</td><td>—</td><td>+18h</td><td><span class="badge badge-red">Atrasada</span></td></tr>
+                  <tr><td>Validação</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-gray">Pendente</span></td></tr>
+                  <tr><td>Conclusão</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="badge badge-gray">Pendente</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card card-pad">
+        <div class="sla-box is-critical">
+          <div class="sla-top"><span>SLA da etapa</span><i data-icon="timer" style="width:13px;height:13px"></i></div>
+          <div class="sla-time">-18h</div>
+          <div class="sla-sub">Venceu em 10/12/2026 às 18h</div>
+          <div class="progress"><span style="width:100%;background:var(--danger)"></span></div>
+        </div>
+        <div class="kv mt-12"><span class="k">SLA do caso</span><span class="v" style="color:var(--danger)">Violado</span></div>
+        <div class="kv"><span class="k">Escalonado para</span><span class="v">Carlos Mendes</span></div>
+        <div class="kv"><span class="k">Etapa</span><span class="v">3 de 5</span></div>
+        <div class="kv"><span class="k">Bloqueios</span><span class="v">Nenhum</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Ações do caso</h2></div>
+        <div class="card-body">
+          <div class="action-grid">
+            <button type="button" class="action-btn" data-go="OPS-04"><i data-icon="tasks"></i><b>Executar tarefa</b><small>Checklist e evidências</small></button>
+            <button type="button" class="action-btn" data-toast="Caso reatribuído (simulado)."><i data-icon="user-check"></i><b>Reatribuir</b><small>Outro responsável</small></button>
+            <button type="button" class="action-btn" data-toast="Caso suspenso (simulado)."><i data-icon="pause"></i><b>Suspender</b><small>Pausa o SLA da etapa</small></button>
+            <button type="button" class="action-btn danger" data-confirm="Cancelar o caso operacional? O ticket vinculado será atualizado e a ação registrada na auditoria." data-confirm-title="Cancelar caso" data-confirm-tone="danger" data-confirm-ok="Cancelar caso" data-confirm-reason data-toast-ok="Caso cancelado."><i data-icon="xcircle"></i><b>Cancelar caso</b><small>Encerra a instância</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Dados do caso</h2></div>
+        <div class="card-body-sm">
+          <div class="kv"><span class="k">Instância</span><span class="v">CASE-2026-0417</span></div>
+          <div class="kv"><span class="k">Workflow</span><span class="v">Análise de folha v2</span></div>
+          <div class="kv"><span class="k">Versão</span><span class="v">v2 · publicada</span></div>
+          <div class="kv"><span class="k">Início</span><span class="v">04/12/2026</span></div>
+          <div class="kv"><span class="k">Prioridade</span><span class="v"><span class="badge badge-red">Alta</span></span></div>
+          <div class="kv"><span class="k">Tickets vinculados</span><span class="v">1</span></div>
+        </div>
+      </div>
+
+      <div class="notice info"><i data-icon="info"></i><div>Transições e alterações de etapa são registradas na auditoria com autor, data e condição aplicada.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>

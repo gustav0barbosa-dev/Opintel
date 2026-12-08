@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aprovações · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">OPS-05 · Operação</span>
+      <h1>Aprovações</h1>
+      <p class="page-sub">Solicitações de aprovação pendentes, ajustes e justificativas com histórico de decisão.</p>
+    </div>
+    <div class="page-actions">
+      <button type="button" class="btn btn-secondary" data-toast="Aprovações atualizadas."><i data-icon="refresh"></i> Atualizar</button>
+    </div>
+  </div>
+
+  <div class="grid grid-4 mb-16">
+    <div class="card card-pad-sm"><div class="kpi-label">Aguardando você</div><div style="font-size:22px;font-weight:750">5</div><div class="small muted">2 com prazo hoje</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Aprovadas (7d)</div><div style="font-size:22px;font-weight:750;color:var(--success)">28</div><div class="small muted">Tempo médio: 3h</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Reprovadas (7d)</div><div style="font-size:22px;font-weight:750;color:var(--danger)">4</div><div class="small muted">Com justificativa</div></div>
+    <div class="card card-pad-sm"><div class="kpi-label">Em atraso</div><div style="font-size:22px;font-weight:750;color:var(--warning)">2</div><div class="small muted">SLA de aprovação</div></div>
+  </div>
+
+  <div class="grid grid-side-main">
+    <div class="card">
+      <div class="filter-bar" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div class="flex gap-6 wrap">
+          <button type="button" class="cat-pill is-active" data-exclusive="aprFilter">Pendentes (5)</button>
+          <button type="button" class="cat-pill" data-exclusive="aprFilter">Aprovadas</button>
+          <button type="button" class="cat-pill" data-exclusive="aprFilter">Reprovadas</button>
+          <button type="button" class="cat-pill" data-exclusive="aprFilter">Todas</button>
+        </div>
+        <div class="input-icon"><i data-icon="search"></i><input class="input" id="aprSearch" type="text" placeholder="Buscar por ticket, solicitante ou motivo..."></div>
+      </div>
+
+      <div class="list" style="padding:0 16px" id="aprList">
+        <button type="button" class="list-row" style="width:100%;text-align:left;background:var(--primary-soft-2);border-left:2px solid var(--primary);padding:12px 10px" data-toast="Aprovação APR-2026-0112 selecionada.">
+          <span class="list-icon" style="background:var(--warning-soft);color:var(--warning)"><i data-icon="shield"></i></span>
+          <div class="list-main">
+            <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">APR-2026-0112</span><span class="badge badge-red">Alta</span><span class="badge badge-amber">Vence hoje</span></div>
+            <span class="list-title" style="margin-top:2px">Ajuste de folha — rubrica 0213</span>
+            <span class="list-sub">Solicitado por Ana Beatriz Lima · CASE-2026-0417</span>
+          </div>
+          <span class="list-meta">há 2h</span>
+        </button>
+
+        <button type="button" class="list-row" style="width:100%;text-align:left;padding:12px 10px" data-toast="Aprovação APR-2026-0109 selecionada.">
+          <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="shield"></i></span>
+          <div class="list-main">
+            <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">APR-2026-0109</span><span class="badge badge-amber">Média</span></div>
+            <span class="list-title" style="margin-top:2px">Concessão de benefício — revisão</span>
+            <span class="list-sub">Solicitado por João Pereira · CASE-2026-0409</span>
+          </div>
+          <span class="list-meta">há 5h</span>
+        </button>
+
+        <button type="button" class="list-row" style="width:100%;text-align:left;padding:12px 10px" data-toast="Aprovação APR-2026-0105 selecionada.">
+          <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="shield"></i></span>
+          <div class="list-main">
+            <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">APR-2026-0105</span><span class="badge badge-amber">Média</span></div>
+            <span class="list-title" style="margin-top:2px">Extinção de protocolo 2023/0912</span>
+            <span class="list-sub">Solicitado por Luciana Souza · CASE-2026-0391</span>
+          </div>
+          <span class="list-meta">há 1d</span>
+        </button>
+
+        <button type="button" class="list-row" style="width:100%;text-align:left;padding:12px 10px" data-toast="Aprovação APR-2026-0102 selecionada.">
+          <span class="list-icon" style="background:var(--danger-soft);color:var(--danger)"><i data-icon="shield"></i></span>
+          <div class="list-main">
+            <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">APR-2026-0102</span><span class="badge badge-red">Alta</span><span class="badge badge-red">Atrasada 1d</span></div>
+            <span class="list-title" style="margin-top:2px">Ajuste manual em pagamento</span>
+            <span class="list-sub">Solicitado por Rafael Costa · CASE-2026-0387</span>
+          </div>
+          <span class="list-meta">há 2d</span>
+        </button>
+
+        <button type="button" class="list-row" style="width:100%;text-align:left;padding:12px 10px" data-toast="Aprovação APR-2026-0098 selecionada.">
+          <span class="list-icon" style="background:var(--primary-soft);color:var(--primary)"><i data-icon="shield"></i></span>
+          <div class="list-main">
+            <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">APR-2026-0098</span><span class="badge badge-gray">Baixa</span></div>
+            <span class="list-title" style="margin-top:2px">Reabertura de ticket encerrado</span>
+            <span class="list-sub">Solicitado por Mariana Costa · TKT-2026-01412</span>
+          </div>
+          <span class="list-meta">há 3d</span>
+        </button>
+
+        <button type="button" class="list-row" style="width:100%;text-align:left;padding:12px 10px" data-toast="Aprovação APR-2026-0091 selecionada.">
+          <span class="list-icon" style="background:var(--surface-3);color:var(--muted)"><i data-icon="shield"></i></span>
+          <div class="list-main">
+            <div class="flex items-center gap-6"><span class="mono" style="font-size:9px;color:var(--faint)">APR-2026-0091</span><span class="badge badge-green">Aprovada</span></div>
+            <span class="list-title" style="margin-top:2px">Prorrogação de SLA — 2 dias</span>
+            <span class="list-sub">Solicitado por Carlos Mendes · TKT-2026-01398</span>
+          </div>
+          <span class="list-meta">07/12</span>
+        </button>
+      </div>
+
+      <div class="empty hidden" id="aprEmpty">
+        <i data-icon="check-circle"></i>
+        <h3>Nenhuma aprovação pendente</h3>
+        <p>Não há solicitações que correspondam ao filtro selecionado.</p>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head">
+          <div><h2 style="font-size:13px">APR-2026-0112</h2><div class="sub">Aprovação de ajuste de folha</div></div>
+          <span class="badge badge-amber">Pendente</span>
+        </div>
+        <div class="card-body">
+          <div class="notice warning mb-12"><i data-icon="clock"></i><div><strong>Prazo de aprovação:</strong> hoje às 18h. Após esse prazo, a solicitação escala para a coordenação.</div></div>
+
+          <div class="side-label">Solicitação</div>
+          <div class="small" style="line-height:1.6;color:#334155;margin-bottom:12px">Reprocessamento da rubrica 0213 da competência 11/2026, com diferença apurada de <strong>R$ 184,20</strong>, decorrente de base de cálculo incorreta do adicional de tempo de serviço.</div>
+          <div class="kv"><span class="k">Solicitante</span><span class="v">Ana Beatriz Lima</span></div>
+          <div class="kv"><span class="k">Caso</span><span class="v"><a href="#" data-go="OPS-02">CASE-2026-0417</a></span></div>
+          <div class="kv"><span class="k">Ticket</span><span class="v">TKT-2026-01482</span></div>
+          <div class="kv"><span class="k">Valor</span><span class="v">R$ 184,20</span></div>
+          <div class="kv"><span class="k">Impacto</span><span class="v">1 servidor · folha 12/2026</span></div>
+          <div class="kv"><span class="k">Prioridade</span><span class="v"><span class="badge badge-red">Alta</span></span></div>
+
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="side-label">Justificativa do solicitante</div>
+          <div class="tl-body" style="margin-top:0">A base de cálculo foi reduzida indevidamente em novembro. O adicional não foi recalculado após a mudança de faixa. A correção evita passivo e reincidência em dezembro.</div>
+
+          <div class="field mt-12"><label>Comentário da aprovação (opcional)</label><textarea class="textarea" style="min-height:64px" placeholder="Registre uma observação para o histórico..."></textarea></div>
+
+          <div class="flex gap-8">
+            <button type="button" class="btn btn-success" style="flex:1" data-confirm="Aprovar o ajuste de folha de R$ 184,20? A ação será registrada na auditoria e o caso seguirá para conclusão." data-confirm-title="Aprovar ajuste" data-confirm-ok="Aprovar" data-toast-ok="Aprovação registrada. Caso encaminhado para conclusão."><i data-icon="check"></i> Aprovar</button>
+            <button type="button" class="btn btn-danger-soft" style="flex:1" data-confirm="Reprovar a solicitação? Explique o motivo — o solicitante será notificado." data-confirm-title="Reprovar ajuste" data-confirm-tone="danger" data-confirm-ok="Reprovar" data-confirm-reason data-toast-ok="Solicitação reprovada e solicitante notificado."><i data-icon="x"></i> Reprovar</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-block mt-8" data-toast="Solicitação de ajuste aberta (simulado)."><i data-icon="corner-down-left"></i> Solicitar ajuste ao solicitante</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Histórico de decisão</h2></div>
+        <div class="card-body-sm">
+          <div class="timeline" style="margin:0">
+            <div class="tl-item is-current"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Aguardando sua aprovação</div><div class="tl-meta">08/12 · 08:10</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Solicitação enviada</div><div class="tl-meta">08/12 · 08:05 · Ana Beatriz</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Parecer técnico anexado</div><div class="tl-meta">08/12 · 07:58 · Ana Beatriz</div></div>
+            <div class="tl-item is-done"><span class="tl-dot"></span><div class="tl-title" style="font-size:11px">Cálculo revisado</div><div class="tl-meta">07/12 · 17:20 · Ana Beatriz</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice info"><i data-icon="info"></i><div>Somente perfis com alçada para o valor solicitado podem aprovar. A decisão é registrada com autor, data e comentário.</div></div>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+<script>
+(function () {
+  var search = document.getElementById("aprSearch");
+  search.addEventListener("input", function () {
+    var q = search.value.toLowerCase().trim();
+    var visible = 0;
+    document.querySelectorAll("#aprList .list-row").forEach(function (row) {
+      var show = !q || row.textContent.toLowerCase().indexOf(q) !== -1;
+      row.style.display = show ? "" : "none";
+      if (show) visible++;
+    });
+    document.getElementById("aprEmpty").classList.toggle("hidden", visible > 0);
+  });
+})();
+</script>
+</body>
+</html>

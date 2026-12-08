@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monitor de workflows · OpIntel</title>
+<link rel="stylesheet" href="../../assets/css/design-system.css">
+<link rel="stylesheet" href="../../assets/css/layout.css">
+<link rel="stylesheet" href="../../assets/css/frames.css">
+</head>
+<body>
+<div class="page">
+  <div class="page-head">
+    <div class="page-head-copy">
+      <span class="eyebrow">MGR-05 · Gestão</span>
+      <h1>Monitor de workflows</h1>
+      <p class="page-sub">Acompanhe a execução das versões publicadas, o volume por etapa e os gargalos em tempo real.</p>
+    </div>
+    <div class="page-actions">
+      <select class="select" style="height:36px;width:auto">
+        <option>Análise de folha · v2 (publicada)</option>
+        <option>Esteira de benefícios · v4 (publicada)</option>
+        <option>Cadastro de vínculo · v1 (publicada)</option>
+        <option>Extinção de protocolo · v3 (publicada)</option>
+      </select>
+      <button type="button" class="btn btn-secondary" data-toast="Monitor atualizado às 10:06."><i data-icon="refresh"></i> Atualizar</button>
+      <button type="button" class="btn btn-primary" data-go="WF-02"><i data-icon="edit"></i> Abrir editor</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid cols-5 mb-16">
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Instâncias ativas</span><span class="kpi-icon"><i data-icon="layers"></i></span></div>
+      <div class="kpi-value">86</div>
+      <div class="kpi-foot">+7 nas últimas 24h</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Tempo médio por etapa</span><span class="kpi-icon teal"><i data-icon="timer"></i></span></div>
+      <div class="kpi-value">18h</div>
+      <div class="kpi-foot">Meta: 12h</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Concluídas (30d)</span><span class="kpi-icon green"><i data-icon="check-circle"></i></span></div>
+      <div class="kpi-value">412</div>
+      <div class="kpi-foot">Taxa de conclusão 94%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Bloqueadas</span><span class="kpi-icon amber"><i data-icon="pause"></i></span></div>
+      <div class="kpi-value">7</div>
+      <div class="kpi-foot">Aguardando terceiros</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-top"><span class="kpi-label">Gargalo principal</span><span class="kpi-icon red"><i data-icon="alert"></i></span></div>
+      <div class="kpi-value" style="font-size:17px;margin-top:12px">Validação</div>
+      <div class="kpi-foot">+94% acima do tempo</div>
+    </div>
+  </div>
+
+  <div class="card mb-16">
+    <div class="card-head">
+      <div><h2 style="font-size:14px">Execução por etapa</h2><div class="sub">Fluxo Análise de folha · versão v2 · 86 instâncias ativas</div></div>
+      <div class="flex items-center gap-10">
+        <span class="badge badge-amber"><i data-icon="alert" style="width:11px;height:11px"></i> Etapa com gargalo</span>
+        <div class="segmented">
+          <button type="button" class="is-active" data-exclusive="viewMode">Kanban</button>
+          <button type="button" data-exclusive="viewMode">Lista</button>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="kanban">
+        <div class="kanban-col">
+          <div class="kanban-head"><div><b>Recebido</b><span class="time">média 2h</span></div><span class="count">12</span></div>
+          <div class="kanban-cards">
+            <div class="kcard"><span class="kid">WF-2026-0412</span><b>Reenvio de contracheque</b><div class="kcard-foot"><span class="tag">Reenvio</span><span class="badge badge-green">4h</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0409</span><b>Atualização de vínculo</b><div class="kcard-foot"><span class="tag">Cadastro</span><span class="badge badge-green">3h</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0407</span><b>Segunda via de informe</b><div class="kcard-foot"><span class="tag">Relatórios</span><span class="badge badge-green">2h</span></div></div>
+            <div class="kanban-more">+9 instâncias</div>
+          </div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-head"><div><b>Triagem</b><span class="time">média 5h</span></div><span class="count">18</span></div>
+          <div class="kanban-cards">
+            <div class="kcard"><span class="kid">WF-2026-0401</span><b>Rubrica não processada</b><div class="kcard-foot"><span class="tag">Folha</span><span class="badge badge-amber">9h</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0398</span><b>Divergência de base</b><div class="kcard-foot"><span class="tag">Folha</span><span class="badge badge-green">5h</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0394</span><b>Extinção de protocolo</b><div class="kcard-foot"><span class="tag">Extinção</span><span class="badge badge-amber">7h</span></div></div>
+            <div class="kanban-more">+15 instâncias</div>
+          </div>
+        </div>
+
+        <div class="kanban-col is-bottleneck">
+          <div class="kanban-head"><div><b>Análise documental</b><span class="time">média 26h · meta 12h</span></div><span class="count">31</span></div>
+          <div class="kanban-cards">
+            <div class="kcard"><span class="kid">WF-2026-0388</span><b>Conferência de rubricas</b><div class="kcard-foot"><span class="tag">Folha</span><span class="badge badge-red">+18h</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0384</span><b>Análise de documento</b><div class="kcard-foot"><span class="tag">Reenvio</span><span class="badge badge-red">+9h</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0381</span><b>Validação de vínculo</b><div class="kcard-foot"><span class="tag">Cadastro</span><span class="badge badge-amber">4h</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0378</span><b>Recálculo de adicional</b><div class="kcard-foot"><span class="tag">Folha</span><span class="badge badge-red">+22h</span></div></div>
+            <div class="kanban-more">+27 instâncias</div>
+          </div>
+        </div>
+
+        <div class="kanban-col is-bottleneck">
+          <div class="kanban-head"><div><b>Validação</b><span class="time">média 2d · meta 1d</span></div><span class="count">21</span></div>
+          <div class="kanban-cards">
+            <div class="kcard"><span class="kid">WF-2026-0372</span><b>Parecer técnico pendente</b><div class="kcard-foot"><span class="tag">Folha</span><span class="badge badge-red">+2d</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0369</span><b>Aprovação do gestor</b><div class="kcard-foot"><span class="tag">Aprovação</span><span class="badge badge-red">+1d</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0365</span><b>Revisão de enquadramento</b><div class="kcard-foot"><span class="tag">Benefício</span><span class="badge badge-amber">9h</span></div></div>
+            <div class="kanban-more">+18 instâncias</div>
+          </div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="kanban-head"><div><b>Conclusão</b><span class="time">média 1h</span></div><span class="count">4</span></div>
+          <div class="kanban-cards">
+            <div class="kcard"><span class="kid">WF-2026-0360</span><b>Notificar solicitante</b><div class="kcard-foot"><span class="tag">Folha</span><span class="badge badge-green">40m</span></div></div>
+            <div class="kcard"><span class="kid">WF-2026-0358</span><b>Registrar solução</b><div class="kcard-foot"><span class="tag">Reenvio</span><span class="badge badge-green">25m</span></div></div>
+            <div class="kanban-more">+2 instâncias</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2-1">
+    <div class="card">
+      <div class="card-head"><div><h2 style="font-size:14px">Instâncias em risco</h2><div class="sub">Etapa acima do tempo configurado</div></div><span class="badge badge-red">14</span></div>
+      <div class="table-wrap">
+        <table class="table table-compact">
+          <thead><tr><th>Instância</th><th>Ticket</th><th>Etapa atual</th><th>Tempo na etapa</th><th>Responsável</th><th></th></tr></thead>
+          <tbody>
+            <tr>
+              <td><span class="mono" style="font-size:10.5px">WF-2026-0378</span></td>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01461</a></td>
+              <td>Análise documental</td>
+              <td><span class="badge badge-red">+22h</span></td>
+              <td>João Pereira</td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Ver caso</button></div></td>
+            </tr>
+            <tr>
+              <td><span class="mono" style="font-size:10.5px">WF-2026-0372</span></td>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01454</a></td>
+              <td>Validação</td>
+              <td><span class="badge badge-red">+2d</span></td>
+              <td>Luciana Souza</td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Ver caso</button></div></td>
+            </tr>
+            <tr>
+              <td><span class="mono" style="font-size:10.5px">WF-2026-0388</span></td>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01482</a></td>
+              <td>Análise documental</td>
+              <td><span class="badge badge-red">+18h</span></td>
+              <td>Ana Beatriz Lima</td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Ver caso</button></div></td>
+            </tr>
+            <tr>
+              <td><span class="mono" style="font-size:10.5px">WF-2026-0369</span></td>
+              <td><a href="#" class="cell-ticket" data-go="HELP-08">TKT-2026-01455</a></td>
+              <td>Validação</td>
+              <td><span class="badge badge-red">+1d</span></td>
+              <td>Helena Duarte</td>
+              <td><div class="cell-actions"><button type="button" class="btn btn-sm btn-soft" data-go="OPS-02">Ver caso</button></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="stack side-panel">
+      <div class="card">
+        <div class="card-head"><h2 style="font-size:13px">Saúde do workflow</h2></div>
+        <div class="card-body">
+          <div class="flex items-center justify-center mb-12">
+            <div class="donut" style="width:104px;height:104px;background:conic-gradient(var(--success) 0 62%, #e19b1a 62% 90%, var(--danger) 90% 100%)">
+              <div class="donut-center"><b>86</b><small>ativas</small></div>
+            </div>
+          </div>
+          <div class="kv"><span class="k">No prazo</span><span class="v" style="color:var(--success)">62%</span></div>
+          <div class="kv"><span class="k">Em risco</span><span class="v" style="color:var(--warning)">22%</span></div>
+          <div class="kv"><span class="k">Atrasadas</span><span class="v" style="color:var(--danger)">16%</span></div>
+          <div class="divider" style="margin:12px 0"></div>
+          <div class="kv"><span class="k">Versão</span><span class="v">v2 · publicada</span></div>
+          <div class="kv"><span class="k">Publicada em</span><span class="v">12/11/2026</span></div>
+          <div class="kv"><span class="k">Etapas</span><span class="v">5</span></div>
+        </div>
+      </div>
+
+      <div class="notice warning">
+        <i data-icon="alert"></i>
+        <div><strong>Gargalo identificado.</strong> A etapa <strong>Validação</strong> está 94% acima do tempo configurado. Considere revisar a alçada de aprovação.</div>
+      </div>
+
+      <button type="button" class="btn btn-secondary btn-block" data-go="WF-04"><i data-icon="rocket"></i> Ver versões publicadas</button>
+    </div>
+  </div>
+</div>
+
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/frame.js"></script>
+</body>
+</html>
