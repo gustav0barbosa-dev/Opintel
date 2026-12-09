@@ -33,6 +33,8 @@ CREATE INDEX IF NOT EXISTS idx_form_definitions_organization
 -- 2. Versões do formulário. `fields_json` e `rules_json` guardam o schema
 --    congelado da versão. Enquanto o status for 'Rascunho', o conteúdo pode
 --    ser substituído; após 'Publicado', a versão não é mais alterada.
+--    Agora também armazena o tipo de ticket associado (para reutilização
+--    na abertura de tickets e nas etapas de workflow).
 -- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS form_versions (
     id                  VARCHAR(64) PRIMARY KEY,
@@ -43,6 +45,8 @@ CREATE TABLE IF NOT EXISTS form_versions (
     published_at        TIMESTAMP WITH TIME ZONE,
     fields_json         VARCHAR(1000000),
     rules_json          VARCHAR(1000000),
+    ticket_type_id      VARCHAR(64),
+    ticket_type_name    VARCHAR(160),
     created_at          TIMESTAMP WITH TIME ZONE NOT NULL,
     updated_at          TIMESTAMP WITH TIME ZONE,
     created_by          VARCHAR(120),

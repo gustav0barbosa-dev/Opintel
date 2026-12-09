@@ -36,6 +36,12 @@ public class FormVersion extends BaseEntity {
     @Column(name = "rules_json", length = 1000000)
     private String rulesJson;
 
+    @Column(name = "ticket_type_id", length = 64)
+    private String ticketTypeId;
+
+    @Column(name = "ticket_type_name", length = 160)
+    private String ticketTypeName;
+
     public String getFormDefinitionId() {
         return formDefinitionId;
     }
@@ -82,5 +88,21 @@ public class FormVersion extends BaseEntity {
 
     public void setRulesJson(String rulesJson) {
         this.rulesJson = rulesJson;
+    }
+
+    public String getTicketTypeId() {
+        return ticketTypeId;
+    }
+
+    public void setTicketTypeId(String ticketTypeId) {
+        this.ticketTypeId = ticketTypeId;
+    }
+
+    public String getTicketTypeName() {
+        return ticketTypeName;
+    }
+
+    public void setTicketTypeName(String ticketTypeName) {
+        this.ticketTypeName = ticketTypeName;
     }
 }

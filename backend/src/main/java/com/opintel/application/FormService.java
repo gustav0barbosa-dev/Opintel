@@ -23,14 +23,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-/**
- * Formulários dinâmicos versionados.
- *
- * <p>O schema (campos + regras) pertence à versão do formulário. O rascunho é
- * editável; a publicação congela a versão para que alterações posteriores
- * exijam um novo rascunho. O formulário é o recurso reutilizável que será
- * associado a tipos de ticket e etapas de workflow nas próximas versões.</p>
- */
 @Service
 public class FormService {
 
@@ -61,7 +53,7 @@ public class FormService {
         String organizationId = currentUserService.require().organizationId();
         return definitionRepository.findByOrganizationIdAndDeletedAtIsNullOrderByNameAsc(organizationId)
                 .stream()
-                .map(definition -> toSummary(definition, versionsOf(definition)))
+                .map(definition -> toSummary(definition, versionsOf(definition), null))
                 .toList();
     }
 
@@ -77,9 +69,10 @@ public class FormService {
                         "O formulário não possui versões."));
 
         return new FormDtos.FormDetail(
-                toSummary(definition, versions),
+                toSummary(definition, versions, current),
                 toVersionView(current),
-                versions.stream().map(this::toVersionSummary).toList());
+                versions.stream().map(this::toVersionSummary).toList()
+        );
     }
 
     @Transactional(readOnly = true)
@@ -99,6 +92,26 @@ public class FormService {
                 .orElseThrow(() -> new ResourceNotFoundException("FORM_VERSION_NOT_FOUND",
                         "Versão do formulário não encontrada."));
         return toVersionView(version);
+    }
+
+    @GetMapping("/{id}/with-ticket-type")
+    @PreAuthorize("hasAuthority('forms:read')")
+    public FormDtos.FormSummary getWithTicketType(String id) {
+        String organizationId = currentUserService.require().organizationId();
+        FormDefinition definition = loadDefinition(id, organizationId);
+        List<FormVersion> versions = versionsOf(definition);
+        FormVersion current = findDraft(versions)
+                .or(() -> versions.stream().findFirst())
+                .orElseThrow(() -> new ResourceNotFoundException("FORM_VERSION_NOT_FOUND",
+                        "O formulário não possui versões."));
+
+        FormDtos.FormSummary summary = toSummary(definition, versions, current);
+        // Inclui campos de tipo de ticket da versão corrente
+        if (current.getTicketTypeId() != null) {
+            summary.ticketTypeId = current.getTicketTypeId();
+            summary.ticketTypeName = current.getTicketTypeName();
+        }
+        return summary;
     }
 
     // ------------------------------------------------------------------
@@ -140,7 +153,7 @@ public class FormService {
         applyMetadata(definition, request.name(), request.code(), request.description());
         definitionRepository.save(definition);
 
-        return toSummary(definition, versionsOf(definition));
+        return toSummary(definition, versionsOf(definition), null);
     }
 
     @Transactional
@@ -215,6 +228,11 @@ public class FormService {
         draft.setFormDefinitionId(definition.getId());
         draft.setVersionNumber(latest.getVersionNumber() + 1);
         draft.setStatus(DRAFT);
+        // Copia o ticket type da versão publicada para o novo rascunho
+        if (latest.getTicketTypeId() != null) {
+            draft.setTicketTypeId(latest.getTicketTypeId());
+            draft.setTicketTypeName(latest.getTicketTypeName());
+        }
         draft.setFieldsJson(latest.getFieldsJson());
         draft.setRulesJson(latest.getRulesJson());
         versionRepository.save(draft);
@@ -339,14 +357,23 @@ public class FormService {
         return versions.stream().filter(version -> DRAFT.equals(version.getStatus())).findFirst();
     }
 
-    private FormDtos.FormSummary toSummary(FormDefinition definition, List<FormVersion> versions) {
+    private FormDtos.FormSummary toSummary(FormDefinition definition,
+                                           List<FormVersion> versions,
+                                           FormVersion current) {
         FormVersion draft = findDraft(versions).orElse(null);
         FormVersion published = versions.stream()
                 .filter(version -> PUBLISHED.equals(version.getStatus()))
                 .findFirst()
                 .orElse(null);
-        FormVersion current = draft != null ? draft : versions.stream().findFirst().orElse(null);
-        int fieldCount = current == null ? 0 : readFields(current.getFieldsJson()).size();
+        FormVersion currentRef = draft != null ? draft : versions.stream().findFirst().orElse(null);
+        int fieldCount = currentRef == null ? 0 : readFields(currentRef.getFieldsJson()).size();
+
+        String ticketTypeId = currentRef != null && currentRef.getTicketTypeId() != null
+                ? currentRef.getTicketTypeId()
+                : null;
+        String ticketTypeName = currentRef != null && currentRef.getTicketTypeName() != null
+                ? currentRef.getTicketTypeName()
+                : null;
 
         return new FormDtos.FormSummary(
                 definition.getId(),
@@ -359,7 +386,10 @@ public class FormService {
                 draft != null,
                 draft == null ? null : draft.getVersionNumber(),
                 published == null ? null : published.getVersionNumber(),
-                definition.getUpdatedAt());
+                definition.getUpdatedAt(),
+                ticketTypeId,
+                ticketTypeName
+        );
     }
 
     private FormDtos.VersionSummary toVersionSummary(FormVersion version) {

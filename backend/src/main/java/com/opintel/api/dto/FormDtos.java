@@ -221,7 +221,9 @@ public final class FormDtos {
             boolean hasDraft,
             Integer draftVersionNumber,
             Integer publishedVersionNumber,
-            Instant updatedAt
+            Instant updatedAt,
+            String ticketTypeId,
+            String ticketTypeName
     ) {
     }
 
