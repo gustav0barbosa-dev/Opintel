@@ -6,18 +6,35 @@ versionados, tarefas, aprovações, dependências externas, SLA e auditoria.
 Monorepo com backend Java/Spring Boot, frontend React/TypeScript/Vite,
 documentação e infraestrutura.
 
-## Estado atual — Fase 0, Fase 1 e Fase 2 parcialmente concluída
+## Estado atual — Fases 0, 1 e 2 consolidadas e fluxo multi-tenant conectado
 
 A fundação técnica está pronta e verificada:
 
 - **Backend**: Spring Boot 4.2 com perfis `dev`, `test` e `prod`.
 - **Banco de dados**: PostgreSQL como banco alvo; Flyway é a fonte do esquema e o Hibernate apenas valida o mapeamento (`ddl-auto=validate`).
-- **Migrações**: V1 (esquema), V2 (constraints, índices, auditoria e exclusão lógica), V3 (seed `org-demo` + workflow SPPREV de demonstração), V4 (cadastros estruturais: organizações, usuários, papéis, permissões, equipes, categorias e prioridades), V5 (catálogos helpdesk configuráveis por organização), e **V6 (fundação do onboarding multi-tenant: áreas, sistemas Helpdesk, permissões técnicas e unicidade global de e-mail)**.
+- **Migrações**: V1 (esquema), V2 (constraints, índices, auditoria e exclusão lógica), V3 (seed `org-demo` + workflow SPPREV de demonstração), V4 (cadastros estruturais: organizações, usuários, papéis, permissões, equipes, categorias e prioridades), V5 (catálogos helpdesk configuráveis por organização), V6 (fundação do onboarding multi-tenant: áreas, sistemas Helpdesk, permissões técnicas e unicidade global de e-mail) e **V7 (vínculo Helpdesk ↔ workflow ↔ ticket e permissões `cases:read`/`cases:write`)**.
 - **Novas entidades**: `Area` (área/departamento organizacional), `OperationalSystem` (sistema Helpdesk configurável), `Role` (com papel OWNER técnico), `Permission` (catálogo global).
-- **CaseService**: serviço para criação de ticket usando catálogos configuráveis, vinculando workfllows e tarefas iniciais.
+- **CaseService**: abertura de tickets resolvida pela sessão, com Helpdesk e workflow validados na organização autenticada e versão publicada congelada no caso. Não há organização nem workflow de demonstração embutidos.
 - **Contrato único de erros**, Bean Validation, logs com `X-Request-Id` e OpenAPI.
-- **Segurança**: health e documentação públicos (`/api/v1/health`, `/api/v1/auth/login`); todo o restante exige autenticação e responde com 401/403 padronizados via `@PreAuthorize`. O backend é a única fonte confiável; a interface nunca confia em dados do cliente para autorização.
-- **Frontend**: roteamento, layout, componentes compartilhados, cliente HTTP único, sessão/rota protegida via `RequireAuth`, páginas de login/registro reais, dashboard onboarding-aware, páginas de onboarding, helpdesks e formulário de criação.
+- **Segurança**: health, login e cadastro são públicos (`/api/v1/health`, `/api/v1/auth/login`, `/api/v1/auth/register`); todo o restante exige autenticação e responde com 401/403 padronizados via `@PreAuthorize`. O backend é a única fonte confiável; a interface nunca confia em dados do cliente para autorização.
+- **Frontend**: roteamento, layout, componentes compartilhados, cliente HTTP único com cookie de sessão, login e cadastro reais, rotas protegidas por `RequireAuth`, onboarding, listagem/edição de Helpdesks e abertura de tickets.
+
+### Credenciais e configuração de banco
+
+Nenhuma credencial é versionada. O perfil `dev` usa apenas padrões locais não sensíveis (`localhost:5432/opintel`, usuário `postgres`, senha vazia) e o perfil `prod` falha rápido sem as variáveis:
+
+```bash
+# backend/.env ou variáveis do processo
+DB_URL=jdbc:postgresql://localhost:5432/opintel
+DB_USERNAME=postgres
+DB_PASSWORD=sua-senha-local
+```
+
+> **Atenção:** uma senha de banco local foi removida do código, mas pode
+> permanecer no histórico do Git. Se ela já foi usada em algum banco real,
+> rotacione a credencial e, se necessário, reescreva o histórico
+> (`git filter-repo`) antes de publicar o repositório.
+
 
 ### Funcionalidade da Fase 1 — Onboarding e Fundação Multi-Tenant
 
@@ -82,9 +99,11 @@ O cadastro cria, atomicamente, a organização, o usuário e o papel de propriet
 - **Endpoints públicos** (sem autenticação):
   - `POST /api/v1/auth/register` — registro + login automático
   - `POST /api/v1/auth/login` — login tradicional
-  - `GET /api/v1/auth/me` — recuperar sessão atual
   - `GET /api/v1/health` — health check
-  - `GET /api/v1/auth/public-key` — chave pública para o frontend
+
+- **Sessão**:
+  - `GET /api/v1/auth/me` — recuperar a sessão atual (exige cookie válido)
+  - `POST /api/v1/auth/logout` — encerrar a sessão
 
 - **Autorização**: o e-mail é normalizado para minúsculas e deve ser único em todo o sistema (global unique email), eliminando ambiguidade entre tenants.
 
@@ -103,20 +122,21 @@ A migração V6 adiciona ao banco de dados:
 
 #### Testes
 
-- **Backend**: 17 testes passando (OpintelApplicationTests + AuthFlowTest + ApiErrorHandlingTest + HealthControllerTest + WorkflowPublishingTest).
+- **Backend**: 20 testes passando (OpintelApplicationTests + AuthFlowTest + ApiErrorHandlingTest + HealthControllerTest + WorkflowPublishingTest + TenantTicketFlowTest).
 - **Frontend**: `npm run typecheck` — zero erros. `npm run build` — build exitoso.
 
 #### Funcionalidade da Fase 2 — Criação e Configuração do Helpdesk
 
 A Fase 2 estende o onboarding permitindo que cada organização configure seu próprio sistema operacional:
 
-- **Página `/onboarding`**: Identifica se a organização já possui Helpdesk e exibe CTA "Criar primeiro Helpdesk"
-- **Página `/helpdesks`**: Lista os Helpdesks pertencentes à organização autenticada
-- **Página `/helpdesks/new`**: Formulário de criação do primeiro sistema operacional
-- **Página `/helpdesks/:id`**: Formulário de configuração do Helpdesk (modo edição)
-- **Estados do Helpdesk**: Rascunho (editável), Validado (consultável), Publicado (operacional), Desativado (inoxuente)
-- **Formulário de criação**: nome (obrigatório), código (obrigatório, minúsculo, hyphen), descrição, finalidade, status
-- **Integração completa**: usuário se cadastra → entra no OpIntel → vê dashboard onboarding → cria primeiro Helpdesk via /helpdesks/new → persiste no PostgreSQL → visualiza configuração → outro tenant não consulta/modifica
+- **Página `/onboarding`**: identifica se a organização já possui Helpdesk e exibe o CTA "Criar primeiro Helpdesk", usando o cliente HTTP com sessão por cookie.
+- **Página `/helpdesks`**: lista os Helpdesks pertencentes à organização autenticada.
+- **Página `/helpdesks/new`**: formulário de criação do primeiro sistema operacional.
+- **Página `/helpdesks/:id`**: formulário de configuração do Helpdesk em modo edição, com `PUT /api/v1/operational-systems/{id}`.
+- **Estados do Helpdesk**: Rascunho (editável), Validado (consultável), Publicado (operacional), Desativado (fora de operação). O backend recusa validar/publicar um Helpdesk sem finalidade preenchida (`HELPDESK_INCOMPLETE`).
+- **Formulário**: nome (obrigatório), código (obrigatório, minúsculo, com hífen), descrição, finalidade e status (status fixo em Rascunho na criação).
+- **Integração completa**: usuário se cadastra → entra no OpIntel → vê onboarding → cria o primeiro Helpdesk via `/helpdesks/new` → persiste no PostgreSQL → visualiza e edita a configuração → outro tenant não consulta/modifica.
+- **Tickets**: `POST /api/v1/cases` abre um ticket em um Helpdesk da organização, exige workflow com versão publicada na mesma organização e grava `operational_system_id` no caso. A página `/casos` lista e abre tickets quando há Helpdesk e workflow publicado.
 
 ### Critério de Conclusão da Fase 2
 
@@ -132,10 +152,10 @@ A fase estará concluída quando for possível executar este cenário de ponta a
 
 ### Próximos passos (Fase 3)
 
-- Motor de workflows e execução de tickets
-- Categorias e tipos de solicitação
-- Formulários e SLA
-- Fluxos de trabalho configuráveis
+- Editor visual de workflows na interface (o backend já cria, versiona e publica)
+- Catálogos de tipos, categorias, prioridades e status na interface
+- Formulários dinâmicos, SLA e regras de roteamento
+- Execução de tarefas, encaminhamento, aprovações e histórico operacional
 
 ---
 
@@ -187,7 +207,7 @@ Cadastro do sistema, categorias, tipos, prioridades, status, formulários, SLA, 
 
 ## 11. BANCO DE DADOS E MIGRATIONS
 
-Migrações Flyway V1 através de V6, refletindo o modelo de domínio documentado.
+Migrações Flyway V1 através de V7, refletindo o modelo de domínio documentado.
 
 ## 12. API REST
 
@@ -199,14 +219,14 @@ Frontend consome a API real, com serviço HTTP centralizado, tratamento de auten
 
 ## 14. TESTES
 
-Backend: 17 testes unitários e de integração. Frontend: typecheck e build exitosos.
+Backend: 20 testes unitários e de integração. Frontend: typecheck e build exitosos.
 
 ## 15. PLANO DE IMPLEMENTAÇÃO
 
 Fase 0 — Auditoria técnica. ✓
 Fase 1 — Fundação e onboarding multi-tenant. ✓
 Fase 2 — Criação do Helpdesk. ✓ (concluído)
-Fase 3 — Tickets. pending
+Fase 3 — Tickets e editor visual de workflows. Em andamento (API de tickets e vínculo multi-tenant concluídos).
 ... (continua)
 
 ## 16. MODO DE TRABALHO DA IA

@@ -35,8 +35,8 @@ const modules = [
   {
     title: 'Execução de casos',
     description: 'Casos, tarefas, aprovações e dependências externas.',
-    phase: 'Fase 2',
-    variant: 'neutral' as const,
+    phase: 'Em andamento',
+    variant: 'info' as const,
   },
   {
     title: 'Inteligência operacional',
@@ -70,9 +70,9 @@ export function DashboardPage() {
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Fase 1 fundamentos"
+        eyebrow="Fundação consolidada"
         title="Visão geral"
-        description="Cadastros estruturais, autenticação real, autorização multiempresa e workflows versionados"
+        description="Cadastro, sessão, Helpdesk configurável, workflows versionados e tickets multi-tenant"
         actions={
           <Button variant="secondary" onClick={() => void checkHealth()}>
             Verificar API
@@ -101,7 +101,7 @@ export function DashboardPage() {
         <Card className="summary-card">
           <span className="summary-card__label">Banco de dados</span>
           <strong className="summary-card__value">Flyway</strong>
-          <StatusBadge variant="info">migrações V1-V4</StatusBadge>
+          <StatusBadge variant="info">migrações V1-V7</StatusBadge>
         </Card>
 
         <Card className="summary-card">
@@ -139,31 +139,28 @@ export function DashboardPage() {
 
       <Card
         title="O que já está pronto"
-        description="A Fase 1 entrega cadastros completos, autenticação real e workflows versionados."
+        description="Cadastro, sessão, Helpdesk configurável, workflows versionados e abertura de tickets multi-tenant."
       >
         <ul className="check-list">
-          <li>Migrações Flyway V1-V4 completas (organizações, usuários, papéis, permissões, equipes, categorias, prioridades, workflows).</li>
-          <li>Backend: autenticação por sessão, @PreAuthorize, 401/403 padronizados, auditoria e soft delete.</li>
-          <li>Frontend: login via /auth/login, /auth/me, RequireAuth, navegação por rotas protegidas.</li>
+          <li>Migrações Flyway V1-V7 completas (organizações, usuários, papéis, permissões, equipes, catálogos, Helpdesks, workflows e vínculo de tickets).</li>
+          <li>Backend: cadastro/login por sessão, @PreAuthorize, 401/403 padronizados, auditoria, soft delete e isolamento por organização.</li>
+          <li>Frontend: login e cadastro reais, /auth/me, RequireAuth e navegação por rotas protegidas.</li>
           <li>Workflows versionados: rascunho editável → snapshot congelado → versão publicada imutável.</li>
-          <li>Isolamento por organização: todas as queries filtram por organização da sessão.</li>
-          <li>Permissões nomeadas verificadas via @PreAuthorize, não apenas UI.</li>
+          <li>Helpdesk editável: Rascunho, Validado, Publicado e Desativado, sem publicar configuração incompleta.</li>
+          <li>Tickets: abertura dentro de um Helpdesk com workflow publicado da mesma organização; a versão fica congelada no caso.</li>
         </ul>
         <div className="link-row">
+          <LinkButton to="/onboarding" variant="secondary">
+            Onboarding
+          </LinkButton>
+          <LinkButton to="/helpdesks" variant="secondary">
+            Ver Helpdesks
+          </LinkButton>
+          <LinkButton to="/casos" variant="secondary">
+            Casos e tarefas
+          </LinkButton>
           <LinkButton to="/workflows" variant="secondary">
             Conhecer workflows
-          </LinkButton>
-          <LinkButton to="/users" variant="secondary">
-            Ver usuários
-          </LinkButton>
-          <LinkButton to="/roles" variant="secondary">
-            Ver papéis
-          </LinkButton>
-          <LinkButton to="/teams" variant="secondary">
-            Ver equipes
-          </LinkButton>
-          <LinkButton to="/catalog" variant="secondary">
-            Ver catálogo
           </LinkButton>
         </div>
       </Card>

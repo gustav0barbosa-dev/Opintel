@@ -42,6 +42,7 @@ export interface VersionView extends VersionSummary {
 export interface WorkflowSummary {
   id: string;
   name: string;
+  operationalSystemId: string | null;
   category: string | null;
   description: string | null;
   owner: string | null;
@@ -67,6 +68,7 @@ export interface WorkflowRequest {
   description: string;
   owner: string;
   sla: number | null;
+  operationalSystemId?: string | null;
 }
 
 export interface StageRequest {

@@ -118,7 +118,10 @@ public final class WorkflowDtos {
             String owner,
 
             @Min(value = 1, message = "O SLA deve ser positivo.")
-            Integer sla
+            Integer sla,
+
+            @Size(max = 64, message = "O Helpdesk deve ter no máximo 64 caracteres.")
+            String operationalSystemId
     ) {
     }
 
@@ -137,7 +140,10 @@ public final class WorkflowDtos {
             String owner,
 
             @Min(value = 1, message = "O SLA deve ser positivo.")
-            Integer sla
+            Integer sla,
+
+            @Size(max = 64, message = "O Helpdesk deve ter no máximo 64 caracteres.")
+            String operationalSystemId
     ) {
     }
 
@@ -195,6 +201,7 @@ public final class WorkflowDtos {
     public record WorkflowSummary(
             String id,
             String name,
+            String operationalSystemId,
             String category,
             String description,
             String owner,

@@ -5,8 +5,11 @@ import { classNames } from '@/shared/utils/classNames';
 
 const navigation = [
   { to: '/', label: 'Visão geral', end: true },
+  { to: '/onboarding', label: 'Onboarding', end: false },
+  { to: '/helpdesks', label: 'Helpdesks', end: false },
   { to: '/workflows', label: 'Workflows', end: false },
   { to: '/casos', label: 'Casos e tarefas', end: false },
+  { to: '/catalog', label: 'Catálogo', end: false },
   { to: '/configuracoes', label: 'Configurações', end: false },
 ];
 
@@ -55,7 +58,7 @@ export function AppLayout() {
             <div className="session-summary">
               <span className="session-summary__name">{session.user.name}</span>
               <span className="session-summary__org">{session.user.organizationName}</span>
-              <button type="button" className="button button--ghost button--small" onClick={logout}>
+              <button type="button" className="button button--ghost button--small" onClick={() => void logout()}>
                 Sair
               </button>
             </div>
@@ -92,10 +95,10 @@ export function AppLayout() {
           </nav>
 
           <div className="sidebar-note">
-            <strong>Fase 0</strong>
+            <strong>Configuração</strong>
             <p>
-              Base técnica em preparação. Autenticação, cadastros e execução de
-              workflows entram na Fase 1.
+              Crie o Helpdesk, configure os catálogos, publique o workflow e
+              abra tickets dentro da sua organização.
             </p>
           </div>
         </aside>

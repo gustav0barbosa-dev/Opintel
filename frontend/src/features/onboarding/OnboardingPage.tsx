@@ -1,86 +1,109 @@
-import { useAuth } from '@/features/authentication/AuthContext';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Card,
+  EmptyState,
+  ErrorAlert,
+  LinkButton,
+  LoadingState,
+  PageHeader,
+  StatusBadge,
+} from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
-import { useState, useEffect } from 'react';
-import { Card, EmptyState, LinkButton, PageHeader, StatusBadge, LoadingState } from '@/shared/components';
+import { operationalSystemService } from '@/shared/services/accessService';
+import type { OperationalSystemView } from '@/shared/types';
 
 export function OnboardingPage() {
   useDocumentTitle('Onboarding');
 
-  const { session } = useAuth();
-  const [hasHelpdesk, setHasHelpdesk] = useState<boolean | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [helpdesks, setHelpdesks] = useState<OperationalSystemView[] | null>(null);
+  const [error, setError] = useState<unknown>(null);
 
-  const checkHelpdesk = async () => {
-    setIsLoading(true);
+  const load = useCallback(async () => {
+    setError(null);
+    setHelpdesks(null);
     try {
-      // Tenta listar operational systems da organização
-      const data = await fetch('/api/v1/operational-systems', {
-        headers: {
-          'Authorization': `Bearer ${session?.user?.email}`
-        }
-      });
-      const result = await data.json();
-      setHasHelpdesk(result?.length > 0);
-    } catch (error) {
-      setHasHelpdesk(false);
-    } finally {
-      setIsLoading(false);
+      setHelpdesks(await operationalSystemService.list());
+    } catch (cause) {
+      setError(cause);
     }
-  };
-
-  useEffect(() => {
-    checkHelpdesk();
   }, []);
 
-  if (isLoading) {
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  if (error) {
+    return (
+      <div className="page">
+        <PageHeader
+          eyebrow="Configuração"
+          title="Onboarding"
+          description="Não foi possível verificar os Helpdesks da organização."
+        />
+        <ErrorAlert
+          title="Falha ao carregar o ambiente"
+          error={error}
+          onRetry={() => void load()}
+        />
+      </div>
+    );
+  }
+
+  if (helpdesks === null) {
     return (
       <div className="page">
         <PageHeader
           eyebrow="Carregando"
           title="Onboarding"
-          description="Verificando configurações da organização..."
+          description="Verificando as configurações da organização..."
         />
         <Card>
-          <h2>Onboarding</h2>
-          <p>Verificando seu ambiente...</p>
-          <LoadingState compact />
+          <LoadingState message="Carregando Helpdesks..." />
         </Card>
       </div>
     );
   }
+
+  const hasHelpdesk = helpdesks.length > 0;
 
   return (
     <div className="page">
       <PageHeader
         eyebrow="Configuração"
         title="Bem-vindo ao OpIntel"
-        description="Sua organização foi criada com sucesso. Agora configure seu ambiente operacional."
+        description="Sua organização foi criada. Agora configure o sistema operacional do seu atendimento."
       />
 
       <Card>
-        {hasHelpdesk === null ? (
-          <EmptyState
-            title="Verificando seu ambiente"
-            description="Carregando informações da sua organização..."
-            action={<LinkButton to="" onClick={checkHelpdesk}>Verificar</LinkButton>}
-          >
-            <p>Analisando seus cadastros...</p>
-          </EmptyState>
-        ) : hasHelpdesk === false ? (
-          <EmptyState
-            title="Seu ambiente está pronto"
-            description="Não existe nenhum sistema Helpdesk cadastrado. Crie seu primeiro Helpdesk para começar a organizar suas solicitações e processos."
-            action={<LinkButton to="/helpdesks/new" variant="primary">Criar meu primeiro Helpdesk</LinkButton>}
-          >
-            <p>Seu ambiente está pronto. Crie seu primeiro Helpdesk para começar a organizar suas solicitações e processos.</p>
-          </EmptyState>
-        ) : (
-          <div>
-            <StatusBadge variant="success">Helpdesk(s) cadastrado(s)</StatusBadge>
-            <LinkButton to="/helpdesks" variant="secondary">
-              Gerenciar Helpdesks
-            </LinkButton>
+        {hasHelpdesk ? (
+          <div className="callout">
+            <StatusBadge variant="success">
+              {helpdesks.length} Helpdesk(s) configurado(s)
+            </StatusBadge>
+            <h2>Seu ambiente já tem um Helpdesk</h2>
+            <p>
+              Continue a configuração dos catálogos, do workflow publicado e da
+              operação de tickets dentro do Helpdesk da organização.
+            </p>
+            <div className="callout__actions">
+              <LinkButton to="/helpdesks" variant="primary">
+                Gerenciar Helpdesks
+              </LinkButton>
+              <LinkButton to="/helpdesks/new" variant="secondary">
+                Criar outro Helpdesk
+              </LinkButton>
+            </div>
           </div>
+        ) : (
+          <EmptyState
+            title="Seu ambiente começa vazio"
+            description="A organização foi criada sem Helpdesk, sem categorias e sem workflows pré-configurados. Crie o primeiro Helpdesk para começar."
+            action={
+              <LinkButton to="/helpdesks/new" variant="primary">
+                Criar meu primeiro Helpdesk
+              </LinkButton>
+            }
+          />
         )}
       </Card>
     </div>

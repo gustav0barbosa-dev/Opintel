@@ -1,8 +1,10 @@
 spring:
   datasource:
+    # Defaults apenas para o banco local de desenvolvimento. A senha nunca é
+    # versionada: defina DB_PASSWORD no ambiente ou em um arquivo local ignorado.
     url: ${DB_URL:jdbc:postgresql://localhost:5432/opintel}
-    username: postgres
-    password: gust@v09
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
 
   jpa:
     show-sql: ${JPA_SHOW_SQL:false}

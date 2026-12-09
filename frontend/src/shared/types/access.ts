@@ -133,3 +133,35 @@ export interface OperationalSystemRequest {
   description: string;
   purpose: string;
 }
+
+export interface OperationalSystemUpdateRequest extends OperationalSystemRequest {
+  status: string;
+}
+
+export interface CaseView {
+  id: string;
+  operationalSystemId: string;
+  workflowDefinitionId: string;
+  workflowVersionId: string;
+  workflowStageId: string | null;
+  solicitante: string;
+  equipamento: string | null;
+  descricao: string | null;
+  categoria: string | null;
+  prioridade: string;
+  status: string;
+  areaId: string | null;
+  dataCriacao: string;
+}
+
+export interface CaseRequest {
+  solicitante: string;
+  equipamento: string;
+  descricao: string;
+  operationalSystemId: string;
+  workflowDefinitionId: string;
+  areaId?: string;
+  categoria?: string;
+  prioridade?: string;
+  status?: string;
+}

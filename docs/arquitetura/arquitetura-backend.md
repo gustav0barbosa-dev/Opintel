@@ -93,6 +93,10 @@ Migrações atuais:
 | `V1__initial_schema.sql` | tabelas base do modelo V4 |
 | `V2__constraints_audit_and_indexes.sql` | auditoria, exclusão lógica, FKs, constraints e índices |
 | `V3__seed_initial_data.sql` | organização `org-demo` e workflow SPPREV de demonstração |
+| `V4__structural_registrations.sql` | organizações, usuários, papéis, permissões, equipes, categorias e prioridades |
+| `V5__create_helpdesk_catalogs.sql` | catálogos Helpdesk configuráveis por organização |
+| `V6__onboarding_and_tenant_foundation.sql` | áreas, sistemas Helpdesk, permissões técnicas e unicidade global de e-mail |
+| `V7__helpdesk_workflow_and_case_links.sql` | vínculo Helpdesk ↔ workflow ↔ ticket e permissões `cases:read`/`cases:write` |
 
 ## Configuração
 
@@ -106,7 +110,9 @@ Migrações atuais:
 
 Principais variáveis:
 
-- `DB_URL`, `DB_USER`, `DB_PASSWORD`: conexão PostgreSQL.
+- `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`: conexão PostgreSQL. Nenhuma
+  credencial é versionada; `dev` tem apenas padrões locais e `prod` falha rápido
+  sem as três variáveis.
 - `DB_POOL_MAX_SIZE`, `DB_POOL_MIN_IDLE`: pool Hikari.
 - `SERVER_PORT`: porta HTTP (padrão 8080).
 - `TIMELINE_SCALE`: escala temporal (padrão 60; 1s real = 1min simulado).
@@ -119,14 +125,19 @@ Principais variáveis:
 
 ## Segurança
 
-- `/api/v1/health`, `/actuator/health`, `/v3/api-docs/**`, `/swagger-ui/**` e
-  `/swagger-ui.html` são públicos.
-- Qualquer outra rota exige autenticação.
+- `/api/v1/health`, `/api/v1/auth/login`, `/api/v1/auth/register`,
+  `/actuator/health`, `/v3/api-docs/**`, `/swagger-ui/**` e `/swagger-ui.html`
+  são públicos.
+- Qualquer outra rota exige autenticação por cookie de sessão (HttpOnly).
 - Erros de autenticação/autorização seguem o mesmo contrato `ApiError`
   (`UNAUTHORIZED` 401, `ACCESS_DENIED` 403).
-- CORS é configurável por ambiente.
-- O usuário padrão gerado pelo Spring Security está desabilitado; o login real
-  entra na Fase 1.
+- CORS é configurável por ambiente. O frontend usa um cliente HTTP único com
+  `credentials: 'include'`.
+- O usuário padrão gerado pelo Spring Security está desabilitado; o cadastro
+  (`POST /auth/register`) cria organização, usuário e papel `OWNER` e já abre a
+  sessão.
+- `CurrentUserService` é a única fonte confiável da organização ativa; nenhum
+  DTO aceita `organizationId` do cliente.
 - Bean Validation e autorização são aplicados no backend; a UI é apenas
   conveniência.
 
@@ -164,6 +175,11 @@ Formato único:
 - `OpintelApplicationTests`: contexto, migrações e seed.
 - `HealthControllerTest`: health público e 401 padronizado em rota protegida.
 - `ApiErrorHandlingTest`: contrato de erros 400/404/409/422/500.
+- `AuthFlowTest`: login, `/auth/me` e logout por sessão.
+- `WorkflowPublishingTest`: rascunho → snapshot → versão publicada imutável.
+- `TenantTicketFlowTest`: cadastro → Helpdesk → workflow publicado → ticket na
+  mesma organização, bloqueio de Helpdesk incompleto e isolamento entre
+  organizações.
 
 ```bash
 cd backend

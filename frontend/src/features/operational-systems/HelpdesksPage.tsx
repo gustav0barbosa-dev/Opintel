@@ -1,96 +1,121 @@
+import { useCallback, useEffect, useState } from 'react';
+import {
+  Card,
+  DataTable,
+  EmptyState,
+  ErrorAlert,
+  LinkButton,
+  LoadingState,
+  PageHeader,
+  StatusBadge,
+  type DataTableColumn,
+} from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Card, EmptyState, LinkButton, PageHeader, DataTable, LoadingState } from '@/shared/components';
 import { operationalSystemService } from '@/shared/services/accessService';
-import type { OperationalSystemView } from '@/shared/types/access';
+import type { OperationalSystemView } from '@/shared/types';
+
+function statusVariant(status: string) {
+  switch (status) {
+    case 'Publicado':
+      return 'success' as const;
+    case 'Validado':
+      return 'info' as const;
+    case 'Desativado':
+      return 'neutral' as const;
+    default:
+      return 'warning' as const;
+  }
+}
+
+const columns: DataTableColumn<OperationalSystemView>[] = [
+  { key: 'name', header: 'Nome', render: (row) => <span>{row.name}</span> },
+  { key: 'code', header: 'Código', render: (row) => <code>{row.code}</code> },
+  {
+    key: 'status',
+    header: 'Status',
+    render: (row) => (
+      <StatusBadge variant={statusVariant(row.status)}>{row.status}</StatusBadge>
+    ),
+  },
+  {
+    key: 'purpose',
+    header: 'Finalidade',
+    render: (row) => <span>{row.purpose ?? '—'}</span>,
+  },
+  {
+    key: 'actions',
+    header: 'Ações',
+    align: 'right',
+    render: (row) => (
+      <LinkButton to={`/helpdesks/${row.id}`} variant="secondary" size="small">
+        Configurar
+      </LinkButton>
+    ),
+  },
+];
 
 export function HelpdesksPage() {
   useDocumentTitle('Helpdesks');
 
-  const navigate = useNavigate();
-  const [helpdesks, setHelpdesks] = useState<OperationalSystemView[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [helpdesks, setHelpdesks] = useState<OperationalSystemView[] | null>(null);
+  const [error, setError] = useState<unknown>(null);
+
+  const load = useCallback(async () => {
+    setError(null);
+    setHelpdesks(null);
+    try {
+      setHelpdesks(await operationalSystemService.list());
+    } catch (cause) {
+      setError(cause);
+    }
+  }, []);
 
   useEffect(() => {
-    // O OperationalSystemService usa currentUserService.require().organizationId()
-    // então não precisamos passar organizationId explicitamente
-    const load = async () => {
-      setIsLoading(true);
-      try {
-        const data = await operationalSystemService.list();
-        setHelpdesks(data);
-      } catch (error) {
-        // Em caso de erro (ex: ainda não autenticado totalmente), redireciona
-        navigate('/onboarding');
-      }
-    };
-    load();
-  }, [navigate]);
-
-  if (isLoading) {
-    return (
-      <div className="page">
-        <PageHeader
-          eyebrow="Carregando"
-          title="Helpdesks"
-          description="Carregando helpdesks da organização..."
-        />
-        <Card>
-          <h2>Helpdesks</h2>
-          <p>Carregando helpdesks...</p>
-          <LoadingState compact />
-        </Card>
-      </div>
-    );
-  }
+    void load();
+  }, [load]);
 
   return (
     <div className="page">
       <PageHeader
         eyebrow="Configurações"
         title="Helpdesks da organização"
-        description="Sistemas Helpdesk configurados para sua organização."
+        description="Sistemas Helpdesk configurados para a organização ativa."
+        actions={
+          <LinkButton to="/helpdesks/new" variant="primary">
+            Novo Helpdesk
+          </LinkButton>
+        }
       />
 
-      <Card>
-        <EmptyState
-          title="Nenhum helpdesk cadastrado"
-          description="Não existe helpdesk cadastrado na organização ativa."
-          action={
-            <LinkButton to="/helpdesks/new" variant="primary">
-              Criar primeiro helpdesk
-            </LinkButton>
-          }
-        >
-          <p>Não existe helpdesk cadastrado. Crie seu primeiro helpdesk para começar a organizar suas solicitações e processos.</p>
-        </EmptyState>
+      {error ? (
+        <ErrorAlert
+          title="Falha ao carregar os Helpdesks"
+          error={error}
+          onRetry={() => void load()}
+        />
+      ) : null}
 
-        <div className="card-grid">
-          {helpdesks.length === 0 ? (
-            <p>Nenhum helpdesk cadastrado.</p>
-          ) : (
-            <DataTable
-              columns={[
-                { key: 'name', header: 'Nome', render: (row: { name: string }) => <span>{row.name}</span> },
-                { key: 'code', header: 'Código', render: (row: { code: string }) => <span>{row.code}</span> },
-                { key: 'status', header: 'Status', render: (row: { status: string }) => <span>{row.status}</span> },
-                {
-                  key: 'actions',
-                  header: 'Ações',
-                  render: (row: any) => (
-                    <div>
-                      <LinkButton to={`/helpdesks/${row.id}`} variant="secondary">Configurar</LinkButton>
-                    </div>
-                  ),
-                },
-              ]}
-              rows={helpdesks}
-              getRowId={(row: { id: string }) => row.id}
-              caption="Helpdesks"
-            />
-          )}
-        </div>
+      <Card>
+        {helpdesks === null ? (
+          <LoadingState message="Carregando Helpdesks..." />
+        ) : helpdesks.length === 0 ? (
+          <EmptyState
+            title="Nenhum Helpdesk cadastrado"
+            description="A organização ainda não possui um sistema Helpdesk."
+            action={
+              <LinkButton to="/helpdesks/new" variant="primary">
+                Criar primeiro Helpdesk
+              </LinkButton>
+            }
+          />
+        ) : (
+          <DataTable
+            columns={columns}
+            rows={helpdesks}
+            getRowId={(row) => row.id}
+            caption="Helpdesks da organização"
+          />
+        )}
       </Card>
     </div>
   );

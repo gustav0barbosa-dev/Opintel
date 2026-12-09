@@ -1,6 +1,9 @@
 import { http } from './httpClient';
 import type {
+  CaseRequest,
+  CaseView,
   OperationalSystemRequest,
+  OperationalSystemUpdateRequest,
   OperationalSystemView,
   OrganizationRequest,
   OrganizationView,
@@ -50,4 +53,11 @@ export const operationalSystemService = {
   get: (id: string) => http.get<OperationalSystemView>(`/operational-systems/${id}`),
   create: (request: OperationalSystemRequest) =>
     http.post<OperationalSystemView>('/operational-systems', request),
+  update: (id: string, request: OperationalSystemUpdateRequest) =>
+    http.put<OperationalSystemView>(`/operational-systems/${id}`, request),
+};
+
+export const caseService = {
+  list: () => http.get<CaseView[]>('/cases'),
+  create: (request: CaseRequest) => http.post<CaseView>('/cases', request),
 };

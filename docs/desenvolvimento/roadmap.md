@@ -47,34 +47,39 @@ gerencial e as evoluções.
 
 ---
 
-## Fase 1 — Cadastros estruturais e workflows versionados (próxima)
+## Fase 1 — Cadastros estruturais e workflows versionados (concluída)
 
 ```text
-[ ] Autenticação real (login, sessão/token, expiração e renovação)
-[ ] Organização ativa e isolamento por organização nas consultas
-[ ] Usuários, papéis e permissões verificados no backend
-[ ] Equipes, categorias e prioridades
-[ ] CRUD de WorkflowDefinition
-[ ] Editor de etapas e transições do rascunho
-[ ] Publicação de WorkflowVersion imutável
-[ ] Telas de cadastro e listagem no frontend
-[ ] Testes de autorização, validação e versionamento
+[✓] Autenticação real (cadastro, login, sessão por cookie e logout)
+[✓] Organização ativa e isolamento por organização nas consultas
+[✓] Usuários, papéis e permissões verificados no backend
+[✓] Equipes, categorias e prioridades
+[✓] CRUD de WorkflowDefinition
+[✓] Editor de etapas e transições do rascunho (API)
+[✓] Publicação de WorkflowVersion imutável
+[✓] Telas de cadastro e listagem no frontend (exceto editor visual de workflow)
+[✓] Testes de autorização, validação e versionamento
 ```
 
 **Objetivo**
 
 Ter a estrutura organizacional e os workflows configurados de ponta a ponta,
-com autorização real e versionamento imutável — sem ainda executar casos.
+com autorização real e versionamento imutável.
 
 **Dependência:** Fase 0 concluída.
 
+> **Pendência conhecida:** `WorkflowsPage` ainda é um placeholder. O backend já
+> cria, versiona e publica workflows, mas a criação/publicação pela interface
+> entra como primeiro item da próxima fase.
+
 ---
 
-## Fase 2 — Execução operacional
+## Fase 2 — Execução operacional (parcial)
 
 ```text
-[ ] Abertura de caso fixando a versão publicada do workflow
-[ ] WorkflowInstance com etapa atual por id
+[✓] Abertura de caso fixando a versão publicada do workflow
+[✓] WorkflowInstance com etapa atual por id
+[✓] Ticket nasce dentro de um Helpdesk da organização (V7)
 [ ] Tarefas: atribuir, iniciar, concluir e devolver
 [ ] Aprovações com validação por etapa
 [ ] Dependências externas (RDM, deploy, infraestrutura, fornecedor)
@@ -89,6 +94,10 @@ Executar o fluxo operacional completo, com histórico auditável e SLA
 transparente.
 
 **Dependência:** Fase 1 concluída.
+
+> **Concluído nesta fase:** `POST /api/v1/cases` valida Helpdesk e workflow na
+> organização da sessão, exige versão `Publicado` e grava a primeira tarefa da
+> etapa inicial. A UI `/casos` já lista e abre tickets.
 
 ---
 
@@ -127,7 +136,7 @@ transparente.
 | Fase | Status | Escopo principal |
 |------|--------|------------------|
 | 0 — Fundação | ✅ Concluída | Base técnica, banco, segurança e shell |
-| 1 — Cadastros e workflows | 🔜 Próxima | Auth, organização, usuários, papéis, workflows |
-| 2 — Execução | ⏳ Pendente | Casos, tarefas, aprovações, SLA, auditoria |
+| 1 — Cadastros e workflows | ✅ Concluída | Auth, organização, usuários, papéis, workflows (UI do editor pendente) |
+| 2 — Execução | 🟡 Parcial | Abertura de ticket e instância; execução de tarefas pendente |
 | 3 — Gestão | ⏳ Pendente | Dashboards, filtros, relatórios, integrações |
 | 4 — Evolução | ⏳ Pendente | Editor visual, IA, mobile, notificações |

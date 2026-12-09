@@ -17,6 +17,9 @@ public class OperationalSystem extends BaseEntity {
 
     /** Rascunho, Validado, Publicado, Desativado. */
     public static final String STATUS_DRAFT = "Rascunho";
+    public static final String STATUS_VALIDATED = "Validado";
+    public static final String STATUS_PUBLISHED = "Publicado";
+    public static final String STATUS_DISABLED = "Desativado";
 
     @Column(name = "name", nullable = false, length = 160)
     private String name;

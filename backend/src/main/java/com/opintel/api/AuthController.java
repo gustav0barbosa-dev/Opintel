@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Login, sessão atual e logout.
+ * Cadastro, login, sessão atual e logout.
  *
  * <p>O frontend usa {@code /me} para restaurar a sessão após recarregar a
  * página. A autorização de dados continua nos demais controllers.</p>
@@ -27,6 +27,14 @@ public class AuthController {
 
     public AuthController(AuthService authService) {
         this.authService = authService;
+    }
+
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public AuthDtos.LoginResponse register(@Valid @RequestBody AuthDtos.RegisterRequest request,
+                                           HttpServletRequest httpRequest,
+                                           HttpServletResponse httpResponse) {
+        return authService.register(request, httpRequest, httpResponse);
     }
 
     @PostMapping("/login")

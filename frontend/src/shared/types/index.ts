@@ -13,11 +13,15 @@ export type {
   AuthSession,
   LoginCredentials,
   LoginResponse,
+  RegisterCredentials,
 } from '@/features/authentication/types';
 export type {
+  CaseRequest,
+  CaseView,
   CategoryRequest,
   CategoryView,
   OperationalSystemRequest,
+  OperationalSystemUpdateRequest,
   OperationalSystemView,
   OrganizationRequest,
   OrganizationView,

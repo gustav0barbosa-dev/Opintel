@@ -12,6 +12,7 @@ import com.opintel.infrastructure.persistence.WorkflowDefinitionRepository;
 import com.opintel.infrastructure.persistence.WorkflowStageRepository;
 import com.opintel.infrastructure.persistence.WorkflowTransitionRepository;
 import com.opintel.infrastructure.persistence.WorkflowVersionRepository;
+import com.opintel.infrastructure.persistence.OperationalSystemRepository;
 import com.opintel.infrastructure.security.CurrentUserService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,6 +46,7 @@ public class WorkflowService {
     private final WorkflowVersionRepository versionRepository;
     private final WorkflowStageRepository stageRepository;
     private final WorkflowTransitionRepository transitionRepository;
+    private final OperationalSystemRepository operationalSystemRepository;
     private final CurrentUserService currentUserService;
     private final ObjectMapper objectMapper;
 
@@ -52,12 +54,14 @@ public class WorkflowService {
                            WorkflowVersionRepository versionRepository,
                            WorkflowStageRepository stageRepository,
                            WorkflowTransitionRepository transitionRepository,
+                           OperationalSystemRepository operationalSystemRepository,
                            CurrentUserService currentUserService,
                            ObjectMapper objectMapper) {
         this.definitionRepository = definitionRepository;
         this.versionRepository = versionRepository;
         this.stageRepository = stageRepository;
         this.transitionRepository = transitionRepository;
+        this.operationalSystemRepository = operationalSystemRepository;
         this.currentUserService = currentUserService;
         this.objectMapper = objectMapper;
     }
@@ -124,6 +128,8 @@ public class WorkflowService {
         definition.setId(com.opintel.domain.Ids.next("wf"));
         definition.setOrganizationId(organizationId);
         definition.setName(request.name().trim());
+        definition.setOperationalSystemId(validateOperationalSystem(
+                organizationId, request.operationalSystemId()));
         definition.setCategory(trimToNull(request.category()));
         definition.setDescription(trimToNull(request.description()));
         definition.setOwner(trimToNull(request.owner()));
@@ -151,6 +157,8 @@ public class WorkflowService {
         ensureNameAvailable(organizationId, request.name(), id);
 
         definition.setName(request.name().trim());
+        definition.setOperationalSystemId(validateOperationalSystem(
+                organizationId, request.operationalSystemId()));
         definition.setCategory(trimToNull(request.category()));
         definition.setDescription(trimToNull(request.description()));
         definition.setOwner(trimToNull(request.owner()));
@@ -441,6 +449,17 @@ public class WorkflowService {
                         "Workflow não encontrado."));
     }
 
+    private String validateOperationalSystem(String organizationId, String operationalSystemId) {
+        if (operationalSystemId == null || operationalSystemId.isBlank()) {
+            return null;
+        }
+        String id = operationalSystemId.trim();
+        operationalSystemRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
+                .orElseThrow(() -> new ResourceNotFoundException("SYSTEM_NOT_FOUND",
+                        "Sistema Helpdesk não encontrado."));
+        return id;
+    }
+
     private List<WorkflowVersion> versionsOf(WorkflowDefinition definition) {
         return versionRepository.findByWorkflowDefinitionIdAndOrganizationIdAndDeletedAtIsNullOrderByVersionNumberDesc(
                 definition.getId(), definition.getOrganizationId());
@@ -470,6 +489,7 @@ public class WorkflowService {
         return new WorkflowDtos.WorkflowSummary(
                 definition.getId(),
                 definition.getName(),
+                definition.getOperationalSystemId(),
                 definition.getCategory(),
                 definition.getDescription(),
                 definition.getOwner(),

@@ -1,10 +1,41 @@
 # API Routes - OpIntel Plataforma
 
-> **Status:** contrato planejado. A única rota implementada hoje é
-> `GET /api/v1/health`, pública. As demais rotas abaixo pertencem às Fases 1–3
-> e ainda não existem; até lá, qualquer acesso não público responde `401` com o
-> contrato `ApiError`. Consulte [roadmap](../desenvolvimento/roadmap.md) e
+> **Status:** as rotas das seções 1 (workflows), 7 (tickets/casos, expostas em
+> `/cases`), 8 (auth/cadastro) e a administração de Helpdesk em
+> `/operational-systems` estão implementadas. As demais seções são contrato
+> planejado para as próximas fases. Consulte
+> [roadmap](../desenvolvimento/roadmap.md) e
 > [backlog](../desenvolvimento/backlog.md) para a ordem de entrega.
+
+## Rotas implementadas
+
+```http
+POST   /api/v1/auth/register                     # Cadastra organização + OWNER e abre sessão (público)
+POST   /api/v1/auth/login                        # Login por sessão (público)
+GET    /api/v1/auth/me                           # Sessão atual
+POST   /api/v1/auth/logout                       # Encerra a sessão
+
+GET    /api/v1/operational-systems              # Helpdesks da organização
+POST   /api/v1/operational-systems              # Cria Helpdesk em Rascunho
+GET    /api/v1/operational-systems/{id}         # Detalhe do Helpdesk
+PUT    /api/v1/operational-systems/{id}         # Edita dados e estado do Helpdesk
+
+GET    /api/v1/workflows                        # Workflows da organização
+POST   /api/v1/workflows                        # Cria definição em Rascunho
+GET    /api/v1/workflows/{id}                   # Definição + versão corrente
+PUT    /api/v1/workflows/{id}/draft             # Salva etapas/transições do rascunho
+POST   /api/v1/workflows/{id}/publish           # Publica versão imutável
+GET    /api/v1/workflows/{id}/versions          # Lista versões
+GET    /api/v1/workflows/{id}/versions/{vid}    # Versão específica
+
+GET    /api/v1/cases                            # Tickets da organização
+POST   /api/v1/cases                            # Abre ticket em um Helpdesk com workflow publicado
+```
+
+> Nenhum contrato aceita `organizationId`: a organização vem da sessão via
+> `CurrentUserService`. A abertura de ticket exige que Helpdesk e workflow
+> pertençam à mesma organização e que o workflow tenha versão `Publicado`.
+
 
 ## 1. Administração de Fluxos (Workflows)
 

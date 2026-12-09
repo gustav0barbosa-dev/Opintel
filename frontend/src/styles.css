@@ -780,6 +780,12 @@ code {
   color: #7c2222;
 }
 
+.alert--success {
+  background: var(--color-success-bg);
+  border-color: #bfe6d0;
+  color: #0c5136;
+}
+
 .alert__content {
   max-width: 820px;
 }

@@ -17,6 +17,10 @@ public class WorkflowDefinition extends BaseEntity {
     @Column(name = "name", nullable = false)
     private String name;
 
+    /** Helpdesk ao qual o workflow pertence; nulo em fluxos legados. */
+    @Column(name = "operational_system_id", length = 64)
+    private String operationalSystemId;
+
     @Column(name = "category", length = 120)
     private String category;
 
@@ -46,6 +50,14 @@ public class WorkflowDefinition extends BaseEntity {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getOperationalSystemId() {
+        return operationalSystemId;
+    }
+
+    public void setOperationalSystemId(String operationalSystemId) {
+        this.operationalSystemId = operationalSystemId;
     }
 
     public String getCategory() {

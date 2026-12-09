@@ -14,5 +14,8 @@ public interface OperationalSystemRepository extends JpaRepository<OperationalSy
 
     boolean existsByOrganizationIdAndCodeIgnoreCaseAndDeletedAtIsNull(String organizationId, String code);
 
+    boolean existsByOrganizationIdAndCodeIgnoreCaseAndIdNotAndDeletedAtIsNull(
+            String organizationId, String code, String id);
+
     long countByOrganizationIdAndDeletedAtIsNull(String organizationId);
 }

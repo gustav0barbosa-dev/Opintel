@@ -1,111 +1,129 @@
-import { useParams } from 'react-router-dom';
+import { useEffect, useState, type FormEvent } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import {
+  Button,
+  Card,
+  ErrorAlert,
+  FormField,
+  LinkButton,
+  LoadingState,
+  PageHeader,
+  Select,
+  TextInput,
+} from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Card, LinkButton, PageHeader, FormField, TextInput, Select, Button, ErrorAlert } from '@/shared/components';
 import { operationalSystemService } from '@/shared/services/accessService';
-import type { OperationalSystemView } from '@/shared/types/access';
 
-type FormMode = 'create' | 'edit';
+const statusOptions = [
+  { value: 'Rascunho', label: 'Rascunho' },
+  { value: 'Validado', label: 'Validado' },
+  { value: 'Publicado', label: 'Publicado' },
+  { value: 'Desativado', label: 'Desativado' },
+];
 
-interface UseHelpdeskFormProps {
-  initial?: OperationalSystemView;
-}
-
-export function HelpdeskFormPage({ initial }: UseHelpdeskFormProps = {}) {
+export function HelpdeskFormPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<FormMode>('create');
-  const [name, setName] = useState<string>('');
-  const [code, setCode] = useState<string>('');
-  const [description, setDescription] = useState<string>('');
-  const [purpose, setPurpose] = useState<string>('');
-  const [status, setStatus] = useState<string>('Rascunho');
+  const isEdit = Boolean(id);
+
+  const [name, setName] = useState('');
+  const [code, setCode] = useState('');
+  const [description, setDescription] = useState('');
+  const [purpose, setPurpose] = useState('');
+  const [status, setStatus] = useState('Rascunho');
+  const [isLoading, setIsLoading] = useState(isEdit);
   const [isSaving, setIsSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [statusOptions, setStatusOptions] = useState<Array<{ value: string; label: string }>>([]);
+  const [error, setError] = useState<unknown>(null);
 
-  // Determinar modo: se há id, é edição; senão, criação
+  useDocumentTitle(isEdit ? 'Configurar Helpdesk' : 'Criar Helpdesk');
+
   useEffect(() => {
-    const loadStatusOptions = async () => {
-      try {
-        const options = [
-          { value: 'Rascunho', label: 'Rascunho' },
-          { value: 'Validado', label: 'Validado' },
-          { value: 'Publicado', label: 'Publicado' },
-          { value: 'Desativado', label: 'Desativado' },
-        ];
-        setStatusOptions(options);
+    if (!id) {
+      return;
+    }
 
-        if (id) {
-          setMode('edit');
-          // Carregar dados do helpdesk existente
-          const system = await operationalSystemService.get(id);
-          setName(system.name);
-          setCode(system.code);
-          setDescription(system.description || '');
-          setPurpose(system.purpose || '');
-          setStatus(system.status);
-        } else {
-          setMode('create');
-          // Sevier initial, usar como base
-          if (initial) {
-            setName(initial.name || '');
-            setCode(initial.code || '');
-            setDescription(initial.description || '');
-            setPurpose(initial.purpose || '');
-            setStatus(initial.status || 'Rascunho');
-          }
-        }
-      } catch (err) {
-        setError('Não foi possível carregar as opções.');
-        if (!id) setMode('create');
-      }
-    };
-
-    loadStatusOptions();
-  }, [id, initial]);
-
-  const save = async () => {
-    setIsSaving(true);
+    let active = true;
+    setIsLoading(true);
     setError(null);
 
+    operationalSystemService
+      .get(id)
+      .then((system) => {
+        if (!active) return;
+        setName(system.name);
+        setCode(system.code);
+        setDescription(system.description ?? '');
+        setPurpose(system.purpose ?? '');
+        setStatus(system.status);
+      })
+      .catch((cause) => {
+        if (active) setError(cause);
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setIsSaving(true);
+
     try {
-      if (mode === 'create') {
-        const request = {
+      if (id) {
+        await operationalSystemService.update(id, {
           name: name.trim(),
           code: code.trim().toLowerCase(),
           description: description.trim(),
           purpose: purpose.trim(),
-        };
-
-        await operationalSystemService.create(request);
-        setError(null);
+          status,
+        });
         navigate('/helpdesks');
       } else {
-        // Edição - informar e voltar
-        setError('Edição de helpdesk não disponível nesta versão - sistema nasce em rascunho.');
-        navigate('/helpdesks');
+        const created = await operationalSystemService.create({
+          name: name.trim(),
+          code: code.trim().toLowerCase(),
+          description: description.trim(),
+          purpose: purpose.trim(),
+        });
+        navigate(`/helpdesks/${created.id}`, { replace: true });
       }
-    } catch (err: any) {
-      setError(err.message || 'Erro ao salvar helpdesk.');
+    } catch (cause) {
+      setError(cause);
     } finally {
       setIsSaving(false);
     }
-  };
+  }
 
-  useDocumentTitle(mode === 'create' ? 'Criar Helpdesk' : 'Editar Helpdesk');
-
-  const title = mode === 'create' ? 'Criar meu primeiro Helpdesk' : 'Configurar Helpdesk';
+  if (isLoading) {
+    return (
+      <div className="page">
+        <PageHeader
+          eyebrow="Configurações"
+          title="Configurar Helpdesk"
+          description="Carregando os dados do Helpdesk..."
+        />
+        <Card>
+          <LoadingState message="Carregando Helpdesk..." />
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="page">
       <PageHeader
-        eyebrow={mode === 'create' ? 'Configuração' : 'Configurações'}
-        title={title}
-        description={mode === 'create'
-          ? 'Defina o nome e código do seu sistema Helpdesk.'
-          : 'Configure as definições do helpdesk.'}
+        eyebrow="Configurações"
+        title={isEdit ? 'Configurar Helpdesk' : 'Criar Helpdesk'}
+        description={
+          isEdit
+            ? 'Edite os dados e o estado do Helpdesk. Um Helpdesk só pode ser validado ou publicado com a finalidade preenchida.'
+            : 'Um novo Helpdesk nasce como Rascunho. Depois de criado, você pode configurá-lo e publicá-lo.'
+        }
         actions={
           <LinkButton to="/helpdesks" variant="secondary">
             Voltar
@@ -113,66 +131,84 @@ export function HelpdeskFormPage({ initial }: UseHelpdeskFormProps = {}) {
         }
       />
 
+      {error ? <ErrorAlert title="Não foi possível salvar o Helpdesk" error={error} /> : null}
+
       <Card>
-        {error && <ErrorAlert title="Erro" error={error} />}
+        <form onSubmit={handleSubmit} className="form-grid">
+          <FormField label="Nome do Helpdesk" required>
+            <TextInput
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              maxLength={160}
+              required
+            />
+          </FormField>
 
-        <form
-          onSubmit={e => {
-            e.preventDefault();
-            save();
-          }}
-        >
-          <div className="form-grid">
-            <FormField label="Nome do Helpdesk">
-              <TextInput
-                value={name}
-                onChange={(e: any) => setName(e.target.value)}
-                required
-              />
-            </FormField>
+          <FormField
+            label="Código"
+            hint="Letras minúsculas, números e hífen. Ex.: atendimento-suporte."
+            required
+          >
+            <TextInput
+              value={code}
+              onChange={(event) => setCode(event.target.value.toLowerCase())}
+              pattern="^[a-z0-9][a-z0-9-]*$"
+              maxLength={64}
+              placeholder="atendimento-suporte"
+              required
+            />
+          </FormField>
 
-            <FormField label="Código">
-              <TextInput
-                value={code}
-                onChange={(e: any) => setCode(e.target.value)}
-                placeholder="ex.: atendimento-suporte"
-                required
-              />
-            </FormField>
+          <FormField label="Descrição">
+            <TextInput
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+              maxLength={1000}
+              placeholder="Descrição opcional do sistema"
+            />
+          </FormField>
 
-            <FormField label="Descrição">
-              <TextInput
-                value={description}
-                onChange={(e: any) => setDescription(e.target.value)}
-                placeholder="Descrição opcional do sistema"
-              />
-            </FormField>
+          <FormField
+            label="Finalidade"
+            hint="Obrigatória para validar ou publicar o Helpdesk."
+          >
+            <TextInput
+              value={purpose}
+              onChange={(event) => setPurpose(event.target.value)}
+              maxLength={500}
+              placeholder="Ex.: suporte ao sistema de previdência"
+            />
+          </FormField>
 
-            <FormField label="Finalidade">
-              <TextInput
-                value={purpose}
-                onChange={(e: any) => setPurpose(e.target.value)}
-                placeholder="Finalidade do sistema (ex.: suporte ao SIGEPREV)"
-              />
-            </FormField>
+          <FormField
+            label="Status"
+            hint={
+              isEdit
+                ? 'Rascunho → Validado → Publicado; Desativado interrompe a operação.'
+                : 'O Helpdesk é criado como Rascunho.'
+            }
+          >
+            <Select
+              options={statusOptions}
+              value={status}
+              onChange={(event) => setStatus(event.target.value)}
+              disabled={!isEdit}
+              required
+            />
+          </FormField>
 
-            <FormField label="Status">
-              <Select
-                options={statusOptions}
-                value={status}
-                onChange={(e: any) => setStatus(e.target.value)}
-                required
-              />
-            </FormField>
-
-            <div className="form-actions">
-              <Button type="submit" disabled={isSaving} variant={mode === 'create' ? 'primary' : 'secondary'}>
-                {isSaving ? 'Salvando...' : mode === 'create' ? 'Criar Helpdesk' : 'Salvar alterações'}
-              </Button>
-              <Button type="button" onClick={() => navigate('/helpdesks')} variant="secondary" disabled={isSaving}>
-                Cancelar
-              </Button>
-            </div>
+          <div className="form-actions">
+            <Button type="submit" isLoading={isSaving}>
+              {isEdit ? 'Salvar alterações' : 'Criar Helpdesk'}
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => navigate('/helpdesks')}
+              disabled={isSaving}
+            >
+              Cancelar
+            </Button>
           </div>
         </form>
       </Card>

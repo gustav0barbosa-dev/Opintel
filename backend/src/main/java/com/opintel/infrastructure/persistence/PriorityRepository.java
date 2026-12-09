@@ -12,6 +12,9 @@ public interface PriorityRepository extends JpaRepository<Priority, String> {
 
     Optional<Priority> findByIdAndOrganizationIdAndDeletedAtIsNull(String id, String organizationId);
 
+    Optional<Priority> findByOrganizationIdAndNameIgnoreCaseAndDeletedAtIsNull(
+            String organizationId, String name);
+
     boolean existsByOrganizationIdAndNameIgnoreCaseAndDeletedAtIsNull(String organizationId, String name);
 
     boolean existsByOrganizationIdAndNameIgnoreCaseAndIdNotAndDeletedAtIsNull(String organizationId, String name, String id);

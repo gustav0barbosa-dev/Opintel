@@ -22,6 +22,9 @@ public class Case extends BaseEntity {
     @Column(name = "workflow_definition_id", nullable = false, length = 64)
     private String workflowDefinitionId;
 
+    @Column(name = "operational_system_id", length = 64)
+    private String operationalSystemId;
+
     @Column(name = "workflow_version_id", nullable = false, length = 64)
     private String workflowVersionId;
 
@@ -84,6 +87,14 @@ public class Case extends BaseEntity {
 
     public void setWorkflowDefinitionId(String workflowDefinitionId) {
         this.workflowDefinitionId = workflowDefinitionId;
+    }
+
+    public String getOperationalSystemId() {
+        return operationalSystemId;
+    }
+
+    public void setOperationalSystemId(String operationalSystemId) {
+        this.operationalSystemId = operationalSystemId;
     }
 
     public String getWorkflowVersionId() {

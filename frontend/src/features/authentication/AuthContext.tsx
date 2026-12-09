@@ -15,6 +15,7 @@ import type {
   AuthSession,
   LoginCredentials,
   LoginResponse,
+  RegisterCredentials,
 } from './types';
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -77,6 +78,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const register = useCallback(async (credentials: RegisterCredentials) => {
+    setIsSubmitting(true);
+    try {
+      const response = await http.post<LoginResponse>('/auth/register', credentials);
+      setSession({ user: response.user, expiresAt: response.expiresAt });
+    } catch (cause) {
+      throw toApiError(cause);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, []);
+
   const logout = useCallback(async () => {
     try {
       await http.post<void>('/auth/logout');
@@ -100,10 +113,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isRestoring,
       isSubmitting,
       login,
+      register,
       logout,
       hasPermission,
     }),
-    [session, isRestoring, isSubmitting, login, logout, hasPermission],
+    [session, isRestoring, isSubmitting, login, register, logout, hasPermission],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
