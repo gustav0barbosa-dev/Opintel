@@ -38,6 +38,28 @@ export interface UserRequest {
   password?: string;
 }
 
+export interface CreateUserRequest {
+  name: string;
+  email: string;
+  password: string;
+  roleIds: string[];
+}
+
+export interface UpdateUserRequest {
+  name: string;
+  email: string;
+  status: string;
+  roleIds: string[];
+  password?: string;
+}
+
+export interface RoleRequest {
+  code: string;
+  name: string;
+  description: string;
+  permissions: string[];
+}
+
 export interface TeamMemberView {
   id: string;
   name: string;

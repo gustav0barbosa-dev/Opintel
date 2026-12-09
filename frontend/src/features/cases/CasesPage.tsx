@@ -16,13 +16,25 @@ import {
 } from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
 import { caseService, operationalSystemService } from '@/shared/services/accessService';
+import { catalogService } from '@/shared/services/catalogService';
 import { workflowService } from '@/shared/services/workflowService';
-import type { CaseView, OperationalSystemView, WorkflowSummary } from '@/shared/types';
+import type {
+  CaseView,
+  CategoryView,
+  OperationalSystemView,
+  PriorityView,
+  WorkflowSummary,
+} from '@/shared/types';
 import { formatDateTime } from '@/shared/utils/format';
 
 const columns: DataTableColumn<CaseView>[] = [
   { key: 'solicitante', header: 'Solicitante', render: (row) => row.solicitante },
   { key: 'descricao', header: 'Descrição', render: (row) => row.descricao ?? '—' },
+  {
+    key: 'categoria',
+    header: 'Categoria',
+    render: (row) => row.categoria ?? '—',
+  },
   {
     key: 'status',
     header: 'Status',
@@ -42,12 +54,16 @@ export function CasesPage() {
   const [cases, setCases] = useState<CaseView[] | null>(null);
   const [helpdesks, setHelpdesks] = useState<OperationalSystemView[]>([]);
   const [workflows, setWorkflows] = useState<WorkflowSummary[]>([]);
+  const [categories, setCategories] = useState<CategoryView[]>([]);
+  const [priorities, setPriorities] = useState<PriorityView[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<unknown>(null);
 
   const [solicitante, setSolicitante] = useState('');
   const [equipamento, setEquipamento] = useState('');
   const [descricao, setDescricao] = useState('');
+  const [categoria, setCategoria] = useState('');
+  const [prioridade, setPrioridade] = useState('');
   const [helpdeskId, setHelpdeskId] = useState('');
   const [workflowId, setWorkflowId] = useState('');
   const [isSaving, setIsSaving] = useState(false);
@@ -58,14 +74,19 @@ export function CasesPage() {
     setIsLoading(true);
     setLoadError(null);
     try {
-      const [caseList, helpdeskList, workflowList] = await Promise.all([
-        caseService.list(),
-        operationalSystemService.list(),
-        workflowService.list(),
-      ]);
+      const [caseList, helpdeskList, workflowList, categoryList, priorityList] =
+        await Promise.all([
+          caseService.list(),
+          operationalSystemService.list(),
+          workflowService.list(),
+          catalogService.listCategories(),
+          catalogService.listPriorities(),
+        ]);
       setCases(caseList);
       setHelpdesks(helpdeskList);
       setWorkflows(workflowList);
+      setCategories(categoryList);
+      setPriorities(priorityList);
     } catch (cause) {
       setLoadError(cause);
     } finally {
@@ -112,11 +133,15 @@ export function CasesPage() {
         descricao: descricao.trim(),
         operationalSystemId: helpdeskId,
         workflowDefinitionId: workflowId,
+        categoria: categoria || undefined,
+        prioridade: prioridade || undefined,
       });
       setCreatedMessage(`Ticket de "${created.solicitante}" aberto com a versão publicada do workflow.`);
       setSolicitante('');
       setEquipamento('');
       setDescricao('');
+      setCategoria('');
+      setPrioridade('');
       await load();
     } catch (cause) {
       setSaveError(cause);
@@ -221,6 +246,38 @@ export function CasesPage() {
                   value={descricao}
                   onChange={(event) => setDescricao(event.target.value)}
                   maxLength={500}
+                />
+              </FormField>
+
+              <FormField
+                label="Categoria"
+                hint="Opcional. Somente categorias ativas do catálogo são ofertadas."
+              >
+                <Select
+                  options={[
+                    { value: '', label: 'Sem categoria' },
+                    ...categories
+                      .filter((item) => item.status === 'Ativo')
+                      .map((item) => ({ value: item.name, label: item.name })),
+                  ]}
+                  value={categoria}
+                  onChange={(event) => setCategoria(event.target.value)}
+                />
+              </FormField>
+
+              <FormField
+                label="Prioridade"
+                hint="Opcional. O backend aplica a prioridade padrão quando vazio."
+              >
+                <Select
+                  options={[
+                    { value: '', label: 'Padrão do backend' },
+                    ...priorities
+                      .filter((item) => item.status === 'Ativo')
+                      .map((item) => ({ value: item.name, label: `${item.name} (N${item.level})` })),
+                  ]}
+                  value={prioridade}
+                  onChange={(event) => setPrioridade(event.target.value)}
                 />
               </FormField>
 

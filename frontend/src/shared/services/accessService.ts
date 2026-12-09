@@ -2,16 +2,18 @@ import { http } from './httpClient';
 import type {
   CaseRequest,
   CaseView,
+  CreateUserRequest,
   OperationalSystemRequest,
   OperationalSystemUpdateRequest,
   OperationalSystemView,
   OrganizationRequest,
   OrganizationView,
   PermissionView,
+  RoleRequest,
   RoleView,
   TeamRequest,
   TeamView,
-  UserRequest,
+  UpdateUserRequest,
   UserView,
 } from '@/shared/types';
 
@@ -24,18 +26,16 @@ export const organizationService = {
 export const roleService = {
   list: () => http.get<RoleView[]>('/roles'),
   listPermissions: () => http.get<PermissionView[]>('/roles/permissions'),
-  create: (request: Omit<RoleView, 'id' | 'systemRole' | 'permissions'> & { permissions: string[] }) =>
-    http.post<RoleView>('/roles', request),
-  update: (id: string, request: { code: string; name: string; description: string; permissions: string[] }) =>
+  create: (request: RoleRequest) => http.post<RoleView>('/roles', request),
+  update: (id: string, request: RoleRequest) =>
     http.put<RoleView>(`/roles/${id}`, request),
   remove: (id: string) => http.delete<void>(`/roles/${id}`),
 };
 
 export const userService = {
   list: () => http.get<UserView[]>('/users'),
-  create: (request: UserRequest & { password: string }) =>
-    http.post<UserView>('/users', request),
-  update: (id: string, request: UserRequest) =>
+  create: (request: CreateUserRequest) => http.post<UserView>('/users', request),
+  update: (id: string, request: UpdateUserRequest) =>
     http.put<UserView>(`/users/${id}`, request),
   remove: (id: string) => http.delete<void>(`/users/${id}`),
 };

@@ -9,8 +9,14 @@ import {
   StatusBadge,
 } from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
+import {
+  caseService,
+  operationalSystemService,
+  userService,
+} from '@/shared/services/accessService';
 import { getHealth } from '@/shared/services/healthService';
 import { toApiError } from '@/shared/services/httpClient';
+import { workflowService } from '@/shared/services/workflowService';
 import type { HealthResponse } from '@/shared/types';
 import { formatDateTime } from '@/shared/utils/format';
 
@@ -19,36 +25,23 @@ type HealthState =
   | { status: 'ready'; data: HealthResponse }
   | { status: 'error'; error: unknown };
 
-const modules = [
-  {
-    title: 'Cadastros estruturais',
-    description: 'Organização, usuários, papéis, permissões e equipes.',
-    phase: 'Fase 1',
-    variant: 'warning' as const,
-  },
-  {
-    title: 'Workflows versionados',
-    description: 'Rascunho editável, versão publicada imutável e etapas.',
-    phase: 'Fase 1–2',
-    variant: 'warning' as const,
-  },
-  {
-    title: 'Execução de casos',
-    description: 'Casos, tarefas, aprovações e dependências externas.',
-    phase: 'Em andamento',
-    variant: 'info' as const,
-  },
-  {
-    title: 'Inteligência operacional',
-    description: 'Indicadores, SLA, rework e dashboards gerenciais.',
-    phase: 'Fase 3+',
-    variant: 'neutral' as const,
-  },
-];
+interface CountState {
+  value: number | null;
+  denied: boolean;
+}
+
+const emptyCount: CountState = { value: null, denied: false };
 
 export function DashboardPage() {
   useDocumentTitle('Visão geral');
   const [health, setHealth] = useState<HealthState>({ status: 'loading' });
+  const [counts, setCounts] = useState({
+    helpdesks: emptyCount,
+    workflows: emptyCount,
+    cases: emptyCount,
+    users: emptyCount,
+  });
+  const [countsLoading, setCountsLoading] = useState(true);
 
   const checkHealth = useCallback(async (signal?: AbortSignal) => {
     setHealth({ status: 'loading' });
@@ -61,18 +54,55 @@ export function DashboardPage() {
     }
   }, []);
 
+  const loadCounts = useCallback(async () => {
+    setCountsLoading(true);
+    const [helpdesks, workflows, cases, users] = await Promise.allSettled([
+      operationalSystemService.list(),
+      workflowService.list(),
+      caseService.list(),
+      userService.list(),
+    ]);
+
+    setCounts({
+      helpdesks:
+        helpdesks.status === 'fulfilled'
+          ? { value: helpdesks.value.length, denied: false }
+          : { value: null, denied: true },
+      workflows:
+        workflows.status === 'fulfilled'
+          ? { value: workflows.value.length, denied: false }
+          : { value: null, denied: true },
+      cases:
+        cases.status === 'fulfilled'
+          ? { value: cases.value.length, denied: false }
+          : { value: null, denied: true },
+      users:
+        users.status === 'fulfilled'
+          ? { value: users.value.length, denied: false }
+          : { value: null, denied: true },
+    });
+    setCountsLoading(false);
+  }, []);
+
   useEffect(() => {
     const controller = new AbortController();
     void checkHealth(controller.signal);
+    void loadCounts();
     return () => controller.abort();
-  }, [checkHealth]);
+  }, [checkHealth, loadCounts]);
+
+  function countText(count: CountState) {
+    if (countsLoading) return '…';
+    if (count.denied) return 'Sem acesso';
+    return count.value === null ? '—' : String(count.value);
+  }
 
   return (
     <div className="page">
       <PageHeader
-        eyebrow="Fundação consolidada"
+        eyebrow="Operação"
         title="Visão geral"
-        description="Cadastro, sessão, Helpdesk configurável, workflows versionados e tickets multi-tenant"
+        description="Panorama da organização ativa: disponibilidade da API, configurações e volume operacional."
         actions={
           <Button variant="secondary" onClick={() => void checkHealth()}>
             Verificar API
@@ -80,103 +110,173 @@ export function DashboardPage() {
         }
       />
 
-      <div className="summary-grid">
-        <Card className="summary-card">
-          <span className="summary-card__label">API</span>
-          {health.status === 'loading' ? (
-            <LoadingState compact message="Verificando." />
-          ) : health.status === 'ready' && health.data.status === 'UP' ? (
-            <>
-              <strong className="summary-card__value">Disponível</strong>
-              <StatusBadge variant="success">{health.data.application} � {health.data.version}</StatusBadge>
-            </>
-          ) : (
-            <>
-              <strong className="summary-card__value">Indisponível</strong>
-              <StatusBadge variant="danger">Verifique o backend</StatusBadge>
-            </>
-          )}
-        </Card>
-
-        <Card className="summary-card">
-          <span className="summary-card__label">Banco de dados</span>
-          <strong className="summary-card__value">Flyway</strong>
-          <StatusBadge variant="info">migrações V1-V7</StatusBadge>
-        </Card>
-
-        <Card className="summary-card">
-          <span className="summary-card__label">Segurança</span>
-          <strong className="summary-card__value">Protegida</strong>
-          <StatusBadge variant="success">401/403 padronizados</StatusBadge>
-        </Card>
-
-        <Card className="summary-card">
-          <span className="summary-card__label">Autenticação</span>
-          <strong className="summary-card__value">Sessão real</strong>
-          <StatusBadge variant="success">Cookie HttpOnly, expirável</StatusBadge>
-        </Card>
-
-        <Card className="summary-card">
-          <span className="summary-card__label">Frontend</span>
-          <strong className="summary-card__value">Vite 8 / TS 7</strong>
-          <StatusBadge variant="info">React Router 7</StatusBadge>
-        </Card>
-      </div>
-
       {health.status === 'error' ? (
         <ErrorAlert
-          title="A API nÃo respondeu"
+          title="A API não respondeu"
           error={health.error}
           onRetry={() => void checkHealth()}
         />
       ) : null}
 
+      <div className="kpi-grid">
+        <div className="kpi">
+          <span className="kpi__label">API</span>
+          {health.status === 'loading' ? (
+            <LoadingState compact message="Verificando." />
+          ) : health.status === 'ready' && health.data.status === 'UP' ? (
+            <>
+              <strong className="kpi__value">Disponível</strong>
+              <span className="kpi__foot">
+                {health.data.application} {health.data.version}
+              </span>
+            </>
+          ) : (
+            <>
+              <strong className="kpi__value">Indisponível</strong>
+              <span className="kpi__foot">Verifique o backend</span>
+            </>
+          )}
+        </div>
+
+        <div className="kpi">
+          <span className="kpi__label">Helpdesks</span>
+          <strong className="kpi__value">{countText(counts.helpdesks)}</strong>
+          <span className="kpi__foot">Sistemas operacionais</span>
+        </div>
+
+        <div className="kpi">
+          <span className="kpi__label">Workflows</span>
+          <strong className="kpi__value">{countText(counts.workflows)}</strong>
+          <span className="kpi__foot">Definições versionadas</span>
+        </div>
+
+        <div className="kpi">
+          <span className="kpi__label">Casos</span>
+          <strong className="kpi__value">{countText(counts.cases)}</strong>
+          <span className="kpi__foot">Tickets abertos</span>
+        </div>
+      </div>
+
+      <div className="kpi-grid">
+        <div className="kpi">
+          <span className="kpi__label">Usuários</span>
+          <strong className="kpi__value">{countText(counts.users)}</strong>
+          <span className="kpi__foot">Na organização</span>
+        </div>
+        <div className="kpi">
+          <span className="kpi__label">Autenticação</span>
+          <strong className="kpi__value">Sessão</strong>
+          <span className="kpi__foot">Cookie HttpOnly, credenciais incluídas</span>
+        </div>
+        <div className="kpi">
+          <span className="kpi__label">Isolamento</span>
+          <strong className="kpi__value">Tenant</strong>
+          <span className="kpi__foot">Organização derivada da sessão</span>
+        </div>
+        <div className="kpi">
+          <span className="kpi__label">Workflow</span>
+          <strong className="kpi__value">Versionado</strong>
+          <span className="kpi__foot">Rascunho editável, publicação imutável</span>
+        </div>
+      </div>
+
       {health.status === 'ready' && health.data.timestamp ? (
-        <p className="muted-text">
-          Última verificação: {formatDateTime(health.data.timestamp)}
-        </p>
+        <p className="muted-text">Última verificação da API: {formatDateTime(health.data.timestamp)}</p>
       ) : null}
 
       <Card
-        title="O que já está pronto"
-        description="Cadastro, sessão, Helpdesk configurável, workflows versionados e abertura de tickets multi-tenant."
+        title="Atalhos de configuração"
+        description="Cada módulo abaixo está conectado aos contratos reais da API."
       >
-        <ul className="check-list">
-          <li>Migrações Flyway V1-V7 completas (organizações, usuários, papéis, permissões, equipes, catálogos, Helpdesks, workflows e vínculo de tickets).</li>
-          <li>Backend: cadastro/login por sessão, @PreAuthorize, 401/403 padronizados, auditoria, soft delete e isolamento por organização.</li>
-          <li>Frontend: login e cadastro reais, /auth/me, RequireAuth e navegação por rotas protegidas.</li>
-          <li>Workflows versionados: rascunho editável → snapshot congelado → versão publicada imutável.</li>
-          <li>Helpdesk editável: Rascunho, Validado, Publicado e Desativado, sem publicar configuração incompleta.</li>
-          <li>Tickets: abertura dentro de um Helpdesk com workflow publicado da mesma organização; a versão fica congelada no caso.</li>
-        </ul>
+        <div className="card-grid">
+          <div className="item-card">
+            <div className="item-card__header">
+              <h3 className="item-card__title">Onboarding</h3>
+              <StatusBadge variant="info">Configuração</StatusBadge>
+            </div>
+            <p className="muted-text">Comece pelo Helpdesk e siga para catálogos, workflows e operação.</p>
+            <div className="link-row">
+              <LinkButton to="/onboarding" variant="secondary" size="small">
+                Abrir onboarding
+              </LinkButton>
+            </div>
+          </div>
+
+          <div className="item-card">
+            <div className="item-card__header">
+              <h3 className="item-card__title">Helpdesks</h3>
+              <StatusBadge variant="info">Sistema operacional</StatusBadge>
+            </div>
+            <p className="muted-text">Crie e configure os sistemas que agrupam catálogos e workflows.</p>
+            <div className="link-row">
+              <LinkButton to="/helpdesks" variant="secondary" size="small">
+                Gerenciar Helpdesks
+              </LinkButton>
+            </div>
+          </div>
+
+          <div className="item-card">
+            <div className="item-card__header">
+              <h3 className="item-card__title">Workflows</h3>
+              <StatusBadge variant="success">Versionado</StatusBadge>
+            </div>
+            <p className="muted-text">Edite rascunhos, publique versões imutáveis e consulte o histórico.</p>
+            <div className="link-row">
+              <LinkButton to="/workflows" variant="secondary" size="small">
+                Abrir workflows
+              </LinkButton>
+            </div>
+          </div>
+
+          <div className="item-card">
+            <div className="item-card__header">
+              <h3 className="item-card__title">Casos e tarefas</h3>
+              <StatusBadge variant="warning">Listagem e abertura</StatusBadge>
+            </div>
+            <p className="muted-text">
+              Abra tickets com workflow publicado. Detalhamento e encaminhamento ainda dependem de
+              novos endpoints.
+            </p>
+            <div className="link-row">
+              <LinkButton to="/casos" variant="secondary" size="small">
+                Ver casos
+              </LinkButton>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      <Card title="Administração" description="Organização, acessos e estrutura de trabalho.">
         <div className="link-row">
-          <LinkButton to="/onboarding" variant="secondary">
-            Onboarding
+          <LinkButton to="/organizacao" variant="secondary">
+            Organização
           </LinkButton>
-          <LinkButton to="/helpdesks" variant="secondary">
-            Ver Helpdesks
+          <LinkButton to="/users" variant="secondary">
+            Usuários
           </LinkButton>
-          <LinkButton to="/casos" variant="secondary">
-            Casos e tarefas
+          <LinkButton to="/teams" variant="secondary">
+            Equipes
           </LinkButton>
-          <LinkButton to="/workflows" variant="secondary">
-            Conhecer workflows
+          <LinkButton to="/roles" variant="secondary">
+            Papéis e permissões
+          </LinkButton>
+          <LinkButton to="/catalog" variant="secondary">
+            Catálogo
           </LinkButton>
         </div>
       </Card>
 
-      <section aria-labelledby="modulos-titulo">
-        <h2 id="modulos-titulo" className="section-title">
-          Próximos módulos
-        </h2>
-        <div className="card-grid">
-          {modules.map((module) => (
-            <Card key={module.title} title={module.title} description={module.description}>
-              <StatusBadge variant={module.variant}>{module.phase}</StatusBadge>
-            </Card>
-          ))}
-        </div>
-      </section>
+      <Card
+        title="Limites atuais da API"
+        description="Funcionalidades ainda não conectadas por ausência de contrato no backend."
+      >
+        <ul className="check-list check-list--muted">
+          <li>Casos: apenas listagem e abertura; não há endpoints de detalhe, edição ou encaminhamento.</li>
+          <li>Execução de tarefas e aprovações não possuem endpoints próprios.</li>
+          <li>Áreas, SLA, formulários, regras de roteamento, ativos, notificações e auditoria não têm API nesta fase.</li>
+          <li>Workflows: versões publicadas são imutáveis e não podem ser editadas diretamente.</li>
+        </ul>
+      </Card>
     </div>
   );
 }

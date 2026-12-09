@@ -57,12 +57,27 @@ export function SettingsPage() {
         </ul>
       </Card>
 
-      <Card title="Ainda não configurável pela interface" description="Depende das fases seguintes.">
+      <Card
+        title="Configurável pela interface"
+        description="Módulos conectados aos endpoints reais da organização ativa."
+      >
+        <ul className="check-list">
+          <li>Organização: dados cadastrais, status e plano.</li>
+          <li>Usuários, papéis, permissões e equipes.</li>
+          <li>Helpdesks (sistemas operacionais), categorias e prioridades.</li>
+          <li>Workflows: rascunho, etapas, transições, publicação e versões.</li>
+        </ul>
+      </Card>
+
+      <Card
+        title="Ainda não configurável pela interface"
+        description="Depende de contratos que ainda não existem no backend."
+      >
         <ul className="check-list check-list--muted">
-          <li>Organização ativa, usuários e papéis.</li>
-          <li>Permissões por recurso e por etapa.</li>
-          <li>Equipes, categorias e prioridades.</li>
-          <li>Política de SLA, notificações e integrações.</li>
+          <li>Áreas, SLA, formulários e regras de roteamento.</li>
+          <li>Execução de tarefas, aprovações e encaminhamento de casos.</li>
+          <li>Ativos, notificações, integrações e auditoria.</li>
+          <li>Identidade visual e parâmetros avançados da organização.</li>
         </ul>
       </Card>
     </div>

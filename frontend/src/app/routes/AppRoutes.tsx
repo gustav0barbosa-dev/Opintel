@@ -7,12 +7,14 @@ import { RequireAuth } from '@/features/authentication/RequireAuth';
 import { NotFoundPage } from '@/features/not-found/NotFoundPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { WorkflowsPage } from '@/features/workflow-management/WorkflowsPage';
+import { WorkflowEditorPage } from '@/features/workflow-management/WorkflowEditorPage';
 import { UsersPage } from '@/features/users-management/UsersPage';
 import { RolesPage } from '@/features/roles-management/RolesPage';
 import { TeamsPage } from '@/features/team-management/TeamsPage';
 import { CatalogPage } from '@/features/catalog/CatalogPage';
 import { CasesPage } from '@/features/cases/CasesPage';
 import { OnboardingPage } from '@/features/onboarding/OnboardingPage';
+import { OrganizationPage } from '@/features/organization/OrganizationPage';
 import { HelpdesksPage } from '@/features/operational-systems/HelpdesksPage';
 import { HelpdeskFormPage } from '@/features/operational-systems/HelpdeskFormPage';
 
@@ -32,11 +34,13 @@ export function AppRoutes() {
           <Route path="helpdesks/new" element={<HelpdeskFormPage />} />
           <Route path="helpdesks/:id" element={<HelpdeskFormPage />} />
           <Route path="workflows" element={<WorkflowsPage />} />
+          <Route path="workflows/:id" element={<WorkflowEditorPage />} />
           <Route path="casos" element={<CasesPage />} />
           <Route path="users" element={<UsersPage />} />
           <Route path="roles" element={<RolesPage />} />
           <Route path="teams" element={<TeamsPage />} />
           <Route path="catalog" element={<CatalogPage />} />
+          <Route path="organizacao" element={<OrganizationPage />} />
           <Route path="configuracoes" element={<SettingsPage />} />
         </Route>
 

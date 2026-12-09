@@ -4,13 +4,35 @@ import { useAuth } from '@/features/authentication/AuthContext';
 import { classNames } from '@/shared/utils/classNames';
 
 const navigation = [
-  { to: '/', label: 'Visão geral', end: true },
-  { to: '/onboarding', label: 'Onboarding', end: false },
-  { to: '/helpdesks', label: 'Helpdesks', end: false },
-  { to: '/workflows', label: 'Workflows', end: false },
-  { to: '/casos', label: 'Casos e tarefas', end: false },
-  { to: '/catalog', label: 'Catálogo', end: false },
-  { to: '/configuracoes', label: 'Configurações', end: false },
+  {
+    label: 'Operação',
+    items: [
+      { to: '/', label: 'Visão geral', end: true },
+      { to: '/onboarding', label: 'Onboarding', end: false },
+      { to: '/casos', label: 'Casos e tarefas', end: false },
+    ],
+  },
+  {
+    label: 'Configuração',
+    items: [
+      { to: '/workflows', label: 'Workflows', end: false },
+      { to: '/helpdesks', label: 'Helpdesks', end: false },
+      { to: '/catalog', label: 'Catálogo', end: false },
+    ],
+  },
+  {
+    label: 'Administração',
+    items: [
+      { to: '/organizacao', label: 'Organização', end: false },
+      { to: '/users', label: 'Usuários', end: false },
+      { to: '/teams', label: 'Equipes', end: false },
+      { to: '/roles', label: 'Papéis e permissões', end: false },
+    ],
+  },
+  {
+    label: 'Sistema',
+    items: [{ to: '/configuracoes', label: 'Configurações', end: false }],
+  },
 ];
 
 export function AppLayout() {
@@ -77,28 +99,33 @@ export function AppLayout() {
           aria-label="Navegação principal"
         >
           <nav>
-            <ul className="nav-list">
-              {navigation.map((item) => (
-                <li key={item.to}>
-                  <NavLink
-                    to={item.to}
-                    end={item.end}
-                    className={({ isActive }) =>
-                      classNames('nav-link', isActive && 'nav-link--active')
-                    }
-                  >
-                    {item.label}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
+            {navigation.map((group) => (
+              <div key={group.label} className="nav-group">
+                <span className="nav-group__title">{group.label}</span>
+                <ul className="nav-list">
+                  {group.items.map((item) => (
+                    <li key={item.to}>
+                      <NavLink
+                        to={item.to}
+                        end={item.end}
+                        className={({ isActive }) =>
+                          classNames('nav-link', isActive && 'nav-link--active')
+                        }
+                      >
+                        {item.label}
+                      </NavLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
 
           <div className="sidebar-note">
-            <strong>Configuração</strong>
+            <strong>Plataforma configurável</strong>
             <p>
-              Crie o Helpdesk, configure os catálogos, publique o workflow e
-              abra tickets dentro da sua organização.
+              Organize Helpdesks, catálogos, equipes e workflows da sua organização. O isolamento
+              entre organizações é garantido pelo backend.
             </p>
           </div>
         </aside>

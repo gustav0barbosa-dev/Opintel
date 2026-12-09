@@ -1,5 +1,7 @@
 export { Button, type ButtonProps, type ButtonVariant } from './Button';
 export { Card } from './Card';
+export { Checkbox, type CheckboxProps } from './Checkbox';
+export { ConfirmDialog } from './ConfirmDialog';
 export { DataTable, TableRow, type DataTableColumn, type DataTableProps } from './DataTable';
 export { EmptyState } from './EmptyState';
 export { ErrorAlert } from './ErrorAlert';
@@ -12,6 +14,7 @@ export { PageHeader } from './PageHeader';
 export { Pagination } from './Pagination';
 export { Select, type SelectOption, type SelectProps } from './Select';
 export { StatusBadge, type StatusBadgeVariant } from './StatusBadge';
+export { TextArea, type TextAreaProps } from './TextArea';
 export { TextInput, type TextInputProps } from './TextInput';
 
 export { ToastProvider, useToast, type ToastInput, type ToastVariant } from './ToastProvider';
