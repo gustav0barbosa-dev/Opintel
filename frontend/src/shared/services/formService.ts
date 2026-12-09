@@ -6,7 +6,6 @@ import type {
   FormVersionSummary,
   FormVersionView,
   SaveFormDraftRequest,
-  TicketTypeDtos,
 } from '@/shared/types';
 
 export const formService = {

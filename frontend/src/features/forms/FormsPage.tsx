@@ -123,13 +123,13 @@ export function FormsPage() {
         key: 'name',
         header: 'Formulário',
         render: (row) => (
-          <div>
+          <>
             <strong>{row.name}</strong>
             <div className="muted-text">
               <span className="text-mono">{row.code}</span> · {row.fieldCount}{' '}
               {row.fieldCount === 1 ? 'campo' : 'campos'}
             </div>
-          </div>
+          </>
         ),
       },
       { key: 'version', header: 'Versões', render: (row) => versionBadges(row) },

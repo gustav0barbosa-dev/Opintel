@@ -40,6 +40,7 @@ export type {
   UserView,
 } from './access';
 export type {
+  FormSummary,
   FormDetail,
   FormFieldOption,
   FormFieldRequest,
@@ -47,7 +48,6 @@ export type {
   FormMetadataRequest,
   FormRuleRequest,
   FormRuleView,
-  FormSummary,
   FormVersionSummary,
   FormVersionView,
   SaveFormDraftRequest,

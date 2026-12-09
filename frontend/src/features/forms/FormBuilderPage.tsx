@@ -25,6 +25,7 @@ import type {
   FormFieldView,
   FormRuleRequest,
   FormRuleView,
+  FormVersionSummary,
   FormVersionView,
   SaveFormDraftRequest,
 } from '@/shared/types';
@@ -138,7 +139,8 @@ function parseOptions(value: string): FormFieldOption[] {
     .filter((option) => option.value !== '');
 }
 
-function formatOptions(options: FormFieldOption[]): string {
+function formatOptions(options: FormFieldOption[] | undefined): string {
+  if (!options) return '';
   return options.map((option) => `${option.value}|${option.label}`).join('\n');
 }
 
@@ -147,7 +149,7 @@ function isOptionField(type: string): boolean {
 }
 
 function toEditableFields(version: FormVersionView): EditableField[] {
-  return version.fields.map((field) => ({
+  return version.fields.map((field: FormFieldView) => ({
     key: field.id,
     id: field.id,
     fieldKey: field.key,
@@ -168,7 +170,7 @@ function toEditableFields(version: FormVersionView): EditableField[] {
 }
 
 function toEditableRules(version: FormVersionView): EditableRule[] {
-  return version.rules.map((rule) => ({
+  return version.rules.map((rule: FormRuleView) => ({
     key: rule.id,
     id: rule.id,
     sourceFieldKey: rule.sourceFieldKey,
@@ -200,10 +202,10 @@ function versionPreviewFields(fields: FormFieldView[]): PreviewField[] {
     label: field.label,
     type: field.type,
     required: field.required,
-    description: field.description,
-    placeholder: field.placeholder,
-    defaultValue: field.defaultValue,
-    options: field.options,
+    description: field.description ?? '',
+    placeholder: field.placeholder ?? '',
+    defaultValue: field.defaultValue ?? '',
+    options: field.options ?? [],
     visible: field.visible,
     editable: field.editable,
   }));
@@ -703,9 +705,6 @@ export function FormBuilderPage() {
     setIsSaving(true);
     try {
       const request: SaveFormDraftRequest = {
-        name: metadata.name.trim(),
-        code: metadata.code.trim(),
-        description: metadata.description.trim(),
         fields: buildFieldRequests(),
         rules: buildRuleRequests(),
       };
@@ -1283,7 +1282,7 @@ export function FormBuilderPage() {
         description="Clique em uma versão para visualizá-la. Apenas rascunhos podem ser editados."
       >
         <div className="version-list">
-          {detail.versions.map((version) => {
+          {detail.versions.map((version: FormVersionSummary) => {
             const isActive = displayedVersion.id === version.id;
             return (
               <div
