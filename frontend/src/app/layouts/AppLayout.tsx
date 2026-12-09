@@ -15,6 +15,7 @@ const navigation = [
   {
     label: 'Configuração',
     items: [
+      { to: '/formularios', label: 'Formulários', end: false },
       { to: '/workflows', label: 'Workflows', end: false },
       { to: '/helpdesks', label: 'Helpdesks', end: false },
       { to: '/catalog', label: 'Catálogo', end: false },

@@ -1029,6 +1029,43 @@ code {
 }
 
 /* ------------------------------------------------------------------ */
+/* Construção de formulários                                            */
+/* ------------------------------------------------------------------ */
+
+.input-with-action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input-with-action .text-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.form-builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+
+.form-builder-preview {
+  position: sticky;
+  top: 16px;
+}
+
+.form-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-preview .form-field {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ */
 /* Feedback                                                            */
 /* ------------------------------------------------------------------ */
 
@@ -1462,6 +1499,14 @@ code {
 
   .kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-builder-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-builder-preview {
+    position: static;
   }
 }
 

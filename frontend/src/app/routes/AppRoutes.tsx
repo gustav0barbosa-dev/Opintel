@@ -8,6 +8,8 @@ import { NotFoundPage } from '@/features/not-found/NotFoundPage';
 import { SettingsPage } from '@/features/settings/SettingsPage';
 import { WorkflowsPage } from '@/features/workflow-management/WorkflowsPage';
 import { WorkflowEditorPage } from '@/features/workflow-management/WorkflowEditorPage';
+import { FormsPage } from '@/features/forms/FormsPage';
+import { FormBuilderPage } from '@/features/forms/FormBuilderPage';
 import { UsersPage } from '@/features/users-management/UsersPage';
 import { RolesPage } from '@/features/roles-management/RolesPage';
 import { TeamsPage } from '@/features/team-management/TeamsPage';
@@ -33,6 +35,8 @@ export function AppRoutes() {
           <Route path="helpdesks" element={<HelpdesksPage />} />
           <Route path="helpdesks/new" element={<HelpdeskFormPage />} />
           <Route path="helpdesks/:id" element={<HelpdeskFormPage />} />
+          <Route path="formularios" element={<FormsPage />} />
+          <Route path="formularios/:id" element={<FormBuilderPage />} />
           <Route path="workflows" element={<WorkflowsPage />} />
           <Route path="workflows/:id" element={<WorkflowEditorPage />} />
           <Route path="casos" element={<CasesPage />} />
