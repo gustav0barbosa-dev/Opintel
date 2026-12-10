@@ -189,6 +189,10 @@ public class CaseService {
         ticket.setPrioridade(prioridade == null ? "Média" : prioridade);
         ticket.setStatus(status);
         ticket.setArea(area);
+        // Persist form answers JSON if provided
+        if (request.formAnswersJson() != null) {
+            ticket.setFormAnswersJson(request.formAnswersJson());
+        }
         ticket.setDataCriacao(Instant.now());
         ticket.setReworkCount(0);
         ticket = caseRepository.save(ticket);
@@ -329,7 +333,8 @@ public class CaseService {
                 ticket.getPrioridade(),
                 ticket.getStatus(),
                 ticket.getArea() == null ? null : ticket.getArea().getId(),
-                ticket.getDataCriacao());
+                ticket.getDataCriacao(),
+                ticket.getFormAnswersJson());
     }
 
     private String trimToNull(String value) {

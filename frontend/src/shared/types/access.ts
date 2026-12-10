@@ -232,6 +232,7 @@ export interface CaseView {
   status: string;
   areaId: string | null;
   dataCriacao: string;
+  formAnswersJson: string | null;
 }
 
 export interface CaseRequest {
@@ -248,6 +249,7 @@ export interface CaseRequest {
   categoria?: string;
   prioridade?: string;
   status?: string;
+  formAnswersJson?: string;
 }
 
 export interface TicketTypeView {

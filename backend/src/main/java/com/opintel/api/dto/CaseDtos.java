@@ -48,7 +48,10 @@ public final class CaseDtos {
             String prioridade,
 
             @Size(max = 32, message = "O status deve ter no máximo 32 caracteres.")
-            String status
+            String status,
+
+            @Size(max = 1000000, message = "As respostas do formulário devem ter no máximo 1000000 caracteres.")
+            String formAnswersJson
     ) {
     }
 
@@ -66,7 +69,8 @@ public final class CaseDtos {
             String prioridade,
             String status,
             String areaId,
-            Instant dataCriacao
+            Instant dataCriacao,
+            String formAnswersJson
     ) {
     }
 }

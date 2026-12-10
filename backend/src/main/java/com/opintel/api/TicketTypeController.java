@@ -46,6 +46,12 @@ public class TicketTypeController {
         return ticketTypeService.get(id);
     }
 
+    @GetMapping("/{id}/form")
+    @PreAuthorize("hasAuthority('ticket-types:read')")
+    public FormDtos.VersionView getPublishedForm(@PathVariable String id) {
+        return ticketTypeService.getPublishedForm(id);
+    }
+
     @PostMapping
     @PreAuthorize("hasAuthority('ticket-types:write')")
     @ResponseStatus(HttpStatus.CREATED)

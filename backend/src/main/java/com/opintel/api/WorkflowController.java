@@ -1,7 +1,11 @@
 package com.opintel.api;
 
+import com.opintel.api.dto.TaskDtos;
 import com.opintel.api.dto.WorkflowDtos;
+import com.opintel.api.dto.WorkflowInstanceDtos;
+import com.opintel.application.TaskService;
 import com.opintel.application.WorkflowService;
+import com.opintel.application.WorkflowInstanceService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -14,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import java.util.Map;
 
 import java.util.List;
 
@@ -29,9 +34,15 @@ import java.util.List;
 public class WorkflowController {
 
     private final WorkflowService workflowService;
+    private final WorkflowInstanceService workflowInstanceService;
+    private final TaskService taskService;
 
-    public WorkflowController(WorkflowService workflowService) {
+    public WorkflowController(WorkflowService workflowService,
+                              WorkflowInstanceService workflowInstanceService,
+                              TaskService taskService) {
         this.workflowService = workflowService;
+        this.workflowInstanceService = workflowInstanceService;
+        this.taskService = taskService;
     }
 
     @GetMapping
@@ -99,5 +110,102 @@ public class WorkflowController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable String id) {
         workflowService.delete(id);
+    }
+
+    // -------------------------------------------------------------------------
+    // Execução de workflows em runtime
+    // -------------------------------------------------------------------------
+
+    @PostMapping("/{id}/instances")
+    @PreAuthorize("hasAuthority('workflows:execute')")
+    @ResponseStatus(HttpStatus.CREATED)
+    public WorkflowInstanceDtos.WorkflowInstanceView createInstance(
+            @PathVariable String id,
+            @Valid @RequestBody WorkflowInstanceDtos.CreateInstanceRequest request) {
+        return workflowInstanceService.createInstance(id, request.originType(), request.originId());
+    }
+
+    @PostMapping("/{id}/instances/{instanceId}/advance")
+    @PreAuthorize("hasAuthority('workflows:execute')")
+    public WorkflowInstanceDtos.WorkflowInstanceView advanceInstance(
+            @PathVariable String id,
+            @PathVariable String instanceId,
+            @Valid @RequestBody Map<String, Object> conditionValues) {
+        return workflowInstanceService.advance(instanceId, conditionValues);
+    }
+
+    @PostMapping("/{id}/instances/{instanceId}/tasks/{taskId}/complete")
+    @PreAuthorize("hasAuthority('workflows:execute')")
+    public WorkflowInstanceDtos.TaskView completeTask(
+            @PathVariable String id,
+            @PathVariable String instanceId,
+            @PathVariable String taskId,
+            @Valid @RequestBody Map<String, Object> evidence) {
+        return workflowInstanceService.completeTask(instanceId, taskId, evidence);
+    }
+
+    // -------------------------------------------------------------------------
+    // Metadados de instância para o frontend
+    // -------------------------------------------------------------------------
+
+    @GetMapping("/{id}/instances")
+    @PreAuthorize("hasAuthority('workflows:read')")
+    public List<WorkflowInstanceDtos.WorkflowInstanceView> listInstances(@PathVariable String id) {
+        return workflowInstanceService.listByOrganization();
+    }
+
+    @GetMapping("/{id}/instances/{instanceId}")
+    @PreAuthorize("hasAuthority('workflows:read')")
+    public WorkflowInstanceDtos.WorkflowInstanceView getInstance(@PathVariable String id,
+                                                                 @PathVariable String instanceId) {
+        return workflowInstanceService.get(instanceId);
+    }
+
+    // -------------------------------------------------------------------------
+    // Task management
+    // -------------------------------------------------------------------------
+
+    @GetMapping("/{id}/instances/{instanceId}/tasks")
+    @PreAuthorize("hasAuthority('tasks:read')")
+    public List<TaskDtos.TaskView> listTasks(@PathVariable String id,
+                                             @PathVariable String instanceId) {
+        return taskService.listByInstance(instanceId);
+    }
+
+    @GetMapping("/{id}/instances/{instanceId}/tasks/{taskId}")
+    @PreAuthorize("hasAuthority('tasks:read')")
+    public TaskDtos.TaskView getTask(@PathVariable String id,
+                                     @PathVariable String instanceId,
+                                     @PathVariable String taskId) {
+        return taskService.get(taskId);
+    }
+
+    @PostMapping("/{id}/instances/{instanceId}/tasks/{taskId}/assign")
+    @PreAuthorize("hasAuthority('tasks:write')")
+    public TaskDtos.TaskView assignTask(@PathVariable String id,
+                                        @PathVariable String instanceId,
+                                        @Valid @RequestBody TaskDtos.AssignRequest request) {
+        return taskService.assign(taskId, request.assignedTo());
+    }
+
+    @PostMapping("/{id}/instances/{instanceId}/tasks/{taskId}/complete")
+    @PreAuthorize("hasAuthority('tasks:write')")
+    public TaskDtos.TaskView completeTask(@PathVariable String id,
+                                          @PathVariable String instanceId,
+                                          @PathVariable String taskId,
+                                          @Valid @RequestBody TaskDtos.CompleteRequest request) {
+        return taskService.complete(taskId, request.evidence());
+    }
+
+    @GetMapping("/{id}/tasks/count/by-status")
+    @PreAuthorize("hasAuthority('tasks:read')")
+    public long countByStatus(@Valid TaskDtos.CountByStatusRequest request) {
+        return taskService.countByStatus(request.status, request.organizationId);
+    }
+
+    @GetMapping("/{id}/tasks/count/overdue")
+    @PreAuthorize("hasAuthority('tasks:read')")
+    public long countOverdue(@Valid TaskDtos.CountOverdueRequest request) {
+        return taskService.countOverdue(request.threshold, request.organizationId);
     }
 }

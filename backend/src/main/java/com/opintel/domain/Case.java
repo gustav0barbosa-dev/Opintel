@@ -79,6 +79,9 @@ public class Case extends BaseEntity {
     @Column(name = "tipo_fechamento", length = 32)
     private String tipoFechamento;
 
+    @Column(name = "form_answers_json", length = 1000000)
+    private String formAnswersJson;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "area_id", nullable = true)
     private Area area;
@@ -220,6 +223,14 @@ public class Case extends BaseEntity {
 
     public void setTipoFechamento(String tipoFechamento) {
         this.tipoFechamento = tipoFechamento;
+    }
+
+    public String getFormAnswersJson() {
+        return formAnswersJson;
+    }
+
+    public void setFormAnswersJson(String formAnswersJson) {
+        this.formAnswersJson = formAnswersJson;
     }
 
     public String getDescricao() {

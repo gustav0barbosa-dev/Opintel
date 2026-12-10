@@ -1,5 +1,6 @@
 package com.opintel.application;
 
+import com.opintel.api.dto.FormDtos;
 import com.opintel.api.dto.TicketTypeDtos;
 import com.opintel.domain.Ids;
 import com.opintel.domain.TicketType;
@@ -147,10 +148,37 @@ public class TicketTypeService {
         if (id == null) {
             return null;
         }
-        formDefinitionRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
+        FormDefinition form = formDefinitionRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
                 .orElseThrow(() -> new BusinessException("INVALID_FORM_REFERENCE",
                         "O formulário informado não pertence à organização."));
+        // Validate that the form has a published version
+        List<FormVersion> versions = versionRepository.findByFormDefinitionIdAndOrganizationIdAndDeletedAtIsNullOrderByVersionNumberDesc(
+                form.getId(), organizationId);
+        FormVersion published = versions.stream()
+                .filter(v -> PUBLISHED.equals(v.getStatus()))
+                .findFirst()
+                .orElseThrow(() -> new BusinessException("FORM_NOT_PUBLISHED",
+                        "O formulário precisa ter uma versão publicada para ser associado ao tipo de ticket."));
         return id;
+    }
+
+    @Transactional(readOnly = true)
+    public FormDtos.VersionView getPublishedForm(String ticketTypeId) {
+        String organizationId = currentUserService.require().organizationId();
+        TicketType ticketType = load(ticketTypeId, organizationId);
+        if (ticketType.getFormDefinitionId() == null) {
+            throw new ResourceNotFoundException("FORM_NOT_ASSOCIATED",
+                    "Este tipo de ticket não possui formulário associado.");
+        }
+        String formId = ticketType.getFormDefinitionId();
+        FormDefinition form = loadDefinition(formId, organizationId);
+        List<FormVersion> versions = versionsOf(form);
+        FormVersion published = versions.stream()
+                .filter(v -> PUBLISHED.equals(v.getStatus()))
+                .findFirst()
+                .orElseThrow(() -> new BusinessException("FORM_NOT_PUBLISHED",
+                        "O formulário associado a este tipo de ticket não possui versão publicada."));
+        return toVersionView(published);
     }
 
     private String validateWorkflow(String organizationId, String id) {

@@ -12,6 +12,7 @@ import {
   Select,
   StatusBadge,
   TextInput,
+  useToast,
   type DataTableColumn,
 } from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
@@ -19,6 +20,7 @@ import { caseService, operationalSystemService } from '@/shared/services/accessS
 import { catalogService } from '@/shared/services/catalogService';
 import { ticketTypeService } from '@/shared/services/ticketTypeService';
 import { workflowService } from '@/shared/services/workflowService';
+import { formService } from '@/shared/services/formService';
 import type {
   CaseRequest,
   CaseView,
@@ -29,6 +31,79 @@ import type {
   WorkflowSummary,
 } from '@/shared/types';
 import { formatDateTime } from '@/shared/utils/format';
+
+interface FormFieldDef {
+  key: string;
+  label?: string;
+  description?: string;
+  type: string;
+  required?: boolean;
+  defaultValue?: string;
+  placeholder?: string;
+  options?: { value: string; label: string }[];
+}
+
+function DynamicForm({
+  fields,
+  fieldKeys,
+  initialValues,
+  onValuesChange,
+}: {
+  fields: FormFieldDef[];
+  fieldKeys: string[];
+  initialValues: Record<string, string>;
+  onValuesChange: (values: Record<string, string>) => void;
+}) {
+  const handleChange = (
+    key: string,
+    event: React.ChangeEvent,
+    fieldType: string,
+  ) => {
+    let value = '';
+    if (event.target.type === 'checkbox') {
+      value = event.target.checked ? 'true' : 'false';
+    } else {
+      value = event.target.value;
+    }
+    // Find the field definition to get its type
+    const field = fields.find((f) => f.key === key);
+    const type = field ? field.type : 'TEXT';
+    onValuesChange({ ...initialValues, [key]: value });
+  };
+
+  return (
+    <div className="dynamic-form">
+      {fieldKeys.map((key) => {
+        const field = fields.find((f) => f.key === key);
+        if (!field) return null;
+        const isSelect = field.type === 'SELECT' || field.type === 'MULTISELECT';
+        return (
+          <FormField
+            key={key}
+            label={field.label || key}
+            hint={field.description}
+            required={field.required !== false}
+          >
+            {isSelect ? (
+              <Select
+                options={field.options?.map((opt) => ({ value: opt.value, label: opt.label }))}
+                value={initialValues[key]}
+                onChange={(e) => handleChange(key, e, field.type)}
+              />
+            ) : (
+              <TextInput
+                value={initialValues[key]}
+                onChange={(e) => handleChange(key, e, field.type)}
+                placeholder={field.placeholder}
+                maxLength={field.maxLength ?? 255}
+              />
+            )}
+          </FormField>
+        );
+      })}
+    </div>
+  );
+}
 
 const columns: DataTableColumn<CaseView>[] = [
   { key: 'solicitante', header: 'Solicitante', render: (row) => row.solicitante },
@@ -85,6 +160,12 @@ export function CasesPage() {
   const [saveError, setSaveError] = useState<unknown>(null);
   const [createdMessage, setCreatedMessage] = useState<string | null>(null);
 
+  // Dynamic form state
+  const [publishedForm, setPublishedForm] = useState<FormVersionView | null>(null);
+  const [formFieldKeys, setFormFieldKeys] = useState<string[]>([]);
+  const [formValues, setFormValues] = useState<Record<string, string>>({});
+  const [isFormLoading, setIsFormLoading] = useState(false);
+
   const load = useCallback(async () => {
     setIsLoading(true);
     setLoadError(null);
@@ -114,6 +195,65 @@ export function CasesPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // Fetch published form when ticket type changes
+  useEffect(() => {
+    if (!ticketTypeId) {
+      setPublishedForm(null);
+      setFormFieldKeys([]);
+      setFormValues({});
+      setIsFormLoading(false);
+      return;
+    }
+    setIsFormLoading(true);
+    // Step 1: Get ticket type detail to find formDefinitionId
+    ticketTypeService
+      .get(ticketTypeId)
+      .then((ticketType) => {
+        if (!ticketType.formDefinitionId) {
+          setPublishedForm(null);
+          setFormFieldKeys([]);
+          setFormValues({});
+          setIsFormLoading(false);
+          return;
+        }
+        // Step 2: List versions of the form to find the published one
+        return formService.listVersions(ticketType.formDefinitionId);
+      })
+      .then((versions) => {
+        const publishedVersion = versions.find((v) => v.status === 'Publicado');
+        if (!publishedVersion) {
+          setPublishedForm(null);
+          setFormFieldKeys([]);
+          setFormValues({});
+          setIsFormLoading(false);
+          return;
+        }
+        // Step 3: Get the published version with fields and rules
+        return formService.getVersion(ticketType.formDefinitionId, publishedVersion.id);
+      })
+      .then((versionView) => {
+        setPublishedForm(versionView);
+        // Extract field keys from fields for value tracking
+        const fieldKeys = versionView.fields?.map((f: any) => f.key) || [];
+        setFormFieldKeys(fieldKeys);
+        // Initialize form values from default values
+        const initialValues: Record<string, string> = {};
+        fieldKeys.forEach((key) => {
+          const field = versionView.fields?.find((f: any) => f.key === key);
+          initialValues[key] = field?.defaultValue ?? '';
+        });
+        setFormValues(initialValues);
+        setIsFormLoading(false);
+      })
+      .catch((cause) => {
+        console.error('Error loading form:', cause);
+        setPublishedForm(null);
+        setFormFieldKeys([]);
+        setFormValues({});
+        setIsFormLoading(false);
+      });
+  }, [ticketTypeId]);
 
   const activeTicketTypes = useMemo(
     () => ticketTypes.filter((item) => item.active),
@@ -157,14 +297,22 @@ export function CasesPage() {
     setIsSaving(true);
 
     try {
+      // Build form answers from dynamic form fields
+      const formAnswers: Record<string, string> = {};
+      formFieldKeys.forEach((key) => {
+        formAnswers[key] = formValues[key] ?? '';
+      });
+
       const payload: CaseRequest = {
         solicitante: solicitante.trim(),
         equipamento: equipamento.trim(),
         descricao: descricao.trim(),
+        ...(ticketTypeId && { ticketTypeId }),
+        ...(Object.keys(formAnswers).length > 0 && { formAnswersJson: JSON.stringify(formAnswers) }),
       };
 
       if (ticketTypeId) {
-        payload.ticketTypeId = ticketTypeId;
+        // No need to set operationalSystemId here - ticketType resolves it
       } else {
         payload.operationalSystemId = helpdeskId;
         if (workflowId) {
@@ -189,6 +337,9 @@ export function CasesPage() {
       setDescricao('');
       setCategoria('');
       setPrioridade('');
+      setFormValues({});
+      setFormFieldKeys([]);
+      setPublishedForm(null);
       await load();
     } catch (cause) {
       setSaveError(cause);
@@ -291,6 +442,19 @@ export function CasesPage() {
                     ? selectedWorkflow?.name ?? 'workflow configurado'
                     : 'sem workflow'}
                 </p>
+                {publishedForm && formFieldKeys.length > 0 ? (
+                  <FormField
+                    label="Respostas do formulário"
+                    hint="Respostas serão validadas e persistidas no ticket"
+                  >
+                    <DynamicForm
+                      fields={publishedForm.fields}
+                      fieldKeys={formFieldKeys}
+                      initialValues={formValues}
+                      onValuesChange={setFormValues}
+                    />
+                  </FormField>
+                ) : null}
               </div>
             ) : (
               <>

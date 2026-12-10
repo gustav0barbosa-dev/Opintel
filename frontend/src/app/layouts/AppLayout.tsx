@@ -33,6 +33,7 @@ const navigation: NavigationGroup[] = [
     label: 'Configuração',
     items: [
       { to: '/formularios', label: 'Formulários', module: 'FORMS', permission: 'forms:read' },
+      { to: '/tipos-de-ticket', label: 'Tipos de ticket', module: 'TICKET_TYPES', permission: 'ticket-types:read' },
       { to: '/workflows', label: 'Workflows', module: 'WORKFLOW', permission: 'workflows:read' },
       { to: '/helpdesks', label: 'Helpdesks', module: 'HELPDESK', permission: 'helpdesks:read' },
       { to: '/catalog', label: 'Catálogo', module: 'CATALOG', permission: 'catalogs:read' },

@@ -11,6 +11,7 @@ import { WorkflowsPage } from '@/features/workflow-management/WorkflowsPage';
 import { WorkflowEditorPage } from '@/features/workflow-management/WorkflowEditorPage';
 import { FormsPage } from '@/features/forms/FormsPage';
 import { FormBuilderPage } from '@/features/forms/FormBuilderPage';
+import { TicketTypesPage } from '@/features/ticket-types/TicketTypesPage';
 import { UsersPage } from '@/features/users-management/UsersPage';
 import { RolesPage } from '@/features/roles-management/RolesPage';
 import { TeamsPage } from '@/features/team-management/TeamsPage';
@@ -91,6 +92,18 @@ export function AppRoutes() {
           <Route
             path="catalog"
             element={<Access module="CATALOG" permission="catalogs:read"><CatalogPage /></Access>}
+          />
+          <Route path="workflows/:id/instances"
+            element={<Access module="WORKFLOW" permission="workflows:execute"><WorkflowInstancePage /></Access>}
+          />
+          <Route path="tasks"
+            element={<Access module="WORKFLOW" permission="tasks:read"><TaskPage /></Access>}
+          />
+          <Route path="helpdesks/:id/sla-policies"
+            element={<Access module="HELPDESK" permission="helpdesks:read"><SlaPolicyPage /></Access>}
+          />
+          <Route path="tipos-de-ticket"
+            element={<Access module="TICKET_TYPES" permission="ticket-types:read"><TicketTypesPage /></Access>}
           />
           <Route path="organizacao" element={<Access permission="organization:read"><OrganizationPage /></Access>} />
           <Route path="modulos" element={<Access permission="modules:read"><ModulesPage /></Access>} />
