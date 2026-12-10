@@ -1,18 +1,24 @@
 import { http } from './httpClient';
 import type {
+  AreaRequest,
+  AreaView,
   CaseRequest,
   CaseView,
   CreateUserRequest,
   OperationalSystemRequest,
   OperationalSystemUpdateRequest,
   OperationalSystemView,
+  OrganizationModuleView,
   OrganizationRequest,
+  OrganizationSettingView,
   OrganizationView,
   PermissionView,
   RoleRequest,
   RoleView,
   TeamRequest,
   TeamView,
+  UpdateModulesRequest,
+  UpdateSettingsRequest,
   UpdateUserRequest,
   UserView,
 } from '@/shared/types';
@@ -21,6 +27,26 @@ export const organizationService = {
   get: () => http.get<OrganizationView>('/organization'),
   update: (request: OrganizationRequest) =>
     http.put<OrganizationView>('/organization', request),
+};
+
+export const areaService = {
+  list: () => http.get<AreaView[]>('/areas'),
+  create: (request: AreaRequest) => http.post<AreaView>('/areas', request),
+  update: (id: string, request: AreaRequest) =>
+    http.put<AreaView>(`/areas/${id}`, request),
+  remove: (id: string) => http.delete<void>(`/areas/${id}`),
+};
+
+export const moduleService = {
+  list: () => http.get<OrganizationModuleView[]>('/organization/modules'),
+  update: (request: UpdateModulesRequest) =>
+    http.put<OrganizationModuleView[]>('/organization/modules', request),
+};
+
+export const settingService = {
+  list: () => http.get<OrganizationSettingView[]>('/organization/settings'),
+  update: (request: UpdateSettingsRequest) =>
+    http.put<OrganizationSettingView[]>('/organization/settings', request),
 };
 
 export const roleService = {

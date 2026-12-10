@@ -16,6 +16,9 @@ export type {
   RegisterCredentials,
 } from '@/features/authentication/types';
 export type {
+  AreaMemberView,
+  AreaRequest,
+  AreaView,
   CaseRequest,
   CaseView,
   CategoryRequest,
@@ -26,6 +29,8 @@ export type {
   OperationalSystemView,
   OrganizationRequest,
   OrganizationView,
+  OrganizationModuleView,
+  OrganizationSettingView,
   PermissionView,
   PriorityRequest,
   PriorityView,
@@ -37,6 +42,8 @@ export type {
   TeamView,
   TicketTypeRequest,
   TicketTypeView,
+  UpdateModulesRequest,
+  UpdateSettingsRequest,
   UpdateUserRequest,
   UserRequest,
   UserView,

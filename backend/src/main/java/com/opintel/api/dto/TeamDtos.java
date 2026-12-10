@@ -24,6 +24,8 @@ public final class TeamDtos {
             String name,
             String description,
             String status,
+            String areaId,
+            String areaName,
             List<MemberView> members,
             Instant createdAt,
             Instant updatedAt
@@ -41,6 +43,9 @@ public final class TeamDtos {
             @NotBlank(message = "O status é obrigatório.")
             @Pattern(regexp = "Ativo|Inativo", message = "Status inválido.")
             String status,
+
+            /** Área da equipe. Opcional para equipes legadas, validada quando informada. */
+            String areaId,
 
             @NotNull(message = "Os membros são obrigatórios.")
             List<String> memberIds

@@ -71,6 +71,8 @@ export interface TeamView {
   name: string;
   description: string | null;
   status: string;
+  areaId: string | null;
+  areaName: string | null;
   members: TeamMemberView[];
   createdAt: string;
   updatedAt: string | null;
@@ -80,7 +82,62 @@ export interface TeamRequest {
   name: string;
   description: string;
   status: string;
+  areaId?: string | null;
   memberIds: string[];
+}
+
+export interface AreaMemberView {
+  id: string;
+  name: string;
+  email: string;
+}
+
+export interface AreaView {
+  id: string;
+  name: string;
+  description: string | null;
+  status: string;
+  parentAreaId: string | null;
+  allowChildren: boolean;
+  members: AreaMemberView[];
+  teamIds: string[];
+  createdAt: string;
+  updatedAt: string | null;
+}
+
+export interface AreaRequest {
+  name: string;
+  description: string;
+  status: string;
+  parentAreaId?: string | null;
+  allowChildren: boolean;
+  memberIds: string[];
+}
+
+export interface OrganizationModuleView {
+  code: string;
+  name: string;
+  description: string;
+  group: string;
+  enabled: boolean;
+}
+
+export interface UpdateModulesRequest {
+  modules: Record<string, boolean>;
+}
+
+export interface OrganizationSettingView {
+  key: string;
+  label: string;
+  description: string;
+  group: string;
+  type: 'TEXT' | 'NUMBER' | 'BOOLEAN';
+  value: string;
+  defaultValue: string;
+}
+
+export interface UpdateSettingsRequest {
+  settings: Record<string, string>;
 }
 
 export interface CategoryView {

@@ -17,4 +17,10 @@ public interface AreaRepository extends JpaRepository<Area, String> {
     Optional<Area> findByIdAndOrganizationIdAndDeletedAtIsNull(String id, String organizationId);
 
     long countByOrganizationIdAndDeletedAtIsNull(String organizationId);
+
+    boolean existsByOrganizationIdAndNameIgnoreCase(String organizationId, String name);
+
+    boolean existsByOrganizationIdAndNameIgnoreCaseAndIdNot(String organizationId, String name, String id);
+
+    boolean existsByOrganizationIdAndParentAreaIdAndDeletedAtIsNull(String organizationId, String parentAreaId);
 }

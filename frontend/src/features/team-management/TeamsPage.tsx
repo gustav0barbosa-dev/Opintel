@@ -19,14 +19,15 @@ import {
   type DataTableColumn,
 } from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
-import { teamService, userService } from '@/shared/services/accessService';
-import type { TeamView, UserView } from '@/shared/types';
+import { areaService, teamService, userService } from '@/shared/services/accessService';
+import type { AreaView, TeamView, UserView } from '@/shared/types';
 
 interface TeamFormState {
   id?: string;
   name: string;
   description: string;
   status: string;
+  areaId: string;
   memberIds: string[];
 }
 
@@ -34,6 +35,7 @@ const emptyForm: TeamFormState = {
   name: '',
   description: '',
   status: 'Ativo',
+  areaId: '',
   memberIds: [],
 };
 
@@ -43,6 +45,7 @@ export function TeamsPage() {
 
   const [teams, setTeams] = useState<TeamView[] | null>(null);
   const [users, setUsers] = useState<UserView[]>([]);
+  const [areas, setAreas] = useState<AreaView[]>([]);
   const [loadError, setLoadError] = useState<unknown>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -56,12 +59,14 @@ export function TeamsPage() {
     setIsLoading(true);
     setLoadError(null);
     try {
-      const [teamList, userList] = await Promise.all([
+      const [teamList, userList, areaList] = await Promise.all([
         teamService.list(),
         userService.list(),
+        areaService.list(),
       ]);
       setTeams(teamList);
       setUsers(userList);
+      setAreas(areaList);
     } catch (cause) {
       setLoadError(cause);
     } finally {
@@ -84,6 +89,12 @@ export function TeamsPage() {
             <div className="muted-text">{row.description ?? 'Sem descrição'}</div>
           </div>
         ),
+      },
+      {
+        key: 'area',
+        header: 'Área',
+        render: (row) =>
+          row.areaName ? row.areaName : <span className="muted-text">Sem área</span>,
       },
       {
         key: 'members',
@@ -126,6 +137,7 @@ export function TeamsPage() {
                   name: row.name,
                   description: row.description ?? '',
                   status: row.status,
+                  areaId: row.areaId ?? '',
                   memberIds: row.members.map((member) => member.id),
                 });
               }}
@@ -165,6 +177,7 @@ export function TeamsPage() {
         name: form.name.trim(),
         description: form.description.trim(),
         status: form.status,
+        areaId: form.areaId || null,
         memberIds: form.memberIds,
       };
       if (form.id) {
@@ -312,6 +325,27 @@ export function TeamsPage() {
                   )
                 }
                 required
+              />
+            </FormField>
+            <FormField
+              label="Área"
+              hint={
+                areas.length === 0
+                  ? 'Cadastre uma área para vincular esta equipe.'
+                  : 'A área organiza a equipe dentro da empresa.'
+              }
+            >
+              <Select
+                options={[
+                  { value: '', label: 'Sem área' },
+                  ...areas.map((area) => ({ value: area.id, label: area.name })),
+                ]}
+                value={form.areaId}
+                onChange={(event) =>
+                  setForm((current) =>
+                    current ? { ...current, areaId: event.target.value } : current,
+                  )
+                }
               />
             </FormField>
 

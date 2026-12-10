@@ -17,4 +17,8 @@ public interface TeamRepository extends JpaRepository<Team, String> {
     boolean existsByOrganizationIdAndNameIgnoreCaseAndIdNotAndDeletedAtIsNull(String organizationId, String name, String id);
 
     long countByOrganizationIdAndDeletedAtIsNull(String organizationId);
+
+    List<Team> findByOrganizationIdAndAreaIdAndDeletedAtIsNullOrderByNameAsc(String organizationId, String areaId);
+
+    boolean existsByOrganizationIdAndAreaIdAndDeletedAtIsNull(String organizationId, String areaId);
 }

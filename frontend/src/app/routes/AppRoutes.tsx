@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
+import type { ReactNode } from 'react';
 import { AppLayout } from '@/app/layouts/AppLayout';
 import { DashboardPage } from '@/features/dashboard/DashboardPage';
 import { LoginPage } from '@/features/authentication/LoginPage';
@@ -19,6 +20,25 @@ import { OnboardingPage } from '@/features/onboarding/OnboardingPage';
 import { OrganizationPage } from '@/features/organization/OrganizationPage';
 import { HelpdesksPage } from '@/features/operational-systems/HelpdesksPage';
 import { HelpdeskFormPage } from '@/features/operational-systems/HelpdeskFormPage';
+import { AreasPage } from '@/features/areas/AreasPage';
+import { ModulesPage } from '@/features/organization-access/ModulesPage';
+import { RequireAccess } from '@/features/organization-access/RequireAccess';
+
+function Access({
+  permission,
+  module,
+  children,
+}: {
+  permission?: string;
+  module?: string;
+  children: ReactNode;
+}) {
+  return (
+    <RequireAccess permission={permission} module={module}>
+      {children}
+    </RequireAccess>
+  );
+}
 
 export function AppRoutes() {
   return (
@@ -32,19 +52,48 @@ export function AppRoutes() {
         <Route element={<RequireAuth />}>
           <Route index element={<DashboardPage />} />
           <Route path="onboarding" element={<OnboardingPage />} />
-          <Route path="helpdesks" element={<HelpdesksPage />} />
-          <Route path="helpdesks/new" element={<HelpdeskFormPage />} />
-          <Route path="helpdesks/:id" element={<HelpdeskFormPage />} />
-          <Route path="formularios" element={<FormsPage />} />
-          <Route path="formularios/:id" element={<FormBuilderPage />} />
-          <Route path="workflows" element={<WorkflowsPage />} />
-          <Route path="workflows/:id" element={<WorkflowEditorPage />} />
-          <Route path="casos" element={<CasesPage />} />
-          <Route path="users" element={<UsersPage />} />
-          <Route path="roles" element={<RolesPage />} />
-          <Route path="teams" element={<TeamsPage />} />
-          <Route path="catalog" element={<CatalogPage />} />
-          <Route path="organizacao" element={<OrganizationPage />} />
+          <Route
+            path="helpdesks"
+            element={<Access module="HELPDESK" permission="helpdesks:read"><HelpdesksPage /></Access>}
+          />
+          <Route
+            path="helpdesks/new"
+            element={<Access module="HELPDESK" permission="helpdesks:write"><HelpdeskFormPage /></Access>}
+          />
+          <Route
+            path="helpdesks/:id"
+            element={<Access module="HELPDESK" permission="helpdesks:read"><HelpdeskFormPage /></Access>}
+          />
+          <Route
+            path="formularios"
+            element={<Access module="FORMS" permission="forms:read"><FormsPage /></Access>}
+          />
+          <Route
+            path="formularios/:id"
+            element={<Access module="FORMS" permission="forms:read"><FormBuilderPage /></Access>}
+          />
+          <Route
+            path="workflows"
+            element={<Access module="WORKFLOW" permission="workflows:read"><WorkflowsPage /></Access>}
+          />
+          <Route
+            path="workflows/:id"
+            element={<Access module="WORKFLOW" permission="workflows:read"><WorkflowEditorPage /></Access>}
+          />
+          <Route
+            path="casos"
+            element={<Access module="CASES" permission="cases:read"><CasesPage /></Access>}
+          />
+          <Route path="users" element={<Access permission="users:read"><UsersPage /></Access>} />
+          <Route path="roles" element={<Access permission="roles:read"><RolesPage /></Access>} />
+          <Route path="areas" element={<Access permission="areas:read"><AreasPage /></Access>} />
+          <Route path="teams" element={<Access permission="teams:read"><TeamsPage /></Access>} />
+          <Route
+            path="catalog"
+            element={<Access module="CATALOG" permission="catalogs:read"><CatalogPage /></Access>}
+          />
+          <Route path="organizacao" element={<Access permission="organization:read"><OrganizationPage /></Access>} />
+          <Route path="modulos" element={<Access permission="modules:read"><ModulesPage /></Access>} />
           <Route path="configuracoes" element={<SettingsPage />} />
         </Route>
 

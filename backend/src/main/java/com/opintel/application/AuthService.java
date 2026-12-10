@@ -61,6 +61,7 @@ public class AuthService {
     private final RoleRepository roleRepository;
     private final PermissionRepository permissionRepository;
     private final EventoAuditoriaRepository auditRepository;
+    private final OrganizationModuleService organizationModuleService;
     private final PasswordEncoder passwordEncoder;
     private final AppProperties properties;
 
@@ -71,6 +72,7 @@ public class AuthService {
                        RoleRepository roleRepository,
                        PermissionRepository permissionRepository,
                        EventoAuditoriaRepository auditRepository,
+                       OrganizationModuleService organizationModuleService,
                        PasswordEncoder passwordEncoder,
                        AppProperties properties) {
         this.authenticationManager = authenticationManager;
@@ -80,6 +82,7 @@ public class AuthService {
         this.roleRepository = roleRepository;
         this.permissionRepository = permissionRepository;
         this.auditRepository = auditRepository;
+        this.organizationModuleService = organizationModuleService;
         this.passwordEncoder = passwordEncoder;
         this.properties = properties;
     }
@@ -94,6 +97,7 @@ public class AuthService {
         }
 
         Organization organization = createOrganization(request.organizationName(), request.organizationSubdomain());
+        organizationModuleService.ensureDefaults(organization.getId());
         Role ownerRole = createOwnerRole(organization.getId());
 
         UserAccount user = new UserAccount();
