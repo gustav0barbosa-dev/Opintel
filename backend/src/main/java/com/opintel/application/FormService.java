@@ -94,26 +94,6 @@ public class FormService {
         return toVersionView(version);
     }
 
-    @GetMapping("/{id}/with-ticket-type")
-    @PreAuthorize("hasAuthority('forms:read')")
-    public FormDtos.FormSummary getWithTicketType(String id) {
-        String organizationId = currentUserService.require().organizationId();
-        FormDefinition definition = loadDefinition(id, organizationId);
-        List<FormVersion> versions = versionsOf(definition);
-        FormVersion current = findDraft(versions)
-                .or(() -> versions.stream().findFirst())
-                .orElseThrow(() -> new ResourceNotFoundException("FORM_VERSION_NOT_FOUND",
-                        "O formulário não possui versões."));
-
-        FormDtos.FormSummary summary = toSummary(definition, versions, current);
-        // Inclui campos de tipo de ticket da versão corrente
-        if (current.getTicketTypeId() != null) {
-            summary.ticketTypeId = current.getTicketTypeId();
-            summary.ticketTypeName = current.getTicketTypeName();
-        }
-        return summary;
-    }
-
     // ------------------------------------------------------------------
     // Escrita
     // ------------------------------------------------------------------
