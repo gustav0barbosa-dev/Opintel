@@ -9,7 +9,9 @@ import java.time.Instant;
  * Contratos de abertura e consulta de tickets.
  *
  * <p>Não há {@code organizationId} no contrato: o tenant vem da sessão. O
- * Helpdesk e o workflow são referências explícitas e validadas no backend.</p>
+ * ticket pode ser aberto informando um {@code ticketTypeId} (que resolve
+ * Helpdesk, workflow e padrões) ou, diretamente, o Helpdesk. O workflow é
+ * opcional: sem ele o Helpdesk opera normalmente.</p>
  */
 public final class CaseDtos {
 
@@ -27,11 +29,12 @@ public final class CaseDtos {
             @Size(max = 500, message = "A descrição deve ter no máximo 500 caracteres.")
             String descricao,
 
-            @NotBlank(message = "O Helpdesk é obrigatório.")
             @Size(max = 64, message = "O Helpdesk deve ter no máximo 64 caracteres.")
             String operationalSystemId,
 
-            @NotBlank(message = "O workflow é obrigatório.")
+            @Size(max = 64, message = "O tipo de ticket deve ter no máximo 64 caracteres.")
+            String ticketTypeId,
+
             @Size(max = 64, message = "O workflow deve ter no máximo 64 caracteres.")
             String workflowDefinitionId,
 
@@ -52,6 +55,7 @@ public final class CaseDtos {
     public record CaseView(
             String id,
             String operationalSystemId,
+            String ticketTypeId,
             String workflowDefinitionId,
             String workflowVersionId,
             String workflowStageId,

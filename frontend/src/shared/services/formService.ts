@@ -24,7 +24,4 @@ export const formService = {
   getVersion: (id: string, versionId: string) =>
     http.get<FormVersionView>(`/forms/${id}/versions/${versionId}`),
   remove: (id: string) => http.delete<void>(`/forms/${id}`),
-  /** Nova assinatura: inclui campos de tipo de ticket */
-  getWithTicketType: (id: string) =>
-    http.get<FormSummary>(`/forms/${id}/with-ticket-type`),
 };

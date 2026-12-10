@@ -45,6 +45,7 @@
 ## Desenvolvimento
 
 - [Roadmap](desenvolvimento/roadmap.md)
+- [Fase 1 do roadmap de 8 fases — Desacoplamento Helpdesk × Workflow](desenvolvimento/fase-1-desacoplamento.md)
 - [Backlog](desenvolvimento/backlog.md)
 - [Convenções de código](desenvolvimento/convencoes-de-codigo.md)
 - [Setup local](desenvolvimento/setup-local.md)

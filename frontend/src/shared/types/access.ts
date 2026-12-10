@@ -162,9 +162,10 @@ export interface OperationalSystemUpdateRequest extends OperationalSystemRequest
 
 export interface CaseView {
   id: string;
-  operationalSystemId: string;
-  workflowDefinitionId: string;
-  workflowVersionId: string;
+  operationalSystemId: string | null;
+  ticketTypeId: string | null;
+  workflowDefinitionId: string | null;
+  workflowVersionId: string | null;
   workflowStageId: string | null;
   solicitante: string;
   equipamento: string | null;
@@ -180,10 +181,41 @@ export interface CaseRequest {
   solicitante: string;
   equipamento: string;
   descricao: string;
-  operationalSystemId: string;
-  workflowDefinitionId: string;
+  /** Opcional quando um ticketTypeId resolve o Helpdesk. */
+  operationalSystemId?: string;
+  /** Tipo configurado que resolve Helpdesk, workflow e padrões. */
+  ticketTypeId?: string;
+  /** Opcional: sem workflow o ticket opera apenas no Helpdesk. */
+  workflowDefinitionId?: string;
   areaId?: string;
   categoria?: string;
   prioridade?: string;
   status?: string;
+}
+
+export interface TicketTypeView {
+  id: string;
+  name: string;
+  code: string;
+  description: string | null;
+  operationalSystemId: string | null;
+  formDefinitionId: string | null;
+  workflowDefinitionId: string | null;
+  defaultCategoryId: string | null;
+  defaultPriorityId: string | null;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string | null;
+}
+
+export interface TicketTypeRequest {
+  name: string;
+  code: string;
+  description: string;
+  operationalSystemId?: string;
+  formDefinitionId?: string;
+  workflowDefinitionId?: string;
+  defaultCategoryId?: string;
+  defaultPriorityId?: string;
+  active: boolean;
 }

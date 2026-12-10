@@ -9,6 +9,8 @@ public interface CaseRepository extends JpaRepository<Case, String> {
 
     List<Case> findByOrganizationId(String organizationId);
 
+    List<Case> findByOrganizationIdAndDeletedAtIsNullOrderByDataCriacaoDesc(String organizationId);
+
     List<Case> findByOrganizationIdOrderByDataCriacaoDesc(String organizationId);
 
     List<Case> findByOrganizationIdAndOperationalSystemIdOrderByDataCriacaoDesc(

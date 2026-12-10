@@ -17,12 +17,15 @@ import {
 import { useDocumentTitle } from '@/shared/hooks';
 import { caseService, operationalSystemService } from '@/shared/services/accessService';
 import { catalogService } from '@/shared/services/catalogService';
+import { ticketTypeService } from '@/shared/services/ticketTypeService';
 import { workflowService } from '@/shared/services/workflowService';
 import type {
+  CaseRequest,
   CaseView,
   CategoryView,
   OperationalSystemView,
   PriorityView,
+  TicketTypeView,
   WorkflowSummary,
 } from '@/shared/types';
 import { formatDateTime } from '@/shared/utils/format';
@@ -34,6 +37,16 @@ const columns: DataTableColumn<CaseView>[] = [
     key: 'categoria',
     header: 'Categoria',
     render: (row) => row.categoria ?? '—',
+  },
+  {
+    key: 'processo',
+    header: 'Processo',
+    render: (row) =>
+      row.workflowVersionId ? (
+        <StatusBadge variant="success">Com workflow</StatusBadge>
+      ) : (
+        <StatusBadge variant="neutral">Sem workflow</StatusBadge>
+      ),
   },
   {
     key: 'status',
@@ -53,6 +66,7 @@ export function CasesPage() {
 
   const [cases, setCases] = useState<CaseView[] | null>(null);
   const [helpdesks, setHelpdesks] = useState<OperationalSystemView[]>([]);
+  const [ticketTypes, setTicketTypes] = useState<TicketTypeView[]>([]);
   const [workflows, setWorkflows] = useState<WorkflowSummary[]>([]);
   const [categories, setCategories] = useState<CategoryView[]>([]);
   const [priorities, setPriorities] = useState<PriorityView[]>([]);
@@ -64,6 +78,7 @@ export function CasesPage() {
   const [descricao, setDescricao] = useState('');
   const [categoria, setCategoria] = useState('');
   const [prioridade, setPrioridade] = useState('');
+  const [ticketTypeId, setTicketTypeId] = useState('');
   const [helpdeskId, setHelpdeskId] = useState('');
   const [workflowId, setWorkflowId] = useState('');
   const [isSaving, setIsSaving] = useState(false);
@@ -74,16 +89,18 @@ export function CasesPage() {
     setIsLoading(true);
     setLoadError(null);
     try {
-      const [caseList, helpdeskList, workflowList, categoryList, priorityList] =
+      const [caseList, helpdeskList, ticketTypeList, workflowList, categoryList, priorityList] =
         await Promise.all([
           caseService.list(),
           operationalSystemService.list(),
+          ticketTypeService.list(),
           workflowService.list(),
           catalogService.listCategories(),
           catalogService.listPriorities(),
         ]);
       setCases(caseList);
       setHelpdesks(helpdeskList);
+      setTicketTypes(ticketTypeList);
       setWorkflows(workflowList);
       setCategories(categoryList);
       setPriorities(priorityList);
@@ -98,6 +115,16 @@ export function CasesPage() {
     void load();
   }, [load]);
 
+  const activeTicketTypes = useMemo(
+    () => ticketTypes.filter((item) => item.active),
+    [ticketTypes],
+  );
+
+  const selectedTicketType = useMemo(
+    () => activeTicketTypes.find((item) => item.id === ticketTypeId) ?? null,
+    [activeTicketTypes, ticketTypeId],
+  );
+
   const availableWorkflows = useMemo(
     () =>
       workflows.filter(
@@ -109,16 +136,19 @@ export function CasesPage() {
   );
 
   useEffect(() => {
-    if (!helpdeskId && helpdesks.length > 0) {
+    if (!ticketTypeId && !helpdeskId && helpdesks.length > 0) {
       setHelpdeskId(helpdesks[0].id);
     }
-  }, [helpdesks, helpdeskId]);
+  }, [helpdesks, helpdeskId, ticketTypeId]);
 
   useEffect(() => {
-    if (!availableWorkflows.some((workflow) => workflow.id === workflowId)) {
-      setWorkflowId(availableWorkflows[0]?.id ?? '');
+    if (ticketTypeId) {
+      return;
     }
-  }, [availableWorkflows, workflowId]);
+    if (!availableWorkflows.some((workflow) => workflow.id === workflowId)) {
+      setWorkflowId('');
+    }
+  }, [availableWorkflows, workflowId, ticketTypeId]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -127,16 +157,33 @@ export function CasesPage() {
     setIsSaving(true);
 
     try {
-      const created = await caseService.create({
+      const payload: CaseRequest = {
         solicitante: solicitante.trim(),
         equipamento: equipamento.trim(),
         descricao: descricao.trim(),
-        operationalSystemId: helpdeskId,
-        workflowDefinitionId: workflowId,
-        categoria: categoria || undefined,
-        prioridade: prioridade || undefined,
-      });
-      setCreatedMessage(`Ticket de "${created.solicitante}" aberto com a versão publicada do workflow.`);
+      };
+
+      if (ticketTypeId) {
+        payload.ticketTypeId = ticketTypeId;
+      } else {
+        payload.operationalSystemId = helpdeskId;
+        if (workflowId) {
+          payload.workflowDefinitionId = workflowId;
+        }
+      }
+      if (categoria) {
+        payload.categoria = categoria;
+      }
+      if (prioridade) {
+        payload.prioridade = prioridade;
+      }
+
+      const created = await caseService.create(payload);
+      setCreatedMessage(
+        created.workflowVersionId
+          ? `Ticket de "${created.solicitante}" aberto com a versão publicada do workflow.`
+          : `Ticket de "${created.solicitante}" aberto sem workflow.`,
+      );
       setSolicitante('');
       setEquipamento('');
       setDescricao('');
@@ -165,12 +212,20 @@ export function CasesPage() {
     );
   }
 
+  const hasOpeningOptions = helpdesks.length > 0 || activeTicketTypes.length > 0;
+  const selectedHelpdesk = helpdesks.find(
+    (helpdesk) => helpdesk.id === (selectedTicketType?.operationalSystemId ?? helpdeskId),
+  );
+  const selectedWorkflow = workflows.find(
+    (workflow) => workflow.id === selectedTicketType?.workflowDefinitionId,
+  );
+
   return (
     <div className="page">
       <PageHeader
         eyebrow="Operação"
         title="Casos e tarefas"
-        description="Abra tickets dentro de um Helpdesk e acompanhe a execução da versão publicada do workflow."
+        description="Abra tickets por tipo de chamado ou diretamente em um Helpdesk. O workflow é opcional."
       />
 
       {loadError ? (
@@ -181,7 +236,7 @@ export function CasesPage() {
         />
       ) : null}
 
-      {helpdesks.length === 0 ? (
+      {!hasOpeningOptions ? (
         <Card>
           <EmptyState
             title="Crie um Helpdesk antes de abrir tickets"
@@ -196,7 +251,7 @@ export function CasesPage() {
       ) : (
         <Card
           title="Abrir ticket"
-          description="Selecione o Helpdesk e o workflow publicado que iniciará a execução."
+          description="Escolha um tipo de chamado configurado ou monte o atendimento manualmente."
         >
           {saveError ? (
             <ErrorAlert title="Não foi possível abrir o ticket" error={saveError} />
@@ -208,114 +263,131 @@ export function CasesPage() {
             </div>
           ) : null}
 
-          {availableWorkflows.length === 0 ? (
-            <div className="callout">
-              <StatusBadge variant="warning">Workflow pendente</StatusBadge>
-              <h2>Nenhum workflow publicado neste Helpdesk</h2>
-              <p>
-                Crie um workflow vinculado ao Helpdesk, salve o rascunho e
-                publique uma versão. Só então um ticket pode ser aberto.
-              </p>
-              <div className="callout__actions">
-                <LinkButton to="/workflows" variant="secondary">
-                  Ver workflows
-                </LinkButton>
+          <form onSubmit={handleSubmit} className="form-grid">
+            <FormField
+              label="Tipo de chamado"
+              hint="Quando escolhido, o tipo resolve Helpdesk, workflow e padrões."
+            >
+              <Select
+                options={[
+                  { value: '', label: 'Sem tipo (configurar manualmente)' },
+                  ...activeTicketTypes.map((item) => ({
+                    value: item.id,
+                    label: `${item.name} (${item.code})`,
+                  })),
+                ]}
+                value={ticketTypeId}
+                onChange={(event) => setTicketTypeId(event.target.value)}
+              />
+            </FormField>
+
+            {selectedTicketType ? (
+              <div className="callout">
+                <StatusBadge variant="info">Tipo configurado</StatusBadge>
+                <h2>{selectedTicketType.name}</h2>
+                <p>
+                  Helpdesk: {selectedHelpdesk?.name ?? 'definido pelo tipo'} · Processo:{' '}
+                  {selectedTicketType.workflowDefinitionId
+                    ? selectedWorkflow?.name ?? 'workflow configurado'
+                    : 'sem workflow'}
+                </p>
               </div>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="form-grid">
-              <FormField label="Solicitante" required>
-                <TextInput
-                  value={solicitante}
-                  onChange={(event) => setSolicitante(event.target.value)}
-                  maxLength={255}
-                  required
-                />
-              </FormField>
+            ) : (
+              <>
+                <FormField label="Helpdesk" required>
+                  <Select
+                    options={helpdesks.map((helpdesk) => ({
+                      value: helpdesk.id,
+                      label: `${helpdesk.name} (${helpdesk.status})`,
+                    }))}
+                    value={helpdeskId}
+                    onChange={(event) => setHelpdeskId(event.target.value)}
+                    required
+                  />
+                </FormField>
 
-              <FormField label="Equipamento">
-                <TextInput
-                  value={equipamento}
-                  onChange={(event) => setEquipamento(event.target.value)}
-                  maxLength={120}
-                />
-              </FormField>
+                <FormField
+                  label="Workflow publicado"
+                  hint="Opcional. Sem workflow o ticket opera apenas no Helpdesk."
+                >
+                  <Select
+                    options={[
+                      { value: '', label: 'Sem workflow (Helpdesk puro)' },
+                      ...availableWorkflows.map((workflow) => ({
+                        value: workflow.id,
+                        label: `${workflow.name} — v${workflow.publishedVersionNumber}`,
+                      })),
+                    ]}
+                    value={workflowId}
+                    onChange={(event) => setWorkflowId(event.target.value)}
+                  />
+                </FormField>
+              </>
+            )}
 
-              <FormField label="Descrição">
-                <TextInput
-                  value={descricao}
-                  onChange={(event) => setDescricao(event.target.value)}
-                  maxLength={500}
-                />
-              </FormField>
-
-              <FormField
-                label="Categoria"
-                hint="Opcional. Somente categorias ativas do catálogo são ofertadas."
-              >
-                <Select
-                  options={[
-                    { value: '', label: 'Sem categoria' },
-                    ...categories
-                      .filter((item) => item.status === 'Ativo')
-                      .map((item) => ({ value: item.name, label: item.name })),
-                  ]}
-                  value={categoria}
-                  onChange={(event) => setCategoria(event.target.value)}
-                />
-              </FormField>
-
-              <FormField
-                label="Prioridade"
-                hint="Opcional. O backend aplica a prioridade padrão quando vazio."
-              >
-                <Select
-                  options={[
-                    { value: '', label: 'Padrão do backend' },
-                    ...priorities
-                      .filter((item) => item.status === 'Ativo')
-                      .map((item) => ({ value: item.name, label: `${item.name} (N${item.level})` })),
-                  ]}
-                  value={prioridade}
-                  onChange={(event) => setPrioridade(event.target.value)}
-                />
-              </FormField>
-
-              <FormField label="Helpdesk" required>
-                <Select
-                  options={helpdesks.map((helpdesk) => ({
-                    value: helpdesk.id,
-                    label: `${helpdesk.name} (${helpdesk.status})`,
-                  }))}
-                  value={helpdeskId}
-                  onChange={(event) => setHelpdeskId(event.target.value)}
-                  required
-                />
-              </FormField>
-
-              <FormField
-                label="Workflow publicado"
-                hint="A versão escolhida fica congelada no ticket."
+            <FormField label="Solicitante" required>
+              <TextInput
+                value={solicitante}
+                onChange={(event) => setSolicitante(event.target.value)}
+                maxLength={255}
                 required
-              >
-                <Select
-                  options={availableWorkflows.map((workflow) => ({
-                    value: workflow.id,
-                    label: `${workflow.name} — v${workflow.publishedVersionNumber}`,
-                  }))}
-                  value={workflowId}
-                  onChange={(event) => setWorkflowId(event.target.value)}
-                  required
-                />
-              </FormField>
+              />
+            </FormField>
 
-              <div className="form-actions">
-                <Button type="submit" isLoading={isSaving}>
-                  Abrir ticket
-                </Button>
-              </div>
-            </form>
-          )}
+            <FormField label="Equipamento">
+              <TextInput
+                value={equipamento}
+                onChange={(event) => setEquipamento(event.target.value)}
+                maxLength={120}
+              />
+            </FormField>
+
+            <FormField label="Descrição">
+              <TextInput
+                value={descricao}
+                onChange={(event) => setDescricao(event.target.value)}
+                maxLength={500}
+              />
+            </FormField>
+
+            <FormField
+              label="Categoria"
+              hint="Opcional. Sobrepõe a categoria padrão do tipo de chamado."
+            >
+              <Select
+                options={[
+                  { value: '', label: 'Padrão do tipo/backend' },
+                  ...categories
+                    .filter((item) => item.status === 'Ativo')
+                    .map((item) => ({ value: item.name, label: item.name })),
+                ]}
+                value={categoria}
+                onChange={(event) => setCategoria(event.target.value)}
+              />
+            </FormField>
+
+            <FormField
+              label="Prioridade"
+              hint="Opcional. Sobrepõe a prioridade padrão do tipo de chamado."
+            >
+              <Select
+                options={[
+                  { value: '', label: 'Padrão do tipo/backend' },
+                  ...priorities
+                    .filter((item) => item.status === 'Ativo')
+                    .map((item) => ({ value: item.name, label: `${item.name} (N${item.level})` })),
+                ]}
+                value={prioridade}
+                onChange={(event) => setPrioridade(event.target.value)}
+              />
+            </FormField>
+
+            <div className="form-actions">
+              <Button type="submit" isLoading={isSaving}>
+                Abrir ticket
+              </Button>
+            </div>
+          </form>
         </Card>
       )}
 

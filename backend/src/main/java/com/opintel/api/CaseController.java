@@ -17,8 +17,9 @@ import java.util.List;
 /**
  * Tickets (casos) da organização ativa.
  *
- * <p>A abertura exige um Helpdesk e um workflow com versão publicada. A
- * autorização é verificada no backend; a interface não é a barreira.</p>
+ * <p>A abertura pode informar um tipo de ticket ou um Helpdesk. O workflow é
+ * opcional: sem ele o ticket nasce e opera apenas no Helpdesk. A autorização é
+ * verificada no backend; a interface não é a barreira.</p>
  */
 @RestController
 @RequestMapping("/api/v1/cases")

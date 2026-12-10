@@ -1,5 +1,10 @@
 # OpIntel — Roadmap de Desenvolvimento
 
+> **Roadmap de 8 fases:** a evolução acordada (fundação configurável → módulos
+> operacionais → consolidação) está documentada na entrega
+> [Fase 1 — Desacoplamento Helpdesk × Workflow](fase-1-desacoplamento.md).
+> As fases 0–4 abaixo registram o histórico técnico já entregue.
+
 ## Visão geral
 
 Evolução da plataforma em fases incrementais. Cada fase entrega uma base

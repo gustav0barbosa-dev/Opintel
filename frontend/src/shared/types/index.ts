@@ -35,6 +35,8 @@ export type {
   TeamMemberView,
   TeamRequest,
   TeamView,
+  TicketTypeRequest,
+  TicketTypeView,
   UpdateUserRequest,
   UserRequest,
   UserView,

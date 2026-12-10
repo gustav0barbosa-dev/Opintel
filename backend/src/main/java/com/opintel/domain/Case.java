@@ -12,20 +12,25 @@ import java.time.Instant;
 /**
  * Caso (termo de domínio canônico). "Ticket" é o nome usado na interface.
  *
- * <p>A versão do workflow é fixada na abertura e permanece imutável durante
- * a execução.</p>
+ * <p>O workflow é opcional: o Helpdesk funciona sem execução de processo. Quando
+ * existe, a versão é fixada na abertura e permanece imutável durante a
+ * execução. O tipo de ticket é a ponte configurável com Helpdesk, formulário e
+ * workflow.</p>
  */
 @Entity
 @Table(name = "cases")
 public class Case extends BaseEntity {
 
-    @Column(name = "workflow_definition_id", nullable = false, length = 64)
+    @Column(name = "workflow_definition_id", length = 64)
     private String workflowDefinitionId;
 
     @Column(name = "operational_system_id", length = 64)
     private String operationalSystemId;
 
-    @Column(name = "workflow_version_id", nullable = false, length = 64)
+    @Column(name = "ticket_type_id", length = 64)
+    private String ticketTypeId;
+
+    @Column(name = "workflow_version_id", length = 64)
     private String workflowVersionId;
 
     @Column(name = "workflow_stage_id", length = 64)
@@ -95,6 +100,14 @@ public class Case extends BaseEntity {
 
     public void setOperationalSystemId(String operationalSystemId) {
         this.operationalSystemId = operationalSystemId;
+    }
+
+    public String getTicketTypeId() {
+        return ticketTypeId;
+    }
+
+    public void setTicketTypeId(String ticketTypeId) {
+        this.ticketTypeId = ticketTypeId;
     }
 
     public String getWorkflowVersionId() {

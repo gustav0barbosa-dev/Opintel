@@ -10,9 +10,6 @@ export interface FormSummary {
   draftVersionNumber: number | null;
   publishedVersionNumber: number | null;
   updatedAt: string | null;
-  /** Vínculo opcional para tipos de ticket */
-  ticketTypeId: string | null;
-  ticketTypeName: string | null;
 }
 
 export interface FormDetail {

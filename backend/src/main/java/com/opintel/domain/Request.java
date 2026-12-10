@@ -16,7 +16,7 @@ public class Request extends BaseEntity {
     @Column(name = "case_id", nullable = false, length = 64)
     private String caseId;
 
-    @Column(name = "workflow_version_id", nullable = false, length = 64)
+    @Column(name = "workflow_version_id", length = 64)
     private String workflowVersionId;
 
     /** authorization, clarification, escalation. */

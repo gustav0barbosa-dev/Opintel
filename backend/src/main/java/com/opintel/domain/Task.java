@@ -9,7 +9,9 @@ import java.time.Instant;
 /**
  * Tarefa atribuída a um usuário ou equipe em uma etapa específica.
  *
- * <p>Persistida e consultada separadamente da {@link WorkflowInstance}.</p>
+ * <p>Persistida e consultada separadamente da {@link WorkflowInstance}. O
+ * workflow é opcional: a tarefa pode existir sem versão/etapa de processo. O
+ * vínculo com um caso permanece obrigatório nesta fase.</p>
  */
 @Entity
 @Table(name = "tasks")
@@ -18,10 +20,10 @@ public class Task extends BaseEntity {
     @Column(name = "case_id", nullable = false, length = 64)
     private String caseId;
 
-    @Column(name = "workflow_version_id", nullable = false, length = 64)
+    @Column(name = "workflow_version_id", length = 64)
     private String workflowVersionId;
 
-    @Column(name = "workflow_stage_id", nullable = false, length = 64)
+    @Column(name = "workflow_stage_id", length = 64)
     private String workflowStageId;
 
     @Column(name = "assigned_to", length = 120)

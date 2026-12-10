@@ -7,14 +7,23 @@ import jakarta.persistence.Table;
 import java.time.Instant;
 
 /**
- * Execução concreta de um workflow para um caso.
+ * Execução concreta de um workflow.
  *
- * <p>Guarda apenas o estado principal e referências leves. Tarefas,
- * aprovações, dependências e eventos são consultados em repositórios próprios.</p>
+ * <p>Pode estar vinculada a um caso ({@code origin_type = CASE}) ou ser uma
+ * execução independente ({@code origin_type = MANUAL}, {@code origin_id}
+ * opcional). Guarda apenas o estado principal e referências leves; tarefas,
+ * aprovações, dependências e eventos são consultados em repositórios
+ * próprios.</p>
  */
 @Entity
 @Table(name = "workflow_instances")
 public class WorkflowInstance extends BaseEntity {
+
+    /** CASE, TASK, REQUEST, MANUAL. */
+    public static final String ORIGIN_CASE = "CASE";
+    public static final String ORIGIN_TASK = "TASK";
+    public static final String ORIGIN_REQUEST = "REQUEST";
+    public static final String ORIGIN_MANUAL = "MANUAL";
 
     @Column(name = "workflow_definition_id", nullable = false, length = 64)
     private String workflowDefinitionId;
@@ -22,8 +31,16 @@ public class WorkflowInstance extends BaseEntity {
     @Column(name = "workflow_version_id", nullable = false, length = 64)
     private String workflowVersionId;
 
-    @Column(name = "case_id", nullable = false, length = 64)
+    @Column(name = "case_id", length = 64)
     private String caseId;
+
+    /** Origem da execução: CASE, TASK, REQUEST ou MANUAL. */
+    @Column(name = "origin_type", nullable = false, length = 16)
+    private String originType = ORIGIN_CASE;
+
+    /** Identificador da origem opcional (caso, tarefa ou solicitação). */
+    @Column(name = "origin_id", length = 64)
+    private String originId;
 
     @Column(name = "current_stage_id", nullable = false, length = 64)
     private String currentStageId;
@@ -67,6 +84,22 @@ public class WorkflowInstance extends BaseEntity {
 
     public void setCaseId(String caseId) {
         this.caseId = caseId;
+    }
+
+    public String getOriginType() {
+        return originType;
+    }
+
+    public void setOriginType(String originType) {
+        this.originType = originType;
+    }
+
+    public String getOriginId() {
+        return originId;
+    }
+
+    public void setOriginId(String originId) {
+        this.originId = originId;
     }
 
     public String getCurrentStageId() {

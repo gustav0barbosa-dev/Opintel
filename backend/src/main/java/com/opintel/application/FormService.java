@@ -208,11 +208,6 @@ public class FormService {
         draft.setFormDefinitionId(definition.getId());
         draft.setVersionNumber(latest.getVersionNumber() + 1);
         draft.setStatus(DRAFT);
-        // Copia o ticket type da versão publicada para o novo rascunho
-        if (latest.getTicketTypeId() != null) {
-            draft.setTicketTypeId(latest.getTicketTypeId());
-            draft.setTicketTypeName(latest.getTicketTypeName());
-        }
         draft.setFieldsJson(latest.getFieldsJson());
         draft.setRulesJson(latest.getRulesJson());
         versionRepository.save(draft);
@@ -348,13 +343,6 @@ public class FormService {
         FormVersion currentRef = draft != null ? draft : versions.stream().findFirst().orElse(null);
         int fieldCount = currentRef == null ? 0 : readFields(currentRef.getFieldsJson()).size();
 
-        String ticketTypeId = currentRef != null && currentRef.getTicketTypeId() != null
-                ? currentRef.getTicketTypeId()
-                : null;
-        String ticketTypeName = currentRef != null && currentRef.getTicketTypeName() != null
-                ? currentRef.getTicketTypeName()
-                : null;
-
         return new FormDtos.FormSummary(
                 definition.getId(),
                 definition.getName(),
@@ -366,9 +354,7 @@ public class FormService {
                 draft != null,
                 draft == null ? null : draft.getVersionNumber(),
                 published == null ? null : published.getVersionNumber(),
-                definition.getUpdatedAt(),
-                ticketTypeId,
-                ticketTypeName
+                definition.getUpdatedAt()
         );
     }
 
