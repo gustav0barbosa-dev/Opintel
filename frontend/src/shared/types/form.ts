@@ -83,6 +83,9 @@ export interface FormRuleView {
 }
 
 export interface SaveFormDraftRequest {
+  name: string;
+  code: string;
+  description: string;
   fields: FormFieldRequest[];
   rules: FormRuleRequest[];
 }

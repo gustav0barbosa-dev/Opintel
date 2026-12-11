@@ -24,6 +24,9 @@ import { HelpdeskFormPage } from '@/features/operational-systems/HelpdeskFormPag
 import { AreasPage } from '@/features/areas/AreasPage';
 import { ModulesPage } from '@/features/organization-access/ModulesPage';
 import { RequireAccess } from '@/features/organization-access/RequireAccess';
+import { TaskPage } from '@/features/workflow-management/TaskPage';
+import { WorkflowInstancePage } from '@/features/workflow-management/WorkflowInstancePage';
+import { SlaPolicyPage } from '@/features/operational-systems/SlaPolicyPage';
 
 function Access({
   permission,

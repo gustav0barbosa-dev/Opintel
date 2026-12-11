@@ -1,15 +1,14 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useParams } from 'react-router-dom';
 import {
   Button,
   Card,
-  ConfirmDialog,
   DataTable,
   EmptyState,
   ErrorAlert,
   FormField,
-  LinkButton,
   LoadingState,
+  Modal,
   PageHeader,
   Select,
   StatusBadge,
@@ -18,76 +17,85 @@ import {
   type DataTableColumn,
 } from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
-import { workflowService, workflowInstanceService } from '@/shared/services/accessService';
-import type { WorkflowSummary } from '@/shared/types';
-import { WorkflowInstanceDtos } from '@/shared/types';
+import { workflowInstanceService } from '@/shared/services/accessService';
+import { workflowService } from '@/shared/services/workflowService';
+import type { WorkflowDetail, WorkflowInstanceDtos } from '@/shared/types';
 import { formatDateTime } from '@/shared/utils/format';
 
 interface InstanceFormState {
-  workflowDefinitionId: string;
   originType: string;
   originId: string;
 }
 
-const originTypeOptions = [
-  { value: 'CASE', label: 'A partir de um Caso (Ticket)' },
-  { value: 'MANUAL', label: 'Manual (sem caso)' },
-  { value: 'TASK', label: 'A partir de uma Tarefa' },
-  { value: 'REQUEST', label: 'A partir de uma Solicitação' },
+const ORIGIN_OPTIONS = [
+  { value: 'MANUAL', label: 'Manual (sem chamado ou tarefa)' },
+  { value: 'CASE', label: 'A partir de um chamado' },
+  { value: 'TASK', label: 'A partir de uma tarefa' },
+  { value: 'REQUEST', label: 'A partir de uma solicitação' },
 ];
 
-const statusOptions = [
-  { value: 'Aberto', label: 'Aberto', variant: 'info' as const },
-  { value: 'Em andamento', label: 'Em andamento', variant: 'warning' as const },
-  { value: 'Aprovado', label: 'Aprovado', variant: 'success' as const },
-];
+function statusVariant(status: string): 'success' | 'warning' | 'info' | 'neutral' {
+  if (status === 'Concluído') return 'success';
+  if (status === 'Em andamento') return 'warning';
+  if (status === 'Aberto') return 'info';
+  return 'neutral';
+}
 
-const columns: DataTableColumn<WorkFlowInstanceDtos.WorkflowInstanceView>[] = [
-  { key: 'startedAt', header: 'Iniciado em', render: (row) => formatDateTime(row.startedAt) },
-  { key: 'status', header: 'Status', render: (row) => <StatusBadge variant="info">{row.status}</StatusBadge> },
-  { key: 'originType', header: 'Origem', render: (row) => row.originType },
-  { key: 'originId', header: 'ID Origem', render: (row) => row.originId ?? '—' },
-  { key: 'currentStageId', header: 'Etapa Atual', render: (row) => row.currentStageId ?? '—' },
-];
-
-function WorkflowInstancePage() {
-  const navigate = useNavigate();
+export function WorkflowInstancePage() {
+  useDocumentTitle('Instâncias de workflow');
   const { showToast } = useToast();
   const { id: workflowId } = useParams<{ id: string }>();
-  const [instances, setInstances] = useState<WorkFlowInstanceDtos.WorkflowInstanceView[]>([]);
+
+  const [workflow, setWorkflow] = useState<WorkflowDetail | null>(null);
+  const [instances, setInstances] = useState<WorkflowInstanceDtos.WorkflowInstanceView[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<unknown>(null);
+
   const [form, setForm] = useState<InstanceFormState | null>(null);
   const [formError, setFormError] = useState<unknown>(null);
   const [isSaving, setIsSaving] = useState(false);
 
   const load = useCallback(async () => {
+    if (!workflowId) {
+      setIsLoading(false);
+      return;
+    }
     setIsLoading(true);
     setLoadError(null);
     try {
-      const list = await workflowInstanceService.listByOrganization();
-      setInstances(list);
+      const [detail, instanceList] = await Promise.all([
+        workflowService.get(workflowId),
+        workflowInstanceService.list(workflowId),
+      ]);
+      setWorkflow(detail);
+      setInstances(instanceList);
     } catch (cause) {
       setLoadError(cause);
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [workflowId]);
 
   useEffect(() => {
     void load();
   }, [load]);
 
-  const handleSubmit = async (event: Event) => {
-    event.preventDefault();
+  const openCreate = () => {
+    setFormError(null);
+    setForm({ originType: 'MANUAL', originId: '' });
+  };
+
+  const handleSubmit = async (event?: FormEvent<HTMLFormElement>) => {
+    event?.preventDefault();
+    if (!form || !workflowId) return;
+
     setFormError(null);
     setIsSaving(true);
     try {
-      await workflowInstanceService.create(
-        form!.workflowDefinitionId,
-        form!.originType,
-        form!.originId
-      );
+      await workflowInstanceService.create(workflowId, {
+        originType: form.originType,
+        originId: form.originType === 'MANUAL' ? null : form.originId.trim(),
+      });
       showToast({ title: 'Instância de workflow iniciada', variant: 'success' });
       setForm(null);
       await load();
@@ -97,6 +105,33 @@ function WorkflowInstancePage() {
       setIsSaving(false);
     }
   };
+
+  const columns: DataTableColumn<WorkflowInstanceDtos.WorkflowInstanceView>[] = [
+    {
+      key: 'startedAt',
+      header: 'Iniciada em',
+      render: (row) => formatDateTime(row.startedAt),
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (row) => (
+        <StatusBadge variant={statusVariant(row.status)}>{row.status}</StatusBadge>
+      ),
+    },
+    { key: 'originType', header: 'Origem', render: (row) => row.originType },
+    { key: 'originId', header: 'ID da origem', render: (row) => row.originId ?? '—' },
+    {
+      key: 'currentStageId',
+      header: 'Etapa atual',
+      render: (row) => row.currentStageId,
+    },
+    {
+      key: 'completedAt',
+      header: 'Concluída em',
+      render: (row) => (row.completedAt ? formatDateTime(row.completedAt) : '—'),
+    },
+  ];
 
   if (isLoading && instances.length === 0) {
     return (
@@ -113,100 +148,104 @@ function WorkflowInstancePage() {
     );
   }
 
-  const hasInstances = instances.length > 0;
-
   return (
     <div className="page">
       <PageHeader
         eyebrow="Execução"
-        title="Instâncias de workflow"
-        description="Instâncias em execução da organização. Selecione um workflow para iniciar uma nova instância."
+        title={workflow ? `Instâncias — ${workflow.definition.name}` : 'Instâncias de workflow'}
+        description="Execuções vinculadas à versão publicada do workflow. A origem é opcional e não cria dependência entre módulos."
       />
 
       {loadError ? (
-        <ErrorAlert title="Falha ao carregar as instâncias" error={loadError} />
+        <ErrorAlert
+          title="Falha ao carregar as instâncias"
+          error={loadError}
+          onRetry={() => void load()}
+        />
       ) : null}
 
-      {!hasInstances ? (
+      {!workflowId ? (
         <Card>
           <EmptyState
-            title="Nenhuma instância ativa"
-            description="Crie uma nova instância de workflow para começar a executar os processos da organização."
-            action={
-              <LinkButton to={`/workflows/${workflowId}/instances/new`} variant="primary">
-                Nova instância
-              </LinkButton>
-            }
+            title="Workflow não informado"
+            description="Abra as instâncias a partir de um workflow da organização."
           />
         </Card>
       ) : (
-        <Card>
+        <Card
+          title="Execuções"
+          description="Cada instância preserva a versão exata do workflow usada no início da execução."
+        >
           <DataTable
             columns={columns}
             rows={instances}
             getRowId={(row) => row.id}
             caption="Instâncias de workflow da organização"
-            isLoading={false}
-            emptyMessage="Nenhuma instância ativa nesta organização."
+            isLoading={isLoading}
+            emptyMessage="Nenhuma instância iniciada para este workflow."
           />
           <div className="inline-actions" style={{ marginTop: '1rem', justifyContent: 'flex-end' }}>
-            <LinkButton to={`/workflows/${workflowId}/instances/new}` variant="primary">
-              Nova instância
-            </LinkButton>
+            <Button onClick={openCreate}>Nova instância</Button>
           </div>
         </Card>
       )}
 
-      {/* Formulário de criação de instância */}
-      {form ? (
-        <ConfirmDialog
-          title={form.originType === 'MANUAL' ? 'Iniciar workflow manual' : 'Iniciar workflow'}
-          confirmationLabel={form.originType === 'MANUAL' ? 'Iniciar workflow manual' : 'Iniciar workflow'}
-          cancelLabel='Cancelar'
-          onConfirm={handleSubmit}
-          onCancel={() => setForm(null)}
-        >
-          <form onSubmit={(e) => e.preventDefault()} className="form-grid">
+      <Modal
+        open={form !== null}
+        title="Iniciar workflow"
+        onClose={() => setForm(null)}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setForm(null)} disabled={isSaving}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={() => void handleSubmit()}
+              isLoading={isSaving}
+              disabled={form?.originType !== 'MANUAL' && !form?.originId.trim()}
+            >
+              Iniciar workflow
+            </Button>
+          </>
+        }
+      >
+        {form ? (
+          <form onSubmit={handleSubmit} className="form-grid">
+            {formError ? (
+              <ErrorAlert title="Não foi possível iniciar o workflow" error={formError} />
+            ) : null}
+
             <FormField
-              label="Tipo de origem"
-              required>
+              label="Origem da execução"
+              hint="A origem registra o contexto, mas não cria dependência obrigatória."
+              required
+            >
               <Select
-                options={originTypeOptions}
+                options={ORIGIN_OPTIONS}
                 value={form.originType}
-                onChange={(event) => setForm({ ...form, originType: event.target.value })}
+                onChange={(event) =>
+                  setForm({ ...form, originType: event.target.value, originId: '' })
+                }
               />
             </FormField>
 
-            {form.originType !== 'MANUAL' && (
+            {form.originType !== 'MANUAL' ? (
               <FormField
-                label="ID da origem"
-                hint="ID do caso, tarefa ou solicitação que originou esta instância"
+                label="Identificador da origem"
+                hint="ID do chamado, tarefa ou solicitação que originou a execução."
+                required
               >
                 <TextInput
                   value={form.originId}
                   onChange={(event) => setForm({ ...form, originId: event.target.value })}
-                  placeholder="ID do caso/tarefa"
+                  maxLength={64}
+                  required
                 />
               </FormField>
-            )}
-
-            <FormField
-              label="Definição do workflow"
-              hint="Workflow onde esta instância será executada"
-            >
-              <Select
-                options={[
-                  { value: '', label: 'Selecione um workflow' },
-                ]}
-                disabled
-              />
-              <span>{form.workflowDefinitionId ? 'Workflow selecionado' : 'Nenhum workflow selecionado'}</span>
-            </FormField>
+            ) : null}
           </form>
-        </ConfirmDialog>
-      ) : null}
+        ) : null}
+      </Modal>
     </div>
   );
 }
-
-export { WorkflowInstancePage };

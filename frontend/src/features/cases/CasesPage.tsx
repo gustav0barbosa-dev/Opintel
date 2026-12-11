@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+} from 'react';
 import {
   Button,
   Card,
@@ -12,7 +19,6 @@ import {
   Select,
   StatusBadge,
   TextInput,
-  useToast,
   type DataTableColumn,
 } from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
@@ -25,6 +31,7 @@ import type {
   CaseRequest,
   CaseView,
   CategoryView,
+  FormVersionView,
   OperationalSystemView,
   PriorityView,
   TicketTypeView,
@@ -56,18 +63,15 @@ function DynamicForm({
 }) {
   const handleChange = (
     key: string,
-    event: React.ChangeEvent,
-    fieldType: string,
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement>,
   ) => {
-    let value = '';
-    if (event.target.type === 'checkbox') {
-      value = event.target.checked ? 'true' : 'false';
-    } else {
-      value = event.target.value;
-    }
-    // Find the field definition to get its type
-    const field = fields.find((f) => f.key === key);
-    const type = field ? field.type : 'TEXT';
+    const target = event.target;
+    const value =
+      target instanceof HTMLInputElement && target.type === 'checkbox'
+        ? target.checked
+          ? 'true'
+          : 'false'
+        : target.value;
     onValuesChange({ ...initialValues, [key]: value });
   };
 
@@ -86,16 +90,15 @@ function DynamicForm({
           >
             {isSelect ? (
               <Select
-                options={field.options?.map((opt) => ({ value: opt.value, label: opt.label }))}
+                options={field.options?.map((opt) => ({ value: opt.value, label: opt.label })) ?? []}
                 value={initialValues[key]}
-                onChange={(e) => handleChange(key, e, field.type)}
+                onChange={(e) => handleChange(key, e)}
               />
             ) : (
               <TextInput
                 value={initialValues[key]}
-                onChange={(e) => handleChange(key, e, field.type)}
+                onChange={(e) => handleChange(key, e)}
                 placeholder={field.placeholder}
-                maxLength={field.maxLength ?? 255}
               />
             )}
           </FormField>
@@ -196,7 +199,7 @@ export function CasesPage() {
     void load();
   }, [load]);
 
-  // Fetch published form when ticket type changes
+  // Busca a versão publicada do formulário vinculado ao tipo de chamado.
   useEffect(() => {
     if (!ticketTypeId) {
       setPublishedForm(null);
@@ -205,54 +208,64 @@ export function CasesPage() {
       setIsFormLoading(false);
       return;
     }
+
+    let cancelled = false;
     setIsFormLoading(true);
-    // Step 1: Get ticket type detail to find formDefinitionId
-    ticketTypeService
-      .get(ticketTypeId)
-      .then((ticketType) => {
+
+    void (async () => {
+      try {
+        const ticketType = await ticketTypeService.get(ticketTypeId);
         if (!ticketType.formDefinitionId) {
-          setPublishedForm(null);
-          setFormFieldKeys([]);
-          setFormValues({});
-          setIsFormLoading(false);
+          if (!cancelled) {
+            setPublishedForm(null);
+            setFormFieldKeys([]);
+            setFormValues({});
+          }
           return;
         }
-        // Step 2: List versions of the form to find the published one
-        return formService.listVersions(ticketType.formDefinitionId);
-      })
-      .then((versions) => {
-        const publishedVersion = versions.find((v) => v.status === 'Publicado');
+
+        const versions = await formService.listVersions(ticketType.formDefinitionId);
+        const publishedVersion = versions.find((version) => version.status === 'Publicado');
         if (!publishedVersion) {
+          if (!cancelled) {
+            setPublishedForm(null);
+            setFormFieldKeys([]);
+            setFormValues({});
+          }
+          return;
+        }
+
+        const versionView = await formService.getVersion(
+          ticketType.formDefinitionId,
+          publishedVersion.id,
+        );
+        if (cancelled) return;
+
+        setPublishedForm(versionView);
+        const fieldKeys = versionView.fields.map((field) => field.key);
+        const initialValues: Record<string, string> = {};
+        versionView.fields.forEach((field) => {
+          initialValues[field.key] = field.defaultValue ?? '';
+        });
+        setFormFieldKeys(fieldKeys);
+        setFormValues(initialValues);
+      } catch (cause) {
+        if (!cancelled) {
+          console.error('Falha ao carregar o formulário do tipo de chamado.', cause);
           setPublishedForm(null);
           setFormFieldKeys([]);
           setFormValues({});
-          setIsFormLoading(false);
-          return;
         }
-        // Step 3: Get the published version with fields and rules
-        return formService.getVersion(ticketType.formDefinitionId, publishedVersion.id);
-      })
-      .then((versionView) => {
-        setPublishedForm(versionView);
-        // Extract field keys from fields for value tracking
-        const fieldKeys = versionView.fields?.map((f: any) => f.key) || [];
-        setFormFieldKeys(fieldKeys);
-        // Initialize form values from default values
-        const initialValues: Record<string, string> = {};
-        fieldKeys.forEach((key) => {
-          const field = versionView.fields?.find((f: any) => f.key === key);
-          initialValues[key] = field?.defaultValue ?? '';
-        });
-        setFormValues(initialValues);
-        setIsFormLoading(false);
-      })
-      .catch((cause) => {
-        console.error('Error loading form:', cause);
-        setPublishedForm(null);
-        setFormFieldKeys([]);
-        setFormValues({});
-        setIsFormLoading(false);
-      });
+      } finally {
+        if (!cancelled) {
+          setIsFormLoading(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [ticketTypeId]);
 
   const activeTicketTypes = useMemo(
@@ -442,6 +455,9 @@ export function CasesPage() {
                     ? selectedWorkflow?.name ?? 'workflow configurado'
                     : 'sem workflow'}
                 </p>
+                {isFormLoading ? (
+                  <LoadingState message="Carregando formulário do tipo de chamado..." />
+                ) : null}
                 {publishedForm && formFieldKeys.length > 0 ? (
                   <FormField
                     label="Respostas do formulário"

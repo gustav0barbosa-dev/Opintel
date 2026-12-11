@@ -17,10 +17,15 @@ import type {
   RoleView,
   TeamRequest,
   TeamView,
+  SlaPolicyView,
+  TaskDtos,
   UpdateModulesRequest,
   UpdateSettingsRequest,
   UpdateUserRequest,
   UserView,
+  WorkflowInstanceDtos,
+  WorkflowSummary,
+  WorkflowDetail,
 } from '@/shared/types';
 
 export const organizationService = {
@@ -86,4 +91,47 @@ export const operationalSystemService = {
 export const caseService = {
   list: () => http.get<CaseView[]>('/cases'),
   create: (request: CaseRequest) => http.post<CaseView>('/cases', request),
+};
+
+export const slaPolicyService = {
+  list: (operationalSystemId: string) =>
+    http.get<SlaPolicyView[]>(`/operational-systems/${operationalSystemId}/sla-policies`),
+  create: (operationalSystemId: string, request: unknown) =>
+    http.post<SlaPolicyView>(`/operational-systems/${operationalSystemId}/sla-policies`, request),
+  update: (operationalSystemId: string, id: string, request: unknown) =>
+    http.put<SlaPolicyView>(`/operational-systems/${operationalSystemId}/sla-policies/${id}`, request),
+  remove: (operationalSystemId: string, id: string) =>
+    http.delete<void>(`/operational-systems/${operationalSystemId}/sla-policies/${id}`),
+};
+
+export const taskService = {
+  listAll: () => http.get<TaskDtos.TaskView[]>('/tasks'),
+  create: (request: TaskDtos.CreateRequest) =>
+    http.post<TaskDtos.TaskView>('/tasks', request),
+  listByInstance: (workflowId: string, instanceId: string) =>
+    http.get<TaskDtos.TaskView[]>(`/workflows/${workflowId}/instances/${instanceId}/tasks`),
+  assign: (taskId: string, assignedTo: string) =>
+    http.post<TaskDtos.TaskView>(`/tasks/${taskId}/assign`, { assignedTo }),
+  complete: (taskId: string, evidence: Record<string, unknown>) =>
+    http.post<TaskDtos.TaskView>(`/tasks/${taskId}/complete`, evidence),
+};
+
+export const workflowService = {
+  list: () => http.get<WorkflowSummary[]>('/workflows'),
+  get: (id: string) => http.get<WorkflowDetail>(`/workflows/${id}`),
+  createInstance: (workflowId: string, request: unknown) =>
+    http.post<unknown>(`/workflows/${workflowId}/instances`, request),
+};
+
+export const workflowInstanceService = {
+  list: (workflowId: string) =>
+    http.get<WorkflowInstanceDtos.WorkflowInstanceView[]>(`/workflows/${workflowId}/instances`),
+  create: (
+    workflowId: string,
+    request: { originType: string; originId: string | null },
+  ) =>
+    http.post<WorkflowInstanceDtos.WorkflowInstanceView>(
+      `/workflows/${workflowId}/instances`,
+      request,
+    ),
 };

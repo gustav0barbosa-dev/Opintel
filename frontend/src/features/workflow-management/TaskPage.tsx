@@ -1,128 +1,89 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   Button,
   Card,
-  ConfirmDialog,
   DataTable,
   EmptyState,
   ErrorAlert,
   FormField,
-  LinkButton,
   LoadingState,
   Modal,
   PageHeader,
   Select,
   StatusBadge,
+  TextArea,
   TextInput,
   useToast,
   type DataTableColumn,
 } from '@/shared/components';
 import { useDocumentTitle } from '@/shared/hooks';
-import { workflowService, taskService } from '@/shared/services/accessService';
-import type { TaskDtos } from '@/shared/types';
+import { caseService, taskService, userService } from '@/shared/services/accessService';
+import type { CaseView, TaskDtos, UserView } from '@/shared/types';
 import { formatDateTime } from '@/shared/utils/format';
 
-interface TaskAssignFormState {
-  taskId: string;
-  assignedTo: string;
+const STATUS_LABELS: Record<string, string> = {
+  Pending: 'Pendente',
+  In_progress: 'Em andamento',
+  Completed: 'Concluída',
+  Returned: 'Devolvida',
+  Reassigned: 'Reatribuída',
+};
+
+function statusVariant(status: string): 'success' | 'warning' | 'info' | 'neutral' {
+  if (status === 'Completed') return 'success';
+  if (status === 'Pending') return 'warning';
+  if (status === 'In_progress') return 'info';
+  return 'neutral';
 }
 
-const statusOptions = [
-  { value: 'Pending', label: 'Pendente', variant: 'warning' as const },
-  { value: 'In_progress', label: 'Em andamento', variant: 'info' as const },
-  { value: 'Completed', label: 'Concluída', variant: 'success' as const },
-];
+export function TaskPage() {
+  useDocumentTitle('Tarefas');
 
-const priorityOptions = [
-  { value: 1, label: 'Baixa (1)' },
-  { value: 2, label: 'Média (2)' },
-  { value: 3, label: 'Alta (3)' },
-  { value: 4, label: 'Crítica (4)' },
-];
-
-const columns: DataTableColumn<TaskDtos.TaskView>[] = [
-  { key: 'description', header: 'Descrição', render: (row) => <span>{row.description ?? '—'}</span> },
-  { key: 'assignedTo', header: 'Responsável', render: (row) => <span>{row.assignedTo ?? '—'}</span> },
-  {
-    key: 'status',
-    header: 'Status',
-    render: (row) => <StatusBadge variant={row.status === 'Completed' ? 'success' : 'info'}>{row.status}</StatusBadge>,
-  },
-  {
-    key: 'priority',
-    header: 'Prioridade',
-    render: (row) => <span>{row.priority !== null ? `N${row.priority}` : '—'}</span>,
-  },
-  {
-    key: 'startedAt',
-    header: 'Iniciado em',
-    render: (row) => row.startedAt ? formatDateTime(row.startedAt) : '—',
-  },
-  {
-    key: 'completedAt',
-    header: 'Concluída em',
-    render: (row) => row.completedAt ? formatDateTime(row.completedAt) : '—',
-  },
-  {
-    key: 'actions',
-    header: 'Ações',
-    align: 'right',
-    render: (row) => {
-      const canEdit = row.status !== 'Completed';
-      return (
-        <div className="inline-actions">
-          {canEdit && (
-            <Button
-              variant="ghost"
-              size="small"
-              onClick={() => setSetAssignTask(row.id)}
-              title="Atribuir a outro responsável"
-            >
-              Atribuir
-            </Button>
-          )}
-          {canEdit && (
-            <Button
-              variant="ghost"
-              size="small"
-              onClick={() => setSetCompleteTask(row.id)}
-              title="Concluir tarefa"
-            >
-              Concluir
-            </Button>
-          )}
-        </div>
-      ),
-    },
-  },
-];
-
-function TaskPage() {
-  const navigate = useNavigate();
   const { showToast } = useToast();
-  const { id: workflowId } = useParams<{ id: string }>();
   const [tasks, setTasks] = useState<TaskDtos.TaskView[]>([]);
+  const [users, setUsers] = useState<UserView[]>([]);
+  const [cases, setCases] = useState<CaseView[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<unknown>(null);
-  const [setAssignTask, setSetAssignTask] = useState<string | null>(null);
-  const [setCompleteTask, setSetCompleteTask] = useState<string | null>(null);
-  const [assignForm, setAssignForm] = useState<TaskAssignFormState | null>(null);
-  const [completeForm, setCompleteForm] = useState<{ taskId: string; evidence: Map<string, string> } | null>(null);
-  const [isAssignSaving, setIsAssignSaving] = useState(false);
-  const [isCompleteSaving, setIsCompleteSaving] = useState(false);
+  const [statusFilter, setStatusFilter] = useState('');
+  const [assigneeFilter, setAssigneeFilter] = useState('');
+
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [createDescription, setCreateDescription] = useState('');
+  const [createPriority, setCreatePriority] = useState('3');
+  const [createAssignee, setCreateAssignee] = useState('');
+  const [createCaseId, setCreateCaseId] = useState('');
+  const [isCreating, setIsCreating] = useState(false);
+  const [createError, setCreateError] = useState<unknown>(null);
+
+  const [assignTarget, setAssignTarget] = useState<TaskDtos.TaskView | null>(null);
+  const [assignValue, setAssignValue] = useState('');
+  const [isAssigning, setIsAssigning] = useState(false);
+  const [assignError, setAssignError] = useState<unknown>(null);
+
+  const [completeTarget, setCompleteTarget] = useState<TaskDtos.TaskView | null>(null);
+  const [evidence, setEvidence] = useState('');
+  const [isCompleting, setIsCompleting] = useState(false);
+  const [completeError, setCompleteError] = useState<unknown>(null);
 
   const load = useCallback(async () => {
     setIsLoading(true);
     setLoadError(null);
     try {
-      const list = await taskService.listByInstance( // Note: this needs workflowId context
-        // Actually, we need to pass the instanceId - let me reconsider
-        // For now, let's list all tasks accessible to the user
-        // This is a simplification - real implementation would filter by instance
-        'placeholder'
-      );
-      setTasks(list);
+      const [taskList, userList] = await Promise.all([
+        taskService.listAll(),
+        userService.list(),
+      ]);
+      setTasks(taskList);
+      setUsers(userList);
+
+      // A tarefa é independente do Helpdesk: a lista de chamados é apenas um
+      // vínculo opcional e não deve impedir o uso da tela de tarefas.
+      try {
+        setCases(await caseService.list());
+      } catch {
+        setCases([]);
+      }
     } catch (cause) {
       setLoadError(cause);
     } finally {
@@ -134,45 +95,168 @@ function TaskPage() {
     void load();
   }, [load]);
 
-  const handleAssign = async () => {
-    if (!assignForm) return;
-    setIsAssignSaving(true);
+  const userLabel = useCallback(
+    (value: string | null) => {
+      if (!value) return '—';
+      const user = users.find((item) => item.email === value || item.id === value);
+      return user ? user.name : value;
+    },
+    [users],
+  );
+
+  const filteredTasks = useMemo(
+    () =>
+      tasks.filter((task) => {
+        if (statusFilter && task.status !== statusFilter) return false;
+        if (assigneeFilter && task.assignedTo !== assigneeFilter) return false;
+        return true;
+      }),
+    [tasks, statusFilter, assigneeFilter],
+  );
+
+  const openCreate = () => {
+    setCreateError(null);
+    setCreateDescription('');
+    setCreatePriority('3');
+    setCreateAssignee('');
+    setCreateCaseId('');
+    setIsCreateOpen(true);
+  };
+
+  const handleCreate = async (event?: FormEvent<HTMLFormElement>) => {
+    event?.preventDefault();
+    if (createDescription.trim() === '') return;
+
+    setCreateError(null);
+    setIsCreating(true);
     try {
-      await taskService.assign(assignForm.taskId, assignForm.assignedTo);
-      showToast({ title: 'Tarefa atribuída', variant: 'success' });
-      setSetAssignTask(null);
-      setAssignForm(null);
+      await taskService.create({
+        description: createDescription.trim(),
+        priority: Number(createPriority),
+        assignedTo: createAssignee || null,
+        caseId: createCaseId || null,
+      });
+      showToast({ title: 'Tarefa criada', variant: 'success' });
+      setIsCreateOpen(false);
       await load();
     } catch (cause) {
-      showToast({ title: 'Erro ao atribuir tarefa', description: cause instanceof Error ? cause.message : undefined, variant: 'error' });
+      setCreateError(cause);
     } finally {
-      setIsAssignSaving(false);
+      setIsCreating(false);
     }
   };
 
-  const handleComplete = async () => {
-    if (!completeForm) return;
-    setIsCompleteSaving(true);
+  const openAssign = (task: TaskDtos.TaskView) => {
+    setAssignError(null);
+    setAssignValue(task.assignedTo ?? '');
+    setAssignTarget(task);
+  };
+
+  const handleAssign = async (event?: FormEvent<HTMLFormElement>) => {
+    event?.preventDefault();
+    if (!assignTarget || !assignValue) return;
+
+    setAssignError(null);
+    setIsAssigning(true);
     try {
-      await taskService.complete(completeForm.taskId, new Map(Object.entries(completeForm.evidence)));
-      showToast({ title: 'Tarefa concluída', variant: 'success' });
-      setSetCompleteTask(null);
-      setCompleteForm(null);
+      await taskService.assign(assignTarget.id, assignValue);
+      showToast({ title: 'Tarefa atribuída', variant: 'success' });
+      setAssignTarget(null);
       await load();
     } catch (cause) {
-      showToast({ title: 'Erro ao concluir tarefa', description: cause instanceof Error ? cause.message : undefined, variant: 'error' });
+      setAssignError(cause);
     } finally {
-      setIsCompleteSaving(false);
+      setIsAssigning(false);
     }
   };
+
+  const openComplete = (task: TaskDtos.TaskView) => {
+    setCompleteError(null);
+    setEvidence('');
+    setCompleteTarget(task);
+  };
+
+  const handleComplete = async (event?: FormEvent<HTMLFormElement>) => {
+    event?.preventDefault();
+    if (!completeTarget || evidence.trim() === '') return;
+
+    setCompleteError(null);
+    setIsCompleting(true);
+    try {
+      await taskService.complete(completeTarget.id, { descricao: evidence.trim() });
+      showToast({ title: 'Tarefa concluída', variant: 'success' });
+      setCompleteTarget(null);
+      await load();
+    } catch (cause) {
+      setCompleteError(cause);
+    } finally {
+      setIsCompleting(false);
+    }
+  };
+
+  const columns: DataTableColumn<TaskDtos.TaskView>[] = [
+    {
+      key: 'description',
+      header: 'Tarefa',
+      render: (row) => <span>{row.description ?? '—'}</span>,
+    },
+    {
+      key: 'assignedTo',
+      header: 'Responsável',
+      render: (row) => userLabel(row.assignedTo),
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: (row) => (
+        <StatusBadge variant={statusVariant(row.status)}>
+          {STATUS_LABELS[row.status] ?? row.status}
+        </StatusBadge>
+      ),
+    },
+    {
+      key: 'priority',
+      header: 'Prioridade',
+      render: (row) => <span>{row.priority ? `N${row.priority}` : '—'}</span>,
+    },
+    {
+      key: 'startedAt',
+      header: 'Iniciada em',
+      render: (row) => (row.startedAt ? formatDateTime(row.startedAt) : '—'),
+    },
+    {
+      key: 'completedAt',
+      header: 'Concluída em',
+      render: (row) => (row.completedAt ? formatDateTime(row.completedAt) : '—'),
+    },
+    {
+      key: 'actions',
+      header: 'Ações',
+      align: 'right',
+      render: (row) => (
+        <div className="inline-actions">
+          {row.status !== 'Completed' ? (
+            <Button variant="ghost" size="small" onClick={() => openAssign(row)}>
+              Atribuir
+            </Button>
+          ) : null}
+          {row.status !== 'Completed' ? (
+            <Button variant="ghost" size="small" onClick={() => openComplete(row)}>
+              Concluir
+            </Button>
+          ) : null}
+        </div>
+      ),
+    },
+  ];
 
   if (isLoading && tasks.length === 0) {
     return (
       <div className="page">
         <PageHeader
           eyebrow="Tarefas"
-          title="Minhas tarefas"
-          description="Carregando tarefas..."
+          title="Tarefas"
+          description="Carregando tarefas da organização..."
         />
         <Card>
           <LoadingState message="Carregando tarefas..." />
@@ -181,109 +265,246 @@ function TaskPage() {
     );
   }
 
-  const hasTasks = tasks.length > 0;
-
   return (
     <div className="page">
       <PageHeader
         eyebrow="Tarefas"
-        title="Minhas tarefas"
-        description="Tarefas associadas aos workflows da organização."
+        title="Tarefas"
+        description="Tarefas da organização. Cada tarefa mantém o próprio status, independentemente do workflow."
+        actions={<Button onClick={openCreate}>Nova tarefa</Button>}
       />
 
       {loadError ? (
-        <ErrorAlert title="Falha ao carregar as tarefas" error={loadError} />
+        <ErrorAlert
+          title="Falha ao carregar as tarefas"
+          error={loadError}
+          onRetry={() => void load()}
+        />
       ) : null}
 
-      {!hasTasks ? (
-        <Card>
+      <Card
+        title="Filtros"
+        description="Combine responsável e status para localizar tarefas."
+      >
+        <div className="form-grid">
+          <FormField label="Status">
+            <Select
+              options={[
+                { value: '', label: 'Todos os status' },
+                ...Object.entries(STATUS_LABELS).map(([value, label]) => ({ value, label })),
+              ]}
+              value={statusFilter}
+              onChange={(event) => setStatusFilter(event.target.value)}
+            />
+          </FormField>
+
+          <FormField label="Responsável">
+            <Select
+              options={[
+                { value: '', label: 'Todos os responsáveis' },
+                ...users.map((user) => ({ value: user.email, label: user.name })),
+              ]}
+              value={assigneeFilter}
+              onChange={(event) => setAssigneeFilter(event.target.value)}
+            />
+          </FormField>
+        </div>
+      </Card>
+
+      <Card
+        title="Tarefas da organização"
+        description="Tarefas podem existir com ou sem chamado e com ou sem workflow."
+      >
+        {filteredTasks.length === 0 ? (
           <EmptyState
             title="Nenhuma tarefa encontrada"
-            description="Não há tarefas ativas. Crie um workflow e inicie uma instância para gerar tarefas."
-            action={<LinkButton to="/workflows" variant="primary">Ver workflows</LinkButton>}
+            description="Não há tarefas para os filtros selecionados."
           />
-        </Card>
-      ) : (
-        <Card>
+        ) : (
           <DataTable
             columns={columns}
-            rows={tasks}
+            rows={filteredTasks}
             getRowId={(row) => row.id}
-            caption="Minhas tarefas"
-            isLoading={false}
-            emptyMessage="Nenhuma tarefa ativa nesta organização."
+            caption="Tarefas da organização"
+            isLoading={isLoading}
+            emptyMessage="Nenhuma tarefa encontrada."
           />
-          <div className="inline-actions" style={{ marginTop: '1rem', justifyContent: 'flex-end' }}>
-            <LinkButton to="/workflows" variant="secondary">Voltar</LinkButton>
-          </div>
-        </Card>
-      )}
+        )}
+      </Card>
 
-      {/* Assign Task Form */}
-      {setAssignTask && assignForm ? (
-        <ConfirmDialog
-          title="Atribuir tarefa"
-          confirmationLabel="Atribuir"
-          cancelLabel="Cancelar"
-          onConfirm={handleAssign}
-          onCancel={() => setSetAssignTask(null)}
-        >
-          <form onSubmit={(e) => e.preventDefault()} className="form-grid">
-            <FormField
-              label="Novo responsável"
-              required>
+      <Modal
+        open={isCreateOpen}
+        title="Nova tarefa"
+        onClose={() => setIsCreateOpen(false)}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setIsCreateOpen(false)} disabled={isCreating}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={() => void handleCreate()}
+              isLoading={isCreating}
+              disabled={createDescription.trim() === ''}
+            >
+              Criar tarefa
+            </Button>
+          </>
+        }
+      >
+        <form onSubmit={handleCreate} className="form-grid">
+          {createError ? (
+            <ErrorAlert title="Não foi possível criar a tarefa" error={createError} />
+          ) : null}
+
+          <FormField
+            label="Descrição"
+            hint="A tarefa pode existir sem chamado e sem workflow."
+            required
+          >
+            <TextArea
+              value={createDescription}
+              onChange={(event) => setCreateDescription(event.target.value)}
+              maxLength={2000}
+              required
+            />
+          </FormField>
+
+          <FormField label="Prioridade">
+            <Select
+              options={[1, 2, 3, 4, 5].map((level) => ({
+                value: String(level),
+                label: `N${level}`,
+              }))}
+              value={createPriority}
+              onChange={(event) => setCreatePriority(event.target.value)}
+            />
+          </FormField>
+
+          <FormField label="Responsável (opcional)">
+            <Select
+              options={[
+                { value: '', label: 'Sem responsável' },
+                ...users.map((user) => ({
+                  value: user.email,
+                  label: `${user.name} (${user.email})`,
+                })),
+              ]}
+              value={createAssignee}
+              onChange={(event) => setCreateAssignee(event.target.value)}
+            />
+          </FormField>
+
+          <FormField label="Chamado (opcional)" hint="Vincule a tarefa a um chamado existente.">
+            <Select
+              options={[
+                { value: '', label: 'Sem chamado' },
+                ...cases.map((item) => ({
+                  value: item.id,
+                  label: `${item.solicitante} — ${item.descricao ?? item.id}`,
+                })),
+              ]}
+              value={createCaseId}
+              onChange={(event) => setCreateCaseId(event.target.value)}
+            />
+          </FormField>
+        </form>
+      </Modal>
+
+      <Modal
+        open={assignTarget !== null}
+        title="Atribuir tarefa"
+        onClose={() => setAssignTarget(null)}
+        footer={
+          <>
+            <Button variant="secondary" onClick={() => setAssignTarget(null)} disabled={isAssigning}>
+              Cancelar
+            </Button>
+            <Button
+              onClick={() => void handleAssign()}
+              isLoading={isAssigning}
+              disabled={!assignValue}
+            >
+              Atribuir
+            </Button>
+          </>
+        }
+      >
+        {assignTarget ? (
+          <form onSubmit={handleAssign} className="form-grid">
+            {assignError ? (
+              <ErrorAlert title="Não foi possível atribuir a tarefa" error={assignError} />
+            ) : null}
+
+            <FormField label="Tarefa">
+              <TextInput value={assignTarget.description ?? ''} readOnly />
+            </FormField>
+
+            <FormField label="Novo responsável" required>
               <Select
                 options={[
-                  { value: '', label: 'Selecione um responsável' },
-                  { value: 'usuario1', label: 'João Silva' },
-                  { value: 'usuario2', label: 'Maria Santos' },
-                  { value: 'usuario3', label: 'Pedro Costa' },
+                  { value: '', label: 'Selecione um usuário' },
+                  ...users.map((user) => ({
+                    value: user.email,
+                    label: `${user.name} (${user.email})`,
+                  })),
                 ]}
-                value={assignForm.assignedTo}
-                onChange={(event) => setAssignForm({ ...assignForm, assignedTo: event.target.value })}
+                value={assignValue}
+                onChange={(event) => setAssignValue(event.target.value)}
+                required
               />
             </FormField>
-            <div className="form-actions">
-              <Button type="submit" isLoading={isAssignSaving}>Atribuir</Button>
-              <Button type="button" variant="secondary" onClick={() => setSetAssignTask(null)}>Cancelar</Button>
-            </div>
           </form>
-        </ConfirmDialog>
-      ) : null}
+        ) : null}
+      </Modal>
 
-      {/* Complete Task Form */}
-      {setCompleteTask && completeForm ? (
-        <ConfirmDialog
-          title="Confirmar conclusão"
-          confirmationLabel="Confirmar"
-          cancelLabel="Cancelar"
-          onConfirm={handleComplete}
-          onCancel={() => setSetCompleteTask(null)}
-        >
-          <form onSubmit={(e) => e.preventDefault()} className="form-grid">
-            <FormField
-              label="Evidência resumida"
-              hint="Descreva brevemente o que foi feito"
+      <Modal
+        open={completeTarget !== null}
+        title="Concluir tarefa"
+        onClose={() => setCompleteTarget(null)}
+        footer={
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => setCompleteTarget(null)}
+              disabled={isCompleting}
             >
-              <TextInput
-                value={completeForm.evidence.has ? completeForm.evidence.has : ''}
-                onChange={(event) => setCompleteForm({
-                  ...completeForm,
-                  evidence: { ...completeForm.evidence, has: event.target.value }
-                })}
-                placeholder="Ex.: Atendeu solicitante, verificou equipamento, encaminhou para próxima etapa"
-                maxLength={200}
+              Cancelar
+            </Button>
+            <Button
+              onClick={() => void handleComplete()}
+              isLoading={isCompleting}
+              disabled={evidence.trim() === ''}
+            >
+              Confirmar conclusão
+            </Button>
+          </>
+        }
+      >
+        {completeTarget ? (
+          <form onSubmit={handleComplete} className="form-grid">
+            {completeError ? (
+              <ErrorAlert title="Não foi possível concluir a tarefa" error={completeError} />
+            ) : null}
+
+            <FormField label="Tarefa">
+              <TextInput value={completeTarget.description ?? ''} readOnly />
+            </FormField>
+
+            <FormField
+              label="Evidência da conclusão"
+              hint="Descreva o que foi feito. A evidência é persistida no backend."
+              required
+            >
+              <TextArea
+                value={evidence}
+                onChange={(event) => setEvidence(event.target.value)}
+                maxLength={2000}
+                required
               />
             </FormField>
-            <div className="form-actions">
-              <Button type="submit" isLoading={isCompleteSaving}>Confirmar conclusão</Button>
-              <Button type="button" variant="secondary" onClick={() => setSetCompleteTask(null)}>Cancelar</Button>
-            </div>
           </form>
-        </ConfirmDialog>
-      ) : null}
+        ) : null}
+      </Modal>
     </div>
   );
 }
-
-export { TaskPage };

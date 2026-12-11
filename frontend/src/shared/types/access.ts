@@ -278,3 +278,56 @@ export interface TicketTypeRequest {
   defaultPriorityId?: string;
   active: boolean;
 }
+
+export interface SlaPolicyView {
+  id: string;
+  code: string;
+  description: string | null;
+  pauseEnabled: boolean;
+  businessHoursOnly: boolean;
+  slaMinutes: number | null;
+  sortOrder: number;
+  active: boolean;
+  createdAt: string;
+  updatedAt: string | null;
+}
+
+export namespace TaskDtos {
+  export interface TaskView {
+    id: string;
+    caseId: string | null;
+    workflowInstanceId: string | null;
+    workflowVersionId: string | null;
+    workflowStageId: string | null;
+    assignedTo: string | null;
+    status: string;
+    priority: number;
+    startedAt: string | null;
+    completedAt: string | null;
+    description: string | null;
+    checklistJson: string | null;
+    evidenceJson: string | null;
+  }
+
+  export interface CreateRequest {
+    description: string;
+    priority?: number;
+    assignedTo?: string | null;
+    caseId?: string | null;
+  }
+}
+
+export namespace WorkflowInstanceDtos {
+  export interface WorkflowInstanceView {
+    id: string;
+    workflowDefinitionId: string;
+    workflowVersionId: string;
+    currentStageId: string;
+    originType: string;
+    originId: string | null;
+    startedAt: string;
+    completedAt: string | null;
+    status: string;
+    pausedMs: number;
+  }
+}

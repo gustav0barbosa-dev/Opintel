@@ -42,6 +42,7 @@ export type {
   TeamView,
   TicketTypeRequest,
   TicketTypeView,
+  SlaPolicyView,
   UpdateModulesRequest,
   UpdateSettingsRequest,
   UpdateUserRequest,
@@ -73,4 +74,6 @@ export type {
   WorkflowRequest,
   WorkflowSummary,
 } from './workflow';
+
+export type { TaskDtos, WorkflowInstanceDtos } from './access';
 
