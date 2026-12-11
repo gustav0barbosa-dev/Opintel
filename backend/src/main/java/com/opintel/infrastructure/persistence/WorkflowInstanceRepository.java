@@ -11,6 +11,8 @@ public interface WorkflowInstanceRepository extends JpaRepository<WorkflowInstan
     List<WorkflowInstance> findByOrganizationIdAndStatus(String organizationId, String status);
     List<WorkflowInstance> findByCurrentStageId(String currentStageId);
     List<WorkflowInstance> findByOrganizationIdAndDeletedAtIsNullOrderByStartedAtDesc(String organizationId);
+    List<WorkflowInstance> findByWorkflowDefinitionIdAndOrganizationIdAndDeletedAtIsNullOrderByStartedAtDesc(
+            String workflowDefinitionId, String organizationId);
     Optional<WorkflowInstance> findByIdAndOrganizationIdAndDeletedAtIsNull(String id, String organizationId);
     Optional<WorkflowInstance> findByIdAndDeletedAtIsNull(String id);
 }
