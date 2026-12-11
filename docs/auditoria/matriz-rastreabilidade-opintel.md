@@ -22,7 +22,7 @@
 | Organização e multi-tenant | Sessão autenticada, CurrentUserService, repositórios com escopo de organização e validações de pertencimento | Auditoria de todos os endpoints ainda não foi concluída | Testes negativos entre organizações em cada módulo | IMPLEMENTADO PARCIALMENTE |
 | Helpdesk independente | OperationalSystem, Case, TicketType, controllers e abertura de Case sem workflow | Fluxos de encerramento, SLA e roteamento precisam de cobertura adicional | Criar e operar Case sem instância de workflow | IMPLEMENTADO E VALIDADO |
 | Tipos de chamado | TicketTypeService reutiliza FormService; valida referências de Helpdesk, formulário, workflow, categoria e prioridade | Validar todos os contratos opcionais e regras de publicação em cenários adicionais | Criar tipo com/sem vínculos válidos e rejeitar referências externas | IMPLEMENTADO E VALIDADO |
-| Workflow independente | WorkflowDefinition, WorkflowVersion, Stage, Transition e WorkflowInstance; execução manual sem Case; consultas escopadas por organização | Faltam testes ponta a ponta de transições condicionais, encerramento, histórico e tarefas por etapa | Publicar e executar workflow sem Helpdesk/Case, avançar e concluir instância | IMPLEMENTADO PARCIALMENTE |
+| Workflow independente | WorkflowDefinition, WorkflowVersion, Stage, Transition e WorkflowInstance; execução manual sem Case; transições condicionais e tarefas de etapa; conclusão de etapa terminal; consultas escopadas por organização | Faltam testes adicionais para histórico, reabertura/retorno, pausas e cenários complexos de transição | Publicar e executar workflow sem Helpdesk/Case, avançar e concluir instância | IMPLEMENTADO PARCIALMENTE |
 | Task independente | Task, TaskService, TaskController, API própria, tela operacional e migration V14 | Falta cobrir edição e todos os estados adicionais; validação funcional de atribuição está coberta | Criar, atribuir e concluir tarefa sem Case/Workflow; isolar por organização | IMPLEMENTADO E VALIDADO |
 | Associação Task ↔ Workflow | `workflow_instance_id` adicionado à Task; tarefas geradas por etapa guardam a instância exata; rotas aninhadas validam pertencimento | Cobertura automatizada da execução de ponta a ponta ainda precisa ser ampliada | Tarefa só pode ser consultada/concluída dentro da instância correta | IMPLEMENTADO PARCIALMENTE |
 | Formulários dinâmicos | FormDefinition, FormVersion, FormService, FormController e editor; payload de rascunho inclui metadados; publicação validada | Ampliar integração de formulários com outros módulos e cenários de regras | Publicar versão, preservar imutabilidade e validar respostas | IMPLEMENTADO E VALIDADO |
@@ -32,8 +32,8 @@
 | Notificações | Não foi comprovada cobertura completa de eventos | Atribuições, encaminhamentos, aprovações, prazos e canais precisam de inspeção | Notificações geradas para eventos configurados | NECESSITA DE INVESTIGAÇÃO |
 | Segurança e autorização | Spring Security, sessão por cookie, @PreAuthorize, RequireAuth, RequireAccess; permissões `tasks:read/write` adicionadas; atribuição de tarefa valida usuário do tenant | Revisão integral de CORS, CSRF, cookies, uploads e permissões de todos os endpoints | Usuário sem permissão recebe 403 e tenant externo não acessa recursos | IMPLEMENTADO PARCIALMENTE |
 | Frontend operacional | React/TypeScript/Vite; TaskPage usa API de tarefas; rota e navegação de tarefas não dependem do módulo WORKFLOW; WorkflowInstancePage existente | Melhorar navegação entre workflow e instâncias e cobertura de estados | Operação de tarefas sem dependência do módulo WORKFLOW | IMPLEMENTADO PARCIALMENTE |
-| Migrations e persistência | Flyway V1–V15; V14 cria `sla_policies` e torna Task independente; V15 cria permissões; Hibernate validate executado no perfil H2 | Ainda falta validar migração e comportamento em PostgreSQL real | Flyway migrate + Hibernate validate em PostgreSQL e H2 | IMPLEMENTADO PARCIALMENTE |
-| Testes e CI | Backend CI e Frontend CI executados na branch | Adicionar testes de SLA, transições de workflow e segurança endpoint a endpoint | Build, migrations e testes sem falhas | IMPLEMENTADO E VALIDADO |
+| Migrations e persistência | Flyway V1–V16; V14 cria `sla_policies` e torna Task independente; V15 cria permissões de tarefa; V16 cria permissão de execução de workflow; Hibernate validate executado no perfil H2 | Ainda falta validar migração e comportamento em PostgreSQL real | Flyway migrate + Hibernate validate em PostgreSQL e H2 | IMPLEMENTADO PARCIALMENTE |
+| Testes e CI | Backend CI e Frontend CI executados na branch; execução manual de workflow coberta por teste ponta a ponta | Adicionar testes de SLA, transições de workflow e segurança endpoint a endpoint | Build, migrations e testes sem falhas | IMPLEMENTADO E VALIDADO |
 | Documentação | Matriz de rastreabilidade e `docs/api/tasks-independentes.md` | Atualizar README geral, diagramas e contratos dos demais módulos após fechar testes | Documentação reflete o código validado | IMPLEMENTADO PARCIALMENTE |
 
 ## Evidências e correções aplicadas
@@ -93,9 +93,9 @@ A V15 registra `tasks:read` e `tasks:write`, atribuindo leitura/escrita a admini
 | Workflow | Commit/execução | Resultado |
 |---|---|---|
 | Frontend CI | [Run 48794324404](https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48794324404) | **SUCCESS** |
-| Backend CI | [Run 48794836505](https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48794836505) | **SUCCESS — 44 testes, 0 falhas, 0 erros** |
+| Backend CI | [Run 48795583950](https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48795583950) | **SUCCESS — 47 testes, 0 falhas, 0 erros** |
 
-O Backend CI executou compilação, Flyway, validação Hibernate e testes no perfil H2. A migration PostgreSQL ainda não foi executada contra um servidor PostgreSQL real.
+O Backend CI executou compilação, Flyway, validação Hibernate e testes no perfil H2. A execução inclui os testes de ciclo de vida manual de workflow, CRUD/isolamento de SLA e criação/atribuição/conclusão de tarefas independentes. A migration PostgreSQL ainda não foi executada contra um servidor PostgreSQL real.
 
 ## Próximas etapas
 
@@ -104,6 +104,6 @@ O Backend CI executou compilação, Flyway, validação Hibernate e testes no pe
 3. Ampliar testes de autorização multi-tenant endpoint a endpoint.
 4. Validar migrations e Hibernate em PostgreSQL real.
 5. Atualizar README e diagramas de arquitetura após concluir as validações.
-6. Só então avançar para os próximos módulos planejados.
+6. Revisar histórico, pausas e regras de SLA com a liderança.\n7. Só então avançar para os próximos módulos planejados.
 
 **Estado:** a compilação backend e frontend está aprovada nesta branch e as tarefas independentes têm testes automatizados. A Entrega 1 ainda não está integralmente encerrada porque SLA, transições de workflow, PostgreSQL e auditoria de segurança completa continuam pendentes.
