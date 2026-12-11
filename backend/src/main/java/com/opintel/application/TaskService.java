@@ -1,7 +1,6 @@
 package com.opintel.application;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.opintel.api.dto.TaskDtos;
 import com.opintel.domain.Case;
 import com.opintel.domain.Ids;
@@ -138,7 +137,7 @@ public class TaskService {
         task.setCompletedAt(Instant.now());
         try {
             task.setEvidenceJson(objectMapper.writeValueAsString(evidence == null ? Map.of() : evidence));
-        } catch (JsonProcessingException exception) {
+        } catch (Exception exception) {
             throw new BusinessException("INVALID_TASK_EVIDENCE",
                     "Não foi possível registrar as evidências da tarefa.", exception);
         }
