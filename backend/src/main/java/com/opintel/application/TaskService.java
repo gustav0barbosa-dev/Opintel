@@ -1,10 +1,15 @@
 package com.opintel.application;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.opintel.api.dto.TaskDtos;
+import com.opintel.domain.Case;
 import com.opintel.domain.Ids;
 import com.opintel.domain.Task;
+import com.opintel.domain.WorkflowInstance;
 import com.opintel.domain.exception.BusinessException;
 import com.opintel.domain.exception.ResourceNotFoundException;
+import com.opintel.infrastructure.persistence.CaseRepository;
 import com.opintel.infrastructure.persistence.TaskRepository;
 import com.opintel.infrastructure.persistence.WorkflowInstanceRepository;
 import com.opintel.infrastructure.security.CurrentUserService;
@@ -14,115 +19,162 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @Service
 public class TaskService {
-
     private final TaskRepository taskRepository;
     private final WorkflowInstanceRepository instanceRepository;
+    private final CaseRepository caseRepository;
     private final CurrentUserService currentUserService;
+    private final ObjectMapper objectMapper;
 
     public TaskService(TaskRepository taskRepository,
                        WorkflowInstanceRepository instanceRepository,
-                       CurrentUserService currentUserService) {
+                       CaseRepository caseRepository,
+                       CurrentUserService currentUserService,
+                       ObjectMapper objectMapper) {
         this.taskRepository = taskRepository;
         this.instanceRepository = instanceRepository;
+        this.caseRepository = caseRepository;
         this.currentUserService = currentUserService;
+        this.objectMapper = objectMapper;
+    }
+
+    @Transactional(readOnly = true)
+    public List<TaskDtos.TaskView> list() {
+        String organizationId = organizationId();
+        return taskRepository.findByOrganizationIdAndDeletedAtIsNullOrderByStartedAtDesc(organizationId)
+                .stream().map(this::toView).toList();
     }
 
     @Transactional(readOnly = true)
     public List<TaskDtos.TaskView> listByInstance(String instanceId) {
-        String organizationId = currentUserService.require().organizationId();
-        // Verify instance belongs to organization
-        instanceRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(instanceId, organizationId);
-        return taskRepository.findByWorkflowVersionIdIn(
-                // This is a simplified query - in production would filter by instance's workflow version
-                List.of())
-                .stream()
-                .filter(t -> t.getOrganizationId().equals(organizationId))
-                .map(this::toView)
-                .toList();
+        String organizationId = organizationId();
+        requireInstance(instanceId, organizationId);
+        return taskRepository.findByWorkflowInstanceIdAndOrganizationIdAndDeletedAtIsNullOrderByStartedAtDesc(
+                        instanceId, organizationId)
+                .stream().map(this::toView).toList();
     }
 
     @Transactional(readOnly = true)
     public TaskDtos.TaskView get(String id) {
-        String organizationId = currentUserService.require().organizationId();
-        return toView(taskRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
-                .orElseThrow(() -> new ResourceNotFoundException("TASK_NOT_FOUND",
-                        "Tarefa não encontrada.")));
+        return toView(load(id, organizationId()));
+    }
+
+    @Transactional
+    public TaskDtos.TaskView create(TaskDtos.CreateRequest request) {
+        String organizationId = organizationId();
+        Task task = new Task();
+        task.setId(Ids.next("task"));
+        task.setOrganizationId(organizationId);
+        task.setDescription(request.description().trim());
+        task.setPriority(request.priority() == null ? 3 : request.priority());
+        task.setStatus("Pending");
+        task.setBlockersJson("[]");
+
+        if (request.caseId() != null && !request.caseId().isBlank()) {
+            Case linkedCase = caseRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(
+                            request.caseId().trim(), organizationId)
+                    .orElseThrow(() -> new ResourceNotFoundException("CASE_NOT_FOUND",
+                            "O chamado informado não pertence à organização atual."));
+            task.setCaseId(linkedCase.getId());
+        }
+
+        if (request.workflowInstanceId() != null && !request.workflowInstanceId().isBlank()) {
+            WorkflowInstance instance = requireInstance(request.workflowInstanceId().trim(), organizationId);
+            task.setWorkflowInstanceId(instance.getId());
+            task.setWorkflowVersionId(instance.getWorkflowVersionId());
+            task.setWorkflowStageId(instance.getCurrentStageId());
+            if (task.getCaseId() != null && instance.getCaseId() != null
+                    && !task.getCaseId().equals(instance.getCaseId())) {
+                throw new BusinessException("TASK_ORIGIN_MISMATCH",
+                        "O chamado informado não corresponde à origem da instância.");
+            }
+            if (task.getCaseId() == null) {
+                task.setCaseId(instance.getCaseId());
+            }
+        }
+
+        if (request.assignedTo() != null && !request.assignedTo().isBlank()) {
+            task.setAssignedTo(request.assignedTo().trim());
+            task.setStatus("In_progress");
+            task.setStartedAt(Instant.now());
+        }
+        return toView(taskRepository.save(task));
+    }
+
+    @Transactional
+    public TaskDtos.TaskView update(String id, TaskDtos.UpdateRequest request) {
+        Task task = load(id, organizationId());
+        if ("Completed".equals(task.getStatus())) {
+            throw new BusinessException("TASK_ALREADY_COMPLETED",
+                    "Uma tarefa concluída não pode ser alterada.");
+        }
+        task.setDescription(request.description().trim());
+        if (request.priority() != null) task.setPriority(request.priority());
+        return toView(taskRepository.save(task));
     }
 
     @Transactional
     public TaskDtos.TaskView assign(String id, String assignedTo) {
-        Task task = taskRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("TASK_NOT_FOUND",
-                        "Tarefa não encontrada."));
-
-        // Verify task belongs to organization
-        String organizationId = currentUserService.require().organizationId();
-        if (!task.getOrganizationId().equals(organizationId)) {
-            throw new ResourceNotFoundException("TASK_NOT_IN_ORGANIZATION",
-                    "Esta tarefa não pertence à organização atual.");
+        Task task = load(id, organizationId());
+        if ("Completed".equals(task.getStatus())) {
+            throw new BusinessException("TASK_ALREADY_COMPLETED",
+                    "Uma tarefa concluída não pode ser reatribuída.");
         }
-
-        task.setAssignedTo(assignedTo);
+        task.setAssignedTo(assignedTo.trim());
         task.setStatus("In_progress");
-        task.setStartedAt(Instant.now());
+        if (task.getStartedAt() == null) task.setStartedAt(Instant.now());
         return toView(taskRepository.save(task));
     }
 
     @Transactional
     public TaskDtos.TaskView complete(String id, Map<String, Object> evidence) {
-        Task task = taskRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("TASK_NOT_FOUND",
-                        "Tarefa não encontrada."));
-
-        String organizationId = currentUserService.require().organizationId();
-        if (!task.getOrganizationId().equals(organizationId)) {
-            throw new ResourceNotFoundException("TASK_NOT_IN_ORGANIZATION",
-                    "Esta tarefa não pertence à organização atual.");
+        Task task = load(id, organizationId());
+        if ("Completed".equals(task.getStatus())) {
+            throw new BusinessException("TASK_ALREADY_COMPLETED", "A tarefa já foi concluída.");
         }
-
         task.setStatus("Completed");
         task.setCompletedAt(Instant.now());
-        // Store evidence as JSON
-        task.setEvidenceJson(evidence != null ? toJson(evidence) : "{}");
+        try {
+            task.setEvidenceJson(objectMapper.writeValueAsString(evidence == null ? Map.of() : evidence));
+        } catch (JsonProcessingException exception) {
+            throw new BusinessException("INVALID_TASK_EVIDENCE",
+                    "Não foi possível registrar as evidências da tarefa.", exception);
+        }
         return toView(taskRepository.save(task));
     }
 
     @Transactional(readOnly = true)
-    public long countByStatus(String status, String organizationId) {
-        return taskRepository.countByStatusAndOrganizationId(status, organizationId);
+    public long countByStatus(String status) {
+        return taskRepository.countByOrganizationIdAndStatus(organizationId(), status);
     }
 
     @Transactional(readOnly = true)
-    public long countOverdue(String organizationId, Instant threshold) {
-        return taskRepository.countByStatusAndOrganizationIdAndStartedAtBefore(
-                "In_progress", organizationId, threshold);
+    public long countOverdue(Instant threshold) {
+        return taskRepository.countByOrganizationIdAndStatusAndStartedAtBefore(
+                organizationId(), "In_progress", threshold);
+    }
+
+    private String organizationId() {
+        return currentUserService.require().organizationId();
+    }
+
+    private WorkflowInstance requireInstance(String id, String organizationId) {
+        return instanceRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
+                .orElseThrow(() -> new ResourceNotFoundException("WORKFLOW_INSTANCE_NOT_FOUND",
+                        "Instância de workflow não encontrada."));
+    }
+
+    private Task load(String id, String organizationId) {
+        return taskRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
+                .orElseThrow(() -> new ResourceNotFoundException("TASK_NOT_FOUND", "Tarefa não encontrada."));
     }
 
     private TaskDtos.TaskView toView(Task task) {
-        return new TaskDtos.TaskView(
-                task.getId(),
-                task.getCaseId(),
-                task.getWorkflowVersionId(),
-                task.getWorkflowStageId(),
-                task.getAssignedTo(),
-                task.getStatus(),
-                task.getPriority(),
-                task.getStartedAt(),
-                task.getCompletedAt(),
-                task.getDescription(),
-                task.getChecklistJson(),
-                task.getEvidenceJson());
-    }
-
-    private String toJson(Object obj) {
-        try {
-            return new com.fasterxml.jackson.databind.ObjectMapper().writeValueAsString(obj);
-        } catch (Exception e) {
-            return "{}";
-        }
+        return new TaskDtos.TaskView(task.getId(), task.getCaseId(), task.getWorkflowInstanceId(),
+                task.getWorkflowVersionId(), task.getWorkflowStageId(), task.getAssignedTo(),
+                task.getStatus(), task.getPriority(), task.getStartedAt(), task.getCompletedAt(),
+                task.getDescription(), task.getChecklistJson(), task.getEvidenceJson());
     }
 }
