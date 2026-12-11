@@ -100,7 +100,7 @@ export function AppRoutes() {
             element={<Access module="WORKFLOW" permission="workflows:execute"><WorkflowInstancePage /></Access>}
           />
           <Route path="tasks"
-            element={<Access module="WORKFLOW" permission="tasks:read"><TaskPage /></Access>}
+            element={<Access permission="tasks:read"><TaskPage /></Access>}
           />
           <Route path="helpdesks/:id/sla-policies"
             element={<Access module="HELPDESK" permission="helpdesks:read"><SlaPolicyPage /></Access>}
