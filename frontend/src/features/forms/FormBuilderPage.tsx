@@ -705,6 +705,9 @@ export function FormBuilderPage() {
     setIsSaving(true);
     try {
       const request: SaveFormDraftRequest = {
+        name: metadata.name.trim(),
+        code: metadata.code.trim(),
+        description: metadata.description.trim(),
         fields: buildFieldRequests(),
         rules: buildRuleRequests(),
       };
