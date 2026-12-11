@@ -2,7 +2,7 @@ package com.opintel.api.dto;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 import java.time.Instant;
@@ -45,5 +45,5 @@ public final class TaskDtos {
 
     public record CompleteRequest(Map<String, Object> evidence) {}
     public record CountByStatusRequest(@NotBlank String status) {}
-    public record CountOverdueRequest(Instant threshold) {}
+    public record CountOverdueRequest(@NotNull Instant threshold) {}
 }
