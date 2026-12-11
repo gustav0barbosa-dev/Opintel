@@ -1,16 +1,32 @@
--- V14: corrige a chave primária legada do catálogo SLA e permite escopo por Helpdesk.
-ALTER TABLE ticket_sla_policy ADD COLUMN IF NOT EXISTS id VARCHAR(64);
-UPDATE ticket_sla_policy SET id = code WHERE id IS NULL;
-ALTER TABLE ticket_sla_policy ALTER COLUMN id SET NOT NULL;
--- A coluna id é preenchida com o código para registros legados; novos IDs são gerados pela aplicação.
-ALTER TABLE ticket_sla_policy ADD CONSTRAINT uq_ticket_sla_policy_id UNIQUE (id);
-ALTER TABLE ticket_sla_policy ADD COLUMN IF NOT EXISTS operational_system_id VARCHAR(64);
-ALTER TABLE ticket_sla_policy ALTER COLUMN description TYPE VARCHAR(1000);
-ALTER TABLE ticket_sla_policy
-    ADD CONSTRAINT fk_ticket_sla_policy_operational_system
-    FOREIGN KEY (operational_system_id) REFERENCES operational_systems (id);
-CREATE INDEX IF NOT EXISTS idx_ticket_sla_policy_helpdesk
-    ON ticket_sla_policy (organization_id, operational_system_id, active);
+-- V14: tabel ativa de políticas SLA por Helpdesk e desacoplamento de Tasks.
+-- V5 foi arquivada em V11; não reutilizar legacy_ticket_sla_policy.
+
+CREATE TABLE IF NOT EXISTS sla_policies (
+    id VARCHAR(64) PRIMARY KEY,
+    organization_id VARCHAR(64) NOT NULL,
+    operational_system_id VARCHAR(64) NOT NULL,
+    code VARCHAR(64) NOT NULL,
+    description VARCHAR(1000),
+    pause_enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    business_hours_only BOOLEAN NOT NULL DEFAULT TRUE,
+    sla_minutes INTEGER,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at TIMESTAMP WITH TIME ZONE NOT NULL,
+    updated_at TIMESTAMP WITH TIME ZONE,
+    created_by VARCHAR(120),
+    updated_by VARCHAR(120),
+    deleted_at TIMESTAMP WITH TIME ZONE,
+    CONSTRAINT uq_sla_policies_helpdesk_code
+        UNIQUE (organization_id, operational_system_id, code),
+    CONSTRAINT fk_sla_policies_organization
+        FOREIGN KEY (organization_id) REFERENCES organizations (id),
+    CONSTRAINT fk_sla_policies_helpdesk
+        FOREIGN KEY (operational_system_id) REFERENCES operational_systems (id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_sla_policies_helpdesk
+    ON sla_policies (organization_id, operational_system_id, active);
 
 -- Tarefas podem existir sem Case ou Workflow; a instância, quando presente,
 -- identifica inequivocamente a execução a que a tarefa pertence.
