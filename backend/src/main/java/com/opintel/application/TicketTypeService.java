@@ -9,7 +9,6 @@ import com.opintel.domain.exception.BusinessException;
 import com.opintel.domain.exception.ConflictException;
 import com.opintel.domain.exception.ResourceNotFoundException;
 import com.opintel.infrastructure.persistence.CategoryRepository;
-import com.opintel.infrastructure.persistence.FormDefinitionRepository;
 import com.opintel.infrastructure.persistence.OperationalSystemRepository;
 import com.opintel.infrastructure.persistence.PriorityRepository;
 import com.opintel.infrastructure.persistence.TicketTypeRepository;
@@ -34,7 +33,7 @@ public class TicketTypeService {
 
     private final TicketTypeRepository ticketTypeRepository;
     private final OperationalSystemRepository operationalSystemRepository;
-    private final FormDefinitionRepository formDefinitionRepository;
+    private final FormService formService;
     private final WorkflowDefinitionRepository workflowDefinitionRepository;
     private final CategoryRepository categoryRepository;
     private final PriorityRepository priorityRepository;
@@ -42,14 +41,14 @@ public class TicketTypeService {
 
     public TicketTypeService(TicketTypeRepository ticketTypeRepository,
                              OperationalSystemRepository operationalSystemRepository,
-                             FormDefinitionRepository formDefinitionRepository,
+                             FormService formService,
                              WorkflowDefinitionRepository workflowDefinitionRepository,
                              CategoryRepository categoryRepository,
                              PriorityRepository priorityRepository,
                              CurrentUserService currentUserService) {
         this.ticketTypeRepository = ticketTypeRepository;
         this.operationalSystemRepository = operationalSystemRepository;
-        this.formDefinitionRepository = formDefinitionRepository;
+        this.formService = formService;
         this.workflowDefinitionRepository = workflowDefinitionRepository;
         this.categoryRepository = categoryRepository;
         this.priorityRepository = priorityRepository;
@@ -148,17 +147,19 @@ public class TicketTypeService {
         if (id == null) {
             return null;
         }
-        FormDefinition form = formDefinitionRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
-                .orElseThrow(() -> new BusinessException("INVALID_FORM_REFERENCE",
-                        "O formulário informado não pertence à organização."));
-        // Validate that the form has a published version
-        List<FormVersion> versions = versionRepository.findByFormDefinitionIdAndOrganizationIdAndDeletedAtIsNullOrderByVersionNumberDesc(
-                form.getId(), organizationId);
-        FormVersion published = versions.stream()
-                .filter(v -> PUBLISHED.equals(v.getStatus()))
-                .findFirst()
-                .orElseThrow(() -> new BusinessException("FORM_NOT_PUBLISHED",
-                        "O formulário precisa ter uma versão publicada para ser associado ao tipo de ticket."));
+        FormDtos.FormDetail form;
+        try {
+            form = formService.get(id);
+        } catch (ResourceNotFoundException exception) {
+            throw new BusinessException("INVALID_FORM_REFERENCE",
+                    "O formulário informado não pertence à organização.");
+        }
+        boolean hasPublishedVersion = form.versions().stream()
+                .anyMatch(version -> "Publicado".equals(version.status()));
+        if (!hasPublishedVersion) {
+            throw new BusinessException("FORM_NOT_PUBLISHED",
+                    "O formulário precisa ter uma versão publicada para ser associado ao tipo de ticket.");
+        }
         return id;
     }
 
@@ -171,14 +172,13 @@ public class TicketTypeService {
                     "Este tipo de ticket não possui formulário associado.");
         }
         String formId = ticketType.getFormDefinitionId();
-        FormDefinition form = loadDefinition(formId, organizationId);
-        List<FormVersion> versions = versionsOf(form);
-        FormVersion published = versions.stream()
-                .filter(v -> PUBLISHED.equals(v.getStatus()))
+        FormDtos.FormDetail form = formService.get(formId);
+        FormDtos.VersionSummary published = form.versions().stream()
+                .filter(version -> "Publicado".equals(version.status()))
                 .findFirst()
                 .orElseThrow(() -> new BusinessException("FORM_NOT_PUBLISHED",
                         "O formulário associado a este tipo de ticket não possui versão publicada."));
-        return toVersionView(published);
+        return formService.getVersion(formId, published.id());
     }
 
     private String validateWorkflow(String organizationId, String id) {
