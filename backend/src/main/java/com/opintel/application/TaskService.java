@@ -138,7 +138,9 @@ public class TaskService {
 
     @Transactional
     public TaskDtos.TaskView assignByInstance(String instanceId, String taskId, String assignedTo) {
-        Task task = load(taskId, organizationId());
+        String orgId = organizationId();
+        requireInstance(instanceId, orgId);
+        Task task = load(taskId, orgId);
         ensureTaskBelongsToInstance(task, instanceId);
         return assign(taskId, assignedTo);
     }
