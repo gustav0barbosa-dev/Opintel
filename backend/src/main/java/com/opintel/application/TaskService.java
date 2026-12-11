@@ -60,6 +60,15 @@ public class TaskService {
         return toView(load(id, organizationId()));
     }
 
+    @Transactional(readOnly = true)
+    public TaskDtos.TaskView getByInstance(String instanceId, String taskId) {
+        String orgId = organizationId();
+        requireInstance(instanceId, orgId);
+        Task task = load(taskId, orgId);
+        ensureTaskBelongsToInstance(task, instanceId);
+        return toView(task);
+    }
+
     @Transactional
     public TaskDtos.TaskView create(TaskDtos.CreateRequest request) {
         String organizationId = organizationId();
@@ -128,6 +137,13 @@ public class TaskService {
     }
 
     @Transactional
+    public TaskDtos.TaskView assignByInstance(String instanceId, String taskId, String assignedTo) {
+        Task task = load(taskId, organizationId());
+        ensureTaskBelongsToInstance(task, instanceId);
+        return assign(taskId, assignedTo);
+    }
+
+    @Transactional
     public TaskDtos.TaskView complete(String id, Map<String, Object> evidence) {
         Task task = load(id, organizationId());
         if ("Completed".equals(task.getStatus())) {
@@ -157,6 +173,13 @@ public class TaskService {
 
     private String organizationId() {
         return currentUserService.require().organizationId();
+    }
+
+    private void ensureTaskBelongsToInstance(Task task, String instanceId) {
+        if (!instanceId.equals(task.getWorkflowInstanceId())) {
+            throw new ResourceNotFoundException("TASK_NOT_FOUND",
+                    "Tarefa não encontrada nesta instância de workflow.");
+        }
     }
 
     private WorkflowInstance requireInstance(String id, String organizationId) {
