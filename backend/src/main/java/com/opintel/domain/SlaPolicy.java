@@ -14,7 +14,7 @@ import java.time.Instant;
  * campo {@code paused_ms} nas instâncias de workflow.</p>
  */
 @Entity
-@Table(name = "ticket_sla_policy")
+@Table(name = "sla_policies")
 public class SlaPolicy extends BaseEntity {
 
     @Column(name = "operational_system_id", length = 64)
