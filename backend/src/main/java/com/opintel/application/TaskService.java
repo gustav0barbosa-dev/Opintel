@@ -10,6 +10,7 @@ import com.opintel.domain.exception.BusinessException;
 import com.opintel.domain.exception.ResourceNotFoundException;
 import com.opintel.infrastructure.persistence.CaseRepository;
 import com.opintel.infrastructure.persistence.TaskRepository;
+import com.opintel.infrastructure.persistence.UserAccountRepository;
 import com.opintel.infrastructure.persistence.WorkflowInstanceRepository;
 import com.opintel.infrastructure.security.CurrentUserService;
 import org.springframework.stereotype.Service;
@@ -24,17 +25,20 @@ public class TaskService {
     private final TaskRepository taskRepository;
     private final WorkflowInstanceRepository instanceRepository;
     private final CaseRepository caseRepository;
+    private final UserAccountRepository userRepository;
     private final CurrentUserService currentUserService;
     private final ObjectMapper objectMapper;
 
     public TaskService(TaskRepository taskRepository,
                        WorkflowInstanceRepository instanceRepository,
                        CaseRepository caseRepository,
+                       UserAccountRepository userRepository,
                        CurrentUserService currentUserService,
                        ObjectMapper objectMapper) {
         this.taskRepository = taskRepository;
         this.instanceRepository = instanceRepository;
         this.caseRepository = caseRepository;
+        this.userRepository = userRepository;
         this.currentUserService = currentUserService;
         this.objectMapper = objectMapper;
     }
@@ -104,7 +108,7 @@ public class TaskService {
         }
 
         if (request.assignedTo() != null && !request.assignedTo().isBlank()) {
-            task.setAssignedTo(request.assignedTo().trim());
+            task.setAssignedTo(validateAssignee(request.assignedTo(), organizationId));
             task.setStatus("In_progress");
             task.setStartedAt(Instant.now());
         }
@@ -130,7 +134,7 @@ public class TaskService {
             throw new BusinessException("TASK_ALREADY_COMPLETED",
                     "Uma tarefa concluída não pode ser reatribuída.");
         }
-        task.setAssignedTo(assignedTo.trim());
+        task.setAssignedTo(validateAssignee(assignedTo, organizationId()));
         task.setStatus("In_progress");
         if (task.getStartedAt() == null) task.setStartedAt(Instant.now());
         return toView(taskRepository.save(task));
@@ -171,6 +175,20 @@ public class TaskService {
     public long countOverdue(Instant threshold) {
         return taskRepository.countByOrganizationIdAndStatusAndStartedAtBefore(
                 organizationId(), "In_progress", threshold);
+    }
+
+    private String validateAssignee(String idOrEmail, String organizationId) {
+        String candidate = idOrEmail.trim();
+        boolean belongsToOrganization = userRepository
+                .findByOrganizationIdAndDeletedAtIsNullOrderByNameAsc(organizationId)
+                .stream()
+                .anyMatch(user -> user.getId().equals(candidate)
+                        || user.getEmail().equalsIgnoreCase(candidate));
+        if (!belongsToOrganization) {
+            throw new ResourceNotFoundException("USER_NOT_FOUND",
+                    "O responsável informado não pertence à organização atual.");
+        }
+        return candidate;
     }
 
     private String organizationId() {
