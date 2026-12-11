@@ -46,7 +46,7 @@ public class SlaPolicyService {
         String orgId = organizationId();
         requireHelpdesk(helpdeskId, orgId);
         String code = request.code().trim().toLowerCase();
-        if (repository.existsByOrganizationIdAndCodeIgnoreCaseAndDeletedAtIsNull(orgId, code)) {
+        if (repository.existsByOrganizationIdAndOperationalSystemIdAndCodeIgnoreCaseAndDeletedAtIsNull(orgId, helpdeskId, code)) {
             throw new ConflictException("SLA_POLICY_CODE_EXISTS", "Já existe uma política SLA com este código.");
         }
         SlaPolicy policy = new SlaPolicy();
