@@ -7,6 +7,7 @@ import com.opintel.application.SlaPolicyService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -69,7 +70,6 @@ public class OperationalSystemController {
     @GetMapping("/{id}/sla-policies")
     @PreAuthorize("hasAuthority('helpdesks:read')")
     public List<SlaPolicyDtos.SlaPolicyView> listSlaPolicies(@PathVariable String id) {
-        String organizationId = currentUserService.require().organizationId();
         // Verify the helpdesk belongs to the organization
         service.get(id);
         return slaPolicyService.list();
