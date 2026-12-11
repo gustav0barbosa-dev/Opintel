@@ -15,6 +15,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import java.util.List;
+import java.util.Map;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -108,8 +110,11 @@ class WorkflowExecutionLifecycleTest {
                         WORKFLOW_ID, instanceId).session(session))
                 .andExpect(status().isOk())
                 .andReturn();
-        return JsonPath.read(result.getResponse().getContentAsString(),
-                "$[?(@.workflowStageId == '" + stageId + "')][0].id");
+        List<Map<String, Object>> matches = JsonPath.read(
+                result.getResponse().getContentAsString(),
+                "$[?(@.workflowStageId == '" + stageId + "')]");
+        if (matches.isEmpty()) throw new AssertionError("Nenhuma tarefa encontrada para a etapa " + stageId);
+        return String.valueOf(matches.get(0).get("id"));
     }
 
     private MockHttpSession login() throws Exception {
