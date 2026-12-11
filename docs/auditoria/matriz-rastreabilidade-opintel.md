@@ -87,3 +87,39 @@ A entidade `Task` declara `case_id` como NOT NULL, enquanto `WorkflowInstanceSer
 3. Executar Frontend CI e Backend CI na branch.
 4. Validar migrations e mapeamentos JPA.
 5. Atualizar esta matriz com os resultados efetivos dos testes.
+
+
+## Atualização após execução do Backend CI
+
+Execução real de `./mvnw -B verify` no GitHub Actions:
+
+- Run: https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48792613253
+- Resultado: **FALHOU na compilação** (a suíte de testes não foi iniciada).
+- Java: 21.
+- O workflow conseguiu instalar/configurar o JDK e executar Maven Wrapper.
+
+Erros adicionais confirmados pelo compilador:
+
+| Arquivo | Problema confirmado | Correção necessária |
+|---|---|---|
+| `SlaPolicyService.java` / `SlaPolicyDtos.java` | Referências à entidade `SlaPolicy` e anotações de validação ausentes/incompletas | Completar entidade, imports, repositório e contrato conforme migrations |
+| `TicketTypeController.java` | Tipo `FormDtos` não importado | Corrigir import e validar assinatura |
+| `OperationalSystemController.java` | Controller ainda precisa alinhar import/contrato de SLA e assinatura de atualização | Corrigir em conjunto com DTO e service |
+| `WorkflowController.java` | Chamadas para métodos inexistentes em WorkflowInstanceService e acesso direto a campos privados de DTO | Alinhar API e usar accessors dos records |
+| `WorkflowInstanceService.java` | Imports de domínio ausentes, consultas inexistentes nos repositories, erro de chamada de data/hora, serialização Jackson incompatível e retorno TaskView incompatível | Refatorar o serviço com escopo de tenant e contratos/repositories existentes |
+| `TaskService.java` | Consultas inexistentes, método de evidência ausente na entidade e contadores incompatíveis com TaskRepository | Alinhar service, entity e repository |
+| `Task.java` / migrations | `case_id` e evidências não estão alinhados ao requisito de tarefa independente | Migration corretiva incremental e mapeamento JPA |
+
+### Estado atualizado dos critérios da Entrega 1
+
+- [x] Branch de trabalho criada sem alterar `main`.
+- [x] Matriz de rastreabilidade versionada.
+- [x] Falha do Frontend CI corrigida e validada: Frontend CI passou no commit `c1ca897319c0296cdb5ec0f465e5f644453fc107`.
+- [x] Serviço de tipos de ticket alterado para reutilizar o FormService compartilhado.
+- [x] Correções iniciais no controller de Helpdesk/SLA.
+- [ ] Backend compila: ainda falha; lista de erros acima.
+- [ ] Testes backend executados: bloqueados pela compilação.
+- [ ] Flyway + Hibernate validados em banco: pendente.
+- [ ] Auditoria de segurança multi-tenant endpoint a endpoint: pendente.
+
+**Conclusão:** a Entrega 1 permanece aberta. Não avançar para as fases funcionais até corrigir os erros de compilação, executar novamente o CI e validar as migrations. O frontend tem uma correção aprovada; o backend ainda exige trabalho estrutural antes de qualquer declaração de conclusão.
