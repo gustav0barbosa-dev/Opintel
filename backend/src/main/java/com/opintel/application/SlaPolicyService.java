@@ -75,7 +75,7 @@ public class SlaPolicyService {
         policy.setBusinessHoursOnly(request.businessHoursOnly());
         policy.setSlaMinutes(request.slaMinutes());
         policy.setSortOrder(request.sortOrder());
-        policy.setActive(request.active());
+        if (request.active() != null) policy.setActive(request.active());
         policy.setUpdatedAt(Instant.now());
         return toView(repository.save(policy));
     }
