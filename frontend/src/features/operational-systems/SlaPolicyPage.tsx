@@ -30,6 +30,7 @@ interface SlaPolicyFormState {
   businessHoursOnly: boolean;
   slaMinutes: string;
   sortOrder: string;
+  active: boolean;
 }
 
 function emptyForm(): SlaPolicyFormState {
@@ -40,6 +41,7 @@ function emptyForm(): SlaPolicyFormState {
     businessHoursOnly: true,
     slaMinutes: '',
     sortOrder: '0',
+    active: true,
   };
 }
 
@@ -100,6 +102,7 @@ export function SlaPolicyPage() {
       businessHoursOnly: policy.businessHoursOnly,
       slaMinutes: policy.slaMinutes === null ? '' : String(policy.slaMinutes),
       sortOrder: String(policy.sortOrder),
+      active: policy.active,
     });
   };
 
@@ -117,6 +120,7 @@ export function SlaPolicyPage() {
         businessHoursOnly: form.businessHoursOnly,
         slaMinutes: toNumber(form.slaMinutes),
         sortOrder: toNumber(form.sortOrder) ?? 0,
+        ...(form.id ? { active: form.active } : {}),
       };
 
       if (form.id) {
@@ -361,6 +365,19 @@ export function SlaPolicyPage() {
                 onChange={(event) => setForm({ ...form, slaMinutes: event.target.value })}
               />
             </FormField>
+
+            {form.id ? (
+              <FormField label="Política ativa">
+                <Select
+                  options={[
+                    { value: 'true', label: 'Ativa' },
+                    { value: 'false', label: 'Inativa' },
+                  ]}
+                  value={form.active ? 'true' : 'false'}
+                  onChange={(event) => setForm({ ...form, active: event.target.value === 'true' })}
+                />
+              </FormField>
+            ) : null}
 
             <FormField
               label="Ordem de exibição"
