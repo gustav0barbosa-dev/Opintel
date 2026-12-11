@@ -154,6 +154,9 @@ public class WorkflowInstanceService {
 
         WorkflowStage currentStage = loadStage(
                 instance.getWorkflowVersionId(), instance.getCurrentStageId(), organizationId);
+        if (currentStage.isApproval() || currentStage.isEvidence()) {
+            ensureStageTasksCompleted(instance, currentStage, organizationId);
+        }
         if (isTerminalStage(currentStage)) {
             ensureStageTasksCompleted(instance, currentStage, organizationId);
             completeInstance(instance);
