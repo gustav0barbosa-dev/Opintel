@@ -58,7 +58,7 @@ class StandaloneTaskTest {
                         .session(session)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
-                                {"assignedTo":"analista-%s@example.com"}
+                                {"assignedTo":"admin-%s@example.com"}
                                 """.formatted(suffix)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("In_progress"));
