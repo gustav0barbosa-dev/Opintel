@@ -1,6 +1,5 @@
 package com.opintel.application;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import tools.jackson.databind.ObjectMapper;
 import com.opintel.api.dto.WorkflowInstanceDtos;
 import com.opintel.domain.*;
