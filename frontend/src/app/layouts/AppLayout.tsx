@@ -26,7 +26,8 @@ const navigation: NavigationGroup[] = [
     items: [
       { to: '/', label: 'Visão geral', end: true },
       { to: '/onboarding', label: 'Onboarding' },
-      { to: '/casos', label: 'Casos e tarefas', module: 'CASES', permission: 'cases:read' },
+      { to: '/casos', label: 'Casos', module: 'CASES', permission: 'cases:read' },
+      { to: '/tasks', label: 'Tarefas', permission: 'tasks:read' },
     ],
   },
   {
