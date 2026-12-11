@@ -200,12 +200,12 @@ public class WorkflowController {
     @GetMapping("/{id}/tasks/count/by-status")
     @PreAuthorize("hasAuthority('tasks:read')")
     public long countByStatus(@Valid TaskDtos.CountByStatusRequest request) {
-        return taskService.countByStatus(request.status, request.organizationId);
+        return taskService.countByStatus(request.status());
     }
 
     @GetMapping("/{id}/tasks/count/overdue")
     @PreAuthorize("hasAuthority('tasks:read')")
     public long countOverdue(@Valid TaskDtos.CountOverdueRequest request) {
-        return taskService.countOverdue(request.threshold, request.organizationId);
+        return taskService.countOverdue(request.threshold());
     }
 }
