@@ -2,133 +2,114 @@ package com.opintel.application;
 
 import com.opintel.api.dto.SlaPolicyDtos;
 import com.opintel.domain.Ids;
-import com.opintel.domain.OperationalSystem;
-import com.opintel.domain.exception.BusinessException;
+import com.opintel.domain.SlaPolicy;
+import com.opintel.domain.exception.ConflictException;
 import com.opintel.domain.exception.ResourceNotFoundException;
 import com.opintel.infrastructure.persistence.OperationalSystemRepository;
 import com.opintel.infrastructure.persistence.SlaPolicyRepository;
 import com.opintel.infrastructure.security.CurrentUserService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import java.time.Instant;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 public class SlaPolicyService {
-
-    private final SlaPolicyRepository slaPolicyRepository;
-    private final OperationalSystemRepository operationalSystemRepository;
+    private final SlaPolicyRepository repository;
+    private final OperationalSystemRepository helpdeskRepository;
     private final CurrentUserService currentUserService;
 
-    public SlaPolicyService(SlaPolicyRepository slaPolicyRepository,
-                            OperationalSystemRepository operationalSystemRepository,
+    public SlaPolicyService(SlaPolicyRepository repository,
+                            OperationalSystemRepository helpdeskRepository,
                             CurrentUserService currentUserService) {
-        this.slaPolicyRepository = slaPolicyRepository;
-        this.operationalSystemRepository = operationalSystemRepository;
+        this.repository = repository;
+        this.helpdeskRepository = helpdeskRepository;
         this.currentUserService = currentUserService;
     }
 
     @Transactional(readOnly = true)
-    public List<SlaPolicyDtos.SlaPolicyView> list() {
-        String organizationId = currentUserService.require().organizationId();
-        return slaPolicyRepository.findByOrganizationIdAndDeletedAtIsNullOrderBySortOrderAsc(organizationId)
-                .stream()
-                .map(this::toView)
-                .toList();
+    public List<SlaPolicyDtos.SlaPolicyView> list(String helpdeskId) {
+        String orgId = organizationId();
+        requireHelpdesk(helpdeskId, orgId);
+        return repository.findByOrganizationIdAndOperationalSystemIdAndDeletedAtIsNullOrderBySortOrderAsc(
+                        orgId, helpdeskId)
+                .stream().map(this::toView).toList();
     }
 
     @Transactional(readOnly = true)
-    public SlaPolicyDtos.SlaPolicyView get(String id) {
-        String organizationId = currentUserService.require().organizationId();
-        return toView(load(id, organizationId));
+    public SlaPolicyDtos.SlaPolicyView get(String helpdeskId, String id) {
+        return toView(load(helpdeskId, id, organizationId()));
     }
 
     @Transactional
-    public SlaPolicyDtos.SlaPolicyView create(SlaPolicyDtos.Request request) {
-        String organizationId = currentUserService.require().organizationId();
-        ensureCodeAvailable(organizationId, request.code(), null);
-
-        // Validate that the helpdesk belongs to the organization
-        if (request.operationalSystemId() != null) {
-            operationalSystemRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(
-                    request.operationalSystemId(), organizationId)
-                    .orElseThrow(() -> new ResourceNotFoundException("SYSTEM_NOT_FOUND",
-                            "O Helpdesk informado não pertence à organização."));
+    public SlaPolicyDtos.SlaPolicyView create(String helpdeskId, SlaPolicyDtos.CreateRequest request) {
+        String orgId = organizationId();
+        requireHelpdesk(helpdeskId, orgId);
+        String code = request.code().trim().toLowerCase();
+        if (repository.existsByOrganizationIdAndCodeIgnoreCaseAndDeletedAtIsNull(orgId, code)) {
+            throw new ConflictException("SLA_POLICY_CODE_EXISTS", "Já existe uma política SLA com este código.");
         }
-
-        SlaPolicy slaPolicy = new SlaPolicy();
-        slaPolicy.setId(Ids.next("slapol"));
-        slaPolicy.setOrganizationId(organizationId);
-        slaPolicy.setCode(request.code());
-        slaPolicy.setDescription(trimToNull(request.description()));
-        slaPolicy.setPauseEnabled(request.pauseEnabled());
-        slaPolicy.setBusinessHoursOnly(request.businessHoursOnly());
-        slaPolicy.setSlaMinutes(request.slaMinutes());
-        slaPolicy.setSortOrder(request.sortOrder());
-        slaPolicy.setActive(true);
-        slaPolicy.setCreatedAt(java.time.Instant.now());
-        slaPolicy.setUpdatedAt(java.time.Instant.now());
-
-        return toView(slaPolicyRepository.save(slaPolicy));
+        SlaPolicy policy = new SlaPolicy();
+        policy.setId(Ids.next("slapol"));
+        policy.setOrganizationId(orgId);
+        policy.setOperationalSystemId(helpdeskId);
+        policy.setCode(code);
+        policy.setDescription(trimToNull(request.description()));
+        policy.setPauseEnabled(request.pauseEnabled());
+        policy.setBusinessHoursOnly(request.businessHoursOnly());
+        policy.setSlaMinutes(request.slaMinutes());
+        policy.setSortOrder(request.sortOrder());
+        policy.setActive(true);
+        policy.setCreatedAt(Instant.now());
+        policy.setUpdatedAt(Instant.now());
+        return toView(repository.save(policy));
     }
 
     @Transactional
-    public SlaPolicyDtos.SlaPolicyView update(String id, SlaPolicyDtos.Request request) {
-        String organizationId = currentUserService.require().organizationId();
-        SlaPolicy slaPolicy = load(id, organizationId);
-
-        ensureCodeAvailable(organizationId, request.code(), id);
-
-        String description = trimToNull(request.description());
-        slaPolicy.setDescription(description);
-        slaPolicy.setPauseEnabled(request.pauseEnabled());
-        slaPolicy.setBusinessHoursOnly(request.businessHoursOnly());
-        slaPolicy.setSlaMinutes(request.slaMinutes());
-        slaPolicy.setSortOrder(request.sortOrder());
-        slaPolicy.setUpdatedAt(java.time.Instant.now());
-
-        return toView(slaPolicyRepository.save(slaPolicy));
+    public SlaPolicyDtos.SlaPolicyView update(
+            String helpdeskId, String id, SlaPolicyDtos.UpdateRequest request) {
+        String orgId = organizationId();
+        SlaPolicy policy = load(helpdeskId, id, orgId);
+        policy.setDescription(trimToNull(request.description()));
+        policy.setPauseEnabled(request.pauseEnabled());
+        policy.setBusinessHoursOnly(request.businessHoursOnly());
+        policy.setSlaMinutes(request.slaMinutes());
+        policy.setSortOrder(request.sortOrder());
+        policy.setActive(request.active());
+        policy.setUpdatedAt(Instant.now());
+        return toView(repository.save(policy));
     }
 
     @Transactional
-    public void delete(String id) {
-        String organizationId = currentUserService.require().organizationId();
-        SlaPolicy slaPolicy = load(id, organizationId);
-        slaPolicy.markDeleted();
-        slaPolicyRepository.save(slaPolicy);
+    public void delete(String helpdeskId, String id) {
+        SlaPolicy policy = load(helpdeskId, id, organizationId());
+        policy.markDeleted();
+        repository.save(policy);
     }
 
-    private void ensureCodeAvailable(String organizationId, String code, String currentId) {
-        String normalized = code == null ? "" : code.trim().toLowerCase();
-        boolean exists = currentId == null
-                ? slaPolicyRepository.existsByOrganizationIdAndCodeIgnoreCaseAndDeletedAtIsNull(
-                        organizationId, normalized)
-                : slaPolicyRepository.existsByOrganizationIdAndCodeIgnoreCaseAndIdNotAndDeletedAtIsNull(
-                        organizationId, normalized, currentId);
-        if (exists) {
-            throw new ConflictException("SLA_POLICY_CODE_EXISTS",
-                    "Já existe uma política SLA com este código.");
-        }
-    }
-
-    private SlaPolicy load(String id, String organizationId) {
-        return slaPolicyRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
+    private SlaPolicy load(String helpdeskId, String id, String orgId) {
+        return repository.findByIdAndOrganizationIdAndOperationalSystemIdAndDeletedAtIsNull(
+                        id, orgId, helpdeskId)
                 .orElseThrow(() -> new ResourceNotFoundException("SLA_POLICY_NOT_FOUND",
-                        "Política SLA não encontrada."));
+                        "Política SLA não encontrada neste Helpdesk."));
     }
 
-    private SlaPolicyDtos.SlaPolicyView toView(SlaPolicy slaPolicy) {
-        return new SlaPolicyDtos.SlaPolicyView(
-                slaPolicy.getId(),
-                slaPolicy.getCode(),
-                slaPolicy.getDescription(),
-                slaPolicy.isPauseEnabled(),
-                slaPolicy.isBusinessHoursOnly(),
-                slaPolicy.getSlaMinutes(),
-                slaPolicy.getSortOrder(),
-                slaPolicy.isActive(),
-                slaPolicy.getCreatedAt(),
-                slaPolicy.getUpdatedAt());
+    private void requireHelpdesk(String id, String orgId) {
+        helpdeskRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, orgId)
+                .orElseThrow(() -> new ResourceNotFoundException("HELPDESK_NOT_FOUND",
+                        "Helpdesk não encontrado."));
+    }
+
+    private String organizationId() { return currentUserService.require().organizationId(); }
+    private String trimToNull(String value) {
+        if (value == null || value.isBlank()) return null;
+        return value.trim();
+    }
+
+    private SlaPolicyDtos.SlaPolicyView toView(SlaPolicy policy) {
+        return new SlaPolicyDtos.SlaPolicyView(policy.getId(), policy.getOperationalSystemId(),
+                policy.getCode(), policy.getDescription(), policy.isPauseEnabled(),
+                policy.isBusinessHoursOnly(), policy.getSlaMinutes(), policy.getSortOrder(),
+                policy.isActive(), policy.getCreatedAt(), policy.getUpdatedAt());
     }
 }
