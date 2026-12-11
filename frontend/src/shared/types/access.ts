@@ -281,6 +281,7 @@ export interface TicketTypeRequest {
 
 export interface SlaPolicyView {
   id: string;
+  operationalSystemId: string;
   code: string;
   description: string | null;
   pauseEnabled: boolean;
@@ -314,6 +315,7 @@ export namespace TaskDtos {
     priority?: number;
     assignedTo?: string | null;
     caseId?: string | null;
+    workflowInstanceId?: string | null;
   }
 }
 
