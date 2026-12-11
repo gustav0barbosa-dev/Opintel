@@ -60,6 +60,17 @@ public class TaskService {
     }
 
     @Transactional(readOnly = true)
+    public List<TaskDtos.TaskView> listByWorkflowInstance(String workflowDefinitionId, String instanceId) {
+        String organizationId = organizationId();
+        WorkflowInstance instance = requireInstance(instanceId, organizationId);
+        if (!workflowDefinitionId.equals(instance.getWorkflowDefinitionId())) {
+            throw new ResourceNotFoundException("WORKFLOW_INSTANCE_NOT_FOUND",
+                    "Instância não encontrada para este workflow.");
+        }
+        return listByInstance(instanceId);
+    }
+
+    @Transactional(readOnly = true)
     public TaskDtos.TaskView get(String id) {
         return toView(load(id, organizationId()));
     }
@@ -71,6 +82,16 @@ public class TaskService {
         Task task = load(taskId, orgId);
         ensureTaskBelongsToInstance(task, instanceId);
         return toView(task);
+    }
+
+    @Transactional(readOnly = true)
+    public TaskDtos.TaskView getByWorkflowInstance(String workflowDefinitionId, String instanceId, String taskId) {
+        WorkflowInstance instance = requireInstance(instanceId, organizationId());
+        if (!workflowDefinitionId.equals(instance.getWorkflowDefinitionId())) {
+            throw new ResourceNotFoundException("WORKFLOW_INSTANCE_NOT_FOUND",
+                    "Instância não encontrada para este workflow.");
+        }
+        return getByInstance(instanceId, taskId);
     }
 
     @Transactional
@@ -147,6 +168,17 @@ public class TaskService {
         Task task = load(taskId, orgId);
         ensureTaskBelongsToInstance(task, instanceId);
         return assign(taskId, assignedTo);
+    }
+
+    @Transactional
+    public TaskDtos.TaskView assignByWorkflowInstance(
+            String workflowDefinitionId, String instanceId, String taskId, String assignedTo) {
+        WorkflowInstance instance = requireInstance(instanceId, organizationId());
+        if (!workflowDefinitionId.equals(instance.getWorkflowDefinitionId())) {
+            throw new ResourceNotFoundException("WORKFLOW_INSTANCE_NOT_FOUND",
+                    "Instância não encontrada para este workflow.");
+        }
+        return assignByInstance(instanceId, taskId, assignedTo);
     }
 
     @Transactional
