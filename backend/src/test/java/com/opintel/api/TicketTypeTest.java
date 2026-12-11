@@ -246,7 +246,34 @@ class TicketTypeTest {
                                 """.formatted(suffix, suffix)))
                 .andExpect(status().isCreated())
                 .andReturn();
-        return JsonPath.read(result.getResponse().getContentAsString(), "$.definition.id");
+        String formId = JsonPath.read(result.getResponse().getContentAsString(), "$.definition.id");
+
+        mockMvc.perform(put("/api/v1/forms/{id}/draft", formId)
+                        .session(session)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "name": "Formulário %s",
+                                  "code": "form-tipo-%s",
+                                  "description": "Formulário publicado para tipo de ticket",
+                                  "fields": [
+                                    {
+                                      "key": "solicitacao",
+                                      "label": "Solicitação",
+                                      "type": "TEXT",
+                                      "required": true
+                                    }
+                                  ],
+                                  "rules": []
+                                }
+                                """.formatted(suffix, suffix)))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(post("/api/v1/forms/{id}/publish", formId).session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("Publicado"));
+
+        return formId;
     }
 
     private String createHelpdesk(MockHttpSession session, String suffix) throws Exception {
