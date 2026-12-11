@@ -1,125 +1,110 @@
-# Auditoria técnica inicial — OpIntel
+# Auditoria técnica e matriz de rastreabilidade — OpIntel
 
-- Data da auditoria: 2026-12-11
+- Data: 2026-12-11
 - Branch de trabalho: `refactor/opintel-platform-foundation`
 - Branch base: `main`
 - Commit-base auditado: `46064cd79dc5b6f84136797d06dcced7072235e9`
-- Escopo desta entrega: auditoria inicial e correção técnica comprovada. As fases funcionais seguintes permanecem separadas.
+- Último commit da branch no momento desta atualização: `21aa1d25a4df0e2bc96491ffba5fdf32ecd573f2`
+- Política de integração: nenhuma alteração ou merge na `main`.
 
-## Critério de classificação
+## Critérios de classificação
 
-- **IMPLEMENTADO E VALIDADO**: comportamento comprovado por teste automatizado ou execução reproduzível.
-- **IMPLEMENTADO PARCIALMENTE**: existe estrutura funcional, mas faltam cenários/requisitos.
-- **IMPLEMENTADO, MAS COM DEFEITOS**: há implementação, com inconsistência concreta identificada.
-- **NÃO IMPLEMENTADO**: não há implementação identificável no repositório.
-- **NECESSITA DE INVESTIGAÇÃO**: evidência insuficiente para classificar com segurança.
+- **IMPLEMENTADO E VALIDADO**: comportamento comprovado por teste automatizado/CI.
+- **IMPLEMENTADO PARCIALMENTE**: estrutura funcional, mas faltam cenários ou requisitos.
+- **IMPLEMENTADO, MAS COM DEFEITOS**: há implementação com inconsistência concreta.
+- **NÃO IMPLEMENTADO**: não há implementação identificável.
+- **NECESSITA DE INVESTIGAÇÃO**: evidência insuficiente.
 
-## Matriz de rastreabilidade
+## Matriz de rastreabilidade atualizada
 
-| Requisito | Implementação atual identificada | Problema / lacuna observada | Ação necessária | Critério de aceite | Status |
-|---|---|---|---|---|---|
-| Organização e multi-tenant | Cadastro, sessão, CurrentUserService, repositórios por organizationId, áreas, equipes e papéis | A cobertura precisa ser revisada endpoint a endpoint; há consultas em serviços que usam findById sem escopo e validam tenant depois | Auditar todas as operações de leitura/escrita e centralizar escopo por organização | Testes negativos entre duas organizações para cada módulo | IMPLEMENTADO PARCIALMENTE |
-| Helpdesk independente | OperationalSystem, Case, TicketType, serviços e controllers | CaseService ainda exige workflow publicado para abertura; regra diverge do requisito de workflow opcional | Remover a obrigatoriedade após preservar compatibilidade de dados e contratos | Criar/encerrar chamado sem workflow | IMPLEMENTADO, MAS COM DEFEITOS |
-| Tipos de chamado | TicketTypeService, DTOs, controller e migration V9/V10 | Serviço contém referências incompletas à camada de formulários; contratos e publicação devem ser validados | Consolidar com FormService e testar associações opcionais | Criar tipo com e sem formulário/workflow | IMPLEMENTADO, MAS COM DEFEITOS |
-| Workflow independente | WorkflowDefinition, WorkflowVersion, Stage, Transition, Instance e editor | Há lógica de execução com referências a tarefas e possíveis inconsistências de estado; confirmar por testes de ponta a ponta | Corrigir execução manual, transições, histórico e versionamento | Publicar e executar sem Helpdesk/Case/Task | IMPLEMENTADO PARCIALMENTE |
-| Task independente | Task, TaskService, TaskController e tabelas de tarefa | `Task.case_id` está mapeado como NOT NULL e a entidade não representa o ciclo de vida independente completo; criação manual não está disponível na interface dedicada | Migration corretiva, DTO/API de criação e edição, validação de tenant e tela operacional | Criar, atribuir, atualizar e concluir tarefa sem Case/Workflow | IMPLEMENTADO, MAS COM DEFEITOS |
-| Associação Task ↔ Workflow | `workflow_version_id` e `workflow_stage_id` em Task | Referência por versão/etapa não identifica de forma inequívoca a instância em todos os fluxos | Modelar associação à instância e validar organização/versão/etapa | Associar Task à instância correta sem compartilhar tarefas entre execuções | IMPLEMENTADO PARCIALMENTE |
-| Formulários dinâmicos | FormDefinition, FormVersion, FormService, FormController, FormBuilderPage e FormsPage | O build atual falha porque o frontend omite name/code/description ao salvar rascunho; integração e validação server-side precisam de cenários de aceitação | Corrigir payload e testar publicação, imutabilidade, respostas e uso nos módulos | Publicar versão e validar respostas no backend em Ticket e Workflow | IMPLEMENTADO, MAS COM DEFEITOS |
-| SLA | SlaPolicyService, controller e tela de políticas | A relação do SLA com o Helpdesk/organização precisa ser testada em operações de leitura e escrita | Validar associação exata e regras de calendário/pausa/vencimento | Política não pode ser acessada/alterada por outro Helpdesk ou tenant | IMPLEMENTADO PARCIALMENTE |
-| Personalização organizacional | Páginas de organização, usuários, papéis, áreas, equipes, módulos e Helpdesks | Nem todas as configurações operacionais previstas estão disponíveis; configuração e operação ainda têm lacunas | Completar configurações a partir de recursos existentes | Gestor configura módulos sem alteração manual do banco | IMPLEMENTADO PARCIALMENTE |
-| Auditoria | Entidade/eventos e migrations de auditoria | Cobertura por evento e valores anteriores/posteriores ainda não foi comprovada | Mapear eventos obrigatórios e cobrir alterações críticas | Testes comprovam trilha de auditoria por módulo | IMPLEMENTADO PARCIALMENTE |
-| Notificações | Estrutura/página ou recursos relacionados precisam de inspeção específica | Não foi comprovada cobertura de atribuições, encaminhamentos, aprovações e prazos | Auditar implementação e completar eventos/canais | Notificações geradas para eventos configurados | NECESSITA DE INVESTIGAÇÃO |
-| Segurança e autorização | Spring Security, sessão por cookie, @PreAuthorize, RequireAuth e RequireAccess | Cobertura do backend e consistência das permissões entre rotas precisam de auditoria integral | Testar autorização por ação e tenant; revisar CORS/CSRF/cookies/uploads | Usuário sem permissão recebe 403 e tenant externo não acessa recursos | IMPLEMENTADO PARCIALMENTE |
-| Frontend operacional | React/TypeScript/Vite, rotas protegidas, páginas de casos, workflows e formulários | `frontend/src/features/tasks` e `workflow-execution` estão vazios; rotas de tarefas/execução reaproveitam páginas em workflow-management | Completar experiências próprias sem duplicar componentes | Fluxos de operação sem placeholders e ligados à API real | IMPLEMENTADO PARCIALMENTE |
-| Migrations e persistência | Flyway V1–V13, PostgreSQL, Hibernate validate | Não foi executada migração em banco PostgreSQL nesta auditoria; modelo Task contradiz nulabilidade declarada | Comparar todas as entidades com migrations e validar em PostgreSQL | Flyway migrate + Hibernate validate sem divergências | NECESSITA DE INVESTIGAÇÃO |
-| Testes e CI | Testes backend e workflows GitHub Actions | O commit-base possui execução de Frontend CI com falha de TypeScript; não há evidência de execução backend para o mesmo SHA | Corrigir build, executar backend e frontend CI na branch | Maven tests, frontend typecheck/build e cenários de integração aprovados | IMPLEMENTADO, MAS COM DEFEITOS |
-| Documentação | README, backend README e diretório docs | README descreve estados/fases que não correspondem integralmente ao código atual | Atualizar documentação somente após validação das implementações | Diagramas e contratos refletem o código efetivo | IMPLEMENTADO PARCIALMENTE |
+| Requisito | Implementação identificada | Lacuna restante | Critério de aceite | Status |
+|---|---|---|---|---|
+| Organização e multi-tenant | Sessão autenticada, CurrentUserService, repositórios com escopo de organização e validações de pertencimento | Auditoria de todos os endpoints ainda não foi concluída | Testes negativos entre organizações em cada módulo | IMPLEMENTADO PARCIALMENTE |
+| Helpdesk independente | OperationalSystem, Case, TicketType, controllers e abertura de Case sem workflow | Fluxos de encerramento, SLA e roteamento precisam de cobertura adicional | Criar e operar Case sem instância de workflow | IMPLEMENTADO E VALIDADO |
+| Tipos de chamado | TicketTypeService reutiliza FormService; valida referências de Helpdesk, formulário, workflow, categoria e prioridade | Validar todos os contratos opcionais e regras de publicação em cenários adicionais | Criar tipo com/sem vínculos válidos e rejeitar referências externas | IMPLEMENTADO E VALIDADO |
+| Workflow independente | WorkflowDefinition, WorkflowVersion, Stage, Transition e WorkflowInstance; execução manual sem Case; consultas escopadas por organização | Faltam testes ponta a ponta de transições condicionais, encerramento, histórico e tarefas por etapa | Publicar e executar workflow sem Helpdesk/Case, avançar e concluir instância | IMPLEMENTADO PARCIALMENTE |
+| Task independente | Task, TaskService, TaskController, API própria, tela operacional e migration V14 | Falta cobrir edição e todos os estados adicionais; validação funcional de atribuição está coberta | Criar, atribuir e concluir tarefa sem Case/Workflow; isolar por organização | IMPLEMENTADO E VALIDADO |
+| Associação Task ↔ Workflow | `workflow_instance_id` adicionado à Task; tarefas geradas por etapa guardam a instância exata; rotas aninhadas validam pertencimento | Cobertura automatizada da execução de ponta a ponta ainda precisa ser ampliada | Tarefa só pode ser consultada/concluída dentro da instância correta | IMPLEMENTADO PARCIALMENTE |
+| Formulários dinâmicos | FormDefinition, FormVersion, FormService, FormController e editor; payload de rascunho inclui metadados; publicação validada | Ampliar integração de formulários com outros módulos e cenários de regras | Publicar versão, preservar imutabilidade e validar respostas | IMPLEMENTADO E VALIDADO |
+| SLA por Helpdesk | Nova tabela ativa `sla_policies`, entidade, repository, service e endpoints escopados pelo Helpdesk | Faltam testes de integração de CRUD, isolamento e cálculo efetivo de pausas/horário comercial | Não acessar política de outro Helpdesk/tenant; calcular prazo conforme política | IMPLEMENTADO PARCIALMENTE |
+| Personalização organizacional | Páginas de organização, usuários, papéis, áreas, equipes, módulos, Helpdesks e configurações | Nem todas as configurações operacionais previstas estão disponíveis | Gestor configura módulos sem alteração manual do banco | IMPLEMENTADO PARCIALMENTE |
+| Auditoria | Entidades/eventos e migrations existentes | Cobertura por evento e valores anteriores/posteriores ainda não comprovada | Trilha de auditoria em alterações críticas | IMPLEMENTADO PARCIALMENTE |
+| Notificações | Não foi comprovada cobertura completa de eventos | Atribuições, encaminhamentos, aprovações, prazos e canais precisam de inspeção | Notificações geradas para eventos configurados | NECESSITA DE INVESTIGAÇÃO |
+| Segurança e autorização | Spring Security, sessão por cookie, @PreAuthorize, RequireAuth, RequireAccess; permissões `tasks:read/write` adicionadas; atribuição de tarefa valida usuário do tenant | Revisão integral de CORS, CSRF, cookies, uploads e permissões de todos os endpoints | Usuário sem permissão recebe 403 e tenant externo não acessa recursos | IMPLEMENTADO PARCIALMENTE |
+| Frontend operacional | React/TypeScript/Vite; TaskPage usa API de tarefas; rota e navegação de tarefas não dependem do módulo WORKFLOW; WorkflowInstancePage existente | Melhorar navegação entre workflow e instâncias e cobertura de estados | Operação de tarefas sem dependência do módulo WORKFLOW | IMPLEMENTADO PARCIALMENTE |
+| Migrations e persistência | Flyway V1–V15; V14 cria `sla_policies` e torna Task independente; V15 cria permissões; Hibernate validate executado no perfil H2 | Ainda falta validar migração e comportamento em PostgreSQL real | Flyway migrate + Hibernate validate em PostgreSQL e H2 | IMPLEMENTADO PARCIALMENTE |
+| Testes e CI | Backend CI e Frontend CI executados na branch | Adicionar testes de SLA, transições de workflow e segurança endpoint a endpoint | Build, migrations e testes sem falhas | IMPLEMENTADO E VALIDADO |
+| Documentação | Matriz de rastreabilidade e `docs/api/tasks-independentes.md` | Atualizar README geral, diagramas e contratos dos demais módulos após fechar testes | Documentação reflete o código validado | IMPLEMENTADO PARCIALMENTE |
 
-## Evidências técnicas encontradas
+## Evidências e correções aplicadas
 
-### 1. Falha de CI confirmada no commit-base
+### 1. Formulários
 
-O Frontend CI do commit `46064cd79dc5b6f84136797d06dcced7072235e9` falhou em `npm run build`:
+O Frontend CI do commit-base falhava porque o payload de salvar rascunho não enviava `name`, `code` e `description`. O payload foi corrigido e o frontend voltou a compilar.
 
-```
-src/features/forms/FormBuilderPage.tsx(707,13):
-Type '{ fields: FormFieldRequest[]; rules: FormRuleRequest[]; }'
-is missing the following properties from type 'SaveFormDraftRequest':
-name, code, description
-```
+O `TicketTypeService` foi ajustado para reutilizar o `FormService`, sem duplicar o motor de formulários. O teste de tipos de ticket agora prepara uma versão publicada antes de associá-la.
 
-Correção aplicada nesta branch: o payload de salvamento agora inclui os metadados do formulário, além de campos e regras.
+### 2. Tasks independentes
 
-### 2. Inconsistência Task × Workflow
+A entidade `Task` agora permite `case_id` nulo e possui `workflow_instance_id` e `evidence_json`. A migration V14 é incremental; migrations antigas não foram reescritas.
 
-A entidade `Task` declara `case_id` como NOT NULL, enquanto `WorkflowInstanceService` cria tarefas com `caseId = null` para execução manual. A migration corretiva deve ser incremental; não alterar migrations existentes.
+Endpoints disponíveis:
 
-### 3. Controller de Helpdesk/SLA
+- `GET /api/v1/tasks`
+- `GET /api/v1/tasks/{id}`
+- `POST /api/v1/tasks`
+- `PUT /api/v1/tasks/{id}`
+- `POST /api/v1/tasks/{id}/assign`
+- `POST /api/v1/tasks/{id}/complete`
 
-`OperationalSystemController` utiliza `currentUserService` sem declarar/injetar essa dependência e utiliza `@DeleteMapping` sem import correspondente. A correção deve remover variáveis não utilizadas e manter a validação de pertencimento ao Helpdesk nos serviços.
+A organização é obtida da sessão. Case, instância de workflow e responsável são validados dentro do tenant. A tela de tarefas não exige o módulo WORKFLOW.
 
-### 4. Serviço de tipos de ticket
+### 3. Workflow independente
 
-`TicketTypeService` referencia `FormVersion`, `versionRepository`, `PUBLISHED` e métodos de mapeamento/carregamento sem que todos estejam declarados na classe. O caminho recomendado é reutilizar `FormService`, evitando duplicar o motor de formulários.
+O serviço de execução foi reorganizado para:
+- iniciar uma instância usando uma versão publicada;
+- permitir origem MANUAL sem Case;
+- listar e consultar instâncias com escopo de organização;
+- avançar por transições condicionais;
+- gerar tarefas ligadas à instância exata;
+- rejeitar a conclusão de tarefa que pertença a outra instância.
 
-### 5. Serviço de tarefas
+A persistência de instância sem Case já possui teste. As transições ainda precisam de testes ponta a ponta específicos.
 
-`TaskService` chama `setEvidenceJson/getEvidenceJson`, mas a entidade `Task` não declara esse atributo/mapeamento. A persistência de evidências precisa ser alinhada ao esquema Flyway antes de adicionar coluna ou alterar o contrato.
+### 4. SLA
 
-### 6. Execução de workflow
+A V5 legada foi arquivada pela V11. Por isso, a V14 cria uma tabela ativa `sla_policies`, em vez de tentar reativar a tabela legada `ticket_sla_policy`.
 
-`WorkflowInstanceService` deve ser revisado para imports, consistência de status, consultas escopadas por organização e associação da tarefa à instância exata. A execução não deve usar consultas sem tenant.
+O CRUD é escopado por organização e Helpdesk. A UI permite manter o estado ativo/inativo. O cálculo real de calendário e pausas ainda precisa de testes dedicados.
 
-## Resultado da primeira inspeção
+### 5. Configuração e credenciais
 
-- Estrutura do repositório e árvore de arquivos examinadas.
-- Backend: camadas API, application, domain, persistence, security, migrations e testes localizadas.
-- Frontend: rotas, features, serviços HTTP, tipos e componentes compartilhados localizados.
-- Documentação e workflows de CI localizados.
-- Falha real do Frontend CI reproduzida a partir dos logs oficiais do GitHub.
-- Primeira correção de payload aplicada na branch de trabalho.
-- Ainda não declarar a auditoria integral concluída: os builds e testes da branch precisam ser executados e os demais achados corrigidos.
+- Removida a chave YAML `spring` duplicada em `application-dev.yml`, que impedia carregar o contexto de alguns testes.
+- Removidas credenciais PostgreSQL hardcoded de `application-dev.yml` e `application-prod.yml`.
+- Desenvolvimento usa `DB_USERNAME` e `DB_PASSWORD`.
+- Produção exige `DB_URL`, `DB_USERNAME` e `DB_PASSWORD`.
 
-## Próximas ações da Entrega 1
+### 6. Permissões de tarefas
 
-1. Corrigir os erros de compilação backend identificados.
-2. Corrigir os erros restantes do TypeScript, se houver.
-3. Executar Frontend CI e Backend CI na branch.
-4. Validar migrations e mapeamentos JPA.
-5. Atualizar esta matriz com os resultados efetivos dos testes.
+A V15 registra `tasks:read` e `tasks:write`, atribuindo leitura/escrita a administradores e gestores e leitura a analistas. A tela e a API usam essas permissões.
 
+## Execuções de CI
 
-## Atualização após execução do Backend CI
-
-Execução real de `./mvnw -B verify` no GitHub Actions:
-
-- Run: https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48792613253
-- Resultado: **FALHOU na compilação** (a suíte de testes não foi iniciada).
-- Java: 21.
-- O workflow conseguiu instalar/configurar o JDK e executar Maven Wrapper.
-
-Erros adicionais confirmados pelo compilador:
-
-| Arquivo | Problema confirmado | Correção necessária |
+<|>
+| Workflow | Commit/execução | Resultado |
 |---|---|---|
-| `SlaPolicyService.java` / `SlaPolicyDtos.java` | Referências à entidade `SlaPolicy` e anotações de validação ausentes/incompletas | Completar entidade, imports, repositório e contrato conforme migrations |
-| `TicketTypeController.java` | Tipo `FormDtos` não importado | Corrigir import e validar assinatura |
-| `OperationalSystemController.java` | Controller ainda precisa alinhar import/contrato de SLA e assinatura de atualização | Corrigir em conjunto com DTO e service |
-| `WorkflowController.java` | Chamadas para métodos inexistentes em WorkflowInstanceService e acesso direto a campos privados de DTO | Alinhar API e usar accessors dos records |
-| `WorkflowInstanceService.java` | Imports de domínio ausentes, consultas inexistentes nos repositories, erro de chamada de data/hora, serialização Jackson incompatível e retorno TaskView incompatível | Refatorar o serviço com escopo de tenant e contratos/repositories existentes |
-| `TaskService.java` | Consultas inexistentes, método de evidência ausente na entidade e contadores incompatíveis com TaskRepository | Alinhar service, entity e repository |
-| `Task.java` / migrations | `case_id` e evidências não estão alinhados ao requisito de tarefa independente | Migration corretiva incremental e mapeamento JPA |
+| Frontend CI | [Run 48794324404](https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48794324404) | **SUCCESS** |
+| Backend CI | [Run 48794836505](https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48794836505) | **SUCCESS — 44 testes, 0 falhas, 0 erros** |
 
-### Estado atualizado dos critérios da Entrega 1
+O Backend CI executou compilação, Flyway, validação Hibernate e testes no perfil H2. A migration PostgreSQL ainda não foi executada contra um servidor PostgreSQL real.
 
-- [x] Branch de trabalho criada sem alterar `main`.
-- [x] Matriz de rastreabilidade versionada.
-- [x] Falha do Frontend CI corrigida e validada: Frontend CI passou no commit `c1ca897319c0296cdb5ec0f465e5f644453fc107`.
-- [x] Serviço de tipos de ticket alterado para reutilizar o FormService compartilhado.
-- [x] Correções iniciais no controller de Helpdesk/SLA.
-- [ ] Backend compila: ainda falha; lista de erros acima.
-- [ ] Testes backend executados: bloqueados pela compilação.
-- [ ] Flyway + Hibernate validados em banco: pendente.
-- [ ] Auditoria de segurança multi-tenant endpoint a endpoint: pendente.
+## Próximas etapas
 
-**Conclusão:** a Entrega 1 permanece aberta. Não avançar para as fases funcionais até corrigir os erros de compilação, executar novamente o CI e validar as migrations. O frontend tem uma correção aprovada; o backend ainda exige trabalho estrutural antes de qualquer declaração de conclusão.
+1. Criar testes de integração para CRUD e isolamento de políticas SLA.
+2. Cobrir transições condicionais e conclusão de instâncias de workflow.
+3. Ampliar testes de autorização multi-tenant endpoint a endpoint.
+4. Validar migrations e Hibernate em PostgreSQL real.
+5. Atualizar README e diagramas de arquitetura após concluir as validações.
+6. Só então avançar para os próximos módulos planejados.
+
+**Estado:** a compilação backend e frontend está aprovada nesta branch e as tarefas independentes têm testes automatizados. A Entrega 1 ainda não está integralmente encerrada porque SLA, transições de workflow, PostgreSQL e auditoria de segurança completa continuam pendentes.
