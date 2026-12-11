@@ -11,16 +11,16 @@ import java.time.Instant;
  *
  * <p>Persistida e consultada separadamente da {@link WorkflowInstance}. O
  * workflow é opcional: a tarefa pode existir sem versão/etapa de processo. O
- * vínculo com um caso permanece obrigatório nesta fase.</p>
+ * vínculos com caso e instância de workflow são opcionais.</p>
  */
 @Entity
 @Table(name = "tasks")
 public class Task extends BaseEntity {
 
-    @Column(name = "case_id", nullable = false, length = 64)
+    @Column(name = "case_id", length = 64)
     private String caseId;
 
-    @Column(name = "workflow_version_id", length = 64)
+    @Column(name = "workflow_instance_id", length = 64)\n    private String workflowInstanceId;\n\n    @Column(name = "workflow_version_id", length = 64)
     private String workflowVersionId;
 
     @Column(name = "workflow_stage_id", length = 64)
@@ -46,7 +46,7 @@ public class Task extends BaseEntity {
     @Column(name = "checklist_json", length = 1000000)
     private String checklistJson;
 
-    @Column(name = "evidence_name")
+    @Column(name = "evidence_json", length = 1000000)\n    private String evidenceJson;\n\n    @Column(name = "evidence_name")
     private String evidenceName;
 
     @Column(name = "evidence_size")
@@ -74,7 +74,7 @@ public class Task extends BaseEntity {
         this.caseId = caseId;
     }
 
-    public String getWorkflowVersionId() {
+    public String getWorkflowInstanceId() { return workflowInstanceId; }\n    public void setWorkflowInstanceId(String workflowInstanceId) { this.workflowInstanceId = workflowInstanceId; }\n\n    public String getWorkflowVersionId() {
         return workflowVersionId;
     }
 
@@ -138,7 +138,7 @@ public class Task extends BaseEntity {
         this.checklistJson = checklistJson;
     }
 
-    public String getEvidenceName() {
+    public String getEvidenceJson() { return evidenceJson; }\n    public void setEvidenceJson(String evidenceJson) { this.evidenceJson = evidenceJson; }\n\n    public String getEvidenceName() {
         return evidenceName;
     }
 
