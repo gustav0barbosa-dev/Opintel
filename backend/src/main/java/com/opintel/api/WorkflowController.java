@@ -177,24 +177,16 @@ public class WorkflowController {
     public TaskDtos.TaskView getTask(@PathVariable String id,
                                      @PathVariable String instanceId,
                                      @PathVariable String taskId) {
-        return taskService.get(taskId);
+        return taskService.getByInstance(instanceId, taskId);
     }
 
     @PostMapping("/{id}/instances/{instanceId}/tasks/{taskId}/assign")
     @PreAuthorize("hasAuthority('tasks:write')")
     public TaskDtos.TaskView assignTask(@PathVariable String id,
                                         @PathVariable String instanceId,
+                                        @PathVariable String taskId,
                                         @Valid @RequestBody TaskDtos.AssignRequest request) {
-        return taskService.assign(taskId, request.assignedTo());
-    }
-
-    @PostMapping("/{id}/instances/{instanceId}/tasks/{taskId}/complete")
-    @PreAuthorize("hasAuthority('tasks:write')")
-    public TaskDtos.TaskView completeTask(@PathVariable String id,
-                                          @PathVariable String instanceId,
-                                          @PathVariable String taskId,
-                                          @Valid @RequestBody TaskDtos.CompleteRequest request) {
-        return taskService.complete(taskId, request.evidence());
+        return taskService.assignByInstance(instanceId, taskId, request.assignedTo());
     }
 
     @GetMapping("/{id}/tasks/count/by-status")
