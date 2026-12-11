@@ -90,7 +90,6 @@ A V15 registra `tasks:read` e `tasks:write`, atribuindo leitura/escrita a admini
 
 ## Execuções de CI
 
-<|>
 | Workflow | Commit/execução | Resultado |
 |---|---|---|
 | Frontend CI | [Run 48794324404](https://github.com/gustav0barbosa-dev/Opintel/actions/runs/48794324404) | **SUCCESS** |
