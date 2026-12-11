@@ -30,7 +30,7 @@ public final class SlaPolicyDtos {
             boolean businessHoursOnly,
             @DecimalMin("0") @DecimalMax("525600") Integer slaMinutes,
             @NotNull @Min(0) @Max(1000000) Integer sortOrder,
-            boolean active
+            Boolean active
     ) {}
 
     public record SlaPolicyView(
