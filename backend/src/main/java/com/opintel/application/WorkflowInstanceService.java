@@ -1,5 +1,6 @@
 package com.opintel.application;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import tools.jackson.databind.ObjectMapper;
 import com.opintel.api.dto.WorkflowInstanceDtos;
 import com.opintel.domain.*;
@@ -45,6 +46,16 @@ public class WorkflowInstanceService {
     }
 
     @Transactional(readOnly = true)
+    public List<WorkflowInstanceDtos.WorkflowInstanceView> listByWorkflow(String workflowDefinitionId) {
+        String organizationId = organizationId();
+        requireDefinition(workflowDefinitionId, organizationId);
+        return instanceRepository
+                .findByWorkflowDefinitionIdAndOrganizationIdAndDeletedAtIsNullOrderByStartedAtDesc(
+                        workflowDefinitionId, organizationId)
+                .stream().map(this::toView).toList();
+    }
+
+    @Transactional(readOnly = true)
     public List<WorkflowInstanceDtos.WorkflowInstanceView> listByOrganization() {
         String organizationId = organizationId();
         return instanceRepository.findByOrganizationIdAndDeletedAtIsNullOrderByStartedAtDesc(organizationId)
@@ -56,14 +67,20 @@ public class WorkflowInstanceService {
         return toView(loadInstance(id, organizationId()));
     }
 
+    @Transactional(readOnly = true)
+    public WorkflowInstanceDtos.WorkflowInstanceView get(String workflowDefinitionId, String instanceId) {
+        String organizationId = organizationId();
+        requireDefinition(workflowDefinitionId, organizationId);
+        WorkflowInstance instance = loadInstance(instanceId, organizationId);
+        ensureInstanceBelongsToWorkflow(instance, workflowDefinitionId);
+        return toView(instance);
+    }
+
     @Transactional
     public WorkflowInstanceDtos.WorkflowInstanceView createInstance(
             String workflowDefinitionId, String originType, String originId) {
         String organizationId = organizationId();
-        WorkflowDefinition definition = definitionRepository
-                .findByIdAndOrganizationIdAndDeletedAtIsNull(workflowDefinitionId, organizationId)
-                .orElseThrow(() -> new ResourceNotFoundException("WORKFLOW_NOT_FOUND",
-                        "Workflow não encontrado na organização atual."));
+        WorkflowDefinition definition = requireDefinition(workflowDefinitionId, organizationId);
 
         WorkflowVersion version = versionRepository
                 .findFirstByWorkflowDefinitionIdAndOrganizationIdAndStatusAndDeletedAtIsNullOrderByVersionNumberDesc(
@@ -71,9 +88,7 @@ public class WorkflowInstanceService {
                 .orElseThrow(() -> new BusinessException("WORKFLOW_NOT_PUBLISHED",
                         "O workflow precisa ter uma versão publicada para ser executado."));
 
-        List<WorkflowStage> stages = stageRepository
-                .findByWorkflowVersionIdAndOrganizationIdAndDeletedAtIsNullOrderByOrderIndexAsc(
-                        version.getId(), organizationId);
+        List<WorkflowStage> stages = stagesOf(version.getId(), organizationId);
         if (stages.isEmpty()) {
             throw new BusinessException("WORKFLOW_WITHOUT_STAGES",
                     "A versão publicada do workflow não possui etapas.");
@@ -100,7 +115,10 @@ public class WorkflowInstanceService {
         instance.setStatus("Aberto");
         instance = instanceRepository.save(instance);
 
-        createStageTask(instance, firstStage, now);
+        boolean taskCreated = createStageTask(instance, firstStage, now);
+        if (isTerminalStage(firstStage) && !taskCreated) {
+            completeInstance(instance);
+        }
         return toView(instance);
     }
 
@@ -116,9 +134,31 @@ public class WorkflowInstanceService {
             String instanceId, Map<String, Object> conditionValues) {
         String organizationId = organizationId();
         WorkflowInstance instance = loadInstance(instanceId, organizationId);
+        return advanceLoaded(instance, conditionValues, organizationId);
+    }
+
+    @Transactional
+    public WorkflowInstanceDtos.WorkflowInstanceView advance(
+            String workflowDefinitionId, String instanceId, Map<String, Object> conditionValues) {
+        String organizationId = organizationId();
+        requireDefinition(workflowDefinitionId, organizationId);
+        WorkflowInstance instance = loadInstance(instanceId, organizationId);
+        ensureInstanceBelongsToWorkflow(instance, workflowDefinitionId);
+        return advanceLoaded(instance, conditionValues, organizationId);
+    }
+
+    private WorkflowInstanceDtos.WorkflowInstanceView advanceLoaded(
+            WorkflowInstance instance, Map<String, Object> conditionValues, String organizationId) {
         if ("Concluído".equals(instance.getStatus()) || "Cancelado".equals(instance.getStatus())) {
-            throw new BusinessException("WORKFLOW_NOT_ACTIVE",
-                    "Uma instância encerrada não pode avançar.");
+            throw new BusinessException("WORKFLOW_NOT_ACTIVE", "Uma instância encerrada não pode avançar.");
+        }
+
+        WorkflowStage currentStage = loadStage(
+                instance.getWorkflowVersionId(), instance.getCurrentStageId(), organizationId);
+        if (isTerminalStage(currentStage)) {
+            ensureStageTasksCompleted(instance, currentStage, organizationId);
+            completeInstance(instance);
+            return toView(instance);
         }
 
         List<WorkflowTransition> transitions =
@@ -130,19 +170,16 @@ public class WorkflowInstanceService {
                 .orElseThrow(() -> new BusinessException("CONDITION_NOT_MET",
                         "Nenhuma transição está habilitada com os valores informados."));
 
-        WorkflowStage nextStage = stageRepository
-                .findByWorkflowVersionIdAndOrganizationIdAndDeletedAtIsNullOrderByOrderIndexAsc(
-                        instance.getWorkflowVersionId(), organizationId)
-                .stream()
-                .filter(stage -> stage.getId().equals(selected.getTargetStageId()))
-                .findFirst()
-                .orElseThrow(() -> new ResourceNotFoundException("TARGET_STAGE_NOT_FOUND",
-                        "A etapa de destino não pertence à versão publicada."));
-
+        WorkflowStage nextStage = loadStage(
+                instance.getWorkflowVersionId(), selected.getTargetStageId(), organizationId);
         instance.setCurrentStageId(nextStage.getId());
         instance.setStatus("Em andamento");
         instanceRepository.save(instance);
-        createStageTask(instance, nextStage, Instant.now());
+
+        boolean taskCreated = createStageTask(instance, nextStage, Instant.now());
+        if (isTerminalStage(nextStage) && !taskCreated) {
+            completeInstance(instance);
+        }
         return toView(instance);
     }
 
@@ -151,12 +188,27 @@ public class WorkflowInstanceService {
             String instanceId, String taskId, Map<String, Object> evidence) {
         String organizationId = organizationId();
         WorkflowInstance instance = loadInstance(instanceId, organizationId);
+        return completeTaskLoaded(instance, taskId, evidence, organizationId);
+    }
+
+    @Transactional
+    public WorkflowInstanceDtos.TaskView completeTask(
+            String workflowDefinitionId, String instanceId, String taskId, Map<String, Object> evidence) {
+        String organizationId = organizationId();
+        requireDefinition(workflowDefinitionId, organizationId);
+        WorkflowInstance instance = loadInstance(instanceId, organizationId);
+        ensureInstanceBelongsToWorkflow(instance, workflowDefinitionId);
+        return completeTaskLoaded(instance, taskId, evidence, organizationId);
+    }
+
+    private WorkflowInstanceDtos.TaskView completeTaskLoaded(
+            WorkflowInstance instance, String taskId, Map<String, Object> evidence, String organizationId) {
         Task task = taskRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(taskId, organizationId)
                 .orElseThrow(() -> new ResourceNotFoundException("TASK_NOT_FOUND", "Tarefa não encontrada."));
-
-        if (!instance.getId().equals(task.getWorkflowInstanceId())) {
+        if (!instance.getId().equals(task.getWorkflowInstanceId())
+                || !instance.getCurrentStageId().equals(task.getWorkflowStageId())) {
             throw new BusinessException("TASK_NOT_IN_INSTANCE",
-                    "A tarefa informada não pertence à instância de workflow.");
+                    "A tarefa não pertence à etapa atual desta instância de workflow.");
         }
         if ("Completed".equals(task.getStatus())) {
             throw new BusinessException("TASK_ALREADY_COMPLETED", "A tarefa já foi concluída.");
@@ -170,11 +222,31 @@ public class WorkflowInstanceService {
         }
         task.setStatus("Completed");
         task.setCompletedAt(Instant.now());
-        return toTaskView(taskRepository.save(task));
+        Task saved = taskRepository.save(task);
+
+        WorkflowStage currentStage = loadStage(
+                instance.getWorkflowVersionId(), instance.getCurrentStageId(), organizationId);
+        if (isTerminalStage(currentStage)) {
+            ensureStageTasksCompleted(instance, currentStage, organizationId);
+            completeInstance(instance);
+        }
+        return toTaskView(saved);
     }
 
-    private void createStageTask(WorkflowInstance instance, WorkflowStage stage, Instant now) {
-        if (!stage.isApproval() && !stage.isEvidence()) return;
+    private void ensureStageTasksCompleted(
+            WorkflowInstance instance, WorkflowStage stage, String organizationId) {
+        boolean pending = taskRepository
+                .findByWorkflowInstanceIdAndWorkflowStageIdAndOrganizationIdAndDeletedAtIsNull(
+                        instance.getId(), stage.getId(), organizationId)
+                .stream().anyMatch(task -> !"Completed".equals(task.getStatus()));
+        if (pending) {
+            throw new BusinessException("WORKFLOW_TASKS_PENDING",
+                    "Conclua as tarefas obrigatórias da etapa antes de encerrar o workflow.");
+        }
+    }
+
+    private boolean createStageTask(WorkflowInstance instance, WorkflowStage stage, Instant now) {
+        if (!stage.isApproval() && !stage.isEvidence()) return false;
         Task task = new Task();
         task.setId(Ids.next("task"));
         task.setOrganizationId(instance.getOrganizationId());
@@ -190,6 +262,21 @@ public class WorkflowInstanceService {
         task.setBlockersJson("[]");
         task.setStartedAt(now);
         taskRepository.save(task);
+        return true;
+    }
+
+    private boolean isTerminalStage(WorkflowStage stage) {
+        if (stage.getType() == null) return false;
+        String type = stage.getType().trim();
+        return "Encerramento".equalsIgnoreCase(type)
+                || "Final".equalsIgnoreCase(type)
+                || "Fim".equalsIgnoreCase(type);
+    }
+
+    private void completeInstance(WorkflowInstance instance) {
+        instance.setStatus("Concluído");
+        instance.setCompletedAt(Instant.now());
+        instanceRepository.save(instance);
     }
 
     private boolean evaluateCondition(WorkflowTransition transition, Map<String, Object> values) {
@@ -216,6 +303,32 @@ public class WorkflowInstanceService {
             return new BigDecimal(actual).compareTo(new BigDecimal(expected));
         } catch (NumberFormatException exception) {
             return actual.compareTo(expected);
+        }
+    }
+
+    private WorkflowDefinition requireDefinition(String id, String organizationId) {
+        return definitionRepository.findByIdAndOrganizationIdAndDeletedAtIsNull(id, organizationId)
+                .orElseThrow(() -> new ResourceNotFoundException("WORKFLOW_NOT_FOUND",
+                        "Workflow não encontrado na organização atual."));
+    }
+
+    private List<WorkflowStage> stagesOf(String versionId, String organizationId) {
+        return stageRepository.findByWorkflowVersionIdAndOrganizationIdAndDeletedAtIsNullOrderByOrderIndexAsc(
+                versionId, organizationId);
+    }
+
+    private WorkflowStage loadStage(String versionId, String stageId, String organizationId) {
+        return stagesOf(versionId, organizationId).stream()
+                .filter(stage -> stage.getId().equals(stageId))
+                .findFirst()
+                .orElseThrow(() -> new ResourceNotFoundException("WORKFLOW_STAGE_NOT_FOUND",
+                        "Etapa não encontrada na versão da instância."));
+    }
+
+    private void ensureInstanceBelongsToWorkflow(WorkflowInstance instance, String workflowDefinitionId) {
+        if (!workflowDefinitionId.equals(instance.getWorkflowDefinitionId())) {
+            throw new ResourceNotFoundException("WORKFLOW_INSTANCE_NOT_FOUND",
+                    "Instância não encontrada para este workflow.");
         }
     }
 
