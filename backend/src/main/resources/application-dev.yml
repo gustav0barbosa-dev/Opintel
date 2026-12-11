@@ -1,20 +1,17 @@
 spring:
   datasource:
-    # Defaults apenas para o banco local de desenvolvimento. A senha nunca é
-    # versionada: defina DB_PASSWORD no ambiente ou em um arquivo local ignorado.
+    # Defina DB_PASSWORD no ambiente ou em arquivo local ignorado pelo Git.
     url: jdbc:postgresql://localhost:5432/opintel
-    username: postgres
-    password: gust@v09
-
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
   jpa:
     show-sql: ${JPA_SHOW_SQL:false}
+    hibernate:
+      ddl-auto: none
     properties:
       hibernate:
         format_sql: true
-
   flyway:
-    # Facilita a adoção em bancos locais criados anteriormente com ddl-auto=update.
-    # Em produção essa opção permanece desabilitada.
     baseline-on-migrate: true
     baseline-version: 0
 
@@ -29,8 +26,3 @@ logging:
     com.opintel: ${LOG_LEVEL_APP:DEBUG}
     org.springframework.web: INFO
     org.hibernate.SQL: ${LOG_LEVEL_SQL:INFO}
-
-spring:
-  jpa:
-    hibernate:
-      ddl-auto: none
