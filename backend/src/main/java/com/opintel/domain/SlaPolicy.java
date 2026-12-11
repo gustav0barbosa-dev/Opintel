@@ -17,7 +17,7 @@ import java.time.Instant;
 @Table(name = "ticket_sla_policy")
 public class SlaPolicy extends BaseEntity {
 
-    @Column(name = "code", length = 64, nullable = false)
+    @Column(name = "operational_system_id", length = 64)\n    private String operationalSystemId;\n\n    @Column(name = "code", length = 64, nullable = false)
     private String code;
 
     @Column(name = "description", length = 1000)
@@ -38,7 +38,7 @@ public class SlaPolicy extends BaseEntity {
     @Column(name = "active", nullable = false)
     private boolean active = true;
 
-    public String getCode() {
+    public String getOperationalSystemId() { return operationalSystemId; }\n    public void setOperationalSystemId(String operationalSystemId) { this.operationalSystemId = operationalSystemId; }\n\n    public String getCode() {
         return code;
     }
 
