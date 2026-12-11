@@ -2,8 +2,8 @@
 ALTER TABLE ticket_sla_policy ADD COLUMN IF NOT EXISTS id VARCHAR(64);
 UPDATE ticket_sla_policy SET id = code WHERE id IS NULL;
 ALTER TABLE ticket_sla_policy ALTER COLUMN id SET NOT NULL;
-ALTER TABLE ticket_sla_policy DROP CONSTRAINT IF EXISTS ticket_sla_policy_pkey;
-ALTER TABLE ticket_sla_policy ADD CONSTRAINT pk_ticket_sla_policy PRIMARY KEY (id);
+-- A coluna id é preenchida com o código, que já possui unicidade garantida
+-- pela chave primária legada e pela constraint uq_ticket_sla_org_code.
 ALTER TABLE ticket_sla_policy ADD COLUMN IF NOT EXISTS operational_system_id VARCHAR(64);
 ALTER TABLE ticket_sla_policy ALTER COLUMN description TYPE VARCHAR(1000);
 ALTER TABLE ticket_sla_policy
