@@ -131,7 +131,7 @@ public class WorkflowController {
             @PathVariable String id,
             @PathVariable String instanceId,
             @Valid @RequestBody Map<String, Object> conditionValues) {
-        return workflowInstanceService.advance(instanceId, conditionValues);
+        return workflowInstanceService.advance(id, instanceId, conditionValues);
     }
 
     @PostMapping("/{id}/instances/{instanceId}/tasks/{taskId}/complete")
@@ -141,7 +141,7 @@ public class WorkflowController {
             @PathVariable String instanceId,
             @PathVariable String taskId,
             @Valid @RequestBody Map<String, Object> evidence) {
-        return workflowInstanceService.completeTask(instanceId, taskId, evidence);
+        return workflowInstanceService.completeTask(id, instanceId, taskId, evidence);
     }
 
     // -------------------------------------------------------------------------
@@ -151,14 +151,14 @@ public class WorkflowController {
     @GetMapping("/{id}/instances")
     @PreAuthorize("hasAuthority('workflows:read')")
     public List<WorkflowInstanceDtos.WorkflowInstanceView> listInstances(@PathVariable String id) {
-        return workflowInstanceService.listByOrganization();
+        return workflowInstanceService.listByWorkflow(id);
     }
 
     @GetMapping("/{id}/instances/{instanceId}")
     @PreAuthorize("hasAuthority('workflows:read')")
     public WorkflowInstanceDtos.WorkflowInstanceView getInstance(@PathVariable String id,
                                                                  @PathVariable String instanceId) {
-        return workflowInstanceService.get(instanceId);
+        return workflowInstanceService.get(id, instanceId);
     }
 
     // -------------------------------------------------------------------------
@@ -169,7 +169,7 @@ public class WorkflowController {
     @PreAuthorize("hasAuthority('tasks:read')")
     public List<TaskDtos.TaskView> listTasks(@PathVariable String id,
                                              @PathVariable String instanceId) {
-        return taskService.listByInstance(instanceId);
+        return taskService.listByWorkflowInstance(id, instanceId);
     }
 
     @GetMapping("/{id}/instances/{instanceId}/tasks/{taskId}")
@@ -177,7 +177,7 @@ public class WorkflowController {
     public TaskDtos.TaskView getTask(@PathVariable String id,
                                      @PathVariable String instanceId,
                                      @PathVariable String taskId) {
-        return taskService.getByInstance(instanceId, taskId);
+        return taskService.getByWorkflowInstance(id, instanceId, taskId);
     }
 
     @PostMapping("/{id}/instances/{instanceId}/tasks/{taskId}/assign")
@@ -186,7 +186,7 @@ public class WorkflowController {
                                         @PathVariable String instanceId,
                                         @PathVariable String taskId,
                                         @Valid @RequestBody TaskDtos.AssignRequest request) {
-        return taskService.assignByInstance(instanceId, taskId, request.assignedTo());
+        return taskService.assignByWorkflowInstance(id, instanceId, taskId, request.assignedTo());
     }
 
     @GetMapping("/{id}/tasks/count/by-status")
